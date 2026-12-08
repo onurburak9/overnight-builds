@@ -6,6 +6,12 @@ livekit-agents 1.9, OpenTelemetry metrics with a Grafana dashboard, and an offli
 
 Original private artifact: https://claude.ai/artifact/TdUavz19szwqNvtLSutFhw
 
+## Onur's verdict (Dec 7)
+
+> Showing where the bottleneck was is a good idea but the other pieces for tracking latency was already covered in our prod project. Like the idea
+
+Onur reused parts of this build in their prod project.
+
 ## Run it
 
 ```bash
