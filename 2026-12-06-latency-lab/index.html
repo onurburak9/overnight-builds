@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Agent Latency Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: engineering desk, precise and calm; the finding first.
+   IDEA: an oscilloscope trace of one conversational turn, from the caller's last word to the agent's first.
+   PICTURE: a live waterfall of every stage on one time axis, with the 1 s line drawn through it.
+   COLOUR and TYPE: black and white plus one mint field holding the result; Space Grotesk 700 + Inter.
+   LAYOUT: mint result field beside the controls, waterfall full width, then real turns from the tracker. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5a5a5a,#a5a5a5);--line:light-dark(#e3e3e3,#262626);--mint:#b8f5d0;--mintink:light-dark(#0b0b0b,#b8f5d0);--panel:light-dark(#b8f5d0,#0f1f17);--bar:light-dark(#0b0b0b,#e9e9e9);--soft:light-dark(#cfcfcf,#3a3a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+p{max-width:68ch;margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:13px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;border-bottom:1px solid var(--line)}
+.result{background:var(--panel);color:var(--mintink);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.big{font-size:clamp(64px,10vw,120px);line-height:.9;font-weight:700;white-space:nowrap}
+.big small{font-size:.32em;font-weight:500;margin-left:6px}
+.kv{display:grid;grid-template-columns:auto auto;gap:4px 18px;font-size:15px;width:max-content;max-width:100%}
+.kv b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.verdict{font-weight:600}
+.ctrls{padding:clamp(20px,3vw,40px)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2bb673;outline-offset:2px}
+.sl{display:grid;grid-template-columns:11.5em minmax(0,1fr) 4.6em;align-items:center;gap:10px;margin:2px 0}
+.sl label{font-size:15px}.sl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.tg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}.tg label{display:flex;align-items:center;gap:8px;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:8px}
+textarea{width:100%;min-height:150px;font:13px/1.45 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--soft);background:transparent;color:var(--ink);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{font-weight:600}.over{font-weight:700;text-decoration:underline;text-decoration-color:#2bb673;text-decoration-thickness:3px}
+.turns{display:grid;gap:6px;margin-top:14px}.trow{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:13px}
+.track{display:flex;height:18px;background:var(--line);border-radius:3px;overflow:hidden}.track i{display:block;height:100%}
+pre{overflow-x:auto;background:light-dark(#f4f4f4,#151515);padding:14px;border-radius:6px;font-size:13px;margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.scroll{overflow-x:auto}a{color:inherit}
+@media(max-width:860px){.top,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.sl{grid-template-columns:minmax(0,1fr) 4.4em}.sl input{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:no-preference){.track i,.bar{transition:width .25s ease}}
+</style></head><body>
+<header class="band wrap" style="padding-bottom:18px">
+<h1>Where one second goes in a LiveKit voice turn</h1>
+<p class="mute">Drag a stage and watch the caller's wait change. The model follows how livekit-agents 1.9 measures a turn: <code>e2e_latency</code> runs from the user's last word to the agent's first audio, inside your servers; mouth-to-ear adds the network legs.</p>
+</header>
+<section class="top wrap">
+ <div class="result" aria-live="polite">
+  <div><div class="small">Mouth-to-ear</div><div class="big" id="m2e">0<small>ms</small></div><div class="verdict" id="verdict"></div></div>
+  <div class="kv" id="kv"></div>
+ </div>
+ <div class="ctrls">
+  <div class="presets" id="presets" role="group" aria-label="Presets"></div>
+  <div id="sliders"></div>
+  <div class="tg">
+   <label><input type="checkbox" id="preLLM"> Preemptive LLM (starts on transcript)</label>
+   <label><input type="checkbox" id="preTTS"> Preemptive TTS too</label>
+  </div>
+ </div>
+</section>
+<section class="band wrap">
+ <h2 id="figtitle">The turn, stage by stage</h2>
+ <div class="fig"><svg id="wf" role="img" aria-label="Waterfall of turn latency stages"></svg></div>
+ <div class="legend"><span>Solid: on the critical path</span><span>Hatched: runs in parallel</span><span>Lines: 1.0 s e2e goal, 1.4 s mouth-to-ear limit</span></div>
+</section>
+<section class="band wrap" style="border-top:1px solid var(--line)">
+ <h2 id="tailtitle">The tail: 5,000 simulated turns</h2>
+ <p class="mute">The sliders are medians, but callers remember the slow turns. Each stage below is drawn from a log-normal with the slider as its median and the spread you set as p95 ÷ median, then pushed through the same turn model. Pin a config as A to compare.</p>
+ <div class="grid2">
+  <div>
+   <div class="sl"><label for="t-spLLM">LLM p95 ÷ median</label><input type="range" id="t-spLLM" min="1" max="4" step="0.1"><output id="o-spLLM"></output></div>
+   <div class="sl"><label for="t-spOther">Other stages p95 ÷ median</label><input type="range" id="t-spOther" min="1" max="3" step="0.1"><output id="o-spOther"></output></div>
+   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button id="pin">Pin this config as A</button><button id="unpin">Clear A</button><span class="small mute" id="pinned"></span></div>
+  </div>
+  <div class="kv" id="tailkv" aria-live="polite"></div>
+ </div>
+ <div class="fig" style="min-height:260px;margin-top:14px"><svg id="hist" role="img" aria-label="Distribution of simulated mouth-to-ear latency"></svg></div>
+ <div class="legend"><span>Bars: this config</span><span>Outline: pinned A</span><span>Lines: 1,115 ms target, 1,400 ms limit</span></div>
+</section>
+<section class="band wrap" style="border-top:1px solid var(--line)">
+ <div class="grid2">
+  <div>
+   <h2>Your real turns</h2>
+   <p class="mute">Paste the JSON lines that <code>turn_latency.py</code> writes (one per agent reply). The sample below is made up, to show the shape.</p>
+   <textarea id="jsonl" spellcheck="false" aria-label="Turn reports as JSON lines"></textarea>
+   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button id="analyze">Analyze</button><button id="sample">Load sample</button></div>
+  </div>
+  <div>
+   <h2>Wire it in</h2>
+   <p class="mute">Three lines in your entrypoint. Uses <code>conversation_item_added</code>, since <code>metrics_collected</code> is deprecated.</p>
+   <pre id="snip">from turn_latency import Budget, LatencyTracker, format_summary
+
+tracker = LatencyTracker(Budget(e2e=1.0), jsonl_path="latency.jsonl").attach(session)
+ctx.add_shutdown_callback(lambda: print(format_summary(tracker.summary())))</pre>
+   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><button id="copy">Copy</button><span class="small mute" id="copied"></span></div>
+   <p class="small mute" style="margin-top:12px">Files: <a href="code/turn_latency.py">turn_latency.py</a>, <a href="code/test_turn_latency.py">tests</a>, <a href="code/agent_example.py">agent_example.py</a>, <a href="research.md">research notes</a>.</p>
+   <p class="small mute">Offline: <code>python analyze_jsonl.py latency-*.jsonl --by combo --budget 1.0</code> prints p50/p90/p95 per model combo, % over budget, the stage most often to blame, and how often preemptive generation saved time (and how much). <a href="code/analyze_jsonl.py">analyze_jsonl.py</a>, <a href="code/test_analyze_jsonl.py">tests</a>. No live agent yet? <code>python make_demo_jsonl.py demo.jsonl</code> writes 400 synthetic turns to try it on (<a href="code/make_demo_jsonl.py">make_demo_jsonl.py</a>). The tracker logs a WARNING only when a turn misses the e2e budget; a single stage over its own budget is INFO.</p>
+   <h2 style="margin-top:22px">Dashboards that update mid-call</h2>
+   <p class="mute">LiveKit's own <code>lk.agents.turn.*</code> histograms are written only when a session ends, tag every point with the room and job, and use OTel's default buckets (0, 5, 10 s ...), which put every turn in one bucket. <code>otel_latency.py</code> records each turn as it lands, strips the per-call attributes and uses voice-sized buckets.</p>
+   <pre>from otel_latency import setup_meter_provider, LiveTurnMetrics
+
+setup_meter_provider(exporter=OTLPMetricExporter())   # once per worker
+tracker = LatencyTracker(Budget(), sink=LiveTurnMetrics(service="support")).attach(session)</pre>
+   <p class="small mute" style="margin-top:12px">Files: <a href="code/otel_latency.py">otel_latency.py</a>, <a href="code/test_otel_latency.py">tests</a>, <a href="dashboards/grafana-voice-turn-latency.json">Grafana dashboard</a> (9 panels; PromQL not yet run against a live Prometheus). Upstream: <a href="drafts/livekit-agents-issue-draft.md">a draft issue for livekit/agents</a> (not posted).</p>
+  </div>
+ </div>
+ <div id="real" style="margin-top:22px"></div>
+</section>
+<footer class="band wrap small mute" style="border-top:1px solid var(--line)">Preset sources: LiveKit endpointing defaults (0.5 s fixed, 0.3 s with turn detector); Twilio's launch budget for cascaded agents (Nov 2025); Coval public p95 benchmarks (Nov 2026). Private prototype from the Dec 6 overnight shift.</footer>
+<script>
+{
+const S=[
+ {k:'netIn',n:'Network in',max:400,par:false},
+ {k:'eot',n:'Endpointing',max:1500},
+ {k:'stt',n:'Transcription (final)',max:1000},
+ {k:'hook',n:'on_user_turn_completed',max:300},
+ {k:'ttft',n:'LLM time to first token',max:1500},
+ {k:'ttfb',n:'TTS first audio',max:600},
+ {k:'play',n:'Playback start',max:200},
+ {k:'netOut',n:'Network out',max:400}];
+const P={
+ 'LiveKit defaults':{netIn:60,eot:500,stt:300,hook:10,ttft:600,ttfb:150,play:5,netOut:60,preLLM:1,preTTS:0},
+ 'Turn detector tuned':{netIn:60,eot:300,stt:200,hook:10,ttft:500,ttfb:120,play:5,netOut:60,preLLM:1,preTTS:1},
+ 'Twilio launch budget':{netIn:100,eot:500,stt:350,hook:0,ttft:375,ttfb:100,play:0,netOut:100,preLLM:0,preTTS:0},
+ 'Fast stack, Coval p95':{netIn:60,eot:300,stt:100,hook:10,ttft:630,ttfb:100,play:5,netOut:60,preLLM:1,preTTS:0},
+ 'Phone caller (PSTN)':{netIn:180,eot:500,stt:300,hook:10,ttft:600,ttfb:150,play:5,netOut:180,preLLM:1,preTTS:0}};
+let st={...P['LiveKit defaults']},cur='LiveKit defaults';
+try{const s=JSON.parse(localStorage.getItem('lat-lab')||'null');if(s&&s.st){st=s.st;cur=s.cur}}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('presets').innerHTML=Object.keys(P).map(n=>`<button data-p="${esc(n)}">${esc(n)}</button>`).join('');
+$('sliders').innerHTML=S.map(s=>`<div class="sl"><label for="r-${s.k}">${s.n}</label><input type="range" id="r-${s.k}" min="0" max="${s.max}" step="5"><output id="o-${s.k}"></output></div>`).join('');
+function model(v){
+ const ready=Math.max(v.eot,v.stt);let llm0,text,tts0,audio;
+ if(!v.preLLM){llm0=ready+v.hook;text=llm0+v.ttft;tts0=text;audio=tts0+v.ttfb}
+ else{llm0=v.stt+v.hook;text=llm0+v.ttft;
+  if(v.preTTS){tts0=text;audio=Math.max(v.eot,text+v.ttfb)}else{tts0=Math.max(v.eot,text);audio=tts0+v.ttfb}}
+ const e2e=audio+v.play,m2e=v.netIn+e2e+v.netOut;
+ const noPre=Math.max(v.eot,v.stt)+v.hook+v.ttft+v.ttfb+v.play;
+ return{llm0,text,tts0,audio,e2e,m2e,saved:Math.max(0,noPre-e2e)};
+}
+function render(){
+ for(const s of S){$('r-'+s.k).value=st[s.k];$('o-'+s.k).textContent=st[s.k]+' ms'}
+ $('preLLM').checked=!!st.preLLM;$('preTTS').checked=!!st.preTTS;$('preTTS').disabled=!st.preLLM;
+ for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',b.dataset.p===cur);
+ const m=model(st);
+ $('m2e').innerHTML=Math.round(m.m2e)+'<small>ms</small>';
+ const bud=Math.round(m.m2e-1115);
+ $('verdict').textContent=m.m2e<=1115?`Inside Twilio's 1,115 ms target by ${-bud} ms`:m.m2e<=1400?`${bud} ms over target, under the 1,400 ms limit`:`${Math.round(m.m2e-1400)} ms past the 1,400 ms limit`;
+ const big=[['Endpointing',Math.max(st.eot,st.stt)],['LLM',st.ttft],['TTS',st.ttfb],['Network',st.netIn+st.netOut]].sort((a,b)=>b[1]-a[1])[0];
+ $('kv').innerHTML=[['e2e_latency (LiveKit)',Math.round(m.e2e)+' ms'],['Saved by preemptive',Math.round(m.saved)+' ms'],['Biggest slice',big[0]+', '+big[1]+' ms']].map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('');
+ $('figtitle').textContent=`${big[0]} is the biggest slice of this ${Math.round(m.m2e)} ms turn`;
+ draw();tail();
+ try{localStorage.setItem('lat-lab',JSON.stringify({st,cur}))}catch(e){}
+}
+const svg=$('wf');
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const m=model(st),o=st.netIn;
+ const rows=[
+  ['Network in',0,st.netIn,0],['Endpointing',o,o+st.eot,0],['Transcription',o,o+st.stt,1],
+  ['Turn hook',o+(st.preLLM?st.stt:Math.max(st.eot,st.stt)),o+m.llm0,0],
+  ['LLM first token',o+m.llm0,o+m.text,0],['TTS first audio',o+m.tts0,o+m.audio,0],
+  ['Playback',o+m.audio,o+m.e2e,0],['Network out',o+m.e2e,m.m2e,0]];
+ const narrow=W<520,L=narrow?92:150,R=16,T=10,B=34,tmax=Math.max(1500,Math.ceil(m.m2e/250)*250+250);
+ const x=t=>L+(W-L-R)*t/tmax,rh=(H-T-B)/rows.length;
+ let g=`<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--soft)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--bar)" stroke-width="2"/></pattern></defs>`;
+ for(let t=0;t<=tmax;t+=narrow?500:250){g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${x(t)}" y="${H-12}" font-size="12" fill="var(--mute)" text-anchor="middle">${t}</text>`}
+ rows.forEach(([n,a,b,par],i)=>{const y=T+i*rh,w=Math.max(0,x(b)-x(a)),bh=Math.min(22,rh*.6),yy=y+(rh-bh)/2;
+  g+=`<text x="${L-10}" y="${y+rh/2+4}" font-size="${narrow?12:13}" fill="var(--ink)" text-anchor="end">${narrow?n.replace('LLM first token','LLM').replace('TTS first audio','TTS').replace('Transcription','STT'):n}</text>`;
+  g+=`<rect class="bar" x="${x(a)}" y="${yy}" width="${w}" height="${bh}" rx="2" fill="${par?'url(#h)':i===4?'#2bb673':'var(--bar)'}"/>`;
+  const lab=Math.round(b-a)+' ms',tx=x(b)+6;if(b-a>0)g+=`<text x="${tx+48>W?x(a)-6:tx}" y="${yy+bh/2+4}" font-size="12" fill="var(--mute)" text-anchor="${tx+48>W?'end':'start'}">${lab}</text>`});
+ [[o+1000,'1.0 s e2e'],[1400,'1.4 s limit']].forEach(([t,l])=>{if(t<=tmax)g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${x(t)-4}" y="${T+12}" font-size="12" fill="var(--ink)" text-anchor="end">${l}</text>`});
+ svg.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+document.addEventListener('input',e=>{const k=e.target.id.replace('r-','');if(e.target.type==='range'&&e.target.id.startsWith('r-')){st[k]=+e.target.value;cur='';render()}});
+$('preLLM').addEventListener('change',e=>{st.preLLM=e.target.checked?1:0;if(!st.preLLM)st.preTTS=0;cur='';render()});
+$('preTTS').addEventListener('change',e=>{st.preTTS=e.target.checked?1:0;cur='';render()});
+$('presets').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(!p)return;cur=p.dataset.p;st={...P[cur]};render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('snip').textContent);$('copied').textContent='Copied'}catch(e){$('copied').textContent='Select the code to copy it'}});
+// Real turns
+const STG=[['endpointing','#0b0b0b'],['on_user_turn_completed','#7a7a7a'],['llm_ttft','#2bb673'],['tts_ttfb','#9e9e9e'],['playback','#cfcfcf']];
+const BUD={e2e:1,endpointing:.5,transcription:.35,on_user_turn_completed:.05,llm_ttft:.35,tts_ttfb:.2,playback:.05};
+function pct(a,p){a=[...a].sort((x,y)=>x-y);if(!a.length)return null;const k=(a.length-1)*p/100,l=Math.floor(k),h=Math.ceil(k);return a[l]+(a[h]-a[l])*(k-l)}
+function sample(){const L=[];let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let i=1;i<=18;i++){const eot=.3+r()*.35,stt=.15+r()*.2,tt=.28+r()*.4+(i%7===0?.9:0),tb=.09+r()*.1,e2e=Math.max(eot,stt)+.01+tt+tb-(r()*.25);
+  L.push(JSON.stringify({turn:i,stages:{endpointing:+eot.toFixed(3),transcription:+stt.toFixed(3),on_user_turn_completed:.01,llm_ttft:+tt.toFixed(3),tts_ttfb:+tb.toFixed(3),playback:.004},e2e:+e2e.toFixed(3),interrupted:i%9===0,worst_stage:tt>.35?'llm_ttft':'endpointing'}))}
+ return L.join('\n')}
+function analyze(){
+ const out=$('real'),rows=[];
+ for(const line of $('jsonl').value.split('\n')){const t=line.trim();if(!t)continue;try{const o=JSON.parse(t);if(o&&typeof o==='object'&&o.stages)rows.push(o)}catch(e){}}
+ if(!rows.length){out.innerHTML='<p class="mute">No turn reports found in what you pasted. Each line should be one JSON object with a <code>stages</code> field.</p>';return}
+ const keys=['e2e','endpointing','transcription','on_user_turn_completed','llm_ttft','tts_ttfb','playback'];
+ const tbl=keys.map(k=>{const v=rows.map(r=>k==='e2e'?r.e2e:(r.stages||{})[k]).filter(x=>typeof x==='number'&&isFinite(x));if(!v.length)return'';
+  const ov=Math.round(100*v.filter(x=>x>BUD[k]).length/v.length),f=x=>Math.round(x*1000);
+  return`<tr><td>${esc(k)}</td><td>${v.length}</td><td>${f(pct(v,50))}</td><td class="${pct(v,90)>BUD[k]?'over':''}">${f(pct(v,90))}</td><td>${f(pct(v,95))}</td><td>${f(BUD[k])}</td><td>${ov}%</td></tr>`}).join('');
+ const maxE=Math.max(...rows.map(r=>typeof r.e2e==='number'?r.e2e:0),1.2);
+ const bars=rows.slice(-40).map(r=>{const s=r.stages||{};const seg=STG.map(([k,c])=>{const v=+s[k]||0;return`<i style="width:${(100*v/ (maxE*1.25)).toFixed(2)}%;background:${c}" title="${esc(k)} ${Math.round(v*1000)} ms"></i>`}).join('');
+  const e=typeof r.e2e==='number'?Math.round(r.e2e*1000)+' ms':'n/a';return`<div class="trow"><span>#${esc(r.turn??'')}</span><div class="track">${seg}</div><span style="text-align:right;${r.e2e>1?'font-weight:700':''}">${esc(e)}</span></div>`}).join('');
+ const over=rows.filter(r=>r.e2e>1).length,worst={};rows.forEach(r=>{if(r.e2e>1&&r.worst_stage)worst[r.worst_stage]=(worst[r.worst_stage]||0)+1});
+ const top=Object.entries(worst).sort((a,b)=>b[1]-a[1])[0];
+ out.innerHTML=`<h2>${over} of ${rows.length} turns over 1 s${top?`, mostly ${esc(top[0])}`:''}</h2><div class="scroll"><table><thead><tr><th>Stage</th><th>n</th><th>p50 ms</th><th>p90 ms</th><th>p95 ms</th><th>Budget</th><th>Over</th></tr></thead><tbody>${tbl}</tbody></table></div>
+ <p class="small mute" style="margin-top:14px">Each row is one reply, critical-path stages stacked (endpointing, hook, LLM in green, TTS, playback); figure on the right is LiveKit's e2e_latency. Stacks longer than e2e mean preemptive generation overlapped the stages.</p><div class="turns">${bars}</div>`;
+}
+$('analyze').addEventListener('click',analyze);
+$('sample').addEventListener('click',()=>{$('jsonl').value=sample();analyze()});
+// Tail simulation
+let tl={spLLM:2,spOther:1.5},pinA=null;
+try{const s=JSON.parse(localStorage.getItem('lat-lab-tail')||'null');if(s){if(s.tl)tl=s.tl;if(s.pinA)pinA=s.pinA}}catch(e){}
+const Z95=1.6449;let aKey=null,aSim=null;
+function simulate(v,sp,n=5000){
+ let seed=12345;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const z=()=>{let u=0;while(u===0)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())};
+ const sig={ttft:Math.log(sp.spLLM)/Z95},so=Math.log(sp.spOther)/Z95;
+ const out=new Float64Array(n);
+ for(let i=0;i<n;i++){const w={...v};
+  for(const s of S){const md=v[s.k];if(!md){w[s.k]=0;continue}w[s.k]=md*Math.exp((sig[s.k]??so)*z())}
+  out[i]=model(w).m2e}
+ out.sort();return out}
+const q=(a,p)=>a[Math.min(a.length-1,Math.floor(p/100*a.length))];
+function tail(){
+ $('t-spLLM').value=tl.spLLM;$('o-spLLM').textContent=tl.spLLM.toFixed(1)+'×';
+ $('t-spOther').value=tl.spOther;$('o-spOther').textContent=tl.spOther.toFixed(1)+'×';
+ const a=simulate(st,tl),med=model(st).m2e,over=a.filter(x=>x>1400).length/a.length;
+ const key=pinA?JSON.stringify([pinA.st,pinA.tl]):null;if(key!==aKey){aKey=key;aSim=pinA?simulate(pinA.st,pinA.tl):null}const A=aSim;
+ const d=x=>(x>0?'+':'')+Math.round(x)+' ms';
+ const rows=[['p50 mouth-to-ear',Math.round(q(a,50))+' ms'],['p90',Math.round(q(a,90))+' ms'],['p95',Math.round(q(a,95))+' ms'],['Turns over 1.4 s',(100*over).toFixed(1)+'%'],['Medians added up',Math.round(med)+' ms']];
+ if(A){rows.push(['A p95',Math.round(q(A,95))+' ms'],['p95 vs A',d(q(a,95)-q(A,95))])}
+ $('tailkv').innerHTML=rows.map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('');
+ $('tailtitle').textContent=`1 turn in 20 takes ${Math.round(q(a,95))} ms or more${A?` (A: ${Math.round(q(A,95))} ms)`:''}`;
+ $('pinned').textContent=pinA?`A: ${pinA.name}`:'';
+ drawHist(a,A);
+ try{localStorage.setItem('lat-lab-tail',JSON.stringify({tl,pinA}))}catch(e){}
+}
+const hs=$('hist');
+function drawHist(a,A){
+ const W=hs.clientWidth,H=hs.clientHeight;if(!W)return;
+ const L=40,R=12,T=10,B=30,bw=50,tmax=Math.max(2000,Math.ceil(q(a,99)/250)*250,A?Math.ceil(q(A,99)/250)*250:0),nb=Math.ceil(tmax/bw);
+ const bin=arr=>{const c=new Array(nb).fill(0);for(const x of arr){const k=Math.min(nb-1,Math.floor(x/bw));c[k]++}return c.map(v=>v/arr.length)};
+ const ca=bin(a),cA=A?bin(A):null,ym=Math.max(...ca,...(cA||[0]))*1.1||1;
+ const x=t=>L+(W-L-R)*t/tmax,y=v=>H-B-(H-T-B)*v/ym;
+ let g='';
+ for(let t=0;t<=tmax;t+=W<520?500:250)g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${x(t)}" y="${H-10}" font-size="12" fill="var(--mute)" text-anchor="middle">${t}</text>`;
+ ca.forEach((v,i)=>{if(v)g+=`<rect x="${x(i*bw)+1}" y="${y(v)}" width="${Math.max(1,x(bw)-x(0)-2)}" height="${H-B-y(v)}" fill="${i*bw>=1400?'#2bb673':'var(--bar)'}"/>`});
+ if(cA){let p=`M${x(0)},${y(0)}`;cA.forEach((v,i)=>{p+=` L${x(i*bw)},${y(v)} L${x((i+1)*bw)},${y(v)}`});g+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 3"/>`}
+ [[1115,'target'],[1400,'limit']].forEach(([t,l])=>{if(t<=tmax)g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${x(t)+4}" y="${T+12}" font-size="12" fill="var(--ink)">${l}</text>`});
+ hs.innerHTML=g;
+}
+new ResizeObserver(()=>tail()).observe(hs);
+for(const k of ['spLLM','spOther'])$('t-'+k).addEventListener('input',e=>{tl[k]=+e.target.value;tail()});
+$('pin').addEventListener('click',()=>{pinA={st:{...st},tl:{...tl},name:cur||'custom, '+Math.round(model(st).m2e)+' ms median'};tail()});
+$('unpin').addEventListener('click',()=>{pinA=null;tail()});
+$('jsonl').value=sample();
+render();analyze();
+}
+</script>
+</body></html>
