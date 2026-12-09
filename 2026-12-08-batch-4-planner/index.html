@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch 4 Planner</title>
+<meta name="claude:search" content="A planner for a home lacto-fermented hot sauce batch. Enter pepper weight, salt percentage and a bottling date to get salt grams, a start-by date, a ferment timeline, a pH safety check and how many 5 ml bottles the batch fills. Includes a suggested winter recipe, a batch log kept in the browser, and sources. Looks like a bold red hot sauce bottle label.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, kitchen-practical, a friend's recipe card with real numbers
+   IDEA: the batch behaves like a hot sauce bottle label: name, heat, dates, contents
+   PICTURE: a live label that fills in as you type, with a big bottle count
+   COLOUR and TYPE: chili red field, pepper-stem green support, mustard accent; Rubik 900 + Rubik
+   LAYOUT: label + inputs first screen, then timeline, pH gate, recipe, log, sources */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170707);--ink:light-dark(#1d0d0b,#f7ece9);--red:#c8221a;--redd:light-dark(#9e150f,#e2483f);--grn:light-dark(#1f5a2b,#6fc07f);--mus:#f2b705;--mut:light-dark(#6d5652,#bba39e);--line:light-dark(#ecdcd9,#3a1c19);--card:light-dark(#fff7f5,#230d0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:900;line-height:1.05;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}
+p{max-width:68ch}
+.hero{background:var(--red);color:#fff}
+.hero p{color:#ffe3df}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.label{background:#fffaf0;color:#1d0d0b;border-radius:18px;padding:22px;box-shadow:0 18px 0 -6px #8f130d,0 24px 40px rgba(0,0,0,.25);border:3px solid #1d0d0b;position:relative}
+.label .nm{font-weight:900;font-size:clamp(26px,3.6vw,38px);line-height:1;margin:0}
+.label .sub{color:#6d5652;margin:4px 0 14px;font-size:14px}
+.big{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;border-top:2px dashed #1d0d0b;border-bottom:2px dashed #1d0d0b;padding:12px 0;margin-bottom:12px}
+.big b{font-size:clamp(48px,8vw,76px);line-height:.9;color:var(--red);font-weight:900;white-space:nowrap}
+.big span{font-size:15px;max-width:16ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:15px}
+.facts div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ecdcd9;padding-bottom:4px}
+.facts dt{color:#6d5652}.facts dd{margin:0;font-weight:700;white-space:nowrap}
+.heat{display:inline-flex;gap:3px;margin-left:6px}.heat i{width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ecdcd9;display:inline-block}.heat i.on{background:var(--red)}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Rubik,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #ffd0c9;background:#fff;color:#1d0d0b;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hint{font-weight:400;font-size:13px;color:#ffe3df}
+.warn{background:var(--mus);color:#1d0d0b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:4px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl time{font-weight:900;font-size:20px;color:var(--redd);white-space:nowrap}
+.tl b{display:block}
+.alt{background:var(--card)}
+.ph{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.scale{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.scale div{flex:1}
+.verdict{border-left:6px solid var(--grn);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0}
+.verdict.bad{border-color:var(--red)}.verdict.mid{border-color:var(--mus)}
+.alt input{border-color:var(--line);background:var(--bg);color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+button{font:700 15px Rubik,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--redd);border:2px solid var(--redd)}
+.logf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-bottom:14px}
+.logf input,.logf textarea{border-color:var(--line);background:var(--bg);color:var(--ink)}
+.small{font-size:13px;color:var(--mut)}
+.src li{margin-bottom:6px}
+a{color:var(--redd)}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:no-preference){.big b{transition:transform .25s}.big b.pop{transform:scale(1.06)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band hero">
+ <div class="wrap">
+  <h1>Batch 4: back on the hot sauce</h1>
+  <p>Your last batch was in October. Set the peppers and a bottling date, and the label below works out the salt, the dates and how many 5 ml bottles you'll fill.</p>
+  <div class="grid">
+   <form id="f" autocomplete="off">
+    <label>Batch name<input id="name" value="Winter Red"></label>
+    <div class="row">
+     <label>Peppers and veg (g)<input id="g" type="number" min="50" step="10" value="500" inputmode="decimal"></label>
+     <label>Method<select id="m"><option value="mash">Mash (salt on chopped peppers)</option><option value="brine">Brine (whole pieces in salt water)</option></select></label>
+    </div>
+    <div class="row">
+     <label>Salt %<input id="s" type="number" min="1" max="8" step="0.1" value="2.5" inputmode="decimal"><span class="hint">Mash: 2 to 3% of produce weight. Brine: 2 to 3% of produce plus water.</span></label>
+     <label id="wl">Water for brine (g)<input id="w" type="number" min="0" step="10" value="400" inputmode="decimal"></label>
+    </div>
+    <div class="row">
+     <label>Bottle by<input id="d" type="date"></label>
+     <label>Ferment days<input id="fd" type="number" min="5" max="60" step="1" value="10" inputmode="numeric"></label>
+    </div>
+    <div class="row">
+     <label>Vinegar to add (ml)<input id="v" type="number" min="0" step="5" value="60" inputmode="decimal"><span class="hint">5% white or cider vinegar, added at blending.</span></label>
+     <label>Heat (1 to 5)<input id="h" type="number" min="1" max="5" step="1" value="3" inputmode="numeric"></label>
+    </div>
+    <div id="fw" class="warn" hidden></div>
+   </form>
+   <div class="label" aria-live="polite">
+    <p class="nm" id="lnm">Winter Red</p>
+    <p class="sub"><span id="lmeth">Lacto-fermented mash</span> · heat<span class="heat" id="lheat"></span></p>
+    <div class="big"><b id="lb">0</b><span>bottles of 5 ml, roughly</span></div>
+    <dl class="facts">
+     <div><dt>Salt</dt><dd id="ls">0 g</dd></div>
+     <div><dt>Sauce, about</dt><dd id="ly">0 ml</dd></div>
+     <div><dt>Start by</dt><dd id="lst">-</dd></div>
+     <div><dt>Blend on</dt><dd id="lbl">-</dd></div>
+     <div><dt>Xanthan, optional</dt><dd id="lx">0 g</dd></div>
+     <div><dt>pH to reach</dt><dd>3.7 or lower</dd></div>
+    </dl>
+    <p class="small" style="color:#6d5652;margin:10px 0 0">Yield assumes about 85% of the produce ends up as sauce, plus the vinegar. For a brine batch, most of the brine is drained and only a splash goes back in the blender, so it isn't counted. Your own batches will tell you the real number.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>The schedule, worked back from your date</h2>
+  <ol class="tl" id="tl"></ol>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>The pH gate before bottling</h2>
+  <p>This is the one step that keeps a gift bottle safe. Botulism can't grow below pH 4.6, and home fermenters aim well under that, at 3.7 or lower, with a calibrated meter or strips.</p>
+  <div class="ph">
+   <label>Your reading after blending<input id="p" type="number" min="2" max="7" step="0.01" placeholder="e.g. 3.6" inputmode="decimal"></label>
+   <div>
+    <div class="scale" aria-hidden="true"><div style="background:#1f7a3a"></div><div style="background:#5aa03a"></div><div style="background:#f2b705"></div><div style="background:#e0661b"></div><div style="background:#c8221a"></div></div>
+    <div class="small" style="display:flex;justify-content:space-between"><span>3.0</span><span>3.7</span><span>4.6</span><span>5.5+</span></div>
+    <div class="verdict" id="pv">Enter a reading to see what to do next.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>A winter recipe from what stores carry now</h2>
+  <p>Fresh red fresnos and habaneros are usually in California stores in December. This is a starting point; buy whatever reds look good and keep the total weight.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Ingredient</th><th class="n">Grams</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td>Red fresno chiles</td><td class="n">280</td><td>Body and bright red colour, medium heat</td></tr>
+    <tr><td>Habanero (orange or red)</td><td class="n">40</td><td>Fruity top heat; swap for more fresno to keep it mild</td></tr>
+    <tr><td>Carrot</td><td class="n">120</td><td>Sweetness and natural sugar for the ferment</td></tr>
+    <tr><td>Garlic</td><td class="n">30</td><td>Depth</td></tr>
+    <tr><td>Shallot</td><td class="n">30</td><td>Roundness</td></tr>
+    <tr><td>Salt (non-iodized)</td><td class="n">12.5</td><td>2.5% of 500 g, matching the defaults above</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small">Method: stem, rough chop, pulse with the salt until juicy, pack into a jar under a weight with an airlock or a loose lid, ferment at 65 to 70°F. Blend with the vinegar, check pH, strain if you like, add xanthan while blending, bottle, refrigerate.</p>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Batch log</h2>
+  <p>You've made three batches so far. Add what you remember about them, so the fourth starts from your own notes. This stays in this browser only.</p>
+  <form id="lf" class="logf">
+   <label>Batch<input id="ln" placeholder="Batch 1"></label>
+   <label>Started<input id="ld" type="date"></label>
+   <label>Salt %<input id="lsp" type="number" step="0.1" inputmode="decimal"></label>
+   <label>Final pH<input id="lph" type="number" step="0.01" inputmode="decimal"></label>
+   <label style="grid-column:1/-1">What went in, and how it turned out<textarea id="lno" rows="2"></textarea></label>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit">Add to log</button><button type="button" class="ghost" id="undo" hidden>Undo last delete</button></div>
+  </form>
+  <div class="scroll"><table class="stack" id="lt"><thead><tr><th>Batch</th><th>Started</th><th class="n">Salt %</th><th class="n">pH</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="small" id="empty">No batches logged yet.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Where the numbers come from</h2>
+  <ul class="src">
+   <li><a href="https://extension.sdstate.edu/how-make-safe-hot-sauce">SDSU Extension, How to make safe hot sauce</a>: pH must be under 4.6; test the pH; vinegar or lime lowers it.</li>
+   <li><a href="https://peppergeek.com/fermented-hot-sauce/">PepperGeek, Fermented hot sauce</a>: 2 to 3% salt, 3 to 4 weeks at 65 to 70°F, aim for pH 3.7 or lower, refrigerate unless under 3.3, keeps 2 to 3 months.</li>
+   <li><a href="https://www.chilipeppermadness.com/ingredients/xanthan-gum/">Chili Pepper Madness, Xanthan gum</a>: about 1/8 teaspoon per cup of sauce, which is roughly 0.15% by weight.</li>
+  </ul>
+  <p class="small">Toss any batch with fuzzy, pink, black or orange mold, a rotten smell or slimy pieces. A flat white film (kahm yeast) is harmless and can be skimmed. Bottles for gifts go in the fridge and come with a "keep refrigerated" note.</p>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=d=>d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const KEY='batch4-inputs',LOG='batch4-log';
+const ids=['name','g','m','s','w','d','fd','v','h'];
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const y=today.getFullYear(),def=new Date(y,11,23);
+$('d').value=iso(def<today?add(today,14):def);
+for(const k of ids)if(saved[k]!=null)$(k).value=saved[k];
+let lastB=-1;
+function calc(){
+ const g=+$('g').value||0,m=$('m').value,s=+$('s').value||0,w=+$('w').value||0,fd=Math.max(1,+$('fd').value||1),v=+$('v').value||0,h=Math.min(5,Math.max(1,+$('h').value||1));
+ $('wl').style.display=m==='brine'?'':'none';
+ const salt=(m==='brine'?g+w:g)*s/100;
+ const sauce=g*0.85+v,bottles=Math.floor(sauce/5);
+ const bottle=$('d').value?parse($('d').value):add(today,14);
+ const blend=add(bottle,-1),start=add(blend,-fd),shop=add(start,-1);
+ $('lnm').textContent=$('name').value||'Batch 4';
+ $('lmeth').textContent=m==='brine'?'Lacto-fermented in brine':'Lacto-fermented mash';
+ $('lheat').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=h?'on':''}"></i>`).join('');
+ $('ls').textContent=salt.toFixed(1)+' g';
+ $('ly').textContent=Math.round(sauce)+' ml';
+ $('lx').textContent=(sauce*0.0015).toFixed(2)+' g';
+ $('lst').textContent=fmt(start);$('lbl').textContent=fmt(blend);
+ const b=$('lb');b.textContent=bottles;if(bottles!==lastB){b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),250);lastB=bottles}
+ const warns=[];
+ if(start<today)warns.push(`Starting today leaves ${Math.max(0,Math.round((blend-today)/864e5))} ferment days before your date. Push the date or shorten the ferment.`);
+ if(fd<21)warns.push(`${fd} days is shorter than the 3 to 4 weeks PepperGeek suggests, so expect a brighter, less sour sauce. It's still fine once the pH is right.`);
+ if(s<2)warns.push('Under 2% salt lets unwanted microbes get ahead of the good ones. 2% is the usual floor.');
+ const fw=$('fw');fw.hidden=!warns.length;fw.textContent=warns.join(' ');
+ const steps=[
+  [shop,'Shop','Peppers, carrot, garlic, shallot, non-iodized salt, vinegar. Check the pH strips or meter calibration solution too.'],
+  [start,'Start the ferment',`Weigh everything, add ${salt.toFixed(1)} g salt, pack the jar under a weight. Keep it at 65 to 70°F.`],
+  [add(start,3),'Look for bubbles','Bubbles after a few days mean it is working. Burp the jar if it has no airlock.'],
+  [add(start,Math.max(4,fd-3)),'Taste and smell','You want sour and pungent. A flat white film on top is usually kahm yeast: skim it off. Fuzzy or coloured mold, slime or a rotten smell means start over.'],
+  [blend,'Blend and test pH',`Blend with ${v} ml vinegar, read the pH, and use the gate below. Add the xanthan while the blender runs.`],
+  [bottle,'Bottle and chill',`About ${bottles} bottles. Label them, refrigerate, and note "keep refrigerated" on any you give away.`]
+ ];
+ $('tl').innerHTML=steps.map(([d,t,x])=>`<li><time>${esc(fmt(d))}</time><div><b>${esc(t)}</b>${esc(x)}</div></li>`).join('');
+ const o={};for(const k of ids)o[k]=$(k).value;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+function ph(){
+ const r=parseFloat($('p').value),pv=$('pv');pv.className='verdict';
+ if(isNaN(r)){pv.textContent='Enter a reading to see what to do next.';return}
+ if(r>=4.6){pv.classList.add('bad');pv.textContent=`${r} is not safe to bottle. Add vinegar a tablespoon at a time, blend and retest until you're at 3.7 or lower.`}
+ else if(r>3.7){pv.classList.add('mid');pv.textContent=`${r} is under the 4.6 line but above the 3.7 most fermenters aim for. Add a little vinegar, blend and retest before bottling.`}
+ else if(r>3.3){pv.textContent=`${r} is in range. Bottle it and keep it in the fridge; it should keep 2 to 3 months.`}
+ else pv.textContent=`${r} is well acidic. Fridge storage is still the simple, safe choice for gift bottles.`;
+}
+let log=[];try{log=JSON.parse(localStorage.getItem(LOG)||'[]')}catch(e){}
+let removed=null;
+function saveLog(){try{localStorage.setItem(LOG,JSON.stringify(log))}catch(e){}}
+function drawLog(){
+ $('lt').tBodies[0].innerHTML=log.map((r,i)=>`<tr><td>${esc(r.n)}</td><td>${esc(r.d)}</td><td class="n">${esc(r.s)}</td><td class="n">${esc(r.p)}</td><td>${esc(r.o)}</td><td><button type="button" class="ghost" data-i="${i}" aria-label="Delete ${esc(r.n)}">Delete</button></td></tr>`).join('');
+ $('empty').hidden=log.length>0;$('undo').hidden=!removed;
+}
+$('lf').addEventListener('submit',e=>{e.preventDefault();const r={n:$('ln').value.trim()||`Batch ${log.length+1}`,d:$('ld').value,s:$('lsp').value,p:$('lph').value,o:$('lno').value.trim()};log.push(r);saveLog();e.target.reset();removed=null;drawLog()});
+$('lt').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;removed={i,r:log[i]};log.splice(i,1);saveLog();drawLog()});
+$('undo').addEventListener('click',()=>{if(!removed)return;log.splice(removed.i,0,removed.r);removed=null;saveLog();drawLog()});
+$('f').addEventListener('input',calc);$('f').addEventListener('submit',e=>e.preventDefault());
+$('p').addEventListener('input',ph);
+calc();drawLog();
+}
+</script>
+</body>
+</html>
