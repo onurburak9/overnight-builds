@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampBuddy: why this site fits</title>
+<meta name="claude:search" content="A prototype page for a campsite alert feature that says why each open site fits a camper's preferences, such as shade, water nearby or a flat pad. Tap preference chips to mark them nice or must and watch sample campsites re-rank with plain reason lines. Also shows the alert email preview, the files changed and the full code patch with a Copy button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trail-map field card, calm and practical
+   IDEA: the ranger's site board: each site a posted card with what it has
+   PICTURE: the live preference chips and site cards that re-rank as you tap
+   COLOUR and TYPE: pine green ground, sky white cards, CampBuddy orange accent; Figtree
+   LAYOUT: try-it board first, then what changed, open questions, email, patch */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f2,#0f1a15);--ink:light-dark(#14221b,#e6efe8);--mut:light-dark(#4e6157,#9fb3a7);
+--pine:light-dark(#1d4a37,#173b2c);--card:light-dark(#ffffff,#18271f);--line:light-dark(#d6e0d8,#2a3c32);
+--or:#f2762e;--ok:light-dark(#1f7a4d,#6fd3a0);--no:light-dark(#b2412a,#ff9a83)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--pine);color:#eef6f0;padding-bottom:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.lede{max-width:66ch;margin:0;color:#cfe2d6}
+.board{background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;margin-top:28px;padding:clamp(18px,3vw,32px);box-shadow:0 -1px 0 rgba(255,255,255,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chip[data-s=nice]{border-color:var(--or);color:var(--or)}
+.chip[data-s=must]{background:var(--or);border-color:var(--or);color:#fff}
+.chip:focus-visible,button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 18px}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.site{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);transition:transform .25s}
+.site b{font-size:18px}.site .meta{color:var(--mut);font-size:14px}
+.score{float:right;font-weight:800;font-size:22px;color:var(--ok)}
+.site.miss .score{color:var(--no)}
+.r{margin:6px 0 0;font-size:15px}.r.has{color:var(--ok)}.r.lack{color:var(--no)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+code{font-size:14px;overflow-wrap:anywhere}
+ol li{margin-bottom:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#fff}
+pre{overflow:auto;max-height:420px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--pine);color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.site{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Alerts that say why a site fits</h1>
+<p class="lede">A prototype for CampBuddy, from the first idea on its roadmap. A scan can say what matters at the site. Each alert then tells the camper what an open site has and lacks, and lists the best fit first, so a capped auto-hold holds the best sites too.</p>
+<div class="board" id="try">
+<h2>Try it</h2>
+<p class="hint">Tap a preference once for nice to have, twice for must have, a third time to clear it.</p>
+<div class="chips" id="chips"></div>
+<div class="sites" id="sites" aria-live="polite"></div>
+<p class="note">Sample sites, not real ones. The scoring here mirrors <code>core/site_fit.py</code> in the patch.</p>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>How it decides</h2>
+<ol>
+<li><b>Never hides an opening.</b> A site missing a must is still sent, listed last with what it lacks.</li>
+<li><b>Unknown isn't no.</b> Blank Recreation.gov fields earn nothing and cost nothing.</li>
+<li><b>No preferences, no change.</b> Scans without them get today's alerts in today's order.</li>
+<li><b>No model.</b> Rules over the attributes camply already returns, so it's free per site.</li>
+</ol>
+</div>
+<div>
+<h2>Check before shipping</h2>
+<ol>
+<li>The attribute names and values are a best guess. Compare them with real <code>campsite_attributes</code> from a few production scans.</li>
+<li>Other providers return no attributes through camply, so the wizard shouldn't offer preferences there.</li>
+<li>The scan wizard has no preferences step yet. The API and <code>scans.yaml</code> take them today.</li>
+<li>Saving a fit score on each result would let the results tab sort by fit.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>What the patch changes</h2>
+<p class="hint">One commit on top of <code>main</code> at a041fe1 (#147). 731 lines added across 13 files. The full suite passes on Python 3.11: 877 tests, plus one older settings test that fails the same way on <code>main</code>.</p>
+<table class="stack">
+<thead><tr><th>File</th><th>Change</th></tr></thead>
+<tbody id="files"></tbody>
+</table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>The alert email, with reasons</h2>
+<p class="hint">Rendered by the real <code>availability_email</code> with the patch applied, for three sample sites and preferences shade must, water and flat pad nice.</p>
+<iframe src="email-preview.html" title="Sample alert email"></iframe>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>The patch</h2>
+<p class="hint">Apply with <code>git am</code> on a branch off main. Nothing was pushed to the repo.</p>
+<p><button class="btn" id="copy">Copy patch</button> <span id="copied" class="hint"></span></p>
+<pre id="patch">Loading the patch…</pre>
+</div></section>
+
+<script>
+{
+const PREFS=[["shade","Shade"],["full_shade","Full shade"],["water","Water nearby"],["flat","Flat pad"],["accessible","Accessible"],["drive_in","Drive-in"],["pets","Pets"],["campfire","Campfires"],["electric","Electric"]];
+const W={shade:2,full_shade:2,water:3,flat:2,accessible:3,drive_in:2,pets:3,campfire:1,electric:2};
+const SITES=[
+ {id:"14",loop:"Lakeshore loop",f:{shade:"none",water:"Lakefront",grade:"flat",access:"drive-in",pets:true,campfire:true}},
+ {id:"62",loop:"Pine loop",f:{shade:"full",water:"",grade:"moderate",access:"drive-in",pets:true,campfire:true,accessible:true}},
+ {id:"31",loop:"Lakeshore loop",f:{shade:"partial",water:"Lakefront",grade:"slight",access:"walk-to",pets:false,campfire:true}},
+ {id:"8",loop:"Creek loop",f:{shade:"full",water:"Creekfront",access:"drive-in",electric:true}}
+];
+let want={};try{want=JSON.parse(localStorage.getItem("sitefit-prefs"))||{shade:"must",water:"nice"}}catch(e){want={shade:"must",water:"nice"}}
+function check(p,f){
+ if(p==="shade")return f.shade==null?[null,"shade"]:[f.shade!=="none",{full:"full shade",partial:"partial shade"}[f.shade]||"shade"];
+ if(p==="full_shade")return [f.shade==null?null:f.shade==="full","full shade"];
+ if(p==="water")return f.water==null?[null,"water nearby"]:[!!f.water,f.water?f.water.toLowerCase():"water nearby"];
+ if(p==="flat")return f.grade==null?[null,"flat pad"]:[f.grade==="flat"||f.grade==="slight",f.grade==="slight"?"nearly flat pad":"flat pad"];
+ if(p==="accessible")return [f.accessible??null,"accessible site"];
+ if(p==="drive_in")return [f.access==null?null:f.access==="drive-in","drive-in"];
+ if(p==="pets")return [f.pets??null,"pets allowed"];
+ if(p==="campfire")return [f.campfire??null,"campfires allowed"];
+ return [f.electric??null,"electric hookup"];
+}
+function judge(f){
+ const w={...want};if(w.full_shade)delete w.shade;
+ let e=0,t=0;const fits=[],miss=[];let mm=false;
+ for(const [p] of PREFS){const s=w[p];if(!s)continue;const wt=W[p]*(s==="must"?2:1);const [has,l]=check(p,f);
+  if(has===null)continue;t+=wt;if(has){e+=wt;fits.push(l)}else{miss.push(l);if(s==="must")mm=true}}
+ return {score:t?Math.round(100*e/t):0,fits,miss,mm,asked:Object.keys(w).length>0};
+}
+const join=a=>a.length<=2?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const chips=document.getElementById("chips"),sites=document.getElementById("sites");
+function render(){
+ chips.innerHTML=PREFS.map(([k,l])=>`<button class="chip" data-k="${k}" data-s="${want[k]||""}" aria-pressed="${!!want[k]}">${l}${want[k]==="must"?" · must":want[k]==="nice"?" · nice":""}</button>`).join("");
+ const rows=SITES.map((s,i)=>({s,i,j:judge(s.f)}));
+ rows.sort((a,b)=>(a.j.mm-b.j.mm)||(b.j.score-a.j.score)||(a.i-b.i));
+ sites.innerHTML=rows.map(({s,j})=>`<article class="site${j.mm?" miss":""}">${j.asked?`<span class="score">${j.score}</span>`:""}<b>Site ${s.id}</b><div class="meta">${s.loop}</div>${j.fits.length?`<p class="r has">Has ${join(j.fits)}</p>`:""}${j.miss.length?`<p class="r lack">Missing ${join(j.miss)}</p>`:""}${!j.asked?`<p class="r">No preferences set: the alert looks like today's.</p>`:""}</article>`).join("");
+ try{localStorage.setItem("sitefit-prefs",JSON.stringify(want))}catch(e){}
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;want[k]=!want[k]?"nice":want[k]==="nice"?"must":undefined;if(!want[k])delete want[k];render();document.querySelector(`.chip[data-k="${k}"]`).focus()});
+render();
+const FILES=[["core/site_fit.py","New. Reads the site's Recreation.gov attributes, judges them against the scan's preferences, writes the reason lines and the sort order."],
+["db/models.py + migration","New nullable JSON column scans.site_preferences. Additive, no backfill."],
+["core/alerts.py","Reason lines under the site name in the email card, plain-text email and Telegram."],
+["core/runner.py","Judges each site when the scan has preferences; best fit first for alerts and for capped auto-hold."],
+["api/schemas.py, core/services/scans.py","site_preferences on create, update and response, checked against the known keys."],
+["cli.py","site_preferences accepted in scans.yaml."],
+["tests (4 files)","36 new tests: scoring, attribute parsing, runner order and cart cap, alert text, API validation."],
+["docs/superpowers/specs","A design note with the rules and open questions."]];
+document.getElementById("files").innerHTML=FILES.map(([a,b])=>`<tr><td><code>${a}</code></td><td>${b}</td></tr>`).join("");
+const pre=document.getElementById("patch");
+fetch("site-fit.patch.txt").then(r=>r.text()).then(t=>{pre.textContent=t}).catch(()=>{pre.textContent="The patch file didn't load."});
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(pre.textContent);document.getElementById("copied").textContent="Copied"}catch(e){document.getElementById("copied").textContent="Copy was blocked here; select the text below instead."}});
+}
+</script>
+</body>
+</html>

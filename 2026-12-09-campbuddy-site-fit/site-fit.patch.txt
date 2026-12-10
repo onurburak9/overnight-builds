@@ -1,0 +1,983 @@
+From a0885cd82476a28fecbfc6d0149c217af46b3c7e Mon Sep 17 00:00:00 2001
+From: "Claude (overnight)" <noreply@anthropic.com>
+Date: Thu, 10 Dec 2026 07:44:48 +0000
+Subject: [PATCH] Say why an open site fits: site preferences, reason lines,
+ best fit first
+
+A scan may set site_preferences such as {"shade": "must", "water": "nice"}.
+core/site_fit.py reads the Recreation.gov attributes camply already returns
+and gives each open site reason lines ("Has full shade and lakefront",
+"Missing drive-in"), a score and a missed-must flag. Alerts show the lines;
+the runner orders sites best fit first, so a capped auto-hold holds the best.
+No preferences means no change. First step of "Smart site judgments".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ api/schemas.py                                |  26 +-
+ cli.py                                        |   1 +
+ core/alerts.py                                |  11 +-
+ core/runner.py                                |  14 +
+ core/services/scans.py                        |   2 +-
+ core/site_fit.py                              | 302 ++++++++++++++++++
+ db/models.py                                  |   3 +
+ .../specs/2026-12-10-site-fit-design.md       |  75 +++++
+ ...8b9278d94a_add_site_preferences_to_scan.py |  30 ++
+ tests/api/test_scans.py                       |  29 ++
+ tests/test_alerts.py                          |  32 ++
+ tests/test_runner.py                          |  60 ++++
+ tests/test_site_fit.py                        | 150 +++++++++
+ 13 files changed, 731 insertions(+), 4 deletions(-)
+ create mode 100644 core/site_fit.py
+ create mode 100644 docs/superpowers/specs/2026-12-10-site-fit-design.md
+ create mode 100644 migrations/versions/d78b9278d94a_add_site_preferences_to_scan.py
+ create mode 100644 tests/test_site_fit.py
+
+diff --git a/api/schemas.py b/api/schemas.py
+index 7dc2bc8..d878c72 100644
+--- a/api/schemas.py
++++ b/api/schemas.py
+@@ -1,10 +1,23 @@
+-from typing import Optional, List
++from typing import Dict, Optional, List
+ from datetime import date, datetime
+ from pydantic import BaseModel, Field, validator
+ from db.models import ScanStatus, ScanOutcome
+ from core.availability import EQUIPMENT_TYPES
++from core.site_fit import PREFERENCE_KEYS
+ import re
+ 
++
++def _check_site_preferences(v):
++    """{"shade": "must", "water": "nice"}: known keys only, strength must/nice."""
++    if v is None:
++        return v
++    for key, strength in v.items():
++        if key not in PREFERENCE_KEYS:
++            raise ValueError(f"Unknown site preference: {key}. Must be one of: {sorted(PREFERENCE_KEYS)}")
++        if strength not in ("must", "nice"):
++            raise ValueError(f"site_preferences[{key}] must be 'must' or 'nice'")
++    return v or None
++
+ _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+ 
+ VALID_PROVIDERS = {
+@@ -97,6 +110,7 @@ class ScanCreate(BaseModel):
+     days_of_week: Optional[List[int]] = None
+     weekends_only: bool = False
+     equipment_types: Optional[List[str]] = None
++    site_preferences: Optional[Dict[str, str]] = None
+     notify_via_email: bool = True
+     notify_via_telegram: bool = False
+     notify_on_new_only: bool = True
+@@ -120,6 +134,10 @@ class ScanCreate(BaseModel):
+             raise ValueError(f"Unknown equipment_type: {v}. Must be one of: {sorted(EQUIPMENT_TYPES)}")
+         return v
+ 
++    @validator("site_preferences")
++    def valid_site_preferences(cls, v):
++        return _check_site_preferences(v)
++
+ 
+ class ScanUpdate(BaseModel):
+     name: Optional[str] = None
+@@ -132,6 +150,7 @@ class ScanUpdate(BaseModel):
+     days_of_week: Optional[List[int]] = None
+     weekends_only: Optional[bool] = None
+     equipment_types: Optional[List[str]] = None
++    site_preferences: Optional[Dict[str, str]] = None
+     notify_via_email: Optional[bool] = None
+     notify_via_telegram: Optional[bool] = None
+     notify_on_new_only: Optional[bool] = None
+@@ -155,6 +174,10 @@ class ScanUpdate(BaseModel):
+             raise ValueError(f"Unknown equipment_type: {v}. Must be one of: {sorted(EQUIPMENT_TYPES)}")
+         return v
+ 
++    @validator("site_preferences")
++    def valid_site_preferences(cls, v):
++        return _check_site_preferences(v)
++
+ 
+ class ScanResponse(BaseModel):
+     id: int
+@@ -171,6 +194,7 @@ class ScanResponse(BaseModel):
+     days_of_week: Optional[List[int]]
+     weekends_only: bool
+     equipment_types: Optional[List[str]]
++    site_preferences: Optional[Dict[str, str]] = None
+     notify_via_email: bool
+     notify_via_telegram: bool
+     notify_on_new_only: bool
+diff --git a/cli.py b/cli.py
+index 8b8b39d..a392004 100644
+--- a/cli.py
++++ b/cli.py
+@@ -83,6 +83,7 @@ def seed(yaml_path: str):
+                 days_of_week=s.get("days_of_week"),
+                 weekends_only=s.get("weekends_only", False),
+                 equipment_types=s.get("equipment_types"),
++                site_preferences=s.get("site_preferences"),
+                 notify_via_email=s.get("notify_via_email", True),
+                 notify_via_telegram=s.get("notify_via_telegram", False),
+                 notify_on_new_only=s.get("notify_on_new_only", True),
+diff --git a/core/alerts.py b/core/alerts.py
+index 0d9c1f9..0a88209 100644
+--- a/core/alerts.py
++++ b/core/alerts.py
+@@ -3,7 +3,7 @@
+ Sending lives in core.notifier; this module only composes content.
+ """
+ 
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+ from datetime import date
+ from typing import Optional
+ 
+@@ -24,6 +24,9 @@ class NotificationPayload:
+     cart_added: bool
+     nights: int
+     recreation_area: Optional[str] = None
++    # "Has full shade and lakefront" / "Missing drive-in", from core.site_fit.
++    # Empty when the scan has no site preferences, so alerts look as before.
++    fit_reasons: list[str] = field(default_factory=list)
+ 
+ 
+ @dataclass
+@@ -183,10 +186,12 @@ def footer_text(scan: AlertScan, base_url: str) -> list[str]:
+ 
+ def _site_card(p: NotificationPayload, badge_html: str = "", button_label: str = BOOK_BUTTON) -> str:
+     type_html = para(esc(_type_label(p)), muted=True, margin="2px 0 0") if p.campsite_type else ""
++    fit_html = "".join(para(esc(line), size=13, margin="4px 0 0") for line in p.fit_reasons)
+     return card(
+         badge_html
+         + para(f"Site {esc(p.site_name)}", size=18, weight=600)
+         + type_html
++        + fit_html
+         + chip(esc(format_stay(p.booking_date, p.booking_end_date)), esc(nights_label(p.nights)))
+         + button(site_link(p), button_label)
+         + para(
+@@ -201,6 +206,7 @@ def _site_text(p: NotificationPayload, status: str = "", button_label: str = "Bo
+     lines = [status] if status else []
+     return lines + [
+         head,
++        *p.fit_reasons,
+         f"{format_stay(p.booking_date, p.booking_end_date)} · {nights_label(p.nights)}",
+         f"Dates: {_mdy(p.booking_date)} – {_mdy(p.booking_end_date)}",
+         button_label,
+@@ -276,7 +282,8 @@ TELEGRAM_CLOSING = "👉 Open the link and press Add to Cart now. Cancelled site
+ 
+ def _telegram_site_line(p: NotificationPayload) -> str:
+     mark = "✅ " if p.cart_added else ""
+-    return f"{mark}Site {p.site_name} · {_day(p.booking_date)} – {_day(p.booking_end_date)} ({nights_label(p.nights)})"
++    line = f"{mark}Site {p.site_name} · {_day(p.booking_date)} – {_day(p.booking_end_date)} ({nights_label(p.nights)})"
++    return line + "".join(f"\n{r}" for r in p.fit_reasons)
+ 
+ 
+ def _telegram_blocks(payloads: list[NotificationPayload]) -> list[str]:
+diff --git a/core/runner.py b/core/runner.py
+index 563d7c1..dd9509d 100644
+--- a/core/runner.py
++++ b/core/runner.py
+@@ -8,6 +8,7 @@ from db.session import get_db
+ from core.availability import active_windows, check_availability
+ from core.booking import attempt_cart_add_batch, sidecar_healthy
+ from core.crypto import decrypt_password
++from core.site_fit import SiteFit, fit_reasons, judge_site, sort_key
+ from core.events import (
+     REASON_NO_CREDENTIALS,
+     REASON_OVER_CAP,
+@@ -94,6 +95,8 @@ def run_scan(scan_id: int, session_factory, settings) -> None:
+     # Rows already picked up this run. A key repeated within this run's sites
+     # finds its row available and unnotified, and must not be retried as well.
+     queued: set[int] = set()
++    # How well each queued row fits the scan's site preferences (if any).
++    fits: dict[int, SiteFit] = {}
+     with get_db(session_factory) as db:
+         for site in sites:
+             booking_date = _as_date(site.booking_date)
+@@ -166,12 +169,16 @@ def run_scan(scan_id: int, session_factory, settings) -> None:
+                 db.add(result)
+                 db.flush()
+             queued.add(result.id)
++            fit = judge_site(site, scan.site_preferences) if scan.site_preferences else None
++            if fit is not None:
++                fits[result.id] = fit
+             payload = NotificationPayload(
+                 facility_name=site.facility_name, site_name=site.campsite_site_name,
+                 campsite_type=site.campsite_type, booking_date=booking_date,
+                 booking_end_date=booking_end_date, booking_url=site.booking_url,
+                 cart_added=False, nights=scan.nights,
+                 recreation_area=site.recreation_area,
++                fit_reasons=fit_reasons(fit) if fit else [],
+             )
+             if retry:
+                 retry_items.append((result.id, payload))
+@@ -183,6 +190,13 @@ def run_scan(scan_id: int, session_factory, settings) -> None:
+                  "check_out": booking_end_date.strftime("%m-%d-%Y")},
+             ))
+ 
++    # Best fit first: the alert lists these sites first, and when cart-add
++    # is capped, the sites that fit best are the ones held. Sites that miss
++    # a "must" are still alerted, just last. Ties keep camply's order.
++    if fits:
++        new_items.sort(key=lambda item: sort_key(fits[item[0]]))
++        retry_items.sort(key=lambda item: sort_key(fits[item[0]]))
++
+     # Availability lifecycle: bump last_seen for keys present this run,
+     # flip previously-available keys that dropped out to unavailable.
+     # Runs even when `sites` is empty (everything then goes unavailable).
+diff --git a/core/services/scans.py b/core/services/scans.py
+index 0ae09e0..f099ee8 100644
+--- a/core/services/scans.py
++++ b/core/services/scans.py
+@@ -12,7 +12,7 @@ def _now():
+ _UPDATABLE = {
+     "name", "polling_interval", "rec_area_ids", "campground_ids",
+     "campsite_ids", "search_windows", "nights", "days_of_week",
+-    "weekends_only", "equipment_types", "notify_via_email", "notify_via_telegram",
++    "weekends_only", "equipment_types", "site_preferences", "notify_via_email", "notify_via_telegram",
+     "notify_on_new_only", "auto_book",
+ }
+ 
+diff --git a/core/site_fit.py b/core/site_fit.py
+new file mode 100644
+index 0000000..02b0474
+--- /dev/null
++++ b/core/site_fit.py
+@@ -0,0 +1,302 @@
++"""Why a site fits: score an open campsite against what the camper asked for.
++
++Recreation.gov describes each campsite with a list of attributes (camply
++passes them through as ``AvailableCampsite.campsite_attributes``): shade,
++proximity to water, driveway grade, site access, pets, campfires and so on.
++This module turns that list plus a scan's preferences into a small verdict:
++
++- ``fits``   — things the camper asked for that this site has ("Full shade")
++- ``misses`` — things they asked for that it doesn't have
++- ``unknown``— things they asked for that Recreation.gov doesn't say
++
++Rules, in the spirit of "Less screen, more trail":
++
++- Pure and deterministic. No network, no model. An alert can say *why* a
++  site fits without anyone paying for a model call per site.
++- Unknown never counts against a site. Many campgrounds leave attributes
++  blank, and a blank isn't a "no".
++- A preference is either ``"must"`` or ``"nice"``. A site that misses a
++  ``must`` is still reported (we never hide an opening), but it is marked
++  so the alert can list it last and say what it lacks.
++
++Attribute names and values come from Recreation.gov and vary between
++campgrounds, so matching is case-insensitive and tolerant of synonyms. The
++synonym tables below are a best guess and should be checked against real
++``campsite_attributes`` from production scans before this ships.
++"""
++
++from __future__ import annotations
++
++import re
++from dataclasses import dataclass, field
++from typing import Any, Iterable, Literal, Mapping, Optional
++
++Strength = Literal["must", "nice"]
++
++# Preference keys a scan may set. Each maps to one fact below.
++PREFERENCE_KEYS = (
++    "shade",        # some shade at least
++    "full_shade",   # full shade only
++    "water",        # lake-, river-, creek- or waterfront
++    "flat",         # flat or slight driveway grade
++    "accessible",   # ADA-accessible site
++    "drive_in",     # car parks at the site (not walk-to / hike-in / boat-in)
++    "pets",         # pets allowed
++    "campfire",     # campfires allowed
++    "electric",     # electric hookup
++)
++
++# How much each preference is worth when it's a "nice". A "must" is worth
++# double. Scores are normalised to 0-100 over what was asked for.
++_WEIGHTS = {
++    "shade": 2, "full_shade": 2, "water": 3, "flat": 2, "accessible": 3,
++    "drive_in": 2, "pets": 3, "campfire": 1, "electric": 2,
++}
++
++
++@dataclass(frozen=True)
++class SiteFacts:
++    """What Recreation.gov says about one site, normalised. None = not stated."""
++
++    shade: Optional[str] = None          # "full" | "partial" | "none"
++    water: Optional[str] = None          # label like "Lakefront", or "" for none
++    grade: Optional[str] = None          # "flat" | "slight" | "moderate" | "severe"
++    accessible: Optional[bool] = None
++    access: Optional[str] = None         # "drive-in" | "walk-to" | "hike-in" | "boat-in"
++    pets: Optional[bool] = None
++    campfire: Optional[bool] = None
++    electric: Optional[bool] = None
++
++
++@dataclass
++class SiteFit:
++    score: int                                 # 0-100 over what was asked for
++    fits: list[str] = field(default_factory=list)
++    misses: list[str] = field(default_factory=list)
++    unknown: list[str] = field(default_factory=list)
++    missed_must: bool = False
++
++    @property
++    def asked(self) -> bool:
++        return bool(self.fits or self.misses or self.unknown)
++
++
++# ---------------------------------------------------------------------------
++# Normalising Recreation.gov attributes
++# ---------------------------------------------------------------------------
++
++def _key(name: str) -> str:
++    return re.sub(r"[^a-z]+", " ", name.lower()).strip()
++
++
++def _yes(value: Any) -> Optional[bool]:
++    if value is None:
++        return None
++    if isinstance(value, bool):
++        return value
++    v = str(value).strip().lower()
++    if v in ("y", "yes", "true", "1", "allowed", "available"):
++        return True
++    if v in ("n", "no", "false", "0", "not allowed", "none", "prohibited"):
++        return False
++    if re.match(r"^\d+(\.\d+)?$", v):  # e.g. "50" amps
++        return float(v) > 0
++    return None
++
++
++def _as_pairs(raw: Optional[Iterable[Any]]) -> list[tuple[str, Any]]:
++    """Accept camply RecDotGovAttribute objects, dicts, or (name, value) pairs."""
++    pairs = []
++    for item in raw or []:
++        if isinstance(item, Mapping):
++            name = item.get("attribute_name") or item.get("AttributeName")
++            value = item.get("attribute_value", item.get("AttributeValue"))
++        elif isinstance(item, tuple) and len(item) == 2:
++            name, value = item
++        else:
++            name = getattr(item, "attribute_name", None)
++            value = getattr(item, "attribute_value", None)
++        if name:
++            pairs.append((_key(str(name)), value))
++    return pairs
++
++
++def _shade(value: Any) -> Optional[str]:
++    v = str(value).strip().lower()
++    if v in ("full", "full shade", "yes", "y", "shaded"):
++        return "full"
++    if v in ("partial", "partial shade", "some", "partly"):
++        return "partial"
++    if v in ("no", "n", "none", "sun", "full sun", "no shade"):
++        return "none"
++    return None
++
++
++_NO_WATER = {"", "n a", "na", "none", "no", "n"}
++
++
++def _water(value: Any) -> Optional[str]:
++    v = str(value).strip()
++    if _key(v) in _NO_WATER:
++        return ""
++    if re.search(r"(lake|river|creek|stream|water|ocean|beach|bay|pond)", v, re.I):
++        return v.title() if v.islower() else v
++    return None
++
++
++def _grade(value: Any) -> Optional[str]:
++    v = str(value).strip().lower()
++    for g in ("flat", "level", "slight", "moderate", "severe", "steep"):
++        if g in v:
++            return {"level": "flat", "steep": "severe"}.get(g, g)
++    return None
++
++
++def _access(value: Any) -> Optional[str]:
++    v = _key(str(value))
++    for word, label in (("drive", "drive-in"), ("walk", "walk-to"), ("hike", "hike-in"),
++                        ("boat", "boat-in"), ("paddle", "boat-in")):
++        if word in v:
++            return label
++    return None
++
++
++def _accessible(value: Any) -> Optional[bool]:
++    yes = _yes(value)
++    if yes is not None:
++        return yes
++    v = str(value).lower()
++    if "not accessible" in v or "inaccessible" in v:
++        return False
++    return True if "accessible" in v or "ada" in v.split() else None
++
++
++def facts_from_attributes(raw: Optional[Iterable[Any]]) -> SiteFacts:
++    """Normalise a site's ``campsite_attributes`` into SiteFacts."""
++    found: dict[str, Any] = {}
++    for name, value in _as_pairs(raw):
++        if value is None:
++            continue
++        if name == "shade":
++            found.setdefault("shade", _shade(value))
++        elif "proximity to water" in name or name in ("waterfront", "water front"):
++            found.setdefault("water", _water(value))
++        elif "driveway grade" in name or name in ("site grade", "grade"):
++            found.setdefault("grade", _grade(value))
++        elif name in ("accessible", "accessibility", "ada accessible") or name.startswith("accessible"):
++            found.setdefault("accessible", _accessible(value))
++        elif name in ("site access", "access"):
++            found.setdefault("access", _access(value))
++        elif name in ("pets allowed", "pets"):
++            found.setdefault("pets", _yes(value))
++        elif name in ("campfire allowed", "campfires allowed", "fires allowed"):
++            found.setdefault("campfire", _yes(value))
++        elif "electric" in name:
++            found.setdefault("electric", _yes(value))
++    return SiteFacts(**{k: v for k, v in found.items() if v is not None})
++
++
++# ---------------------------------------------------------------------------
++# Judging a site against preferences
++# ---------------------------------------------------------------------------
++
++def _check(pref: str, f: SiteFacts) -> tuple[Optional[bool], str]:
++    """Return (has_it, label). has_it None means Recreation.gov doesn't say.
++
++    Labels are lowercase noun phrases so they read well joined in a sentence.
++    """
++    if pref == "shade":
++        if f.shade is None:
++            return None, "shade"
++        return f.shade in ("full", "partial"), {"full": "full shade", "partial": "partial shade"}.get(f.shade, "shade")
++    if pref == "full_shade":
++        return (None if f.shade is None else f.shade == "full"), "full shade"
++    if pref == "water":
++        if f.water is None:
++            return None, "water nearby"
++        return bool(f.water), (f.water.lower() if f.water else "water nearby")
++    if pref == "flat":
++        if f.grade is None:
++            return None, "flat pad"
++        return f.grade in ("flat", "slight"), "nearly flat pad" if f.grade == "slight" else "flat pad"
++    if pref == "accessible":
++        return f.accessible, "accessible site"
++    if pref == "drive_in":
++        return (None if f.access is None else f.access == "drive-in"), "drive-in"
++    if pref == "pets":
++        return f.pets, "pets allowed"
++    if pref == "campfire":
++        return f.campfire, "campfires allowed"
++    if pref == "electric":
++        return f.electric, "electric hookup"
++    raise ValueError(f"unknown preference {pref!r}")
++
++
++def clean_preferences(prefs: Optional[Mapping[str, Any]]) -> dict[str, Strength]:
++    """Keep only known keys with a "must"/"nice" strength. True means "nice"."""
++    out: dict[str, Strength] = {}
++    for k, v in (prefs or {}).items():
++        if k not in PREFERENCE_KEYS:
++            continue
++        if v is True:
++            v = "nice"
++        if v in ("must", "nice"):
++            out[k] = v
++    # full_shade implies shade; don't double count.
++    if "full_shade" in out:
++        out.pop("shade", None)
++    return out
++
++
++def judge(facts: SiteFacts, prefs: Optional[Mapping[str, Any]]) -> SiteFit:
++    """Score one site. With no preferences, returns score 0 and empty lists."""
++    wanted = clean_preferences(prefs)
++    fit = SiteFit(score=0)
++    if not wanted:
++        return fit
++    earned = possible = 0.0
++    for pref in PREFERENCE_KEYS:
++        strength = wanted.get(pref)
++        if strength is None:
++            continue
++        weight = _WEIGHTS[pref] * (2 if strength == "must" else 1)
++        has_it, label = _check(pref, facts)
++        if has_it is None:
++            fit.unknown.append(label)
++            continue  # unknown is neither credit nor penalty
++        possible += weight
++        if has_it:
++            earned += weight
++            fit.fits.append(label)
++        else:
++            fit.misses.append(label)
++            if strength == "must":
++                fit.missed_must = True
++    fit.score = round(100 * earned / possible) if possible else 0
++    return fit
++
++
++def judge_site(site: Any, prefs: Optional[Mapping[str, Any]]) -> SiteFit:
++    """Convenience: judge a camply AvailableCampsite (or anything with campsite_attributes)."""
++    return judge(facts_from_attributes(getattr(site, "campsite_attributes", None)), prefs)
++
++
++def fit_reasons(fit: SiteFit) -> list[str]:
++    """Short lines for an alert. Empty when nothing was asked or nothing is known."""
++    lines = []
++    if fit.fits:
++        lines.append("Has " + _join(fit.fits))
++    if fit.misses:
++        lines.append("Missing " + _join(fit.misses))
++    return lines
++
++
++def _join(items: list[str]) -> str:
++    if len(items) <= 2:
++        return " and ".join(items)
++    return ", ".join(items[:-1]) + " and " + items[-1]
++
++
++def sort_key(fit: SiteFit) -> tuple[int, int]:
++    """Best fit first: sites that miss a must go last, then by score (desc)."""
++    return (1 if fit.missed_must else 0, -fit.score)
+diff --git a/db/models.py b/db/models.py
+index 376e3b3..63c3511 100644
+--- a/db/models.py
++++ b/db/models.py
+@@ -130,6 +130,9 @@ class Scan(Base):
+     days_of_week: Mapped[Optional[list[int]]] = mapped_column(JSON, nullable=True)
+     weekends_only: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+     equipment_types: Mapped[Optional[list[str]]] = mapped_column(JSON, nullable=True)
++    # What the camper cares about in a site, e.g. {"shade": "must", "water": "nice"}.
++    # Keys and strengths are defined in core.site_fit. Null = no preferences.
++    site_preferences: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
+     notify_via_email: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+     notify_via_telegram: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+     notify_on_new_only: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+diff --git a/docs/superpowers/specs/2026-12-10-site-fit-design.md b/docs/superpowers/specs/2026-12-10-site-fit-design.md
+new file mode 100644
+index 0000000..2f8debf
+--- /dev/null
++++ b/docs/superpowers/specs/2026-12-10-site-fit-design.md
+@@ -0,0 +1,75 @@
++# Why this site fits (site preferences)
++
++**Date:** 2026-12-10
++**Status:** Proposed. Built overnight as a prototype on a local branch; not merged.
++**Roadmap:** first step of "Smart site judgments" in `docs/product/roadmap.md`.
++
++## Problem
++
++An alert says a site is open. It doesn't say whether the site is any good for
++*this* camper. With 10+ sites in one email, the camper opens each Recreation.gov
++page to check shade, water and the tent pad, while the site is being taken by
++someone faster. When auto-hold is capped (`CART_ADD_MAX_SITES`), it holds the
++first sites camply returned, not the best ones.
++
++## What it does
++
++A scan may carry `site_preferences`, a small map of what the camper cares about:
++
++```json
++{"shade": "must", "water": "nice", "flat": "nice"}
++```
++
++Keys: `shade`, `full_shade`, `water`, `flat`, `accessible`, `drive_in`, `pets`,
++`campfire`, `electric`. Strength: `"must"` or `"nice"`.
++
++For each open site, `core/site_fit.py` reads the Recreation.gov attributes that
++camply already returns (`AvailableCampsite.campsite_attributes`) and produces:
++
++- one or two plain lines for the alert: **"Has full shade and lakefront"**,
++  **"Missing drive-in"**;
++- a 0-100 score over what was asked for;
++- a flag when a "must" is missing.
++
++The runner then orders sites best fit first. That order drives the email,
++Telegram and, when auto-hold is on and capped, which sites get held.
++
++## Rules
++
++1. **Never hide an opening.** A site that misses a "must" is still alerted, just
++   listed last with what it lacks. Filtering is the camper's choice, not ours.
++2. **Unknown is not "no".** Many campgrounds leave attributes blank. A blank
++   earns no credit and costs nothing, and the alert doesn't mention it.
++3. **No preferences, no change.** A scan without `site_preferences` sends exactly
++   today's alerts, in today's order.
++4. **No model yet.** Scoring is deterministic and free. The roadmap's small-model
++   idea (judging photos or reviews) can sit behind the same `SiteFit` shape later.
++
++## Changes
++
++| Where | What |
++|---|---|
++| `core/site_fit.py` | New. Normalises attributes, judges a site, writes the reason lines, sort key. |
++| `db/models.py` + migration `d78b9278d94a` | `scans.site_preferences` JSON, nullable. Additive; no backfill. |
++| `core/alerts.py` | `NotificationPayload.fit_reasons`; shown under the site name in the email card, the plain-text email and Telegram. |
++| `core/runner.py` | Judges each queued site when the scan has preferences; sorts new and retry items best fit first. |
++| `api/schemas.py`, `core/services/scans.py` | `site_preferences` on create, update and response, validated against the known keys. |
++| `cli.py` | `site_preferences` accepted in `scans.yaml`. |
++
++## Open questions before shipping
++
++1. **Attribute names.** The synonym tables in `core/site_fit.py` are a best guess
++   at Recreation.gov's attribute names and values ("Shade", "Proximity to
++   Water", "Driveway Grade", "Site Access", "Pets Allowed", "Campfire Allowed",
++   electric hookups, "Accessible"). Check them against real
++   `campsite_attributes` from a few production scans (log one run's raw
++   attributes, or read them in Grafana) and adjust.
++2. **Other providers.** ReserveCalifornia and the GoingToCamp providers return
++   no attributes through camply, so preferences simply do nothing there. The
++   scan wizard should say so rather than offer the choice.
++3. **UI.** The wizard needs a "What matters at the site?" step (chips, each
++   tappable to "must"), and the results tab could show the same reason lines.
++   Not built here.
++4. **Store the verdict?** Today the reasons are computed per alert and not
++   saved. Saving `fit_score` on `scan_results` would let the results tab sort by
++   fit; it's one more additive column if wanted.
+diff --git a/migrations/versions/d78b9278d94a_add_site_preferences_to_scan.py b/migrations/versions/d78b9278d94a_add_site_preferences_to_scan.py
+new file mode 100644
+index 0000000..bb50d75
+--- /dev/null
++++ b/migrations/versions/d78b9278d94a_add_site_preferences_to_scan.py
+@@ -0,0 +1,30 @@
++"""add site_preferences to scan
++
++Revision ID: d78b9278d94a
++Revises: 5077f39339c0
++Create Date: 2026-12-10 07:38:55.747998
++
++"""
++from typing import Sequence, Union
++
++from alembic import op
++import sqlalchemy as sa
++
++
++# revision identifiers, used by Alembic.
++revision: str = 'd78b9278d94a'
++down_revision: Union[str, None] = '5077f39339c0'
++branch_labels: Union[str, Sequence[str], None] = None
++depends_on: Union[str, Sequence[str], None] = None
++
++
++def upgrade() -> None:
++    # ### commands auto generated by Alembic - please adjust! ###
++    op.add_column('scans', sa.Column('site_preferences', sa.JSON(), nullable=True))
++    # ### end Alembic commands ###
++
++
++def downgrade() -> None:
++    # ### commands auto generated by Alembic - please adjust! ###
++    op.drop_column('scans', 'site_preferences')
++    # ### end Alembic commands ###
+diff --git a/tests/api/test_scans.py b/tests/api/test_scans.py
+index 6a638c6..c2fe312 100644
+--- a/tests/api/test_scans.py
++++ b/tests/api/test_scans.py
+@@ -524,3 +524,32 @@ def test_single_scan_endpoints_include_last_run_at(auth_client):
+     assert client.patch(f"/api/v1/scans/{scan_id}", json={"nights": 2}).json()["last_run_at"] == expected
+     assert client.post(f"/api/v1/scans/{scan_id}/pause").json()["last_run_at"] == expected
+     assert client.post(f"/api/v1/scans/{scan_id}/resume").json()["last_run_at"] == expected
++
++
++def test_create_scan_accepts_site_preferences(auth_client):
++    client, _ = auth_client
++    prefs = {"shade": "must", "water": "nice"}
++    resp = client.post("/api/v1/scans", json={"search_windows": WINDOWS, "site_preferences": prefs})
++    assert resp.status_code == 201
++    assert resp.json()["site_preferences"] == prefs
++
++
++def test_create_scan_defaults_site_preferences_to_null(auth_client):
++    client, _ = auth_client
++    resp = client.post("/api/v1/scans", json={"search_windows": WINDOWS})
++    assert resp.json()["site_preferences"] is None
++
++
++@pytest.mark.parametrize("prefs", [{"hot_tub": "must"}, {"shade": "maybe"}])
++def test_create_scan_rejects_invalid_site_preferences(auth_client, prefs):
++    client, _ = auth_client
++    resp = client.post("/api/v1/scans", json={"search_windows": WINDOWS, "site_preferences": prefs})
++    assert resp.status_code == 422
++
++
++def test_update_scan_changes_site_preferences(auth_client):
++    client, info = auth_client
++    scan_id = _make_scan(info["id"])
++    resp = client.patch(f"/api/v1/scans/{scan_id}", json={"site_preferences": {"pets": "must"}})
++    assert resp.status_code == 200
++    assert resp.json()["site_preferences"] == {"pets": "must"}
+diff --git a/tests/test_alerts.py b/tests/test_alerts.py
+index da8a8de..7b89858 100644
+--- a/tests/test_alerts.py
++++ b/tests/test_alerts.py
+@@ -357,3 +357,35 @@ def test_rv_acronym_kept_in_site_type():
+     assert "RV electric" in parts.text
+     assert "Rv electric" not in parts.html
+     assert "Standard nonelectric" in availability_email([_p()], SCAN, BASE).text
++
++
++# --- site-fit reasons -----------------------------------------------------------
++
++def _fit_payload(**kw):
++    from datetime import date as _d
++    from core.alerts import NotificationPayload as _NP
++    base = dict(facility_name="Union West", site_name="12", campsite_type="STANDARD NONELECTRIC",
++                booking_date=_d(2026, 7, 3), booking_end_date=_d(2026, 7, 6),
++                booking_url="https://www.recreation.gov/camping/campsites/12",
++                cart_added=False, nights=3)
++    base.update(kw)
++    return _NP(**base)
++
++
++def test_fit_reasons_show_in_email_and_telegram():
++    from datetime import date as _d
++    from core.alerts import AlertScan, availability_email, availability_telegram
++    scan = AlertScan(id=1, name="Tahoe", windows=[(_d(2026, 7, 3), _d(2026, 7, 6))], nights=3)
++    p = _fit_payload(fit_reasons=["Has full shade and lakefront", "Missing drive-in"])
++    email = availability_email([p], scan, "https://camp.example")
++    for body in (email.html, email.text):
++        assert "Has full shade and lakefront" in body and "Missing drive-in" in body
++    tg = availability_telegram([p], scan, "https://camp.example")
++    assert "Has full shade and lakefront\nMissing drive-in" in tg
++
++
++def test_no_fit_reasons_add_nothing():
++    from datetime import date as _d
++    from core.alerts import AlertScan, availability_telegram
++    scan = AlertScan(id=1, name="Tahoe", windows=[(_d(2026, 7, 3), _d(2026, 7, 6))], nights=3)
++    assert "Has " not in availability_telegram([_fit_payload()], scan, "https://camp.example")
+diff --git a/tests/test_runner.py b/tests/test_runner.py
+index 74f975f..d0e2f70 100644
+--- a/tests/test_runner.py
++++ b/tests/test_runner.py
+@@ -861,3 +861,63 @@ def test_failures_without_a_login_detail_omit_the_field(factory, scan_id, settin
+     _autobook_run(factory, scan_id, settings, mocker, [make_site()], [DISABLED])
+     line = next(r.message for r in caplog.records if "event=cart_add" in r.message)
+     assert "login_detail" not in line
++
++
++# --- site preferences (core.site_fit) -----------------------------------------
++
++def _set_prefs(factory, scan_id, prefs):
++    with factory() as db:
++        db.query(Scan).filter(Scan.id == scan_id).update({"site_preferences": prefs})
++        db.commit()
++
++
++def _site_with(campsite_id, **attrs):
++    site = make_site(campsite_id=campsite_id)
++    site.campsite_attributes = [
++        {"attribute_name": name, "attribute_value": value} for name, value in attrs.items()
++    ]
++    return site
++
++
++def test_no_site_preferences_leaves_alerts_unchanged(factory, scan_id, settings, mocker):
++    mocker.patch("core.runner.check_availability",
++                 return_value=[_site_with("1", Shade="Full")])
++    notify = mocker.patch("core.runner.notify_available")
++    run_scan(scan_id, factory, settings)
++    payloads = notify.call_args.args[1]
++    assert payloads[0].fit_reasons == []
++
++
++def test_site_preferences_add_reasons_and_put_best_fit_first(factory, scan_id, settings, mocker):
++    _set_prefs(factory, scan_id, {"shade": "must", "water": "nice"})
++    mocker.patch("core.runner.check_availability", return_value=[
++        _site_with("sunny", Shade="No", **{"Proximity to Water": "Lakefront"}),
++        _site_with("shady", Shade="Full", **{"Proximity to Water": "N/A"}),
++        _site_with("best", Shade="Partial", **{"Proximity to Water": "Riverfront"}),
++    ])
++    notify = mocker.patch("core.runner.notify_available")
++    run_scan(scan_id, factory, settings)
++    payloads = notify.call_args.args[1]
++    assert [p.booking_url.rsplit("/", 1)[1] for p in payloads] == ["best", "shady", "sunny"]
++    assert payloads[0].fit_reasons == ["Has partial shade and riverfront"]
++    assert payloads[2].fit_reasons == ["Has lakefront", "Missing shade"]
++
++
++def test_cart_cap_holds_the_best_fitting_sites(factory, scan_id, settings, mocker):
++    settings.cart_add_max_sites = 1
++    _enable_autobook(factory, scan_id)
++    _set_prefs(factory, scan_id, {"pets": "must"})
++    mocker.patch("core.runner.check_availability", return_value=[
++        _site_with("nopets", **{"Pets Allowed": "No"}),
++        _site_with("pets", **{"Pets Allowed": "Yes"}),
++    ])
++    mocker.patch("core.runner.sidecar_healthy", return_value=True)
++    mocker.patch("core.runner.decrypt_password", return_value="plaintext")
++    mocker.patch("core.runner.notify_available")
++    mocker.patch("core.runner.notify_cart_results")
++    batch = mocker.patch("core.runner.attempt_cart_add_batch",
++                         return_value=[{"success": True, "error": None}])
++    run_scan(scan_id, factory, settings)
++    carted = batch.call_args.args[0]
++    assert len(carted) == 1
++    assert carted[0]["booking_url"].endswith("/pets")
+diff --git a/tests/test_site_fit.py b/tests/test_site_fit.py
+new file mode 100644
+index 0000000..818c181
+--- /dev/null
++++ b/tests/test_site_fit.py
+@@ -0,0 +1,150 @@
++from types import SimpleNamespace
++
++import pytest
++from camply.containers.base_container import RecDotGovAttribute
++
++from core.site_fit import (
++    SiteFacts, clean_preferences, facts_from_attributes, fit_reasons, judge, judge_site, sort_key,
++)
++
++
++def attr(name, value, category="site_details"):
++    return RecDotGovAttribute(
++        attribute_category=category, attribute_id=1, attribute_name=name, attribute_value=value,
++    )
++
++
++LAKESIDE = [
++    attr("Shade", "Full"),
++    attr("Proximity to Water", "Lakefront"),
++    attr("Driveway Grade", "Slight"),
++    attr("Site Access", "Drive-In"),
++    attr("Pets Allowed", "Yes"),
++    attr("Campfire Allowed", "Yes"),
++]
++
++
++# --- normalising attributes -------------------------------------------------
++
++def test_facts_from_camply_attributes():
++    f = facts_from_attributes(LAKESIDE)
++    assert f == SiteFacts(shade="full", water="Lakefront", grade="slight",
++                          access="drive-in", pets=True, campfire=True)
++
++
++def test_facts_accept_dicts_and_pairs_and_odd_casing():
++    f = facts_from_attributes([
++        {"attribute_name": "SHADE", "attribute_value": "partial"},
++        ("proximity to water", "N/A"),
++        {"AttributeName": "Electricity Hookup", "AttributeValue": "50"},
++    ])
++    assert f.shade == "partial"
++    assert f.water == ""          # stated, and it's "no water"
++    assert f.electric is True
++
++
++def test_unrecognised_values_stay_unknown():
++    f = facts_from_attributes([attr("Shade", "Varies"), attr("Driveway Grade", "?")])
++    assert f.shade is None and f.grade is None
++
++
++def test_empty_or_missing_attributes():
++    assert facts_from_attributes(None) == SiteFacts()
++    assert facts_from_attributes([]) == SiteFacts()
++
++
++@pytest.mark.parametrize("value,expected", [
++    ("Accessible", True), ("Yes", True), ("No", False), ("Not Accessible", False), ("", None),
++])
++def test_accessible_values(value, expected):
++    assert facts_from_attributes([attr("Accessible", value)]).accessible is expected
++
++
++@pytest.mark.parametrize("value,expected", [
++    ("Walk-To", "walk-to"), ("Hike-In", "hike-in"), ("Boat-in", "boat-in"), ("Drive In", "drive-in"),
++])
++def test_site_access_values(value, expected):
++    assert facts_from_attributes([attr("Site Access", value)]).access == expected
++
++
++# --- preferences --------------------------------------------------------------
++
++def test_clean_preferences_drops_unknown_keys_and_bad_strengths():
++    assert clean_preferences({"shade": True, "water": "must", "hot_tub": "must", "flat": "maybe"}) == {
++        "shade": "nice", "water": "must",
++    }
++
++
++def test_full_shade_supersedes_shade():
++    assert clean_preferences({"shade": "nice", "full_shade": "must"}) == {"full_shade": "must"}
++
++
++# --- judging -----------------------------------------------------------------
++
++def test_no_preferences_means_no_verdict():
++    fit = judge(facts_from_attributes(LAKESIDE), None)
++    assert fit.score == 0 and not fit.asked and fit_reasons(fit) == []
++
++
++def test_everything_asked_for_is_there():
++    fit = judge(facts_from_attributes(LAKESIDE), {"shade": "nice", "water": "must", "flat": "nice"})
++    assert fit.score == 100
++    assert fit.fits == ["full shade", "lakefront", "nearly flat pad"]
++    assert not fit.misses and not fit.missed_must
++    assert fit_reasons(fit) == ["Has full shade, lakefront and nearly flat pad"]
++
++
++def test_missing_a_must_is_flagged_but_site_still_scored():
++    facts = SiteFacts(shade="none", water="Riverfront")
++    fit = judge(facts, {"shade": "must", "water": "nice"})
++    assert fit.missed_must
++    assert fit.misses == ["shade"]
++    assert fit.fits == ["riverfront"]
++    # shade must = 4, water nice = 3 -> 3/7
++    assert fit.score == round(100 * 3 / 7)
++    assert fit_reasons(fit) == ["Has riverfront", "Missing shade"]
++
++
++def test_unknown_is_neither_credit_nor_penalty():
++    fit = judge(SiteFacts(pets=True), {"pets": "must", "accessible": "must"})
++    assert fit.score == 100
++    assert fit.unknown == ["accessible site"]
++    assert not fit.missed_must
++
++
++def test_all_unknown_scores_zero_without_misses():
++    fit = judge(SiteFacts(), {"water": "nice"})
++    assert fit.score == 0 and fit.unknown == ["water nearby"] and fit.asked
++    assert fit_reasons(fit) == []
++
++
++def test_partial_shade_meets_shade_but_not_full_shade():
++    facts = SiteFacts(shade="partial")
++    assert judge(facts, {"shade": "nice"}).fits == ["partial shade"]
++    assert judge(facts, {"full_shade": "nice"}).misses == ["full shade"]
++
++
++def test_moderate_grade_is_not_flat():
++    assert judge(SiteFacts(grade="moderate"), {"flat": "nice"}).misses == ["flat pad"]
++
++
++def test_walk_to_misses_drive_in():
++    assert judge(SiteFacts(access="walk-to"), {"drive_in": "must"}).missed_must
++
++
++def test_judge_site_reads_campsite_attributes():
++    site = SimpleNamespace(campsite_attributes=LAKESIDE)
++    assert judge_site(site, {"campfire": "nice"}).fits == ["campfires allowed"]
++    assert judge_site(SimpleNamespace(), {"campfire": "nice"}).unknown == ["campfires allowed"]
++
++
++def test_sort_key_puts_missed_musts_last_then_best_score_first():
++    a = judge(SiteFacts(shade="full", water=""), {"shade": "nice", "water": "nice"})   # 40
++    b = judge(SiteFacts(shade="full", water="Lakefront"), {"shade": "nice", "water": "nice"})  # 100
++    c = judge(SiteFacts(shade="none", water="Lakefront"), {"shade": "must", "water": "nice"})  # missed must
++    assert [f.score for f in sorted([c, a, b], key=sort_key)] == [b.score, a.score, c.score]
++
++
++def test_judge_rejects_nothing_for_unknown_pref_keys():
++    # unknown keys are dropped before judging, never raised on
++    assert judge(SiteFacts(), {"sauna": "must"}).asked is False
+-- 
+2.43.0
+
