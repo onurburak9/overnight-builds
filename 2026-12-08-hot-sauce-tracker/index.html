@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hot Sauce Tracker</title>
+<meta name="description" content="A tracker for home lacto-fermented hot sauce. Keep recipes and a batch log in a JSON file on your computer. Pick a recipe and a batch size to get salt, vinegar, yield, bottle count, a day-by-day ferment timeline and a pH safety check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, kitchen-practical, a friend's recipe card with real numbers
+   IDEA: each batch behaves like a hot sauce bottle label: name, heat, contents
+   PICTURE: a live label that fills in from the chosen recipe, with a big bottle count
+   COLOUR and TYPE: chili red field, pepper-stem green support, mustard accent; Rubik 900 + Rubik
+   LAYOUT: file bar, planner + label, timeline, pH gate, recipes, batch log, sources */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170707);--ink:light-dark(#1d0d0b,#f7ece9);--red:#c8221a;--redd:light-dark(#9e150f,#e2483f);--grn:light-dark(#1f5a2b,#6fc07f);--mus:#f2b705;--mut:light-dark(#6d5652,#bba39e);--line:light-dark(#ecdcd9,#3a1c19);--card:light-dark(#fff7f5,#230d0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+td{overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:22px}
+p{max-width:68ch}
+.hero{background:var(--red);color:#fff}
+.hero p{color:#ffe3df}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.filebar{background:rgba(0,0,0,.2);border-radius:14px;padding:12px 14px;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.filebar p{margin:0;color:#fff;font-size:15px}
+.filebar .err{color:var(--mus);font-weight:700}
+.label{background:#fffaf0;color:#1d0d0b;border-radius:18px;padding:22px;box-shadow:0 18px 0 -6px #8f130d,0 24px 40px rgba(0,0,0,.25);border:3px solid #1d0d0b;position:relative}
+.label .nm{color:#1d0d0b;font-weight:900;font-size:clamp(26px,3.6vw,38px);line-height:1;margin:0}
+.label .sub{color:#6d5652;margin:4px 0 14px;font-size:14px}
+.big{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;border-top:2px dashed #1d0d0b;border-bottom:2px dashed #1d0d0b;padding:12px 0;margin-bottom:12px}
+.big b{font-size:clamp(48px,8vw,76px);line-height:.9;color:var(--red);font-weight:900;white-space:nowrap}
+.big span{font-size:15px;max-width:16ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:15px;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ecdcd9;padding-bottom:4px}
+.facts dt{color:#6d5652}.facts dd{margin:0;font-weight:700;white-space:nowrap}
+.ing{margin-top:12px;font-size:14px}
+.ing td{border-color:#ecdcd9;padding:4px 0}.ing td.n{padding-left:12px}
+.heat{display:inline-flex;gap:3px;margin-left:6px}.heat i{width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ecdcd9;display:inline-block}.heat i.on{background:var(--red)}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Rubik,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.hero input,.hero select{border-color:#ffd0c9;background:#fff;color:#1d0d0b}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.hint{font-weight:400;font-size:13px;color:var(--mut)}
+.hero .hint{color:#ffe3df}
+.warn{background:var(--mus);color:#1d0d0b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:4px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl .day{font-weight:900;font-size:20px;color:var(--redd);white-space:nowrap}
+.tl b{display:block}
+.alt{background:var(--card)}
+.ph{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.scale{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.scale div{flex:1}
+.verdict{border-left:6px solid var(--grn);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0}
+.verdict.bad{border-color:var(--red)}.verdict.mid{border-color:var(--mus)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+button{font:700 15px Rubik,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--redd);border:2px solid var(--redd)}
+button.sm{min-height:36px;padding:0 14px;font-size:14px}
+.hero button{background:#1d0d0b}.hero button.light{background:#fff;color:#9e150f}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.head{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.alt .card{background:var(--bg)}
+.editor{margin:0 0 24px}
+fieldset{border:2px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:10px}
+legend{font-weight:700;padding:0 6px}
+.irow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,7em) minmax(0,2.4fr) auto;gap:8px;align-items:center}
+@media(max-width:600px){.irow{grid-template-columns:minmax(0,1fr) minmax(0,6em) auto}.irow .inote{grid-column:1/-1;grid-row:2}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.cards .card h3{margin-bottom:4px}
+.cards ul{margin:8px 0;padding-left:18px}
+.cards .meta{font-size:14px;color:var(--mut);margin:0 0 6px}
+.logf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-bottom:14px}
+.small{font-size:13px;color:var(--mut)}
+.due{font-weight:900;font-size:20px;line-height:1.2;margin:6px 0 2px}
+.due.over{color:var(--redd)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.prog i{display:block;height:100%;background:var(--red)}
+.steps{list-style:none;padding:0;margin:0 0 12px;font-size:14px}
+.steps li{display:flex;gap:10px;padding:3px 0;color:var(--mut)}
+.steps li.done{text-decoration:line-through}
+.steps li.next{color:var(--ink);font-weight:700}
+.steps .d{min-width:4.2em;flex:none}
+.mini{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.mini label{flex:1 1 9em}
+.mini .verdict{flex:1 1 100%;font-size:14px;padding:6px 10px}
+.src li{margin-bottom:6px}
+a{color:var(--redd)}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d0d0b;color:#fff;border-radius:999px;padding:6px 6px 6px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px);z-index:10}
+.toast button{background:var(--mus);color:#1d0d0b;min-height:36px}
+@media(prefers-reduced-motion:no-preference){.big b{transition:transform .25s}.big b.pop{transform:scale(1.06)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band hero">
+ <div class="wrap">
+  <h1>Hot sauce batch tracker</h1>
+  <p>Keep your recipes and every batch you make in one JSON file on your computer. Pick a recipe and a batch size, and the label works out the salt, the vinegar, the ferment timeline and how many bottles you'll fill.</p>
+  <div class="filebar">
+   <p id="fstat" role="status"></p>
+   <div class="btns">
+    <button type="button" id="fnew" hidden>Save to a new JSON file</button>
+    <button type="button" id="fopen" class="light" hidden>Open JSON file</button>
+    <button type="button" id="frec" class="light" hidden></button>
+    <button type="button" id="fimp" class="light" hidden>Import JSON</button>
+    <button type="button" id="fdl" class="light">Download JSON</button>
+    <input type="file" id="fin" accept=".json,application/json" hidden>
+   </div>
+  </div>
+  <div class="grid">
+   <form id="f" autocomplete="off">
+    <label>Recipe<select id="pr"></select></label>
+    <div class="row">
+     <label>Batch size, peppers and veg (g)<input id="psz" type="number" min="50" step="10" inputmode="decimal"><span class="hint">The recipe's amounts scale to this weight.</span></label>
+     <label>Bottle size (ml)<input id="pbs" type="number" min="1" step="1" value="5" inputmode="decimal"></label>
+    </div>
+    <div id="fw" class="warn" hidden></div>
+    <div class="btns"><button type="button" id="plog" class="light">Log a batch from this</button></div>
+   </form>
+   <div class="label" aria-live="polite">
+    <p class="nm" id="lnm"></p>
+    <p class="sub"><span id="lmeth"></span> · heat<span class="heat" id="lheat"></span></p>
+    <div class="big"><b id="lb">0</b><span id="lbu">bottles, roughly</span></div>
+    <dl class="facts">
+     <div><dt>Salt</dt><dd id="ls"></dd></div>
+     <div id="lwr"><dt>Water for brine</dt><dd id="lw"></dd></div>
+     <div><dt>Vinegar</dt><dd id="lv"></dd></div>
+     <div><dt>Sauce, about</dt><dd id="ly"></dd></div>
+     <div><dt>Ferment</dt><dd id="lfd"></dd></div>
+     <div><dt>Xanthan, optional</dt><dd id="lx"></dd></div>
+     <div><dt>pH to reach</dt><dd>3.7 or lower</dd></div>
+    </dl>
+    <table class="ing"><tbody id="ling"></tbody></table>
+    <p class="small" style="color:#6d5652;margin:10px 0 0">Yield assumes about 85% of the produce ends up as sauce, plus the vinegar. For a brine batch, most of the brine is drained and only a splash goes back in the blender, so it isn't counted. Your own batches will tell you the real number.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="track">
+ <div class="wrap">
+  <h2>In progress</h2>
+  <p>Every batch that's fermenting or blended but not bottled yet, with the next step and when it's due. The page can only remind you while it's open, so check in here.</p>
+  <div class="cards" id="tk"></div>
+  <p class="small" id="tkempty">Nothing fermenting right now. Pick a recipe above and use Log a batch from this to start tracking one.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>The schedule, in days from the start</h2>
+  <p>Day 0 is the day you salt and jar the batch. The blend day follows the recipe's ferment length.</p>
+  <ol class="tl" id="tl"></ol>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>The pH gate before bottling</h2>
+  <p>This is the one step that keeps a gift bottle safe. Botulism can't grow below pH 4.6, and home fermenters aim well under that, at 3.7 or lower, with a calibrated meter or strips.</p>
+  <div class="ph">
+   <label>Your reading after blending<input id="p" type="number" min="2" max="7" step="0.01" placeholder="e.g. 3.6" inputmode="decimal"></label>
+   <div>
+    <div class="scale" aria-hidden="true"><div style="background:#1f7a3a"></div><div style="background:#5aa03a"></div><div style="background:#f2b705"></div><div style="background:#e0661b"></div><div style="background:#c8221a"></div></div>
+    <div class="small" style="display:flex;justify-content:space-between"><span>3.0</span><span>3.7</span><span>4.6</span><span>5.5+</span></div>
+    <div class="verdict" id="pv">Enter a reading to see what to do next.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="recipes">
+ <div class="wrap">
+  <div class="head"><h2>Recipes</h2><button type="button" id="radd">Add recipe</button></div>
+  <p>Write each recipe at whatever size you usually make it. The planner scales it to the batch size you pick. Salt is worked out from the salt %, so leave it out of the ingredients.</p>
+  <form id="rf" class="card editor" hidden autocomplete="off">
+   <h3 id="rft">New recipe</h3>
+   <label>Name<input id="rn" required maxlength="120" placeholder="e.g. Red fresno and carrot"></label>
+   <div class="row3">
+    <label>Method<select id="rm"><option value="mash">Mash (salt on chopped peppers)</option><option value="brine">Brine (whole pieces in salt water)</option></select></label>
+    <label>Salt %<input id="rs" type="number" min="0" max="20" step="0.1" value="2.5" inputmode="decimal"><span class="hint">Mash: of produce. Brine: of produce plus water.</span></label>
+    <label id="rwl">Water for brine (g)<input id="rw" type="number" min="0" step="10" value="400" inputmode="decimal"></label>
+    <label>Vinegar at blending (ml)<input id="rv" type="number" min="0" step="5" value="60" inputmode="decimal"></label>
+    <label>Ferment days<input id="rfd" type="number" min="1" max="365" step="1" value="21" inputmode="numeric"></label>
+    <label>Heat (1 to 5)<input id="rh" type="number" min="1" max="5" step="1" value="3" inputmode="numeric"></label>
+   </div>
+   <fieldset>
+    <legend>Ingredients</legend>
+    <div id="ri" style="display:grid;gap:8px"></div>
+    <div class="btns"><button type="button" class="ghost sm" id="riadd">Add ingredient</button><span class="small" id="rtot"></span></div>
+   </fieldset>
+   <label>Method notes<textarea id="rno" rows="3" placeholder="Prep, ferment, blend, strain"></textarea></label>
+   <div class="btns"><button type="submit">Save recipe</button><button type="button" class="ghost" id="rcancel">Cancel</button></div>
+  </form>
+  <div class="cards" id="rl"></div>
+  <p class="small" id="rempty" hidden>No recipes yet. Add one to start planning.</p>
+ </div>
+</section>
+
+<section class="band alt" id="log">
+ <div class="wrap">
+  <h2>Batch log</h2>
+  <p>One row per batch: what went in, how long it fermented, the final pH and how it turned out, so the next batch starts from your own notes.</p>
+  <form id="bf" class="logf card" autocomplete="off">
+   <h3 id="bft" style="grid-column:1/-1;margin:0">Add a batch</h3>
+   <label>Batch<input id="bn" maxlength="120"></label>
+   <label>Recipe<select id="br"></select></label>
+   <label>Status<select id="bst"><option value="fermenting">Fermenting</option><option value="blended">Blended, not bottled yet</option><option value="bottled">Bottled (done)</option></select></label>
+   <label id="bdl">Started, days ago<input id="bda" type="number" min="0" step="1" value="0" inputmode="numeric"><span class="hint">0 means today.</span></label>
+   <label>Size (g)<input id="bsz" type="number" min="0" step="10" inputmode="decimal"></label>
+   <label>Salt %<input id="bs" type="number" min="0" step="0.1" inputmode="decimal"></label>
+   <label>Ferment days<input id="bfd" type="number" min="0" step="1" inputmode="numeric"></label>
+   <label>Final pH<input id="bph" type="number" min="0" max="14" step="0.01" inputmode="decimal"></label>
+   <label style="grid-column:1/-1">How it turned out<textarea id="bno" rows="2"></textarea></label>
+   <div class="btns" style="grid-column:1/-1"><button type="submit" id="bsave">Add to log</button><button type="button" class="ghost" id="bcancel" hidden>Cancel edit</button></div>
+  </form>
+  <div class="scroll"><table class="stack" id="bt"><thead><tr><th>Batch</th><th>Recipe</th><th>Status</th><th class="n">Size</th><th class="n">Salt %</th><th class="n">Days</th><th class="n">pH</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="small" id="bempty">No batches logged yet.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Where the numbers come from</h2>
+  <ul class="src">
+   <li><a href="https://extension.sdstate.edu/how-make-safe-hot-sauce">SDSU Extension, How to make safe hot sauce</a>: pH must be under 4.6; test the pH; vinegar or lime lowers it.</li>
+   <li><a href="https://peppergeek.com/fermented-hot-sauce/">PepperGeek, Fermented hot sauce</a>: 2 to 3% salt, 3 to 4 weeks at 65 to 70°F, aim for pH 3.7 or lower, refrigerate unless under 3.3, keeps 2 to 3 months.</li>
+   <li><a href="https://www.chilipeppermadness.com/ingredients/xanthan-gum/">Chili Pepper Madness, Xanthan gum</a>: about 1/8 teaspoon per cup of sauce, which is roughly 0.15% by weight.</li>
+  </ul>
+  <p class="small">Toss any batch with fuzzy, pink, black or orange mold, a rotten smell or slimy pieces. A flat white film (kahm yeast) is harmless and can be skimmed. Bottles for gifts go in the fridge and come with a "keep refrigerated" note.</p>
+ </div>
+</section>
+
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button type="button" id="tundo">Undo</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const num=(v,d=0)=>{const n=parseFloat(v);return Number.isFinite(n)?n:d};
+const opt=v=>{if(v===''||v==null)return null;const n=parseFloat(v);return Number.isFinite(n)?n:null};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const r1=n=>String(Math.round(n*10)/10);
+/* Dates are stored (ISO, local) only to count days. The page never shows them. */
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const daysSince=s=>s?Math.round((today()-parseD(s))/864e5):0;
+const daysAgoISO=n=>{const d=today();d.setDate(d.getDate()-Math.max(0,Math.round(n)));return iso(d)};
+const ISO=/^\d{4}-\d{2}-\d{2}$/,STATUS=['fermenting','blended','bottled'];
+const rel=d=>d>1?`in ${d} days`:d===1?'tomorrow':d===0?'today':d===-1?'1 day overdue':`${-d} days overdue`;
+const LS='hot-sauce-tracker',LSU='hot-sauce-tracker-unsynced',LSP='hot-sauce-tracker-planner';
+const FS='showSaveFilePicker' in window&&'showOpenFilePicker' in window;
+const TYPES=[{description:'Hot sauce tracker JSON',accept:{'application/json':['.json']}}];
+
+/* ---------- data ---------- */
+const SEED={app:'hot-sauce-tracker',version:1,recipes:[{id:'red-fresno-carrot',name:'Red fresno and carrot',method:'mash',saltPct:2.5,waterG:0,vinegarMl:60,fermentDays:21,heat:3,
+ ingredients:[{name:'Red fresno chiles',grams:280,note:'Body and bright red colour, medium heat'},{name:'Habanero (orange or red)',grams:40,note:'Fruity top heat; swap for more fresno to keep it mild'},{name:'Carrot',grams:120,note:'Sweetness and natural sugar for the ferment'},{name:'Garlic',grams:30,note:'Depth'},{name:'Shallot',grams:30,note:'Roundness'}],
+ notes:'Stem, rough chop, pulse with the salt until juicy, pack into a jar under a weight with an airlock or a loose lid, ferment at 65 to 70°F. Blend with the vinegar, check pH, strain if you like, add xanthan while blending, bottle, refrigerate.'}],batches:[]};
+const str=(v,n)=>String(v??'').slice(0,n);
+function normRecipe(r){
+ r=r&&typeof r==='object'?r:{};
+ return{id:str(r.id,64)||uid(),name:str(r.name,120).trim()||'Untitled recipe',method:r.method==='brine'?'brine':'mash',
+  saltPct:clamp(num(r.saltPct,2.5),0,20),waterG:Math.max(0,num(r.waterG,0)),vinegarMl:Math.max(0,num(r.vinegarMl,0)),
+  fermentDays:clamp(Math.round(num(r.fermentDays,21)),1,365),heat:clamp(Math.round(num(r.heat,3)),1,5),
+  ingredients:(Array.isArray(r.ingredients)?r.ingredients:[]).map(i=>({name:str(i?.name,120).trim(),grams:Math.max(0,num(i?.grams,0)),note:str(i?.note,300).trim()})).filter(i=>i.name||i.grams),
+  notes:str(r.notes,4000)};
+}
+function normBatch(b){
+ b=b&&typeof b==='object'?b:{};
+ const status=STATUS.includes(b.status)?b.status:'bottled',t=iso(today());
+ const started=ISO.test(b.started)?b.started:(status==='bottled'?'':t);
+ const blended=ISO.test(b.blended)?b.blended:(status==='blended'?t:'');
+ return{id:str(b.id,64)||uid(),name:str(b.name,120).trim()||'Batch',recipeId:str(b.recipeId,64),recipeName:str(b.recipeName,120),
+  status,started,blended,bottled:ISO.test(b.bottled)?b.bottled:'',
+  sizeG:opt(b.sizeG),saltPct:opt(b.saltPct),fermentDays:opt(b.fermentDays),ph:opt(b.ph),notes:str(b.notes,4000)};
+}
+function normalize(d){
+ if(!d||typeof d!=='object'||(!Array.isArray(d.recipes)&&!Array.isArray(d.batches)))throw new Error("that file doesn't look like a hot sauce tracker file (no recipes or batches list)");
+ const seen=new Set(),uniq=x=>{if(seen.has(x.id))x.id=uid();seen.add(x.id);return x};
+ return{app:'hot-sauce-tracker',version:1,recipes:(d.recipes||[]).map(normRecipe).map(uniq),batches:(d.batches||[]).map(normBatch).map(uniq)};
+}
+let data;
+try{data=normalize(JSON.parse(localStorage.getItem(LS)))}catch(e){data=normalize(structuredClone(SEED))}
+const json=()=>JSON.stringify(data,null,2)+'\n';
+const getR=id=>data.recipes.find(r=>r.id===id);
+const total=r=>r.ingredients.reduce((a,i)=>a+i.grams,0);
+
+/* ---------- file storage ---------- */
+let fileHandle=null,pendingHandle=null,writeState='saved',writeErr='',timer=0,chain=Promise.resolve();
+const unsynced=()=>{try{return localStorage.getItem(LSU)==='1'}catch(e){return false}};
+const setUnsynced=v=>{try{v?localStorage.setItem(LSU,'1'):localStorage.removeItem(LSU)}catch(e){}};
+function idb(mode,fn){return new Promise((res,rej)=>{const o=indexedDB.open('hot-sauce-tracker',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>rej(o.error);o.onsuccess=()=>{try{const t=o.result.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)}catch(e){rej(e)}}})}
+const keepHandle=h=>idb('readwrite',s=>s.put(h,'file')).catch(()=>{});
+function writeNow(){
+ const h=fileHandle;if(!h)return;writeState='saving';status();
+ chain=chain.then(async()=>{const w=await h.createWritable();await w.write(json());await w.close();if(h===fileHandle){writeState='saved';setUnsynced(false)}})
+  .catch(e=>{writeState='error';writeErr=e.message||String(e);setUnsynced(true)}).then(status);
+}
+function save(){
+ try{localStorage.setItem(LS,JSON.stringify(data))}catch(e){}
+ if(fileHandle){clearTimeout(timer);writeState='saving';status();timer=setTimeout(writeNow,300)}
+ else{setUnsynced(true);status()}
+}
+async function loadFrom(h){
+ const text=await (await h.getFile()).text();
+ if(text.trim()){data=normalize(JSON.parse(text));try{localStorage.setItem(LS,JSON.stringify(data))}catch(e){}}
+ fileHandle=h;pendingHandle=null;keepHandle(h);
+ if(!text.trim())writeNow();else{writeState='saved';setUnsynced(false)}
+ renderAll();
+}
+function status(){
+ const st=$('fstat');
+ if(fileHandle){
+  st.innerHTML=`Saving to <b>${esc(fileHandle.name)}</b> on this computer. `+(writeState==='saving'?'Saving…':writeState==='error'?`<span class="err">Last save failed: ${esc(writeErr)}</span>`:'All changes saved.');
+ }else if(pendingHandle){
+  st.innerHTML=`Last used file: <b>${esc(pendingHandle.name)}</b>. The browser needs your OK again after a reload.`+(unsynced()?' Changes since then are only in this browser.':'');
+ }else if(FS){
+  st.textContent='Your recipes and batches are only in this browser right now. Save them to a new JSON file, or open one you already have.';
+ }else{
+  st.textContent="This browser can't write to a file directly, so your data lives in this browser. Download JSON saves a copy, and Import JSON loads it back.";
+ }
+ $('fnew').hidden=!FS;$('fopen').hidden=!FS;$('fimp').hidden=FS;
+ $('frec').hidden=!pendingHandle||!!fileHandle;$('frec').textContent=pendingHandle?`Reconnect ${pendingHandle.name}`:'';
+}
+const pickErr=e=>{if(e?.name!=='AbortError')alert(`Couldn't use that file: ${e.message||e}`)};
+const confirmReplace=()=>!unsynced()||confirm("Replace what's in this browser with the file's contents? Changes that haven't been saved to a file will be lost.");
+$('fnew').addEventListener('click',async()=>{
+ try{const h=await showSaveFilePicker({suggestedName:'hot-sauce.json',types:TYPES});fileHandle=h;pendingHandle=null;keepHandle(h);writeNow()}catch(e){pickErr(e)}
+});
+$('fopen').addEventListener('click',async()=>{
+ try{const [h]=await showOpenFilePicker({types:TYPES});if(!confirmReplace())return;await loadFrom(h)}catch(e){pickErr(e)}
+});
+$('frec').addEventListener('click',async()=>{
+ const h=pendingHandle;if(!h)return;
+ try{
+  if(await h.requestPermission({mode:'readwrite'})!=='granted')return;
+  if(unsynced()&&confirm(`This browser has changes that aren't in ${h.name} yet.\n\nOK: write them to the file.\nCancel: load the file and drop them.`)){fileHandle=h;pendingHandle=null;writeNow();return}
+  await loadFrom(h);
+ }catch(e){pickErr(e)}
+});
+$('fdl').addEventListener('click',()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));a.download='hot-sauce.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ if(!fileHandle){setUnsynced(false);status()}
+});
+$('fimp').addEventListener('click',()=>$('fin').click());
+$('fin').addEventListener('change',async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{const d=normalize(JSON.parse(await file.text()));if(!confirmReplace())return;data=d;save();setUnsynced(false);status();renderAll()}catch(err){alert(`Couldn't import that file: ${err.message}`)}
+});
+
+/* ---------- undo toast ---------- */
+let undoFn=null,toastT=0;
+function toast(msg,fn){undoFn=fn;$('tmsg').textContent=msg;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},8000)}
+$('tundo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('toast').hidden=true});
+
+/* ---------- planner ---------- */
+let plan={recipeId:'',size:null,bottleMl:5};
+try{Object.assign(plan,JSON.parse(localStorage.getItem(LSP))||{})}catch(e){}
+let lastB=-1;
+function recipeOptions(sel,blank){
+ return (blank?`<option value="">${blank}</option>`:'')+data.recipes.map(r=>`<option value="${esc(r.id)}"${r.id===sel?' selected':''}>${esc(r.name)}</option>`).join('');
+}
+function calc(){
+ if(!getR(plan.recipeId)){plan.recipeId=data.recipes[0]?.id||'';plan.size=null}
+ const r=getR(plan.recipeId);
+ $('pr').innerHTML=r?recipeOptions(plan.recipeId):'<option value="">No recipes yet</option>';
+ $('pr').disabled=!r;$('psz').disabled=!r;$('plog').disabled=!r;
+ if(r&&!(plan.size>0))plan.size=total(r)||500;
+ if(document.activeElement!==$('psz'))$('psz').value=r?r1(plan.size):'';
+ if(document.activeElement!==$('pbs'))$('pbs').value=plan.bottleMl;
+ try{localStorage.setItem(LSP,JSON.stringify(plan))}catch(e){}
+ if(!r){
+  $('lnm').textContent='No recipe yet';$('lmeth').textContent='Add a recipe below';$('lheat').innerHTML='';
+  for(const id of ['ls','lw','lv','ly','lfd','lx'])$(id).textContent='-';
+  $('lb').textContent='0';$('ling').innerHTML='';$('fw').hidden=true;
+  $('tl').innerHTML='<li><span class="day">-</span><div>Add a recipe to see its timeline.</div></li>';return;
+ }
+ const base=total(r),size=Math.max(0,num(plan.size,base)),k=base>0?size/base:0,bm=Math.max(1,num(plan.bottleMl,5));
+ const water=r.method==='brine'?r.waterG*k:0,vin=r.vinegarMl*k;
+ const salt=(size+water)*r.saltPct/100,sauce=size*0.85+vin,bottles=Math.floor(sauce/bm),fd=r.fermentDays;
+ $('lnm').textContent=r.name;
+ $('lmeth').textContent=r.method==='brine'?'Lacto-fermented in brine':'Lacto-fermented mash';
+ $('lheat').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=r.heat?'on':''}"></i>`).join('');
+ $('ls').textContent=`${r1(salt)} g (${r1(r.saltPct)}%)`;
+ $('lwr').hidden=r.method!=='brine';$('lw').textContent=`${Math.round(water)} g`;
+ $('lv').textContent=`${Math.round(vin)} ml`;$('ly').textContent=`${Math.round(sauce)} ml`;
+ $('lfd').textContent=`${fd} days`;$('lx').textContent=`${(sauce*0.0015).toFixed(2)} g`;
+ $('lbu').textContent=`bottles of ${r1(bm)} ml, roughly`;
+ const b=$('lb');b.textContent=bottles;if(bottles!==lastB){b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),250);lastB=bottles}
+ $('ling').innerHTML=r.ingredients.map(i=>`<tr><td>${esc(i.name||'Unnamed')}</td><td class="n">${r1(i.grams*k)} g</td></tr>`).join('');
+ const warns=[];
+ if(!base)warns.push('This recipe has no ingredient weights yet, so nothing can be scaled. Edit it below.');
+ if(fd<21)warns.push(`${fd} days is shorter than the 3 to 4 weeks PepperGeek suggests, so expect a brighter, less sour sauce. It's still fine once the pH is right.`);
+ if(r.saltPct<2)warns.push('Under 2% salt lets unwanted microbes get ahead of the good ones. 2% is the usual floor.');
+ $('fw').hidden=!warns.length;$('fw').textContent=warns.join(' ');
+ const steps=[
+  ['Before','Shop','Everything on the recipe, non-iodized salt and vinegar. Check the pH strips or meter calibration solution too.'],
+  ['Day 0','Start the ferment',`Weigh everything, add ${r1(salt)} g salt${r.method==='brine'?` dissolved in ${Math.round(water)} g water`:''}, pack the jar under a weight. Keep it at 65 to 70°F.`],
+  ['Day 3','Look for bubbles','Bubbles after a few days mean it is working. Burp the jar if it has no airlock.'],
+  [`Day ${Math.max(4,fd-3)}`,'Taste and smell','You want sour and pungent. A flat white film on top is usually kahm yeast: skim it off. Fuzzy or coloured mold, slime or a rotten smell means start over.'],
+  [`Day ${fd}`,'Blend and test pH',`Blend with ${Math.round(vin)} ml vinegar, read the pH, and use the gate below. Add the xanthan while the blender runs.`],
+  [`Day ${fd+1}`,'Bottle and chill',`About ${bottles} bottles. Label them, refrigerate, and note "keep refrigerated" on any you give away.`]
+ ];
+ $('tl').innerHTML=steps.map(([d,t,x])=>`<li><span class="day">${esc(d)}</span><div><b>${esc(t)}</b>${esc(x)}</div></li>`).join('');
+}
+$('pr').addEventListener('change',e=>{plan.recipeId=e.target.value;plan.size=null;calc()});
+$('psz').addEventListener('input',e=>{plan.size=num(e.target.value,0);calc()});
+$('pbs').addEventListener('input',e=>{plan.bottleMl=num(e.target.value,5);calc()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('plog').addEventListener('click',()=>{
+ const r=getR(plan.recipeId);if(!r)return;
+ editBatch(null,{name:`Batch ${data.batches.length+1}`,recipeId:r.id,status:'fermenting',sizeG:Math.round(num(plan.size,total(r))),saltPct:r.saltPct,fermentDays:r.fermentDays});
+ $('log').scrollIntoView({behavior:'smooth'});$('bn').focus({preventScroll:true});
+});
+
+/* ---------- pH gate ---------- */
+function phVerdict(r){
+ if(r==null||isNaN(r))return['','Enter a reading to see what to do next.'];
+ if(r>=4.6)return['bad',`${r} is not safe to bottle. Add vinegar a tablespoon at a time, blend and retest until you're at 3.7 or lower.`];
+ if(r>3.7)return['mid',`${r} is under the 4.6 line but above the 3.7 most fermenters aim for. Add a little vinegar, blend and retest before bottling.`];
+ if(r>3.3)return['',`${r} is in range. Bottle it and keep it in the fridge; it should keep 2 to 3 months.`];
+ return['',`${r} is well acidic. Fridge storage is still the simple, safe choice for gift bottles.`];
+}
+function showVerdict(el,r){const [c,t]=phVerdict(r);el.className='verdict'+(c?' '+c:'');el.textContent=t}
+$('p').addEventListener('input',()=>showVerdict($('pv'),parseFloat($('p').value)));
+
+/* ---------- recipes ---------- */
+let editingR=null;
+function ingRow(i={name:'',grams:'',note:''}){
+ const d=document.createElement('div');d.className='irow';
+ d.innerHTML=`<input class="iname" aria-label="Ingredient" placeholder="Ingredient" value="${esc(i.name)}"><input class="ig" aria-label="Grams" type="number" min="0" step="1" inputmode="decimal" placeholder="g" value="${esc(i.grams)}"><input class="inote" aria-label="Note" placeholder="Note (optional)" value="${esc(i.note)}"><button type="button" class="ghost sm" aria-label="Remove ingredient">Remove</button>`;
+ d.querySelector('button').addEventListener('click',()=>{d.remove();rtot()});
+ $('ri').append(d);
+}
+function rtot(){const t=[...document.querySelectorAll('#ri .ig')].reduce((a,x)=>a+num(x.value,0),0);$('rtot').textContent=`Total ${r1(t)} g, salt ${r1(t*num($('rs').value,0)/100)} g for a mash`}
+function openRecipe(r){
+ editingR=r?.id||null;
+ $('rft').textContent=r?.id?`Edit ${r.name}`:'New recipe';
+ $('rn').value=r?.name||'';$('rm').value=r?.method||'mash';$('rs').value=r?.saltPct??2.5;$('rw').value=r?.waterG||400;
+ $('rv').value=r?.vinegarMl??60;$('rfd').value=r?.fermentDays??21;$('rh').value=r?.heat??3;$('rno').value=r?.notes||'';
+ $('ri').innerHTML='';(r?.ingredients?.length?r.ingredients:[{name:'',grams:'',note:''}]).forEach(ingRow);
+ $('rwl').hidden=$('rm').value!=='brine';rtot();
+ $('rf').hidden=false;$('rf').scrollIntoView({behavior:'smooth',block:'start'});$('rn').focus({preventScroll:true});
+}
+function closeRecipe(){$('rf').hidden=true;editingR=null}
+$('radd').addEventListener('click',()=>openRecipe(null));
+$('rcancel').addEventListener('click',closeRecipe);
+$('riadd').addEventListener('click',()=>{ingRow();$('ri').lastElementChild.querySelector('input').focus()});
+$('rm').addEventListener('change',()=>{$('rwl').hidden=$('rm').value!=='brine'});
+$('ri').addEventListener('input',rtot);$('rs').addEventListener('input',rtot);
+$('rf').addEventListener('submit',e=>{
+ e.preventDefault();
+ const r=normRecipe({id:editingR||uid(),name:$('rn').value,method:$('rm').value,saltPct:$('rs').value,waterG:$('rm').value==='brine'?$('rw').value:0,
+  vinegarMl:$('rv').value,fermentDays:$('rfd').value,heat:$('rh').value,notes:$('rno').value,
+  ingredients:[...document.querySelectorAll('#ri .irow')].map(d=>({name:d.querySelector('.iname').value,grams:d.querySelector('.ig').value,note:d.querySelector('.inote').value}))});
+ const i=data.recipes.findIndex(x=>x.id===r.id);
+ if(i>=0)data.recipes[i]=r;else data.recipes.push(r);
+ if(plan.recipeId===r.id||i<0){plan.recipeId=r.id;plan.size=null}
+ save();closeRecipe();renderAll();
+});
+function renderRecipes(){
+ $('rempty').hidden=data.recipes.length>0;
+ $('rl').innerHTML=data.recipes.map(r=>{
+  const t=total(r),uses=data.batches.filter(b=>b.recipeId===r.id).length;
+  return`<article class="card"><h3>${esc(r.name)}</h3>
+  <p class="meta">${r.method==='brine'?'Brine':'Mash'} · ${r1(t)} g · ${r1(r.saltPct)}% salt · ${r.fermentDays} days · heat ${r.heat}/5${r.vinegarMl?` · ${r1(r.vinegarMl)} ml vinegar`:''}${r.method==='brine'?` · ${r1(r.waterG)} g water`:''}${uses?` · ${uses} batch${uses>1?'es':''} logged`:''}</p>
+  <ul>${r.ingredients.map(i=>`<li>${esc(i.name||'Unnamed')}, ${r1(i.grams)} g${i.note?` <span class="small">(${esc(i.note)})</span>`:''}</li>`).join('')||'<li class="small">No ingredients yet</li>'}</ul>
+  ${r.notes?`<p class="small">${esc(r.notes)}</p>`:''}
+  <div class="btns"><button type="button" class="sm" data-act="plan" data-id="${esc(r.id)}">Plan with this</button><button type="button" class="ghost sm" data-act="edit" data-id="${esc(r.id)}">Edit</button><button type="button" class="ghost sm" data-act="dup" data-id="${esc(r.id)}">Duplicate</button><button type="button" class="ghost sm" data-act="del" data-id="${esc(r.id)}">Delete</button></div></article>`}).join('');
+}
+$('rl').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const i=data.recipes.findIndex(x=>x.id===b.dataset.id),r=data.recipes[i];if(!r)return;
+ if(b.dataset.act==='edit')openRecipe(r);
+ else if(b.dataset.act==='plan'){plan.recipeId=r.id;plan.size=null;calc();window.scrollTo({top:0,behavior:'smooth'})}
+ else if(b.dataset.act==='dup'){const c=normRecipe({...structuredClone(r),id:uid(),name:`${r.name} (copy)`});data.recipes.splice(i+1,0,c);save();renderAll();openRecipe(c)}
+ else if(b.dataset.act==='del'){
+  data.recipes.splice(i,1);if(editingR===r.id)closeRecipe();save();renderAll();
+  toast(`Deleted ${r.name}.`,()=>{data.recipes.splice(Math.min(i,data.recipes.length),0,r);save();renderAll()});
+ }
+});
+
+/* ---------- batch log ---------- */
+let editingB=null;
+function editBatch(b,prefill){
+ editingB=b?.id||null;const v=b||prefill||{};
+ $('bft').textContent=b?`Edit ${b.name}`:'Add a batch';$('bsave').textContent=b?'Save changes':'Add to log';$('bcancel').hidden=!b&&!prefill;
+ $('bn').value=v.name||'';$('bn').placeholder=`Batch ${data.batches.length+1}`;
+ $('br').innerHTML=recipeOptions(v.recipeId,'No recipe');
+ if(v.recipeId&&!getR(v.recipeId))$('br').insertAdjacentHTML('beforeend',`<option value="${esc(v.recipeId)}" selected>${esc(v.recipeName||'Deleted recipe')} (deleted)</option>`);
+ $('bst').value=v.status||'fermenting';$('bda').value=v.started?Math.max(0,daysSince(v.started)):0;$('bdl').hidden=$('bst').value==='bottled';
+ $('bsz').value=v.sizeG??'';$('bs').value=v.saltPct??'';$('bfd').value=v.fermentDays??'';$('bph').value=v.ph??'';$('bno').value=v.notes||'';
+}
+function resetBatch(){editBatch(null,null)}
+$('bcancel').addEventListener('click',resetBatch);
+$('bst').addEventListener('change',()=>{$('bdl').hidden=$('bst').value==='bottled'});
+$('bf').addEventListener('submit',e=>{
+ e.preventDefault();
+ const rid=$('br').value,old=data.batches.find(x=>x.id===editingB),st=$('bst').value,t=iso(today());
+ const started=st==='bottled'?(old?.started||''):daysAgoISO(num($('bda').value,0));
+ const blended=st==='fermenting'?'':(old?.blended||(st==='blended'?t:''));
+ const bottled=st==='bottled'?(old?.bottled||(old&&old.status!=='bottled'?t:'')):'';
+ const b=normBatch({id:editingB||uid(),name:$('bn').value.trim()||$('bn').placeholder,recipeId:rid,recipeName:getR(rid)?.name||old?.recipeName||'',
+  status:st,started,blended,bottled,sizeG:$('bsz').value,saltPct:$('bs').value,fermentDays:$('bfd').value,ph:$('bph').value,notes:$('bno').value.trim()});
+ const i=data.batches.findIndex(x=>x.id===b.id);
+ if(i>=0)data.batches[i]=b;else data.batches.push(b);
+ save();resetBatch();renderAll();
+});
+function renderBatches(){
+ const show=v=>v==null?'':r1(v);
+ $('bt').tBodies[0].innerHTML=data.batches.map(b=>{
+  const rn=getR(b.recipeId)?.name||b.recipeName;
+  const st=b.status==='fermenting'?`Fermenting, day ${daysSince(b.started)} of ${fdOf(b)}`:b.status==='blended'?'Blended, not bottled':'Bottled';
+  return`<tr><td><b>${esc(b.name)}</b></td><td>${esc(rn)}</td><td>${esc(st)}</td><td class="n">${b.sizeG==null?'':esc(r1(b.sizeG))+' g'}</td><td class="n">${esc(show(b.saltPct))}</td><td class="n">${esc(show(b.fermentDays))}</td><td class="n">${b.ph==null?'':esc(b.ph)}</td><td>${esc(b.notes)}</td>
+  <td><div class="btns" style="flex-wrap:nowrap"><button type="button" class="ghost sm" data-act="edit" data-id="${esc(b.id)}" aria-label="Edit ${esc(b.name)}">Edit</button><button type="button" class="ghost sm" data-act="del" data-id="${esc(b.id)}" aria-label="Delete ${esc(b.name)}">Delete</button></div></td></tr>`}).join('');
+ $('bempty').hidden=data.batches.length>0;
+}
+$('bt').addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-act]');if(!btn)return;
+ const i=data.batches.findIndex(x=>x.id===btn.dataset.id),b=data.batches[i];if(!b)return;
+ if(btn.dataset.act==='edit'){editBatch(b);$('bf').scrollIntoView({behavior:'smooth',block:'start'});$('bn').focus({preventScroll:true})}
+ else{data.batches.splice(i,1);if(editingB===b.id)resetBatch();save();renderAll();toast(`Deleted ${b.name}.`,()=>{data.batches.splice(Math.min(i,data.batches.length),0,b);save();renderAll()})}
+});
+
+/* ---------- in progress ---------- */
+const fdOf=b=>Math.max(1,Math.round(b.fermentDays??getR(b.recipeId)?.fermentDays??21));
+function progress(b){
+ const fd=fdOf(b),x=daysSince(b.started),fermenting=b.status==='fermenting';
+ const blendDay=fermenting?fd:x-daysSince(b.blended);
+ const steps=[
+  {day:0,t:'Start the ferment',done:true},
+  {day:3,t:'Look for bubbles',done:!fermenting||x>3},
+  {day:Math.max(4,fd-3),t:'Taste and smell',done:!fermenting||x>Math.max(4,fd-3)},
+  {day:blendDay,t:'Blend and test pH',done:!fermenting},
+  {day:blendDay+1,t:'Bottle and chill',done:false}];
+ const next=steps.find(s=>!s.done);
+ return{fd,x,steps,next,due:next.day-x};
+}
+function renderTrack(){
+ const live=data.batches.filter(b=>b.status!=='bottled').map(b=>({b,p:progress(b)})).sort((a,c)=>a.p.due-c.p.due);
+ $('tkempty').hidden=live.length>0;
+ $('tk').innerHTML=live.map(({b,p})=>{
+  const rn=getR(b.recipeId)?.name||b.recipeName,id=esc(b.id),ferm=b.status==='fermenting';
+  const pct=ferm?Math.min(100,Math.max(0,p.x/p.fd*100)):100;
+  return`<article class="card" data-id="${id}"><h3>${esc(b.name)}</h3>
+  <p class="meta">${esc(rn||'No recipe')}${b.sizeG!=null?` · ${esc(r1(b.sizeG))} g`:''} · ${ferm?'fermenting':'blended, not bottled yet'}</p>
+  <p class="due${p.due<0?' over':''}">${esc(p.next.t)} ${rel(p.due)}</p>
+  <div class="small">Day ${p.x} of a ${p.fd}-day ferment</div><div class="prog" aria-hidden="true"><i style="width:${pct}%"></i></div>
+  <ol class="steps">${p.steps.map(s=>`<li class="${s.done?'done':s===p.next?'next':''}"><span class="d">Day ${s.day}</span>${esc(s.t)}</li>`).join('')}</ol>
+  <div class="mini">
+   <label>pH after blending<input class="tph" type="number" min="0" max="14" step="0.01" inputmode="decimal" value="${b.ph??''}"></label>
+   ${ferm?`<button type="button" class="sm" data-act="blend">Mark blended</button>`:`<button type="button" class="sm" data-act="bottle">Mark bottled</button>`}
+   <button type="button" class="ghost sm" data-act="edit">Edit</button>
+   <div class="verdict" hidden></div>
+  </div></article>`}).join('');
+ for(const c of $('tk').querySelectorAll('article')){const v=c.querySelector('.tph').value;if(v){const el=c.querySelector('.verdict');el.hidden=false;showVerdict(el,parseFloat(v))}}
+}
+$('tk').addEventListener('input',e=>{
+ if(!e.target.matches('.tph'))return;
+ const el=e.target.closest('.mini').querySelector('.verdict'),r=parseFloat(e.target.value);el.hidden=isNaN(r);showVerdict(el,r);
+});
+$('tk').addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-act]');if(!btn)return;
+ const card=btn.closest('article'),b=data.batches.find(x=>x.id===card.dataset.id);if(!b)return;
+ if(btn.dataset.act==='edit'){editBatch(b);$('log').scrollIntoView({behavior:'smooth'});$('bn').focus({preventScroll:true});return}
+ const before=structuredClone(b),ph=opt(card.querySelector('.tph').value);
+ if(btn.dataset.act==='blend'){b.status='blended';b.blended=iso(today());if(ph!=null)b.ph=ph}
+ else{
+  if(ph!=null)b.ph=ph;
+  if((b.ph==null||b.ph>=4.6)&&!confirm(b.ph==null?`No pH reading for ${b.name} yet. Bottle it anyway?`:`${b.name} reads pH ${b.ph}, which isn't safe to bottle. Bottle it anyway?`)){Object.assign(b,before);return}
+  b.status='bottled';b.bottled=iso(today());
+ }
+ save();renderAll();
+ toast(`${b.name} marked ${b.status}.`,()=>{const i=data.batches.findIndex(x=>x.id===before.id);if(i>=0){data.batches[i]=before;save();renderAll()}});
+});
+let lastDay=iso(today());
+const dayCheck=()=>{if(iso(today())!==lastDay){lastDay=iso(today());renderAll()}};
+setInterval(dayCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});
+
+/* ---------- boot ---------- */
+function renderAll(){
+ calc();renderRecipes();renderTrack();renderBatches();
+ if(!editingB){const keep=$('bcancel').hidden;if(keep)$('bn').placeholder=`Batch ${data.batches.length+1}`;const sel=$('br').value;$('br').innerHTML=recipeOptions(sel,'No recipe')}
+ status();
+}
+resetBatch();renderAll();
+if(FS)idb('readonly',s=>s.get('file')).then(async h=>{
+ if(!h)return;
+ try{if(await h.queryPermission({mode:'readwrite'})==='granted'){if(unsynced()){fileHandle=h;writeNow()}else await loadFrom(h);return}}catch(e){}
+ pendingHandle=h;status();
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
