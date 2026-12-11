@@ -8,7 +8,7 @@ on the laptop.
 
 | | |
 |---|---|
-| URL | https://hotsauce.onurburak.com |
+| URL | https://hotsauce.onurburak.com and https://hotsauce.maite.dev (same app, data and login) |
 | pm2 app | `hotsauce`, `/usr/bin/python3 -I -u server.py` on `127.0.0.1:8200` |
 | Code | `~/hotsauce/app/` (`index.html`, `server.py`), replaced by every deploy |
 | Login | `~/hotsauce/.env`, mode 600, written once on the droplet |
