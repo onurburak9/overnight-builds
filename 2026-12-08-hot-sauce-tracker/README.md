@@ -31,9 +31,16 @@ be finished by morning.
 
 ## Open it
 
-Open `index.html` in a browser. There's no build step and no server.
+- **Hosted:** https://hotsauce.onurburak.com, behind a login. Data is saved on the server, so
+  your phone and laptop see the same recipes and batches. `server.py` serves the page and the
+  data, and `DEPLOY.md` covers the setup, deploys and the API.
+- **Local:** open `index.html` in a browser. It needs no build step and no server, and saves to a
+  JSON file as described below.
 
-## Where the data lives
+## Where the data lives (opened locally)
+
+When the page is served by `server.py`, it saves to the server instead and ignores the file
+options below (except Download JSON and Import JSON, which still work).
 
 | Browser | How it saves |
 |---|---|
@@ -97,6 +104,14 @@ or `batches` list.
 - [Chili Pepper Madness, Xanthan gum](https://www.chilipeppermadness.com/ingredients/xanthan-gum/): about 1/8 teaspoon per cup of sauce, roughly 0.15% by weight.
 
 ## Checked
+
+- A second Playwright run against `server.py` on localhost (34 checks) covered: login required
+  (401, with a one-second pause on a wrong password), 404 for `/.env`, `/data/...`, `/server.py`
+  and `..` paths, 428/400/413/412 on bad saves with nothing written, the first run saving the
+  starter recipe, quick follow-up edits saving without conflicting, the daily backup, a second
+  device loading the same data, the conflict prompt and both of its choices, refresh when a tab
+  comes back into view, Retry after a failed save, pushing an unsaved edit after a reload, and
+  Import replacing the server data.
 
 - A Playwright run in Chrome on `file://` covered: the seeded label numbers, scaling, brine
   salt, the day-based timeline, In progress due times (day 0, before the blend, overdue,

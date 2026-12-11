@@ -120,6 +120,8 @@ a{color:var(--redd)}
     <button type="button" id="fnew" hidden>Save to a new JSON file</button>
     <button type="button" id="fopen" class="light" hidden>Open JSON file</button>
     <button type="button" id="frec" class="light" hidden></button>
+    <button type="button" id="sload" class="light" hidden>Load the latest</button>
+    <button type="button" id="spush" class="light" hidden>Keep this browser's version</button>
     <button type="button" id="fimp" class="light" hidden>Import JSON</button>
     <button type="button" id="fdl" class="light">Download JSON</button>
     <input type="file" id="fin" accept=".json,application/json" hidden>
@@ -269,7 +271,10 @@ const daysSince=s=>s?Math.round((today()-parseD(s))/864e5):0;
 const daysAgoISO=n=>{const d=today();d.setDate(d.getDate()-Math.max(0,Math.round(n)));return iso(d)};
 const ISO=/^\d{4}-\d{2}-\d{2}$/,STATUS=['fermenting','blended','bottled'];
 const rel=d=>d>1?`in ${d} days`:d===1?'tomorrow':d===0?'today':d===-1?'1 day overdue':`${-d} days overdue`;
-const LS='hot-sauce-tracker',LSU='hot-sauce-tracker-unsynced',LSP='hot-sauce-tracker-planner';
+const LS='hot-sauce-tracker',LSU='hot-sauce-tracker-unsynced',LSP='hot-sauce-tracker-planner',LSV='hot-sauce-tracker-server-version';
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const HTTP=/^https?:$/.test(location.protocol);
 const FS='showSaveFilePicker' in window&&'showOpenFilePicker' in window;
 const TYPES=[{description:'Hot sauce tracker JSON',accept:{'application/json':['.json']}}];
 
@@ -319,9 +324,57 @@ function writeNow(){
 }
 function save(){
  try{localStorage.setItem(LS,JSON.stringify(data))}catch(e){}
- if(fileHandle){clearTimeout(timer);writeState='saving';status();timer=setTimeout(writeNow,300)}
+ if(srv){setUnsynced(true);srv.dirty=true;clearTimeout(timer);if(srv.state!=='conflict')srv.state='saving';status();timer=setTimeout(push,300)}
+ else if(fileHandle){clearTimeout(timer);writeState='saving';status();timer=setTimeout(writeNow,300)}
  else{setUnsynced(true);status()}
 }
+
+/* ---------- server storage (when the page is served by server.py) ---------- */
+/* srv.ver is the server's version the local copy is based on. Saves go one at a time with
+   If-Match, so a save from another device since then comes back 412 instead of being lost. */
+let srv=null,connecting=HTTP;
+async function getRemote(){
+ const r=await fetch('api/data',{cache:'no-store',credentials:'same-origin'});
+ const ver=r.headers.get('X-Data-Version');
+ if(!r.ok||!ver||!(r.headers.get('Content-Type')||'').includes('json'))return null;
+ return{ver,data:await r.json()};
+}
+function adopt(remote){
+ data=normalize(remote.data);srv.ver=remote.ver;srv.dirty=false;srv.state='saved';
+ try{localStorage.setItem(LS,JSON.stringify(data))}catch(e){}
+ lsSet(LSV,remote.ver);setUnsynced(false);
+}
+async function push(){
+ if(!srv||srv.busy||!srv.dirty||srv.state==='conflict')return;
+ srv.busy=true;srv.dirty=false;srv.state='saving';status();
+ try{
+  const r=await fetch('api/data',{method:'PUT',cache:'no-store',credentials:'same-origin',headers:{'Content-Type':'application/json','If-Match':`"${srv.ver}"`},body:json()});
+  if(r.status===412){srv.state='conflict';srv.dirty=true}
+  else if(!r.ok)throw new Error(`${r.status} ${(await r.text()).trim()}`);
+  else{srv.ver=r.headers.get('X-Data-Version');lsSet(LSV,srv.ver);if(!srv.dirty){srv.state='saved';setUnsynced(false)}}
+ }catch(e){srv.state='error';srv.err=e.message||String(e);srv.dirty=true}
+ srv.busy=false;status();
+ if(srv.dirty&&srv.state==='saving')push();
+}
+async function connectServer(){
+ let remote=null;
+ try{remote=await getRemote()}catch(e){}
+ connecting=false;
+ if(!remote){status();return false}
+ srv={ver:remote.ver,state:'saved',err:'',dirty:false,busy:false};
+ const base=lsGet(LSV),local=unsynced();
+ if(remote.data==null){srv.dirty=true;push()}                       // first run: save this browser's copy
+ else if(local&&base===remote.ver){srv.dirty=true;push()}           // edits made here while a save failed
+ else if(local&&base!=null){srv.state='conflict';srv.dirty=true}     // both changed: ask
+ else adopt(remote);
+ renderAll();return true;
+}
+async function refreshFromServer(){
+ if(!srv||srv.busy||srv.dirty||srv.state!=='saved')return;
+ try{const remote=await getRemote();if(remote&&remote.ver!==srv.ver&&!srv.dirty&&!srv.busy){adopt(remote);renderAll();toast('Updated with changes from another device.',null)}}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFromServer()});
+window.addEventListener('beforeunload',e=>{if(srv&&(srv.dirty||srv.busy)){e.preventDefault();e.returnValue=''}});
 async function loadFrom(h){
  const text=await (await h.getFile()).text();
  if(text.trim()){data=normalize(JSON.parse(text));try{localStorage.setItem(LS,JSON.stringify(data))}catch(e){}}
@@ -331,6 +384,16 @@ async function loadFrom(h){
 }
 function status(){
  const st=$('fstat');
+ $('sload').hidden=$('spush').hidden=!(srv&&srv.state==='conflict');
+ if(connecting||srv){
+  for(const id of ['fnew','fopen','frec','fimp'])$(id).hidden=true;
+  if(connecting){st.textContent='Loading from the server…';return}
+  $('fimp').hidden=false;
+  if(srv.state==='conflict')st.innerHTML='<span class="err">Another device saved changes that this page doesn\'t have.</span> Load the latest (drops the changes made here since), or keep this browser\'s version (replaces what the other device saved).';
+  else if(srv.state==='error'){st.innerHTML=`<span class="err">Couldn't save to the server: ${esc(srv.err)}.</span> Your changes are kept in this browser.`;$('frec').hidden=false;$('frec').textContent='Retry saving'}
+  else st.textContent=srv.state==='saving'?'Saving to the server…':'Saved on the server. Every device you log in from sees the same recipes and batches.';
+  return;
+ }
  if(fileHandle){
   st.innerHTML=`Saving to <b>${esc(fileHandle.name)}</b> on this computer. `+(writeState==='saving'?'Saving…':writeState==='error'?`<span class="err">Last save failed: ${esc(writeErr)}</span>`:'All changes saved.');
  }else if(pendingHandle){
@@ -351,7 +414,16 @@ $('fnew').addEventListener('click',async()=>{
 $('fopen').addEventListener('click',async()=>{
  try{const [h]=await showOpenFilePicker({types:TYPES});if(!confirmReplace())return;await loadFrom(h)}catch(e){pickErr(e)}
 });
+$('sload').addEventListener('click',async()=>{
+ if(!confirm('Load the latest from the server? Changes made on this page since it last saved will be dropped.'))return;
+ try{const remote=await getRemote();if(!remote)throw new Error('no answer from the server');adopt(remote);renderAll()}catch(e){alert(`Couldn't load: ${e.message}`)}
+});
+$('spush').addEventListener('click',async()=>{
+ if(!confirm("Replace what's on the server with this browser's version? What the other device saved will be lost (the server keeps a daily backup)."))return;
+ try{const remote=await getRemote();if(!remote)throw new Error('no answer from the server');srv.ver=remote.ver;srv.state='saving';srv.dirty=true;push()}catch(e){alert(`Couldn't save: ${e.message}`)}
+});
 $('frec').addEventListener('click',async()=>{
+ if(srv){if(srv.state==='error'){srv.state='saving';srv.dirty=true;push()}return}
  const h=pendingHandle;if(!h)return;
  try{
   if(await h.requestPermission({mode:'readwrite'})!=='granted')return;
@@ -367,12 +439,16 @@ $('fdl').addEventListener('click',()=>{
 $('fimp').addEventListener('click',()=>$('fin').click());
 $('fin').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- try{const d=normalize(JSON.parse(await file.text()));if(!confirmReplace())return;data=d;save();setUnsynced(false);status();renderAll()}catch(err){alert(`Couldn't import that file: ${err.message}`)}
+ try{
+  const d=normalize(JSON.parse(await file.text()));
+  if(srv){if(!confirm(`Replace everything on the server with ${file.name}? It has ${d.recipes.length} recipe(s) and ${d.batches.length} batch(es). The server keeps a daily backup of what it had.`))return;data=d;save();renderAll();return}
+  if(!confirmReplace())return;data=d;save();setUnsynced(false);status();renderAll();
+ }catch(err){alert(`Couldn't import that file: ${err.message}`)}
 });
 
 /* ---------- undo toast ---------- */
 let undoFn=null,toastT=0;
-function toast(msg,fn){undoFn=fn;$('tmsg').textContent=msg;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},8000)}
+function toast(msg,fn){undoFn=fn;$('tundo').hidden=!fn;$('tmsg').textContent=msg;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},8000)}
 $('tundo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('toast').hidden=true});
 
 /* ---------- planner ---------- */
@@ -606,11 +682,11 @@ function renderAll(){
  status();
 }
 resetBatch();renderAll();
-if(FS)idb('readonly',s=>s.get('file')).then(async h=>{
+(HTTP?connectServer():Promise.resolve(false)).then(server=>{if(!server&&FS)return idb('readonly',s=>s.get('file')).then(async h=>{
  if(!h)return;
  try{if(await h.queryPermission({mode:'readwrite'})==='granted'){if(unsynced()){fileHandle=h;writeNow()}else await loadFrom(h);return}}catch(e){}
  pendingHandle=h;status();
-}).catch(()=>{});
+})}).catch(()=>{});
 }
 </script>
 </body>
