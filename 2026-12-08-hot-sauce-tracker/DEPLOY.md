@@ -78,6 +78,24 @@ the page fetches the latest, so a phone and a laptop stay in step. Opened as a f
 7. **Move your data over:** open the site, log in, click **Import JSON** and pick your
    `hot-sauce.json` from the laptop. That replaces the starter recipe on the server.
 
+## Another domain (e.g. hotsauce.maite.dev)
+
+Every domain points at the same app, data and login.
+
+1. **DNS** (you): an A record for the name → `159.223.27.87`. For `*.maite.dev` that's the
+   Cloudflare dashboard, with Proxy status **DNS only** (grey cloud); see `personal/hosting.md`.
+2. **nginx and certificate** (you, one command on the droplet):
+   ```
+   sudo bash ~/hotsauce/add-domain.sh hotsauce.maite.dev
+   ```
+   `add-domain.sh` (copied to `~/hotsauce/`; it lives next to this file) checks the name resolves
+   to the droplet, writes `/etc/nginx/sites-available/hotsauce-maite-dev`, links it, runs
+   `nginx -t` (and removes the link again if that fails), reloads nginx, runs certbot with the
+   http → https redirect and checks the site asks for a login.
+
+Your browser asks for the login once per domain, and keeps its own working copy per domain; the
+server copy is the same.
+
 ## Later deploys
 
 `./deploy.sh`. It only replaces `~/hotsauce/app/` and restarts the `hotsauce` pm2 app.
