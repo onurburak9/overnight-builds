@@ -6,3 +6,5 @@ venv/
 *.egg-info/
 .env
 *.jsonl
+node_modules/
+package-lock.json
