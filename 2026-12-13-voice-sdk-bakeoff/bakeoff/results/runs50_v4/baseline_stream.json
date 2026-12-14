@@ -1,0 +1,198 @@
+{
+ "sdk": "baseline-asyncio",
+ "version": "n/a",
+ "profile": "stream",
+ "notes": "",
+ "python": "3.13.18",
+ "delays_ms": {
+  "stt": 100.0,
+  "llm_ttft": 200.0,
+  "token_gap": 20.0,
+  "tts_ttfb": 150.0,
+  "audio_per_token": 30.0
+ },
+ "runs": 50,
+ "turns_per_run": 5,
+ "first_audio_ms": {
+  "n": 250,
+  "median": 451.899,
+  "p90": 452.971,
+  "min": 451.039,
+  "max": 454.44
+ },
+ "ideal_first_audio_ms": {
+  "n": 250,
+  "median": 450.0,
+  "p90": 450.0,
+  "min": 450.0,
+  "max": 450.0
+ },
+ "overhead_ms": {
+  "n": 250,
+  "median": 1.899,
+  "p90": 2.971,
+  "min": 1.039,
+  "max": 4.44
+ },
+ "lookahead_tokens": 0,
+ "mode_ideal_ms": {
+  "n": 250,
+  "median": 450.0,
+  "p90": 450.0,
+  "min": 450.0,
+  "max": 450.0
+ },
+ "mode_wait_ms": {
+  "n": 250,
+  "median": 0.0,
+  "p90": 0.0,
+  "min": 0.0,
+  "max": 0.0
+ },
+ "framework_ms": {
+  "n": 250,
+  "median": 1.899,
+  "p90": 2.971,
+  "min": 1.039,
+  "max": 4.44
+ },
+ "stages_ms": {
+  "transcript_ms": {
+   "n": 250,
+   "median": 100.36,
+   "p90": 100.465,
+   "min": 100.252,
+   "max": 102.695
+  },
+  "llm_first_token_ms": {
+   "n": 250,
+   "median": 300.892,
+   "p90": 301.105,
+   "min": 300.692,
+   "max": 303.577
+  },
+  "tts_first_text_ms": {
+   "n": 250,
+   "median": 300.965,
+   "p90": 301.191,
+   "min": 300.742,
+   "max": 303.651
+  },
+  "first_audio_ms": {
+   "n": 250,
+   "median": 451.899,
+   "p90": 452.971,
+   "min": 451.039,
+   "max": 454.44
+  }
+ },
+ "per_turn": [
+  {
+   "turn": 0,
+   "first_audio_ms": {
+    "n": 50,
+    "median": 451.919,
+    "p90": 453.081,
+    "min": 451.039,
+    "max": 454.44
+   },
+   "ideal_ms": 450.0
+  },
+  {
+   "turn": 1,
+   "first_audio_ms": {
+    "n": 50,
+    "median": 452.014,
+    "p90": 452.936,
+    "min": 451.079,
+    "max": 453.42
+   },
+   "ideal_ms": 450.0
+  },
+  {
+   "turn": 2,
+   "first_audio_ms": {
+    "n": 50,
+    "median": 451.721,
+    "p90": 452.971,
+    "min": 451.11,
+    "max": 453.908
+   },
+   "ideal_ms": 450.0
+  },
+  {
+   "turn": 3,
+   "first_audio_ms": {
+    "n": 50,
+    "median": 452.118,
+    "p90": 452.985,
+    "min": 451.105,
+    "max": 453.429
+   },
+   "ideal_ms": 450.0
+  },
+  {
+   "turn": 4,
+   "first_audio_ms": {
+    "n": 50,
+    "median": 451.831,
+    "p90": 452.255,
+    "min": 451.151,
+    "max": 454.24
+   },
+   "ideal_ms": 450.0
+  }
+ ],
+ "sample_run": [
+  {
+   "index": 0,
+   "transcript_ms": 100.4,
+   "llm_first_token_ms": 300.971,
+   "tts_first_text_ms": 301.051,
+   "first_audio_ms": 451.63,
+   "extra": {
+    "tts_first_text": "Yes"
+   }
+  },
+  {
+   "index": 1,
+   "transcript_ms": 100.427,
+   "llm_first_token_ms": 300.956,
+   "tts_first_text_ms": 301.024,
+   "first_audio_ms": 451.608,
+   "extra": {
+    "tts_first_text": "Sunny"
+   }
+  },
+  {
+   "index": 2,
+   "transcript_ms": 100.358,
+   "llm_first_token_ms": 300.883,
+   "tts_first_text_ms": 300.947,
+   "first_audio_ms": 452.008,
+   "extra": {
+    "tts_first_text": "Maybe"
+   }
+  },
+  {
+   "index": 3,
+   "transcript_ms": 100.316,
+   "llm_first_token_ms": 300.798,
+   "tts_first_text_ms": 300.859,
+   "first_audio_ms": 452.711,
+   "extra": {
+    "tts_first_text": "Done"
+   }
+  },
+  {
+   "index": 4,
+   "transcript_ms": 100.328,
+   "llm_first_token_ms": 300.802,
+   "tts_first_text_ms": 300.862,
+   "first_audio_ms": 451.406,
+   "extra": {
+    "tts_first_text": "You're"
+   }
+  }
+ ]
+}

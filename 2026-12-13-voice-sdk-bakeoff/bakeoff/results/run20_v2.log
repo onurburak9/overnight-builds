@@ -1,0 +1,9 @@
+baseline sentence: first audio median 532.394 overhead median 2.353 p90 3.117
+baseline stream: first audio median 452.209 overhead median 2.209 p90 2.684
+pipecat defaults: first audio median 555.829 p90 577.133 ideal median 530.0 overhead median 25.704 p90 27.451 | mode wait 20.0 framework 5.704 p90 7.451; history msgs 10
+pipecat token: first audio median 605.123 p90 605.932 ideal median 450.0 overhead median 155.124 p90 155.932 | mode wait 0.0 framework 155.124 p90 155.932; history msgs 10
+pipecat token_10ms: first audio median 454.226 p90 455.049 ideal median 450.0 overhead median 4.226 p90 5.049 | mode wait 0.0 framework 4.226 p90 5.049; history msgs 10
+livekit defaults: first audio median 475.587 p90 477.081 ideal median 470.0 overhead median 5.587 p90 7.081 | mode wait 0.0 framework 5.587 p90 7.081; history msgs 10
+livekit matched: first audio median 579.991 p90 621.296 ideal median 530.0 overhead median 48.392 p90 91.88 | mode wait 40.0 framework 9.57 p90 11.954; history msgs 10
+livekit matched_short: first audio median 557.67 p90 579.726 ideal median 530.0 overhead median 28.115 p90 30.101 | mode wait 20.0 framework 8.115 p90 10.101; history msgs 10
+livekit stream: first audio median 455.596 p90 456.823 ideal median 450.0 overhead median 5.596 p90 6.823 | mode wait 0.0 framework 5.596 p90 6.823; history msgs 10
