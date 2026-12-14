@@ -1,0 +1,7 @@
+{
+  "name": "turn-budget-lab-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node smoke.mjs" },
+  "devDependencies": { "jsdom": "^24.1.0" }
+}

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight 2026-12-11: Turn budget lab</title>
+<meta name="claude:search" content="An interactive lab for the latency of one voice agent turn, from the moment a person stops talking to the moment the agent's voice starts. Sliders set each stage (silence detection, end of turn wait, speech to text, language model first token, text to speech, network), and the page draws a timeline, a simulated distribution with p50, p90 and p99, and a comparison of presets. Looks like an engineering datasheet with a blue title strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ecff);--mute:light-dark(#4a5170,#9aa3c7);--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dcf5,#252d52);--co:#1240e0;--co2:light-dark(#1240e0,#7d97ff);--acc:light-dark(#e0412a,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.strip{background:var(--co);color:#fff;padding:22px 16px 26px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+.strip .w{padding:0}
+.strip p{margin:6px 0 0;opacity:.9;max-width:70ch}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;margin:20px auto}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--zone);border-radius:6px;padding:16px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 10px;align-items:center;margin:10px 0}
+.sl label{font-size:14px;font-weight:500}
+.sl small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
+.sl output{font:600 15px "Space Grotesk",sans-serif;text-align:end}
+input[type=range]{grid-column:1/-1;width:100%;height:28px;accent-color:var(--co2)}
+.tg{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:14px}
+.tg input{width:22px;height:22px;accent-color:var(--co2);flex:none;margin-top:1px}
+.tg span small{display:block;color:var(--mute);font-size:13px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.fig{border-top:3px solid var(--ink);padding-top:6px}
+.fig.p50{border-color:var(--co2)}
+.fig b{display:block;font:600 clamp(26px,3.6vw,40px)/1.05 "Space Grotesk",sans-serif}
+.fig span{font-size:13px;color:var(--mute)}
+.tl{position:relative;margin:6px 0 4px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px;align-items:center;height:30px}
+.row .n{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:18px;background:light-dark(#fff,#0a0d18);border-radius:3px}
+.bar{position:absolute;top:0;height:100%;border-radius:3px;background:var(--co2);font-size:12px;color:#fff;line-height:18px;padding:0 4px;white-space:nowrap;overflow:hidden}
+.bar.u{background:var(--mute)}.bar.a{background:var(--acc)}.bar.p{background:repeating-linear-gradient(45deg,var(--co2) 0 6px,light-dark(#7d97ff,#3e5bd6) 6px 12px)}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-left:calc(9.5em + 8px)}
+svg{display:block;width:100%}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.cmp .row{grid-template-columns:11em minmax(0,1fr) 8.5em;height:34px}
+.cmp .v small{font:400 12px Inter,sans-serif;color:var(--mute)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 14px}
+.cg label{display:block;font-size:13px;font-weight:500}
+.cg input,textarea{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;font:13px ui-monospace,Menlo,monospace}
+.stack{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:8px 0 4px;background:var(--bg)}
+.stack div{height:100%}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-x:auto;font-size:13px;margin:8px 0}
+.tg input:disabled+label{opacity:.55}
+.cmp .v{font:600 15px "Space Grotesk",sans-serif;text-align:end}
+.sec{margin:0 auto 24px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:520px){.row{grid-template-columns:7.5em minmax(0,1fr)}.axis{margin-left:calc(7.5em + 8px)}.cmp .row{grid-template-columns:7.5em minmax(0,1fr) 6.5em}.figs{gap:8px}}
+@media (prefers-reduced-motion:no-preference){.bar{transition:left .2s,width .2s}}
+.jump{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px}.jump a{color:#fff;font:500 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:32px}
+h2[id]{scroll-margin-top:12px}
+</style></head><body>
+<header class="strip"><div class="w">
+<h1 id="hd">Turn budget lab</h1>
+<p id="sub">How long a person waits between finishing a sentence and hearing your voice agent start to answer.</p>
+<nav class="jump" aria-label="Jump to a section"><a href="#h-set">Settings</a><a href="#h-take">What it shows</a><a href="#h-cmp">Presets</a><a href="#h-gain">Where to cut</a><a href="#h-dr">Long calls</a><a href="#h-bi">Cut ins</a><a href="#h-cost">Cost</a><a href="#h-real">Real numbers</a><a href="#h-lk">LiveKit code</a></nav>
+</div></header>
+
+<main class="w">
+<div class="grid">
+<section class="panel" aria-labelledby="h-set">
+<h2 id="h-set">Pipeline settings</h2>
+<div class="presets" id="presets"></div>
+<div id="sliders"></div>
+<div class="tg"><input type="checkbox" id="pre"><label for="pre"><span>Preemptive generation<small>Start the language model on the final transcript while the end of turn wait is still running. Wasted calls if the person keeps talking.</small></span></label></div>
+<div class="tg"><input type="checkbox" id="ovl"><label for="ovl"><span>Silence and wait run together<small>Count the longer of silence detection and the end of turn wait, not both. LiveKit's docs describe its VAD mode this way. Off adds them, the cautious case.</small></span></label></div>
+<div class="tg"><input type="checkbox" id="str" checked><label for="str"><span>Streaming speech output<small>Speak the first phrase as soon as it exists. Off means wait for the full reply.</small></span></label></div>
+<p class="note">All numbers are sample assumptions to play with, not measurements. Change them to your own.</p>
+</section>
+
+<section aria-labelledby="h-res">
+<div class="figs">
+<div class="fig p50"><b id="f50">0</b><span>median wait, ms</span></div>
+<div class="fig"><b id="f90">0</b><span>p90, ms</span></div>
+<div class="fig"><b id="f99">0</b><span>p99, ms</span></div>
+</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 14px"><button type="button" id="pina">Pin this setup as A</button><button type="button" id="clra" hidden>Clear A</button><span class="note" id="ab" style="margin:0" aria-live="polite">Pin a setup, then move the sliders to see the change against it.</span></div>
+<h2 id="h-res">One typical turn</h2>
+<div class="tl" id="tl"></div>
+<div class="axis" id="axis"></div>
+<p class="note" id="crit"></p>
+<h2 id="h-sim" style="margin-top:20px">2,000 simulated turns</h2>
+<svg id="hist" height="170" role="img" aria-label="Histogram of simulated turn latency"></svg>
+<p class="note">Each stage gets random spread (log-normal). Spread on the language model is the widest. The shaded band is under 800 ms.</p>
+</section>
+</div>
+
+<section class="sec panel" aria-labelledby="h-take">
+<h2 id="h-take">What the sample numbers show</h2>
+<ul>
+<li><b>The slow tail is mostly held turns.</b> With the Cloud pipeline, 5% of turns waiting the 3 s max delay takes p99 from about 3.2 s to about 5.0 s. The max delay, or dynamic endpointing, matters more for p99 than a faster model.</li>
+<li><b>With preemptive generation on, the model is the bottleneck.</b> Cutting the end of turn wait then barely moves p90; cutting model first token does.</li>
+<li><b>Long calls get slower and pricier together.</b> History grows each turn, so prompt caching or trimming old turns helps both the bill and the wait.</li>
+</ul>
+<p class="note">These come from the defaults on this page. Move the sliders to your own numbers and the panels below update.</p>
+</section>
+
+<section class="sec panel cmp" aria-labelledby="h-cmp">
+<h2 id="h-cmp">Presets side by side, median and p90 wait</h2>
+<div id="cmp"></div>
+<p class="note">Uses each preset's own numbers with your two toggles applied. Dark bar is the median, faint bar behind it is p90.</p>
+</section>
+
+<section class="sec panel cmp" aria-labelledby="h-gain">
+<h2 id="h-gain">Where cutting 100 ms helps most</h2>
+<div id="gain"></div>
+<p class="note">Takes 100 ms off one stage at a time (or all of it, if the stage is shorter) and reruns the same simulated turns. The number is how much the p90 wait drops. A stage that runs alongside a longer one can show close to nothing.</p>
+</section>
+
+<section class="sec panel" aria-labelledby="h-dr">
+<h2 id="h-dr">The wait as the call gets longer</h2>
+<div class="two">
+<div>
+<div class="sl"><label for="d-k">Extra first token time, ms per 1,000 history tokens</label><output id="od-k" for="d-k"></output><input type="range" id="d-k" min="0" max="200" step="5" value="20"><small>Each turn resends the conversation so far, so the model reads more before its first token. The model first token slider above is the time at the start of the call. Uses turns per minute, tokens added each turn and call length from the cost panel below.</small></div>
+<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="fig p50"><b id="d1">0</b><span>p90 at minute 1, ms</span></div><div class="fig"><b id="dL">0</b><span id="dLl">p90 at your call length, ms</span></div></div>
+</div>
+<div>
+<svg id="dcurve" height="170" role="img" aria-label="Median and p90 wait by minute of the call"></svg>
+<div class="key"><span><i style="background:var(--co2)"></i>median</span><span><i style="background:var(--mute)"></i>p90</span><span><i style="background:var(--acc)"></i>your call length</span></div>
+<p class="note" id="dn"></p>
+</div>
+</div>
+<p class="note">Sample number, not a measurement. To get yours, plot model time to first token against prompt tokens per turn from your own metrics. Cached prompts are read much faster, so caching, trimming old turns or summarizing them keeps this line flatter.</p>
+</section>
+
+<section class="sec panel" aria-labelledby="h-bi">
+<h2 id="h-bi">When the person cuts in</h2>
+<div class="two">
+<div>
+<div class="sl"><label for="b-det">Interruption check</label><output id="ob-det" for="b-det"></output><input type="range" id="b-det" min="0" max="1500" step="10" value="500"><small>How long the person must speak before the agent treats it as an interruption (minimum interruption duration).</small></div>
+<div class="sl"><label for="b-stop">Stop output</label><output id="ob-stop" for="b-stop"></output><input type="range" id="b-stop" min="0" max="600" step="10" value="80"><small>Time to flush queued speech audio once the interruption is called.</small></div>
+</div>
+<div>
+<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="fig p50"><b id="bo">0</b><span>ms of both talking at once</span></div><div class="fig"><b id="bw">0</b><span>words the agent says over them</span></div></div>
+<p class="note" id="bn"></p>
+</div>
+</div>
+</section>
+<section class="sec panel" aria-labelledby="h-cost">
+<h2 id="h-cost">What a minute of talk costs</h2>
+<div class="two">
+<div class="cg">
+<div><label for="c-tpm">Turns per minute</label><input type="number" id="c-tpm" min="0" step="0.5" value="4"></div>
+<div><label for="c-stt">Speech to text, $ per audio minute</label><input type="number" id="c-stt" min="0" step="0.001" value="0.006"></div>
+<div><label for="c-tin">Model input tokens per turn</label><input type="number" id="c-tin" min="0" step="100" value="1500"></div>
+<div><label for="c-pin">$ per 1M input tokens</label><input type="number" id="c-pin" min="0" step="0.05" value="1"></div>
+<div><label for="c-tout">Model output tokens per turn</label><input type="number" id="c-tout" min="0" step="10" value="80"></div>
+<div><label for="c-pout">$ per 1M output tokens</label><input type="number" id="c-pout" min="0" step="0.1" value="4"></div>
+<div><label for="c-tts">Text to speech, $ per 1M characters</label><input type="number" id="c-tts" min="0" step="1" value="30"></div>
+<div><label for="c-waste">Preemptive calls thrown away, %</label><input type="number" id="c-waste" min="0" max="100" step="5" value="20"></div>
+<div><label for="c-s2s">Speech to speech model, $ per minute</label><input type="number" id="c-s2s" min="0" step="0.01" value="0.10"></div>
+<div><label for="c-grow">Tokens added to the history each turn</label><input type="number" id="c-grow" min="0" step="10" value="150"></div>
+<div><label for="c-cache">Cached input price, % of normal (100 = no caching)</label><input type="number" id="c-cache" min="0" max="100" step="5" value="10"></div>
+<div><label for="c-len">Call length, minutes</label><input type="number" id="c-len" min="1" max="60" step="1" value="5"></div>
+</div>
+<div>
+<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="fig p50"><b id="cm">0</b><span>$ per minute</span></div><div class="fig"><b id="ck">0</b><span>$ per 1,000 minutes</span></div></div>
+<div class="stack" id="cstack" role="img" aria-label="Cost split by stage"></div>
+<div class="key" id="ckey"></div>
+<p class="note" id="cn"></p>
+<h3 style="font:600 16px 'Space Grotesk',sans-serif;margin:14px 0 4px">$ per minute as the call gets longer</h3>
+<svg id="ccurve" height="160" role="img" aria-label="Cost per minute by call length, with and without prompt caching"></svg>
+<div class="key"><span><i style="background:var(--mute)"></i>no caching</span><span><i style="background:var(--co2)"></i>your cached price</span><span><i style="background:var(--acc)"></i>your call length</span></div>
+<p class="note" id="ccn"></p>
+</div>
+</div>
+<p class="note">Sample prices to show the shape of the bill, not quotes from any provider. Type in your own contract prices. Each turn resends the conversation so far, so input tokens grow with call length; the figures above are the average over a call of the length you set. Model input tokens per turn means the fixed part (instructions and tools).</p>
+</section>
+
+<section class="sec two">
+<div>
+<h2 id="h-how">How the page adds it up</h2>
+<ul>
+<li>Time zero is the last sound of the person's speech.</li>
+<li>Silence detection and speech to text both start at zero. The turn is committed when the silence wait has passed and the end of turn model has run on the final transcript, whichever finishes later.</li>
+<li>The language model starts at commit, or at the final transcript with preemptive generation.</li>
+<li>Speech output starts after the first phrase of tokens (streaming) or the full reply (not streaming), plus its own first byte time.</li>
+<li>Network adds the audio trip back to the person.</li>
+</ul>
+</div>
+<div>
+<h2 id="h-real">Filling it with real numbers</h2>
+<ul>
+<li>Export one histogram per stage, in ms, labelled by agent and model: end of utterance delay, transcription delay, language model time to first token, speech time to first byte.</li>
+<li>LiveKit Agents emits per-turn metrics events for these stages; check the names in your version before wiring them to Prometheus.</li>
+<li>Read p50 and p90 for each stage from Grafana and type them into the sliders to see which stage to work on first.</li>
+<li>The end of turn wait is usually the largest single knob. The section below shows where it lives in LiveKit.</li>
+</ul>
+<p class="note">One way to read a stage's p50 from a Prometheus histogram (the metric name here is a placeholder for whatever you export):</p>
+<pre>histogram_quantile(0.5,
+  sum by (le, stage) (
+    rate(voice_turn_stage_ms_bucket[15m])))</pre>
+<label for="imp" style="font-size:14px;font-weight:500">Paste stage numbers in ms (JSON or one "stage value" per line)</label>
+<textarea id="imp" spellcheck="false" placeholder='{"vad":300,"ep":500,"stt":350,"eou":50,"llm":700,"ph":250,"tts":300,"net":120}'></textarea>
+<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button type="button" id="impb">Load these numbers</button><button type="button" id="expb">Copy current as JSON</button><span class="note" id="imps" style="margin:0" aria-live="polite"></span></div>
+<p class="note">Stage keys: vad, ep, maxd, hold, stt, eou, llm, ph, full, tts, net.</p>
+</div>
+</section>
+
+<section class="sec panel" aria-labelledby="h-lk">
+<h2 id="h-lk">Your settings in LiveKit</h2>
+<div class="two">
+<div>
+<p class="note" style="margin-top:0">Written from the sliders above, in seconds. Option names follow LiveKit's turn handling docs as read on Dec 12, 2026; check them against the version you run. Older 1.x releases took min_endpointing_delay and max_endpointing_delay directly on the session.</p>
+<pre id="lkc"></pre>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="lkb">Copy this code</button><span class="note" id="lks" style="margin:0" aria-live="polite"></span></div>
+</div>
+<div>
+<ul>
+<li><b>End of turn wait</b> is endpointing min_delay (docs default 0.5 s, or 0.3 s with the multimodal turn detector).</li>
+<li><b>Max end of turn wait</b> is endpointing max_delay (default 3.0 s, or 2.5 s). The turn detector decides which turns get it, so measure your held share rather than guess.</li>
+<li><b>Silence detection</b> is your voice activity detector's own silence setting, not part of turn handling.</li>
+<li><b>Interruption check</b> is interruption min_duration (default 0.5 s). There is also min_words, and a false interruption timeout that lets the agent resume.</li>
+<li><b>Preemptive generation</b> has its own block. The docs now list it as on by default, so check whether your agents already pay for the thrown away calls.</li>
+<li>Endpointing mode "dynamic" moves the wait within min and max from the session's own pause history. Worth an A/B on real calls.</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const S=[
+{k:'vad',n:'Silence detection',d:'How long the voice activity detector waits in silence before it calls speech over.',max:800},
+{k:'ep',n:'End of turn wait',d:'Extra wait after silence before the turn is committed (minimum endpointing delay).',max:1500},
+{k:'maxd',n:'Max end of turn wait',d:'Wait used when the turn model thinks the person is not done yet (maximum endpointing delay). Only the held turns below use it.',max:6000},
+{k:'hold',n:'Turns held, %',d:'Share of turns where the turn model says "not done yet" and the agent waits the max delay: pauses mid sentence, lists, reading out numbers.',max:50,st:1},
+{k:'stt',n:'Final transcript',d:'Time from speech end to the final speech to text result.',max:1200},
+{k:'eou',n:'End of turn model',d:'Inference time of the turn detector on the final transcript.',max:300},
+{k:'llm',n:'Model first token',d:'Language model time to first token, including request trip.',max:2500},
+{k:'ph',n:'First phrase',d:'Extra time to stream enough tokens for the first spoken phrase.',max:800},
+{k:'full',n:'Full reply',d:'Time to finish the whole reply. Used only when streaming is off.',max:4000},
+{k:'tts',n:'Speech first byte',d:'Text to speech time to first audio byte.',max:1200},
+{k:'net',n:'Network back',d:'Audio trip from server to the person, including jitter buffer.',max:400}
+];
+const P={
+'Cloud pipeline':{vad:300,ep:500,maxd:3000,hold:5,stt:350,eou:50,llm:700,ph:250,full:1800,tts:300,net:120},
+'Tuned pipeline':{vad:200,ep:300,maxd:2500,hold:5,stt:200,eou:30,llm:350,ph:150,full:1200,tts:150,net:80},
+'Cautious wait':{vad:400,ep:900,maxd:3000,hold:10,stt:350,eou:50,llm:700,ph:250,full:1800,tts:300,net:120},
+'Speech to speech':{vad:250,ep:250,maxd:0,hold:0,stt:0,eou:0,llm:450,ph:0,full:0,tts:0,net:100}
+};
+const SIG={maxd:.05,hold:0,vad:.15,ep:.05,stt:.3,eou:.2,llm:.45,ph:.3,full:.3,tts:.3,net:.25};
+const $=id=>document.getElementById(id);
+let v={...P['Cloud pipeline']},cur='Cloud pipeline',ov=false;
+try{const s=JSON.parse(localStorage.getItem('tbl')||'null');if(s&&s.v){v={...v,...s.v};cur=s.cur||'';$('pre').checked=!!s.pre;$('str').checked=s.str!==false;$('ovl').checked=!!s.ov}}catch(e){}
+const fmt=x=>Math.round(x).toLocaleString('en-US');
+
+function turn(x,pre,str){
+  const commit=Math.max(ov?Math.max(x.vad,x.ep):x.vad+x.ep,x.stt+x.eou);
+  const llmStart=pre?x.stt:commit;
+  const tok=Math.max(commit,llmStart+x.llm);
+  const say=tok+(str?x.ph:x.full);
+  const audio=say+x.tts;
+  return {commit,llmStart,tok,say,audio,heard:audio+x.net};
+}
+let seed=1;function rand(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function rnd(){let u=0,w=0;while(!u)u=rand();while(!w)w=rand();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*w)}
+function sim(x,pre,str,N=2000){
+  const out=new Float64Array(N);seed=20261211;
+  for(let i=0;i<N;i++){const y={};for(const s of S)y[s.k]=x[s.k]*Math.exp(SIG[s.k]*rnd()-SIG[s.k]**2/2);if(rand()*100<x.hold)y.ep=Math.max(y.ep,y.maxd);out[i]=turn(y,pre,str).heard}
+  out.sort();return out;
+}
+const q=(a,p)=>a[Math.min(a.length-1,Math.floor(p*a.length))];
+
+$('presets').innerHTML=Object.keys(P).map(n=>`<button type="button" data-p="${n}">${n}</button>`).join('');
+$('sliders').innerHTML=S.map(s=>`<div class="sl"><label for="s-${s.k}">${s.n}</label><output id="o-${s.k}" for="s-${s.k}"></output><input type="range" id="s-${s.k}" min="0" max="${s.max}" step="${s.st||10}"><small>${s.d}</small></div>`).join('');
+
+function save(){try{localStorage.setItem('tbl',JSON.stringify({v,cur,pre:$('pre').checked,str:$('str').checked,ov:$('ovl').checked}))}catch(e){}}
+
+function render(){
+  const s2s=v.stt===0&&v.tts===0;$('pre').disabled=s2s;
+  const pre=$('pre').checked&&!s2s,str=$('str').checked;ov=$('ovl').checked;
+  for(const s of S){$('s-'+s.k).value=v[s.k];$('o-'+s.k).textContent=fmt(v[s.k])}
+  for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',b.dataset.p===cur);
+  const t=turn(v,pre,str),a=sim(v,pre,str);
+  const p50=q(a,.5),p90=q(a,.9),p99=q(a,.99);
+  $('f50').textContent=fmt(p50);$('f90').textContent=fmt(p90);$('f99').textContent=fmt(p99);
+  $('hd').textContent=`Your agent starts talking ${fmt(p50)} ms after the person stops`;
+  const span=Math.max(t.heard,v.vad+v.ep,v.stt+v.eou)*1.05||1,pc=x=>(100*x/span).toFixed(2)+'%';
+  const R=[
+   ['Silence detection',0,v.vad,''],
+   ['End of turn wait',ov?0:v.vad,ov?v.ep:v.vad+v.ep,''],
+   ['Final transcript',0,v.stt,''],
+   ['End of turn model',v.stt,v.stt+v.eou,''],
+   ['Model first token',t.llmStart,t.llmStart+v.llm,pre?'p':''],
+   [str?'First phrase':'Full reply',t.tok,t.say,''],
+   ['Speech first byte',t.say,t.audio,''],
+   ['Network back',t.audio,t.heard,''],
+   ['Agent voice heard',t.heard,span,'a']
+  ].filter(r=>r[2]>r[1]||r[3]==='a');
+  $('tl').innerHTML=R.map(([n,s,e,c])=>`<div class="row"><span class="n">${n}</span><div class="track"><div class="bar ${c}" style="left:${pc(s)};width:${pc(e-s)}">${e-s>=span*.09&&c!=='a'?fmt(e-s):''}</div></div></div>`).join('');
+  $('axis').innerHTML=[0,.25,.5,.75,1].map(f=>`<span>${fmt(span*f)}</span>`).join('');
+  const parts=[['silence and end of turn wait',ov?Math.max(v.vad,v.ep):v.vad+v.ep],['transcript and turn model',v.stt+v.eou],['model first token',v.llm],[str?'first phrase':'full reply',str?v.ph:v.full],['speech first byte',v.tts]];
+  const big=parts.reduce((m,p)=>p[1]>m[1]?p:m);
+  $('crit').textContent=`Largest piece right now: ${big[0]}, ${fmt(big[1])} ms.`+(pre?' Preemptive generation hides the model behind the end of turn wait where it can.':'')+(s2s?' Speech to speech has no separate transcript, so preemptive generation is off here.':'')+(v.hold>0&&v.maxd>v.ep?` ${fmt(v.hold)}% of turns wait the max delay of ${fmt(v.maxd)} ms; they make the slow tail.`:'')+' People usually leave about 200 ms between turns in conversation; most voice agents land well above that.';
+  hist(a,p50,p90,p99);
+  abShow(p50,p90,p99);
+  {const base=q(sim(v,pre,str,1000),.9),used=S.filter(s=>v[s.k]>0&&s.k!=='hold'&&!(s.k==='maxd'&&!v.hold)&&!(s.k==='full'&&str)&&!(s.k==='ph'&&!str));
+   const g=used.map(s=>{const y={...v,[s.k]:Math.max(0,v[s.k]-100)};return[s.n,Math.max(0,base-q(sim(y,pre,str,1000),.9))]}).sort((a,b)=>b[1]-a[1]);
+   const gm=Math.max(100,...g.map(r=>r[1]));
+   $('gain').innerHTML=g.map(([n,x],i)=>`<div class="row"><span class="n">${n}</span><div class="track"><div class="bar ${i===0&&x>0?'a':''}" style="left:0;width:${(100*x/gm).toFixed(1)}%"></div></div><span class="v">${x>0?'−':''}${fmt(x)} ms</span></div>`).join('')}
+  $('cmp').innerHTML=(()=>{const pr=$('pre').checked,rows=Object.entries(P).map(([n,x])=>{const a=sim(x,pr&&x.stt>0,str,800);return[n,q(a,.5),q(a,.9)]});const m=Math.max(...rows.map(r=>r[2]))*1.05;return rows.map(([n,x,y])=>`<div class="row"><span class="n">${n}</span><div class="track"><div class="bar u" style="left:0;width:${(100*y/m).toFixed(1)}%;opacity:.35"></div><div class="bar ${n===cur?'a':''}" style="left:0;width:${(100*x/m).toFixed(1)}%"></div></div><span class="v">${fmt(x)} <small>/ ${fmt(y)}</small></span></div>`).join('')})();
+  save();barge();lk(pre,s2s);if(costReady){cost(pre,s2s);drift(pre,str)}
+}
+
+let A=null;try{A=JSON.parse(localStorage.getItem('tbla')||'null')}catch(e){}
+function abShow(p50,p90,p99){
+  const el=$('ab');$('clra').hidden=!A;if(!A){el.textContent='Pin a setup, then move the sliders to see the change against it.';return}
+  const d=(n,o)=>{const x=Math.round(n-o);return x===0?'same':(x<0?'−':'+')+fmt(Math.abs(x))+' ms'};
+  el.textContent=`Against A (${A.name||'your pinned setup'}): median ${d(p50,A.p50)}, p90 ${d(p90,A.p90)}, p99 ${d(p99,A.p99)}. A was ${fmt(A.p50)} / ${fmt(A.p90)} / ${fmt(A.p99)} ms.`;
+}
+$('pina').addEventListener('click',()=>{const s2s=v.stt===0&&v.tts===0,pre=$('pre').checked&&!s2s,str=$('str').checked;ov=$('ovl').checked;const a=sim(v,pre,str);A={name:cur||'custom',p50:q(a,.5),p90:q(a,.9),p99:q(a,.99),v:{...v},pre,str,ov};try{localStorage.setItem('tbla',JSON.stringify(A))}catch(e){}render()});
+$('clra').addEventListener('click',()=>{A=null;try{localStorage.removeItem('tbla')}catch(e){}render()});
+function hist(a,p50,p90,p99){
+  const svg=$('hist'),W=svg.clientWidth||600,H=170,pad=22;
+  const hi=Math.max(q(a,.995),900),B=40,bw=hi/B,c=new Array(B).fill(0);
+  for(const x of a){const i=Math.min(B-1,Math.floor(x/bw));c[i]++}
+  const m=Math.max(...c),X=x=>x/hi*W,bh=(H-pad-14);
+  const css=getComputedStyle(document.documentElement);
+  let s=`<rect x="0" y="14" width="${X(Math.min(800,hi))}" height="${bh}" fill="var(--zone)"/>`;
+  s+=c.map((n,i)=>`<rect x="${X(i*bw)+.5}" y="${14+bh-bh*n/m}" width="${Math.max(1,X(bw)-1)}" height="${bh*n/m}" fill="var(--co2)"/>`).join('');
+  for(const [p,l] of [[p50,'p50'],[p90,'p90'],[p99,'p99']]){const x=Math.min(W-2,X(p));s+=`<line x1="${x}" x2="${x}" y1="12" y2="${H-pad}" stroke="var(--acc)" stroke-width="2"/><text x="${Math.min(x+3,W-28)}" y="11" font-size="12" fill="var(--ink)">${l}</text>`}
+  for(let k=0;k<=4;k++){const t=hi*k/4;s+=`<text x="${Math.min(Math.max(X(t),0),W-36)}" y="${H-6}" font-size="12" fill="var(--mute)">${fmt(t)}</text>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+
+document.addEventListener('input',e=>{const id=e.target.id;if(id.startsWith('s-')){v[id.slice(2)]=+e.target.value;cur='';render()}});
+$('pre').addEventListener('change',render);$('ovl').addEventListener('change',render);$('str').addEventListener('change',render);
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;cur=b.dataset.p;v={...P[cur]};render()});
+let last=0;const ro=new ResizeObserver(()=>{const w=$('hist').clientWidth;if(w!==last){last=w;render()}});ro.observe($('hist'));
+render();
+function barge(){
+  const d=+$('b-det').value,st=+$('b-stop').value;
+  $('ob-det').textContent=fmt(d);$('ob-stop').textContent=fmt(st);
+  const ov=d+st+v.net*2,words=ov/1000*2.5;
+  $('bo').textContent=fmt(ov);$('bw').textContent=words.toFixed(1);
+  $('bn').textContent=`Counts the check, the flush and the network both ways at about 2.5 spoken words a second. A shorter check stops the agent sooner but makes it stop for coughs and "mm-hm".`;
+}
+document.addEventListener('input',e=>{if(e.target.id.startsWith('b-'))barge()});
+barge();
+var costReady=false;
+const CK=['tpm','stt','tin','pin','tout','pout','tts','waste','s2s','grow','cache','len'];
+function callCost(c,pre,M,cr){const T=Math.max(1,c.tpm*M),total=T*c.tin+c.grow*T*(T-1)/2,fresh=Math.min(total,c.tin+c.grow*(T-1)),inTok=fresh+(total-fresh)*cr/100,llmIn=inTok*c.pin/1e6/M,llmOut=c.tpm*c.tout*c.pout/1e6;return{stt:c.stt,llm:llmIn+llmOut,tts:c.tpm*c.tout*4*c.tts/1e6,waste:pre?(c.waste/100)*llmIn:0}}
+const ctot=(c,pre,s2s,M,cr)=>{if(s2s)return c.s2s;const o=callCost(c,pre,M,cr);return o.stt+o.llm+o.tts+o.waste};
+function curve(c,pre,s2s){
+  const svg=$('ccurve'),W=svg.clientWidth||400,H=160,pl=46,pb=20,top=8,MX=30;
+  const A=[],B=[];for(let m=1;m<=MX;m++){A.push(ctot(c,pre,s2s,m,100));B.push(ctot(c,pre,s2s,m,Math.min(100,c.cache)))}
+  const hi=Math.max(...A,...B)*1.1||1,X=m=>pl+(m-1)/(MX-1)*(W-pl-6),Y=y=>top+(H-top-pb)*(1-y/hi);
+  const path=a=>a.map((y,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(y).toFixed(1)).join(' ');
+  let s='';for(let k=0;k<=3;k++){const y=hi*k/3;s+=`<line x1="${pl}" x2="${W-6}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="0" y="${Y(y)+4}" font-size="12" fill="var(--mute)">$${y.toFixed(3)}</text>`}
+  for(const m of [1,10,20,30])s+=`<text x="${Math.min(X(m)-4,W-40)}" y="${H-4}" font-size="12" fill="var(--mute)">${m} min</text>`;
+  const L=Math.min(MX,Math.max(1,Math.round(c.len)));s+=`<line x1="${X(L)}" x2="${X(L)}" y1="${top}" y2="${H-pb}" stroke="var(--acc)" stroke-width="2"/>`;
+  s+=`<path d="${path(A)}" fill="none" stroke="var(--mute)" stroke-width="2"/><path d="${path(B)}" fill="none" stroke="var(--co2)" stroke-width="2.5"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+  $('ccn').textContent=s2s?'Speech to speech is shown at a flat price per minute here. Many realtime models also bill by tokens, so long calls can grow the same way.':`A 30 minute call costs $${A[MX-1].toFixed(3)} a minute without caching against $${A[0].toFixed(3)} for a 1 minute call. With your cached price it is $${B[MX-1].toFixed(3)}.`;
+}
+try{const c=JSON.parse(localStorage.getItem('tblc')||'null');if(c)for(const k of CK)if(typeof c[k]==='number')$('c-'+k).value=c[k]}catch(e){}
+function costParts(c,pre,s2s){
+  if(s2s)return[['Speech to speech model',c.s2s,'var(--co2)']];
+  const o=callCost(c,pre,Math.max(1,c.len),Math.min(100,c.cache));
+  return[['Speech to text',o.stt,'var(--mute)'],['Language model',o.llm,'var(--co2)'],['Text to speech',o.tts,'light-dark(#7d97ff,#3e5bd6)'],['Thrown away preemptive calls',o.waste,'var(--acc)']];
+}
+function cost(pre,s2s){
+  const c={};for(const k of CK)c[k]=Math.max(0,+$('c-'+k).value||0);
+  try{localStorage.setItem('tblc',JSON.stringify(c))}catch(e){}
+  const parts=costParts(c,pre,s2s).filter(p=>p[1]>0),tot=parts.reduce((s,p)=>s+p[1],0);
+  $('cm').textContent='$'+tot.toFixed(tot<1?4:2);$('ck').textContent='$'+fmt(tot*1000);
+  $('cstack').innerHTML=parts.map(p=>`<div style="width:${(100*p[1]/(tot||1)).toFixed(2)}%;background:${p[2]}"></div>`).join('');
+  $('ckey').innerHTML=parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} ${tot?Math.round(100*p[1]/tot):0}%</span>`).join('');
+  curve(c,pre,s2s);
+  const big=parts.reduce((m,p)=>p[1]>m[1]?p:m,['',0]);
+  $('cn').textContent=s2s?'One price per minute covers listening, thinking and speaking.':`Biggest share: ${big[0].toLowerCase()}. Text to speech assumes about 4 characters per output token.`+(pre?' Preemptive generation adds the thrown away calls.':'');
+}
+document.addEventListener('input',e=>{if(e.target.id.startsWith('c-')||e.target.id==='d-k')render()});
+try{const dk=+localStorage.getItem('tbld');if(localStorage.getItem('tbld')!==null&&Number.isFinite(dk))$('d-k').value=dk}catch(e){}
+function drift(pre,str){
+  const tpm=Math.max(0,+$('c-tpm').value||0),grow=Math.max(0,+$('c-grow').value||0),len=Math.max(1,+$('c-len').value||1),k=+$('d-k').value;
+  $('od-k').textContent=fmt(k);try{localStorage.setItem('tbld',String(k))}catch(e){}
+  const MX=30,A=[],B=[],ex=m=>grow*tpm*(m-1);
+  for(let m=1;m<=MX;m++){const a=sim({...v,llm:v.llm+k*ex(m)/1000},pre,str,600);A.push(q(a,.5));B.push(q(a,.9))}
+  const L=Math.min(MX,Math.round(len));
+  $('d1').textContent=fmt(B[0]);$('dL').textContent=fmt(B[L-1]);$('dLl').textContent=`p90 at minute ${L}, ms`;
+  const svg=$('dcurve'),W=svg.clientWidth||400,H=170,pl=46,pb=20,top=8;
+  const hi=Math.max(...B)*1.1||1,X=m=>pl+(m-1)/(MX-1)*(W-pl-6),Y=y=>top+(H-top-pb)*(1-y/hi);
+  const path=a=>a.map((y,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(y).toFixed(1)).join(' ');
+  let s=`<rect x="${pl}" y="${Y(Math.min(800,hi))}" width="${W-pl-6}" height="${Y(0)-Y(Math.min(800,hi))}" fill="var(--zone)" opacity=".6"/>`;
+  for(let j=0;j<=3;j++){const y=hi*j/3;s+=`<line x1="${pl}" x2="${W-6}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="0" y="${Y(y)+4}" font-size="12" fill="var(--mute)">${fmt(y)}</text>`}
+  for(const m of [1,10,20,30])s+=`<text x="${Math.min(X(m)-4,W-40)}" y="${H-4}" font-size="12" fill="var(--mute)">${m} min</text>`;
+  s+=`<line x1="${X(L)}" x2="${X(L)}" y1="${top}" y2="${H-pb}" stroke="var(--acc)" stroke-width="2"/>`;
+  s+=`<path d="${path(B)}" fill="none" stroke="var(--mute)" stroke-width="2"/><path d="${path(A)}" fill="none" stroke="var(--co2)" stroke-width="2.5"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+  const add=k*ex(L)/1000;
+  $('dn').textContent=k===0||grow*tpm===0?'With no growth set, the wait stays the same all call long.':`By minute ${L} the history holds about ${fmt(ex(L))} more tokens than at the start, which adds about ${fmt(add)} ms to the model's first token. A 30 minute call ends with a p90 of ${fmt(B[MX-1])} ms, against ${fmt(B[0])} ms at the start.`+(pre?' Preemptive generation hides some of it behind the end of turn wait.':'');
+}
+function lk(pre,s2s){
+  const sec=x=>{const t=String(+(x/1000).toFixed(2));return t.includes('.')?t:t+'.0'},d=+$('b-det').value;
+  const td=s2s?'"realtime_llm"':'inference.TurnDetector()';
+  $('lkc').textContent=`session = AgentSession(\n    # ...your speech, model and voice settings\n    turn_handling=TurnHandlingOptions(\n        turn_detection=${td},\n        endpointing={\n            "mode": "fixed",\n            "min_delay": ${sec(v.ep)},\n            "max_delay": ${sec(Math.max(v.ep,v.maxd))},\n        },\n        interruption={\n            "min_duration": ${sec(d)},\n        },\n        preemptive_generation={\n            "enabled": ${pre?'True':'False'},\n        },\n    ),\n)`;
+}
+$('lkb').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('lkc').textContent);$('lks').textContent='Copied.'}catch(e){$('lks').textContent='Select the code and copy it.'}});
+document.addEventListener('input',e=>{if(e.target.id==='b-det')render()});
+const names=Object.fromEntries(S.map(s=>[s.n.toLowerCase(),s.k]));
+function parseImp(t){
+  t=t.trim();let o;
+  if(t.startsWith('{'))o=JSON.parse(t);else{o={};for(const ln of t.split(/\n+/)){const m=ln.trim().match(/^([a-z][a-z \-_]*?)[\s:=,]+(-?[\d.]+)/i);if(m)o[m[1].trim().toLowerCase()]=+m[2]}}
+  const r={};for(const[k,x]of Object.entries(o)){const key=S.some(s=>s.k===k)?k:names[String(k).toLowerCase()];if(key&&Number.isFinite(+x))r[key]=Math.max(0,Math.round(+x))}
+  return r;
+}
+$('impb').addEventListener('click',()=>{try{const r=parseImp($('imp').value),n=Object.keys(r).length;if(!n){$('imps').textContent='No stage numbers found.';return}for(const s of S)if(r[s.k]!=null)$('s-'+s.k).max=Math.max(s.max,r[s.k]);v={...v,...r};cur='';render();$('imps').textContent=`Loaded ${n} stage${n>1?'s':''}.`}catch(e){$('imps').textContent='Could not read that. Check the JSON.'}});
+costReady=true;render();
+$('expb').addEventListener('click',async()=>{const j=JSON.stringify(v);$('imp').value=j;try{await navigator.clipboard.writeText(j);$('imps').textContent='Copied.'}catch(e){$('imps').textContent='Put in the box above.'}});
+}
+</script>
+</body></html>
