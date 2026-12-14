@@ -1,0 +1,1090 @@
+{
+ "sdk": "pipecat",
+ "version": "1.18.0",
+ "audio_per_word_s": 0.15,
+ "inject_after_first_audio_ms": 300.0,
+ "vad_start_ms": 200.0,
+ "scenarios": {
+  "bargein": {
+   "summary": {
+    "t_inject_ms_median": 301.05,
+    "t_audio_stopped_ms_median": 230.75,
+    "t_audio_stopped_ms_max": 232.8,
+    "t_signal_ms_median": 200.0,
+    "t_from_signal_ms_median": 30.75,
+    "t_decision_ms_median": 202.65,
+    "played_s_median": 0.52,
+    "t_second_audio_ms_median": 640.55,
+    "outcomes": [
+     "stopped"
+    ],
+    "stored_matches_played": 0,
+    "interrupted_flags": [
+     "True"
+    ]
+   },
+   "runs": [
+    {
+     "t_inject_ms": 301.8,
+     "t_audio_stopped_ms": 231.5,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 31.5,
+     "t_decision_ms": 204.0,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 641.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       204.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       204.5
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       640.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1129.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.6,
+     "t_audio_stopped_ms": 231.3,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 31.3,
+     "t_decision_ms": 202.9,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 640.7,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       203.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       640.6
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1128.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.3,
+     "t_audio_stopped_ms": 230.5,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 30.5,
+     "t_decision_ms": 201.8,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 639.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       201.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       201.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       638.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1127.5
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 302.1,
+     "t_audio_stopped_ms": 230.8,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 30.8,
+     "t_decision_ms": 202.4,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 639.6,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       202.6
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       639.5
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1130.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.0,
+     "t_audio_stopped_ms": 229.4,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 29.4,
+     "t_decision_ms": 201.9,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 639.8,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       201.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       202.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       639.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1128.3
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.1,
+     "t_audio_stopped_ms": 230.7,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 30.7,
+     "t_decision_ms": 202.3,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 639.8,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       202.5
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       639.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1129.2
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.2,
+     "t_audio_stopped_ms": 229.4,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 29.4,
+     "t_decision_ms": 202.4,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 638.9,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       203.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       638.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1127.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.9,
+     "t_audio_stopped_ms": 230.0,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 30.0,
+     "t_decision_ms": 203.0,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 639.3,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       203.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       203.4
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       639.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1130.3
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.1,
+     "t_audio_stopped_ms": 231.2,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 31.2,
+     "t_decision_ms": 205.2,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 641.3,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       205.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       205.4
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       641.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1129.9
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 228.6,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 28.6,
+     "t_decision_ms": 202.1,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 642.4,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.1
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       202.3
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       642.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1132.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 232.1,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 32.1,
+     "t_decision_ms": 201.5,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 640.2,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       201.5
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       201.7
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       640.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1128.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.7,
+     "t_audio_stopped_ms": 231.0,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 31.0,
+     "t_decision_ms": 203.6,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 643.8,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       203.6
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       207.2
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       643.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1135.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.5,
+     "t_audio_stopped_ms": 230.4,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 30.4,
+     "t_decision_ms": 201.8,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 643.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       201.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       202.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       642.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1131.7
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.6,
+     "t_audio_stopped_ms": 232.8,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 32.8,
+     "t_decision_ms": 202.9,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 640.4,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       203.7
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       640.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1129.2
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.0,
+     "t_audio_stopped_ms": 231.0,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 31.0,
+     "t_decision_ms": 202.6,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 640.7,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.6
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       202.8
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       640.6
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1129.9
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.9,
+     "t_audio_stopped_ms": 230.6,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 30.6,
+     "t_decision_ms": 202.3,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 639.6,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       202.6
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       639.5
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1127.9
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.1,
+     "t_audio_stopped_ms": 231.2,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 31.2,
+     "t_decision_ms": 202.9,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 650.5,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       205.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       650.5
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1139.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.8,
+     "t_audio_stopped_ms": 231.3,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 31.3,
+     "t_decision_ms": 203.4,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 643.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       203.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       204.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       642.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1131.3
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.6,
+     "t_audio_stopped_ms": 229.3,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 29.3,
+     "t_decision_ms": 202.7,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 640.1,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       203.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       640.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1129.2
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.2,
+     "t_audio_stopped_ms": 230.5,
+     "t_signal_ms": 200.0,
+     "t_from_signal_ms": 30.5,
+     "t_decision_ms": 202.7,
+     "played_s": 0.52,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 641.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       202.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       203.4
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       641.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1131.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 3,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
