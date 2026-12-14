@@ -1,0 +1,2170 @@
+{
+ "sdk": "pipecat",
+ "version": "1.18.0",
+ "audio_per_word_s": 0.15,
+ "inject_after_first_audio_ms": 300.0,
+ "scenarios": {
+  "bargein": {
+   "summary": {
+    "t_inject_ms_median": 300.65,
+    "t_audio_stopped_ms_median": 24.8,
+    "t_audio_stopped_ms_max": 25.7,
+    "t_signal_ms_median": 0.0,
+    "t_from_signal_ms_median": 24.8,
+    "t_decision_ms_median": 0.9,
+    "played_s_median": 0.32,
+    "t_second_audio_ms_median": 535.6,
+    "outcomes": [
+     "stopped"
+    ],
+    "stored_matches_played": 0,
+    "interrupted_flags": [
+     "True"
+    ]
+   },
+   "runs": [
+    {
+     "t_inject_ms": 300.5,
+     "t_audio_stopped_ms": 24.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.1,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1021.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.7,
+     "t_audio_stopped_ms": 24.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 534.8,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       534.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1019.6
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.7,
+     "t_audio_stopped_ms": 25.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.6,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.6
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1023.2
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.3,
+     "t_audio_stopped_ms": 25.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.9,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1021.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 24.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.8,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.2,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.1
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1019.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.9,
+     "t_audio_stopped_ms": 23.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.7,
+     "t_decision_ms": 0.7,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.8,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.8
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1021.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.5,
+     "t_audio_stopped_ms": 24.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.2,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1020.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.0,
+     "t_audio_stopped_ms": 22.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 22.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 534.7,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       534.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1019.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.6,
+     "t_audio_stopped_ms": 24.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.5,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1020.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 24.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.6,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.5
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1021.7
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.7,
+     "t_audio_stopped_ms": 24.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.6,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.5
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1022.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 24.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.8,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 536.9,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       536.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1023.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.1,
+     "t_audio_stopped_ms": 25.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.8,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1021.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.3,
+     "t_audio_stopped_ms": 24.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.7,
+     "t_decision_ms": 1.0,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 537.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       537.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1023.5
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.5,
+     "t_audio_stopped_ms": 23.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.7,
+     "t_decision_ms": 1.0,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 539.1,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       538.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1024.7
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.8,
+     "t_audio_stopped_ms": 25.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.7,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.6,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.5
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1021.7
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.6,
+     "t_audio_stopped_ms": 25.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.7,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 536.4,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       536.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1022.5
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.7,
+     "t_audio_stopped_ms": 23.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.7,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.6
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1021.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 24.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.1,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1020.6
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.7,
+     "t_audio_stopped_ms": 24.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 535.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       535.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1020.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "user",
+       "content": "wait, actually"
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    }
+   ]
+  },
+  "false": {
+   "summary": {
+    "t_inject_ms_median": 300.75,
+    "t_audio_stopped_ms_median": 24.7,
+    "t_audio_stopped_ms_max": 27.6,
+    "t_signal_ms_median": 0.0,
+    "t_from_signal_ms_median": 24.7,
+    "t_decision_ms_median": 0.9,
+    "played_s_median": 0.32,
+    "t_second_audio_ms_median": 5639.3,
+    "outcomes": [
+     "stopped"
+    ],
+    "stored_matches_played": 0,
+    "interrupted_flags": [
+     "True"
+    ]
+   },
+   "runs": [
+    {
+     "t_inject_ms": 301.8,
+     "t_audio_stopped_ms": 25.6,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.6,
+     "t_decision_ms": 1.4,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5640.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.5
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5639.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6125.7
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.0,
+     "t_audio_stopped_ms": 24.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.7,
+     "t_decision_ms": 0.7,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5639.6,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.8
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5639.6
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6125.3
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.1,
+     "t_audio_stopped_ms": 24.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5639.4,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5639.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6125.0
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.6,
+     "t_audio_stopped_ms": 25.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5638.5,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5638.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6123.6
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 25.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.7,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5640.1,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5640.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6125.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.5,
+     "t_audio_stopped_ms": 24.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5640.3,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5640.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6126.2
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.8,
+     "t_audio_stopped_ms": 25.5,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.5,
+     "t_decision_ms": 1.0,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5640.9,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.1
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5640.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6125.6
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.6,
+     "t_audio_stopped_ms": 24.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.7,
+     "t_decision_ms": 1.0,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5640.7,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.2
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5640.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6126.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.3,
+     "t_audio_stopped_ms": 23.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5638.1,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5638.1
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6124.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.1,
+     "t_audio_stopped_ms": 23.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.7,
+     "t_decision_ms": 0.9,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5639.9,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.9
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.0
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5639.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6127.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 27.6,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 27.6,
+     "t_decision_ms": 1.4,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5638.4,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.6
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5638.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6124.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.7,
+     "t_audio_stopped_ms": 25.6,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.6,
+     "t_decision_ms": 1.3,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5641.4,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.5
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5641.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6128.0
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.5,
+     "t_audio_stopped_ms": 25.6,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.6,
+     "t_decision_ms": 1.2,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5641.0,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.3
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5641.0
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6127.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.8,
+     "t_audio_stopped_ms": 24.6,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 24.6,
+     "t_decision_ms": 1.1,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5639.2,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.1
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.3
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5639.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6124.5
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.4,
+     "t_audio_stopped_ms": 23.4,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.4,
+     "t_decision_ms": 2.2,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5637.9,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       2.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       2.6
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5637.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6123.1
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.3,
+     "t_audio_stopped_ms": 23.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.7,
+     "t_decision_ms": 1.3,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5638.4,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       1.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       1.5
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5638.3
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6124.2
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.2,
+     "t_audio_stopped_ms": 25.8,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 25.8,
+     "t_decision_ms": 0.8,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5639.2,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.8
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5639.2
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6124.9
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.3,
+     "t_audio_stopped_ms": 22.6,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 22.6,
+     "t_decision_ms": 0.7,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5638.7,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5638.6
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6124.8
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.3,
+     "t_audio_stopped_ms": 23.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.7,
+     "t_decision_ms": 0.7,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5638.2,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.8
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5638.1
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6123.4
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.7,
+     "t_audio_stopped_ms": 23.7,
+     "t_signal_ms": 0.0,
+     "t_from_signal_ms": 23.7,
+     "t_decision_ms": 0.7,
+     "played_s": 0.32,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "resumed_same_reply": false,
+     "t_second_audio_ms": 5637.5,
+     "speaker_events_ms": [
+      [
+       "InterruptionFrame@speaker",
+       0.7
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       0.9
+      ],
+      [
+       "BotStartedSpeakingFrame",
+       5637.4
+      ],
+      [
+       "BotStoppedSpeakingFrame",
+       6122.5
+      ]
+     ],
+     "reply1_stored_text": "",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 0,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "developer: The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather"
+      },
+      {
+       "role": "developer",
+       "content": "The user may have said something while you were responding, but it was not recognized. Your response was cut off there, and the conversation only includes the part they heard, which may be none of it. Briefly ask them to repeat what they said, and repeat any question of yours they may have missed."
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

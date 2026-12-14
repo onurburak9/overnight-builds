@@ -1,0 +1,136 @@
+{
+ "sdk": "baseline-asyncio",
+ "version": "n/a",
+ "profile": "sentence",
+ "notes": "",
+ "python": "3.13.18",
+ "delays_ms": {
+  "stt": 50.0,
+  "llm_ttft": 100.0,
+  "token_gap": 10.0,
+  "tts_ttfb": 75.0,
+  "audio_per_token": 15.0
+ },
+ "runs": 10,
+ "turns_per_run": 5,
+ "first_audio_ms": {
+  "n": 50,
+  "median": 267.231,
+  "p90": 277.812,
+  "min": 246.343,
+  "max": 278.486
+ },
+ "ideal_first_audio_ms": {
+  "n": 50,
+  "median": 265.0,
+  "p90": 275.0,
+  "min": 245.0,
+  "max": 275.0
+ },
+ "overhead_ms": {
+  "n": 50,
+  "median": 2.319,
+  "p90": 2.93,
+  "min": 1.343,
+  "max": 5.271
+ },
+ "per_turn": [
+  {
+   "turn": 0,
+   "first_audio_ms": {
+    "n": 10,
+    "median": 277.49,
+    "p90": 277.663,
+    "min": 276.816,
+    "max": 278.2
+   },
+   "ideal_ms": 275.0
+  },
+  {
+   "turn": 1,
+   "first_audio_ms": {
+    "n": 10,
+    "median": 257.323,
+    "p90": 257.906,
+    "min": 256.48,
+    "max": 260.271
+   },
+   "ideal_ms": 255.0
+  },
+  {
+   "turn": 2,
+   "first_audio_ms": {
+    "n": 10,
+    "median": 267.231,
+    "p90": 267.807,
+    "min": 266.838,
+    "max": 267.824
+   },
+   "ideal_ms": 265.0
+  },
+  {
+   "turn": 3,
+   "first_audio_ms": {
+    "n": 10,
+    "median": 277.772,
+    "p90": 278.293,
+    "min": 277.058,
+    "max": 278.486
+   },
+   "ideal_ms": 275.0
+  },
+  {
+   "turn": 4,
+   "first_audio_ms": {
+    "n": 10,
+    "median": 246.852,
+    "p90": 247.512,
+    "min": 246.343,
+    "max": 247.72
+   },
+   "ideal_ms": 245.0
+  }
+ ],
+ "sample_run": [
+  {
+   "index": 0,
+   "transcript_ms": 50.26,
+   "llm_first_token_ms": 150.665,
+   "tts_first_text_ms": 202.061,
+   "first_audio_ms": 277.533,
+   "extra": {}
+  },
+  {
+   "index": 1,
+   "transcript_ms": 50.35,
+   "llm_first_token_ms": 153.359,
+   "tts_first_text_ms": 184.116,
+   "first_audio_ms": 260.271,
+   "extra": {}
+  },
+  {
+   "index": 2,
+   "transcript_ms": 50.265,
+   "llm_first_token_ms": 150.689,
+   "tts_first_text_ms": 191.775,
+   "first_audio_ms": 267.807,
+   "extra": {}
+  },
+  {
+   "index": 3,
+   "transcript_ms": 50.299,
+   "llm_first_token_ms": 150.697,
+   "tts_first_text_ms": 202.238,
+   "first_audio_ms": 278.293,
+   "extra": {}
+  },
+  {
+   "index": 4,
+   "transcript_ms": 50.35,
+   "llm_first_token_ms": 150.888,
+   "tts_first_text_ms": 172.055,
+   "first_audio_ms": 247.72,
+   "extra": {}
+  }
+ ]
+}

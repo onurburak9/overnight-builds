@@ -1,0 +1,7 @@
+baseline sentence: first audio median 532.964 overhead median 2.936 p90 3.784
+baseline stream: first audio median 451.82 overhead median 1.821 p90 3.015
+pipecat defaults: first audio median 556.967 p90 578.269 ideal median 530.0 overhead median 26.887 p90 28.538; history msgs 10
+pipecat token: first audio median 454.235 p90 455.086 ideal median 450.0 overhead median 4.235 p90 5.086; history msgs 10
+livekit defaults: first audio median 476.38 p90 477.439 ideal median 470.0 overhead median 6.38 p90 7.439; history msgs 10
+livekit matched: first audio median 580.756 p90 621.522 ideal median 530.0 overhead median 48.965 p90 92.574; history msgs 10
+livekit stream: first audio median 455.671 p90 457.142 ideal median 450.0 overhead median 5.671 p90 7.142; history msgs 10

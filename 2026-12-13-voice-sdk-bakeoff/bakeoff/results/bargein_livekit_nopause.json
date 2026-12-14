@@ -1,0 +1,441 @@
+{
+ "sdk": "livekit-agents",
+ "version": "1.9.2",
+ "audio_per_word_s": 0.15,
+ "inject_after_first_audio_ms": 300.0,
+ "speaker_can_pause": false,
+ "transcript_synchronizer": false,
+ "scenarios": {
+  "bargein": {
+   "summary": {
+    "t_inject_ms_median": 300.4,
+    "t_audio_stopped_ms_median": 101.6,
+    "t_audio_stopped_ms_max": 101.9,
+    "played_s_median": 0.402,
+    "t_second_audio_ms_median": 543.8,
+    "outcomes": [
+     "stopped"
+    ],
+    "stored_matches_played": 0,
+    "interrupted_flags": [
+     "True"
+    ]
+   },
+   "runs": [
+    {
+     "t_inject_ms": 301.0,
+     "t_audio_stopped_ms": 101.9,
+     "stop_call": "clear_buffer",
+     "played_s": 0.403,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "speaker_events_ms": [
+      [
+       "clear_buffer",
+       101.9,
+       0.403
+      ]
+     ],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": 542.7,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 21,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": true
+      },
+      {
+       "role": "user",
+       "content": "wait, actually",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead.",
+       "interrupted": false
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.1,
+     "t_audio_stopped_ms": 101.5,
+     "stop_call": "clear_buffer",
+     "played_s": 0.402,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "speaker_events_ms": [
+      [
+       "clear_buffer",
+       101.5,
+       0.402
+      ]
+     ],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": 545.2,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 21,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": true
+      },
+      {
+       "role": "user",
+       "content": "wait, actually",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead.",
+       "interrupted": false
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.1,
+     "t_audio_stopped_ms": 101.6,
+     "stop_call": "clear_buffer",
+     "played_s": 0.403,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "speaker_events_ms": [
+      [
+       "clear_buffer",
+       101.6,
+       0.403
+      ]
+     ],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": 544.1,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 21,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": true
+      },
+      {
+       "role": "user",
+       "content": "wait, actually",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead.",
+       "interrupted": false
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 101.6,
+     "stop_call": "clear_buffer",
+     "played_s": 0.402,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "speaker_events_ms": [
+      [
+       "clear_buffer",
+       101.6,
+       0.402
+      ]
+     ],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": 543.3,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 21,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": true
+      },
+      {
+       "role": "user",
+       "content": "wait, actually",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead.",
+       "interrupted": false
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.4,
+     "t_audio_stopped_ms": 101.1,
+     "stop_call": "clear_buffer",
+     "played_s": 0.402,
+     "full_reply_s": 3.15,
+     "outcome": "stopped",
+     "speaker_events_ms": [
+      [
+       "clear_buffer",
+       101.1,
+       0.402
+      ]
+     ],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": 543.8,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": true,
+     "words_played": 2,
+     "words_stored": 21,
+     "stored_matches_played": false,
+     "llm_calls": [
+      "user: tell me about the weekend weather",
+      "user: wait, actually"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": true
+      },
+      {
+       "role": "user",
+       "content": "wait, actually",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Sure, go ahead.",
+       "interrupted": false
+      }
+     ]
+    }
+   ]
+  },
+  "false": {
+   "summary": {
+    "t_inject_ms_median": 300.8,
+    "t_audio_stopped_ms_median": null,
+    "t_audio_stopped_ms_max": 0,
+    "played_s_median": 3.19,
+    "t_second_audio_ms_median": null,
+    "outcomes": [
+     "kept_talking"
+    ],
+    "stored_matches_played": 5,
+    "interrupted_flags": [
+     "False"
+    ]
+   },
+   "runs": [
+    {
+     "t_inject_ms": 300.7,
+     "t_audio_stopped_ms": null,
+     "stop_call": null,
+     "played_s": 3.19,
+     "full_reply_s": 3.15,
+     "outcome": "kept_talking",
+     "speaker_events_ms": [],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": null,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": false,
+     "words_played": 21,
+     "words_stored": 21,
+     "stored_matches_played": true,
+     "llm_calls": [
+      "user: tell me about the weekend weather"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": false
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.8,
+     "t_audio_stopped_ms": null,
+     "stop_call": null,
+     "played_s": 3.19,
+     "full_reply_s": 3.15,
+     "outcome": "kept_talking",
+     "speaker_events_ms": [],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": null,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": false,
+     "words_played": 21,
+     "words_stored": 21,
+     "stored_matches_played": true,
+     "llm_calls": [
+      "user: tell me about the weekend weather"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": false
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 300.2,
+     "t_audio_stopped_ms": null,
+     "stop_call": null,
+     "played_s": 3.19,
+     "full_reply_s": 3.15,
+     "outcome": "kept_talking",
+     "speaker_events_ms": [],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": null,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": false,
+     "words_played": 21,
+     "words_stored": 21,
+     "stored_matches_played": true,
+     "llm_calls": [
+      "user: tell me about the weekend weather"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": false
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.0,
+     "t_audio_stopped_ms": null,
+     "stop_call": null,
+     "played_s": 3.19,
+     "full_reply_s": 3.15,
+     "outcome": "kept_talking",
+     "speaker_events_ms": [],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": null,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": false,
+     "words_played": 21,
+     "words_stored": 21,
+     "stored_matches_played": true,
+     "llm_calls": [
+      "user: tell me about the weekend weather"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": false
+      }
+     ]
+    },
+    {
+     "t_inject_ms": 301.2,
+     "t_audio_stopped_ms": null,
+     "stop_call": null,
+     "played_s": 3.19,
+     "full_reply_s": 3.15,
+     "outcome": "kept_talking",
+     "speaker_events_ms": [],
+     "false_interruption_events_ms": [],
+     "t_second_audio_ms": null,
+     "reply1_stored_text": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+     "reply1_interrupted_flag": false,
+     "words_played": 21,
+     "words_stored": 21,
+     "stored_matches_played": true,
+     "llm_calls": [
+      "user: tell me about the weekend weather"
+     ],
+     "history": [
+      {
+       "role": "user",
+       "content": "tell me about the weekend weather",
+       "interrupted": false
+      },
+      {
+       "role": "assistant",
+       "content": "Saturday looks sunny with highs near 75. Sunday brings clouds and a chance of rain. Pack an umbrella just in case.",
+       "interrupted": false
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

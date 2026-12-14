@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight 2026-12-13: Voice SDK bake-off</title>
+<meta name="claude:search" content="Side-by-side measurement of two open source voice agent frameworks, Pipecat and LiveKit Agents, driven offline by the same scripted fake speech, language model and text-to-speech services. Stacked bars show where each millisecond from end of speech to first agent audio goes, with toggles for median or p90, single turns and a half-speed run; tables compare barge-in, false interruptions and a concept map of matching classes. A benchmark report in a map-legend style.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123341);--ink:light-dark(#13242e,#e8f1f3);--mute:light-dark(#4a5d68,#9fb4bd);--brown:light-dark(#a8551b,#e39a5f);--mag:light-dark(#d6127e,#ff5fb0);--line:light-dark(#d9ddd0,#24414f);
+--c-stt:light-dark(#7fb8c9,#3f7c8f);--c-llm:light-dark(#13242e,#c9dbe1);--c-wait:var(--mag);--c-tts:light-dark(#5e8a5a,#86b882);--c-extra:var(--brown);--c-mode:light-dark(#c98a1e,#e2b25a);--c-hold:light-dark(#9a6fb0,#c4a0d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:72px}
+a{color:var(--mag)}
+header{background:var(--sea);padding:28px 16px 8px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px;max-width:22ch}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;font-weight:800;margin:0 0 10px}
+.lede{max-width:70ch;margin:0 0 16px;font-size:17px}
+nav.scroll{display:flex;flex-wrap:wrap;gap:8px 18px;padding:6px 0 14px;white-space:nowrap}nav a{flex:none;color:var(--ink);font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.chart{background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:16px;margin:8px 0 26px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:transparent;color:var(--ink);border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+select{font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row .nm b{display:block;font-size:15px;line-height:1.25}.row .nm .d{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+.track{position:relative;height:28px}.bar{display:flex;height:100%}.bar i{display:block;height:100%}
+.ideal{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
+.val{text-align:right;font-weight:800;font-size:17px;line-height:1.2}.val span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.got{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:-4px}.got:first-letter{text-transform:uppercase}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:0 6px;border-radius:4px;margin-right:4px;background:var(--sea)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:12px}.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 5.5em}.row .nm{grid-column:1/-1}}
+.hd{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}@media(min-width:960px){.hd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:0 0 16px}@media(min-width:960px){.figs{grid-template-columns:1fr}}
+.fig b{display:block;font-size:clamp(34px,5vw,48px);line-height:1;font-weight:800}.fig.hot b{color:var(--mag)}.fig p{margin:6px 0 0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}th{font-weight:800}
+td.n{font-weight:800}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px}
+ul.b{padding-left:1.1em;margin:0}ul.b li{margin:0 0 10px;max-width:70ch}
+.small{font-size:14px;color:var(--mute);max-width:75ch}
+footer{background:var(--sea);padding:26px 0 40px;font-size:15px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div class="w">
+<div class="hd"><div>
+<h1>Same fakes, two frameworks: the gap is how text reaches TTS</h1>
+<p class="lede">Pipecat 1.18.0 and LiveKit Agents 1.9.2 ran the same 5-turn script offline, with fake STT, LLM and TTS on fixed delays. With token streaming, framework code adds a few ms over the fake delays. The larger differences come from how each one cuts LLM text before sending it to TTS.</p>
+</div>
+<div class="figs">
+<div class="fig"><b id="f-fw"></b><p id="f-fw-t"></p></div>
+<div class="fig hot"><b id="f-lk"></b><p id="f-lk-t"></p></div>
+<div class="fig hot"><b id="f-pc"></b><p id="f-pc-t"></p></div>
+</div>
+</div>
+<nav class="scroll" aria-label="Sections"><a href="#latency">Where the time goes</a><a href="#bargein">Barge-in</a><a href="#borrow">What to take from this</a><a href="#concepts">Concept map</a><a href="#method">Method</a></nav>
+</div></header>
+<main class="w">
+<section id="latency" style="border-top:0">
+<div class="chart">
+<div class="ctl">
+<div class="seg" role="group" aria-label="Statistic"><button id="st-median" aria-pressed="true">Median</button><button id="st-p90" aria-pressed="false">p90</button></div>
+<div class="seg" role="group" aria-label="Delay scale"><button id="sc-s1" aria-pressed="true">Full delays</button><button id="sc-s05" aria-pressed="false">Half delays</button></div>
+<label>Turn, with the text each one sent to TTS <select id="turn"><option value="all">All 5 turns</option></select></label>
+</div>
+<div id="rows"></div>
+<div class="key" id="key"></div>
+<p class="small" id="note"></p>
+</div>
+<h3>Stage times, median over all turns (ms from end of speech)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Profile</th><th>Transcript</th><th>LLM first token</th><th>Text to TTS</th><th>First audio</th><th>Mode wait</th><th>Output hold</th><th>Framework (less hold)</th></tr></thead><tbody id="stg"></tbody></table></div>
+<p class="small">Fake delays put the transcript at 100 ms and the first LLM token at 300 ms. Rows from the current run files only.</p>
+</section>
+
+<section id="bargein">
+<h2>Barge-in: which signal stops the agent</h2>
+<p class="lede">The user starts talking 300 ms into the agent's reply. Pipecat reacts to the start-of-turn signal; LiveKit, run here with no VAD, reacts to the transcript, which the script sends 100 ms after speech start. So compare the "from that signal" row: Pipecat about 25 ms (it decides in about 1 ms, then the 40 ms chunk in flight plays out), LiveKit under 1 ms on this test speaker. LiveKit's total stop time here is almost all the scripted 100 ms. The last column gives LiveKit a scripted VAD instead: 0.7 s of user speech with the transcript at the end. It pauses when VAD speech reaches its default min_duration of 0.5 s, a few ms after that point, so by default it goes quiet about half a second after the user starts. Pipecat here gets its start signal directly; a real Pipecat VAD confirms speech after start_secs, 0.2 s by default (<code>audio/vad/vad_analyzer.py</code>). <span id="f-vadgap">With both default VAD timings scripted in (no real VAD model was run), the default gap is closer to 0.3 s than 0.5 s.</span> A false interruption is a speech start with no words; in the VAD column it is 0.6 s of speech with no transcript.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>Pipecat 1.18.0</th><th>LiveKit 1.9.2 (vad=None)</th><th>LiveKit + TranscriptSynchronizer</th><th>LiveKit + scripted VAD</th></tr></thead><tbody id="bi"></tbody></table></div>
+<p class="small">Stop = the last audio sample played, in both. Pipecat's speaker plays whole 40 ms output chunks, so its stop includes the chunk in flight; LiveKit's test speaker freezes its clock on pause, so its stop is the pause call (a real sink with buffered frames would add some). Speech start is injected as a turn-start frame in Pipecat and as an STT event in LiveKit, with no VAD in either, except the last column, where a scripted fake VAD reports speech for a fixed window (no audio model). LiveKit's min_duration and false_interruption_timeout (2 s) are the SDK defaults; both are settings, so the half second is a default you can lower, not a floor.</p>
+</section>
+
+<section id="borrow">
+<h2>What to take from this</h2>
+<div class="cols">
+<div><ul class="b">
+<li><b>Check the TTS adapter on any non-streaming TTS.</b> LiveKit wraps it in <code>tts.StreamAdapter</code> with <code>blingfire.SentenceTokenizer(min_sentence_len=20)</code> (<code>voice/agent.py</code> tts_node). Short openers like "Sunny and mild." wait for the next sentence. Passing your own tokenizer with <code>min_sentence_len=1</code> removes that wait; the figure above gives the size on this script.</li>
+<li><b>Pipecat's sentence lookahead is a fair trade.</b> It waits one token after punctuation so "Dr." does not split (<code>utils/text/simple_text_aggregator.py</code>). Cost: one token gap (20 ms here) plus a few ms.</li>
+<li><b>Mind Pipecat's 40 ms output chunks with bursty TTS.</b> <code>BaseOutputTransport</code> holds audio until <code>audio_out_10ms_chunks</code> × 10 ms is buffered (<code>transports/base_output.py</code>). In token mode the fake's 30 ms first word waited for the next TTS request; with <code>audio_out_10ms_chunks=1</code> it went straight out (see the two Pipecat token rows). The same hold explains the odd p90 for Pipecat defaults at half delays: there "You're welcome." makes only 30 ms of fake audio, so it waited about 76 ms for " Bye!" (p90 over ideal about 94 ms with 40 ms chunks, about 19 ms with 10 ms chunks; the other four turns did not move). A word of real speech usually lasts a few hundred ms (not measured here), so this is mostly a fake-TTS edge, but it bites any TTS that returns a burst under 40 ms and then pauses.</li>
+<li><b>Streaming TTS hides the problem.</b> <span id="f-stream"></span></li>
+</ul></div>
+<div><ul class="b">
+<li><b>Both drop a cut sentence from history in a normal setup.</b> Pipecat adds only whole sentences that finished playing: cut 300 ms in, it stored none of the 2 words heard. LiveKit does the same when <code>TranscriptSynchronizer</code> is on, which RoomIO turns on unless <code>sync_transcription=False</code> (<code>voice/room_io/room_io.py</code>). Only with a custom audio sink and no synchronizer did LiveKit store all 21 generated words, marked interrupted. Watch this if you write your own output.</li>
+<li><b>Know which signal ends the bot's turn.</b> Pipecat cut on the start-of-turn signal (decides in about 1 ms; audio ends with the 40 ms chunk playing). LiveKit with STT-only turn detection ignores start of speech while speaking and waits for the transcript (<code>voice/agent_activity.py</code> on_start_of_speech).</li>
+<li><b>False interruptions: in this setup, not a fair SDK comparison.</b> With a speech start and no words, Pipecat (cutting on any turn start) stopped and, about 5.6 s after the user started (5 s turn-stop timeout plus the reply), asked the user to repeat; LiveKit, run with no VAD, never saw the speech start and kept talking. With a VAD, LiveKit's defaults wait 0.5 s of speech before cutting and resume the reply after a false interruption (<code>min_duration</code>, <code>resume_false_interruption=True</code> in <code>voice/turn.py</code>). The VAD column above shows that LiveKit behaviour with a scripted VAD; Pipecat's false-interruption run has no VAD delay, so the two still differ in setup.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="concepts">
+<h2>Concept map: the same ideas under different names</h2>
+<p class="small">Each class was found in the installed wheel; paths are relative to site-packages.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Concept</th><th>Pipecat 1.18.0</th><th>LiveKit Agents 1.9.2</th><th>How they differ</th></tr></thead><tbody><!--CONCEPTS--></tbody></table></div>
+</section>
+
+<section id="method">
+<h2>Method and limits</h2>
+<ul class="b">
+<li>Fakes subclass each SDK's real base classes. STT 100 ms after speech end, LLM 200 ms to first token then 20 ms per token, TTS 150 ms to first audio. "Ideal" is the sum of those delays for the text each mode waits for.</li>
+<li>Clock: <code>time.perf_counter</code>, in one process. Start = scripted end of speech; end = first audio at the output sink: Pipecat <code>BaseOutputTransport.write_audio_frame</code>, LiveKit <code>AudioOutput.capture_frame</code>. "Mode ideal" adds the tokens a mode waits for, read from the text TTS actually got.</li>
+<li>Full delays: 50 runs × 5 turns per profile. Half delays: 10 runs × 5 turns. A socket guard fails the run on any network connection.</li>
+<li>Speech is faked through transcripts (LiveKit <code>turn_detection="stt"</code>, Pipecat external turn strategies), so VAD and turn models are not part of these numbers.</li>
+<li>This measures orchestration on one machine, not real vendors or real rooms.</li>
+</ul>
+</section>
+</main>
+<footer><div class="w">Files in this artifact: plan.md, progress.md, research.md, concepts.md, bakeoff/ (harnesses, results JSON, run.sh), tests/. Built overnight Dec 13 to 14.</div></footer>
+<script>
+{
+const D=/*DATA*/null;
+const S={stat:'median',scale:'s1',turn:'all'};
+const STG=[['stt','Speech to text','--c-stt'],['llm','LLM first token','--c-llm'],['wait','Waiting for text to send','--c-wait'],['mode','Mode wait (lookahead, merge)','--c-mode'],['tts','TTS first audio','--c-tts'],['hold','Output buffer hold (Pipecat)','--c-hold'],['extra','Framework cost','--c-extra']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=p=>p[S.scale];
+function parts(p){
+  const r=pick(p);if(!r)return null;
+  const t=S.turn==='all'?null:r.turns[+S.turn];if(S.turn!=='all'&&!t)return null;
+  const fa=t?t.fa[S.stat]:r.fa[S.stat];
+  const ideal=t?t.ideal:r.ideal[S.stat==='p90'?'p90':'median'];
+  const d=r.delays;
+  const wait=Math.max(0,ideal-d.stt-d.llm_ttft-d.tts_ttfb);
+  const mode=t||!r.mw?0:r.mw[S.stat];
+  const hold=t||!r.hold?0:r.hold[S.stat];
+  const extra=t?fa-ideal:(r.fw?r.fw[S.stat]-hold:r.oh[S.stat]);
+  return {fa,ideal,extra,mode,hold,split:!t&&!!r.fw,n:r.n,seg:{stt:d.stt,llm:d.llm_ttft,wait,mode:Math.max(0,mode),tts:d.tts_ttfb,hold:Math.max(0,hold),extra:Math.max(0,extra)}};
+}
+function smp(p){
+  if(S.turn==='all')return '';
+  const t=(pick(p).sample||[])[+S.turn];if(!t)return '';
+  const R=x=>x==null?'n/a':Math.round(x);const txt=t.txt?`TTS first got “${esc(t.txt)}” at ${R(t.txt_ms)} ms`:`Text to TTS at ${R(t.txt_ms)} ms`;
+  return `<div class="got">${txt}; transcript ${R(t.tx)}, LLM first token ${R(t.llm)}, first audio ${R(t.fa)} ms (one sample run)</div>`;
+}
+function draw(){
+  const list=D.profiles.map(p=>({p,v:parts(p)})).filter(x=>x.v);
+  const max=Math.max(...list.map(x=>x.v.fa),1)*1.04;
+  document.getElementById('rows').innerHTML=list.map(({p,v})=>{
+    const segs=STG.map(([k,n,c])=>`<i title="${esc(n)}: ${v.seg[k].toFixed(1)} ms" style="width:${(v.seg[k]/max*100).toFixed(2)}%;background:var(${c})"></i>`).join('');
+    const ex=v.extra;
+    return `<div class="row"><div class="nm"><b><span class="tag">${esc(p.sdk==='baseline'?'no framework':p.sdk)}</span>${esc(p.label)}</b><span class="d">${esc(p.what)}</span></div>
+<div class="track"><div class="bar">${segs}</div><div class="ideal" style="left:${(v.ideal/max*100).toFixed(2)}%" title="ideal ${v.ideal} ms"></div></div>
+<div class="val">${Math.round(v.fa)} ms<span>${v.split?`${v.mode>0?'+'+v.mode.toFixed(0)+' mode wait, ':''}${v.hold>=1?'+'+v.hold.toFixed(0)+' output hold, ':''}${ex>=0?'+':''}${ex.toFixed(1)} framework`:`${ex>=0?'+':''}${ex.toFixed(1)} over ideal`} · n ${v.n}</span></div>${smp(p)}</div>`}).join('');
+  const missing=D.profiles.filter(p=>!pick(p)).map(p=>p.label);
+  const n=D.profiles.find(p=>pick(p));
+  document.getElementById('note').textContent=`Milliseconds from end of user speech to first agent audio, ${S.stat==='p90'?'p90':'median'}; n is turns measured per profile${S.turn==='all'?'':' (for one turn, n/5 samples)'}. Dashed line: ideal for that mode (sum of fake delays for the text it waits for). Mode wait = ${S.stat} of the extra tokens a mode needs before its first TTS request (one-token lookahead to confirm a sentence end; LiveKit's 20-char merge), worked out from the text TTS actually got. Output buffer hold (Pipecat only) = ${S.stat} of the time from the TTS service's first audio frame to the output transport writing it; it is part of framework cost but shown apart, because here it comes from the fake TTS's short first word sitting under the 40 ms output chunk. Framework cost = ${S.stat} of (measured minus that mode ideal), less that hold. Per-turn views and half delays fold mode wait into one "over ideal" figure. ${S.stat==='p90'?'p90 parts do not add up exactly.':''}${missing.length?' Not run at half delays: '+missing.join(', ')+'.':''}`;
+  for(const [g,v] of [['st',S.stat],['sc',S.scale]])for(const b of document.querySelectorAll(`[id^=${g}-]`))b.setAttribute('aria-pressed',b.id===`${g}-${v}`);
+}
+document.getElementById('key').innerHTML=STG.map(([k,n,c])=>`<span><i style="background:var(${c})"></i>${esc(n)}</span>`).join('')+'<span>┆ ideal</span>';
+const sel=document.getElementById('turn');
+sel.insertAdjacentHTML('beforeend',['Hi, can you hear me','Weather tomorrow','Bring a jacket','Book a table','That is all'].map((t,i)=>`<option value="${i}">Turn ${i+1}: ${esc(t)}</option>`).join(''));
+sel.addEventListener('change',()=>{S.turn=sel.value;draw()});
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{const [g,v]=b.id.split('-');if(g==='st')S.stat=v;else S.scale=v;draw()});
+const B=D.bargein,f=x=>x==null?'kept talking':x.toFixed(1)+' ms';
+const cell=(k,sc,fn)=>B[k]&&B[k][sc]?fn(B[k][sc]):'';
+const rowsB=[
+ ['Barge-in: last sample played, from speech start','bargein',s=>`<b>${f(s.stop)}</b>`],
+ ['Barge-in: signal it acts on arrives','bargein',s=>s.signal==null?'':`${s.signal.toFixed(0)} ms (${s.signal<1?'start of turn':s.vad?'VAD speech reaches min_duration 0.5 s':'final transcript, scripted'})`],
+ ['Barge-in: from that signal to last sample','bargein',s=>s.from_signal==null?'':`${s.from_signal.toFixed(1)} ms${s.decision!=null?` (decision at ${s.decision.toFixed(1)} ms, then the chunk in flight plays out)`:''}`],
+ ['Barge-in: agent audio played','bargein',s=>`${s.played.toFixed(2)} s`],
+ ['Barge-in: words stored in history','bargein',s=>`${s.words_stored} stored, ${s.words_played} heard`],
+ ['Barge-in: next reply starts','bargein',s=>s.next==null?'':`${Math.round(s.next)} ms after the user starts`],
+ ['False interruption','false',s=>s.outcome==='kept_talking'?'Kept talking':s.outcome==='paused_then_resumed'?`Paused at ${f(s.stop)}; resumed the same reply ${(s.resume/1000).toFixed(1)} s after the start, no new reply`:`Stopped in ${f(s.stop)}; replied again ${(s.next/1000).toFixed(1)} s after the start`],
+];
+{const a=B.pipecat_vad&&B.pipecat_vad.bargein,b=B.livekit_vad&&B.livekit_vad.bargein;if(a&&b)document.getElementById('f-vadgap').textContent=`Scripting that 0.2 s delay into Pipecat, it went quiet ${a.stop.toFixed(0)} ms after the user started, so with both default VAD timings scripted in (no real VAD model was run) the gap here is about ${Math.round(b.stop-a.stop)} ms, not 0.5 s.`;}
+document.getElementById('bi').innerHTML=rowsB.map(([n,sc,fn])=>`<tr><td>${esc(n)}</td><td>${cell('pipecat',sc,fn)}</td><td>${cell('livekit',sc,fn)}</td><td>${cell('livekit_sync',sc,fn)}</td><td>${cell('livekit_vad',sc,fn)}</td></tr>`).join('');
+const P=k=>D.profiles.find(p=>p.key===k)?.s1,oh=(k,s)=>P(k)?P(k).oh[s]:NaN,fm=x=>(x>=0?'+':'')+x.toFixed(0)+' ms';
+const fk=(k,s)=>P(k)&&P(k).fw?P(k).fw[s]:oh(k,s),mk=(k,s)=>P(k)&&P(k).mw?P(k).mw[s]:NaN;
+const fw=['lk_stream','pc_token_10ms'].map(k=>fk(k,'median')),bs=oh('base_stream','median');
+document.getElementById('f-fw').textContent=`${Math.min(...fw).toFixed(0)} to ${Math.max(...fw).toFixed(0)} ms`;
+document.getElementById('f-fw-t').textContent=`Framework cost with token streaming (LiveKit no filters, Pipecat token mode with 10 ms output chunks). Plain asyncio with the same fakes: ${bs.toFixed(1)} ms. In sentence modes it is ${fk('pc_defaults','median').toFixed(0)} ms (Pipecat) and ${fk('lk_matched','median').toFixed(0)} ms (LiveKit).`;
+const mm=oh('lk_matched','median')-oh('lk_matched_short','median'),mp=oh('lk_matched','p90')-oh('lk_matched_short','p90');
+document.getElementById('f-lk').textContent=fm(mm);
+document.getElementById('f-lk-t').textContent=`LiveKit with a non-streaming TTS: the default tokenizer (min_sentence_len=20) holds short first sentences. That alone, vs min_sentence_len=1, costs ${fm(mm)} median over all turns. It is not spread evenly: the merge hits the turns whose first sentence is under 20 characters and costs about one extra sentence there, so the pooled p90 (${fm(mp)}) shows those turns, not random tail latency; pick a turn above to see it.`;
+{const lk=P('lk_defaults'),sm=['pc_defaults','lk_matched_short','lk_matched'].filter(k=>P(k)).map(k=>Math.round(P(k).fa.median)-Math.round(lk.fa.median));
+if(lk)document.getElementById('f-stream').textContent=`LiveKit defaults (${Math.round(lk.fa.median)} ms median) beat the sentence modes by ${sm.join(', ')} ms (Pipecat defaults, LiveKit short sentences, LiveKit default tokenizer) on this script, where about 80 ms of each gap is the time the fake LLM takes to finish the first sentence. Its text filters hold one token (${fm(mk('lk_defaults','median'))} mode wait vs no filters).`;}
+const pd=oh('pc_defaults','median'),ph=D.profiles.find(p=>p.key==='pc_defaults')?.s05?.oh.median;
+document.getElementById('f-pc').textContent=fm(pd);
+document.getElementById('f-pc-t').textContent=`Pipecat default over its sentence ideal: ${fm(mk('pc_defaults','median'))} is the one-token lookahead that confirms a sentence end, ${fm(fk('pc_defaults','median'))} is framework.${ph!=null?` At half delays the total falls to ${fm(ph)}.`:''}`;
+document.getElementById('stg').innerHTML=D.profiles.filter(p=>p.s1&&p.s1.stages).map(p=>{const g=p.s1.stages,c=k=>g[k]!=null?g[k].toFixed(1):'';return `<tr><td>${esc(p.label)}</td><td>${c('tx')}</td><td>${c('llm')}</td><td>${c('txt')}</td><td>${c('fa')}</td><td>${p.s1.mw?p.s1.mw.median.toFixed(1):''}</td><td>${p.s1.hold?p.s1.hold.median.toFixed(1):''}</td><td>${p.s1.fw?(p.s1.fw.median-(p.s1.hold?p.s1.hold.median:0)).toFixed(1):''}</td></tr>`}).join('');
+draw();
+}
+</script></body></html>
