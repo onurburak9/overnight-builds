@@ -1,0 +1,162 @@
+HELD-OUT CHECK (3:17 run, 2026-12-16). Pipeline frozen first (parser v2, snap2, gym VAD 0.7/0.2/3, auto LIMIT 0.5,
+boost 1.5, loop guard, tight push-to-talk). Same 3 blind game scripts, NEW Piper keeper voices (287, 117, 845), new chatter
+voices (662, 873, 561, 402, 31, 880), new noise files never used for tuning: MS-SNSD noise_train/Babble_2 (hbabble10/5)
+and noise_test/Babble_2 (htest10), new seeds. courtside/render_heldout.py; bench with CV_AUDIO=/tmp/cv_heldout
+CV_STREAMS=streams_heldout. One render, one container (requirements.txt versions). Mean of 3 games.
+call_acc = text of all pieces on a call line parsed together (the page's metric); live_acc = exactly one event logged
+for the call and it is the right one (what the keeper's log shows).
+
+parser | system | cond | hw | vad | games | call_acc | live_acc | recall | false_per_min | chatter_ignored
+parser | parakeet_hw | hbabble10 | 1.5 | 0.5/0.3/8+guard | 3 | 0.39 | 0.354 | 0.349 | 0.05 | 1.0
+parser | parakeet_hw | hbabble5 | 1.5 | 0.5/0.3/8+guard | 3 | 0.25 | 0.232 | 0.228 | 0.0 | 1.0
+parser | parakeet_hw | hclean | 1.5 | 0.5/0.3/8+guard | 3 | 0.512 | 0.457 | 0.464 | 0.0 | 1.0
+parser | parakeet_hw | htest10 | 1.5 | 0.5/0.3/8+guard | 3 | 0.366 | 0.33 | 0.343 | 0.2 | 0.935
+snap2 | parakeet_hw | hbabble10 | 1.5 | 0.5/0.3/8+guard | 3 | 0.579 | 0.543 | 0.564 | 0.15 | 0.955
+snap2 | parakeet_hw | hbabble10 | 1.5 | 0.7/0.2/3+guard | 3 | 0.573 | 0.537 | 0.571 | 0.1 | 0.959
+snap2 | parakeet_hw | hbabble10 | 1.5 | auto+guard | 3 | 0.579 | 0.543 | 0.564 | 0.15 | 0.955
+snap2 | parakeet_hw | hbabble10 | 1.5 | ptt_tight+guard | 3 | 0.616 | 0.592 | 0.611 | 0.0 | 1.0
+snap2 | parakeet_hw | hbabble5 | 1.5 | 0.5/0.3/8+guard | 3 | 0.457 | 0.439 | 0.477 | 0.15 | 0.938
+snap2 | parakeet_hw | hbabble5 | 1.5 | 0.7/0.2/3+guard | 3 | 0.397 | 0.372 | 0.409 | 0.05 | 0.979
+snap2 | parakeet_hw | hbabble5 | 1.5 | auto+guard | 3 | 0.457 | 0.439 | 0.477 | 0.15 | 0.938
+snap2 | parakeet_hw | hbabble5 | 1.5 | ptt_tight+guard | 3 | 0.488 | 0.482 | 0.496 | 0.0 | 1.0
+snap2 | parakeet_hw | hclean | 1.5 | 0.5/0.3/8+guard | 3 | 0.738 | 0.689 | 0.726 | 0.05 | 0.982
+snap2 | parakeet_hw | hclean | 1.5 | 0.7/0.2/3+guard | 3 | 0.702 | 0.653 | 0.679 | 0.0 | 1.0
+snap2 | parakeet_hw | hclean | 1.5 | auto+guard | 3 | 0.738 | 0.689 | 0.726 | 0.05 | 0.982
+snap2 | parakeet_hw | hclean | 1.5 | ptt_tight+guard | 3 | 0.787 | 0.756 | 0.806 | 0.0 | 1.0
+snap2 | parakeet_hw | htest10 | 1.5 | 0.5/0.3/8+guard | 3 | 0.5 | 0.464 | 0.503 | 0.29 | 0.893
+snap2 | parakeet_hw | htest10 | 1.5 | 0.7/0.2/3+guard | 3 | 0.616 | 0.586 | 0.618 | 0.15 | 0.959
+snap2 | parakeet_hw | htest10 | 1.5 | auto+guard | 3 | 0.58 | 0.549 | 0.572 | 0.19 | 0.959
+snap2 | parakeet_hw | htest10 | 1.5 | ptt_tight+guard | 3 | 0.598 | 0.574 | 0.578 | 0.0 | 1.0
+
+Auto VAD picks (share of first 60 s read as speech by stock VAD; > 0.5 -> gym):
+  g1 hbabble10 0.241 stock 0.636
+  g1 hbabble5 0.244 stock 0.455
+  g1 hclean 0.156 stock 0.727
+  g1 htest10 0.496 stock 0.564
+  g2 hbabble10 0.237 stock 0.509
+  g2 hbabble5 0.249 stock 0.436
+  g2 hclean 0.15 stock 0.727
+  g2 htest10 0.773 gym 0.491
+  g3 hbabble10 0.217 stock 0.593
+  g3 hbabble5 0.201 stock 0.481
+  g3 hclean 0.153 stock 0.759
+  g3 htest10 0.685 gym 0.685
+
+VAD coverage (no ASR), held-out:
+cond | threshold | min_silence | max_speech | calls with a segment | segments | segments on no line | seconds passed to ASR
+hclean | 0.5 | 0.3 | 8 | 99% | 213 | 0 | 189
+hclean | 0.7 | 0.2 | 3 | 98% | 212 | 0 | 178
+hclean | 0.85 | 0.2 | 3 | 94% | 206 | 0 | 159
+hbabble10 | 0.5 | 0.3 | 8 | 100% | 220 | 5 | 311
+hbabble10 | 0.7 | 0.2 | 3 | 100% | 220 | 3 | 241
+hbabble10 | 0.85 | 0.2 | 3 | 98% | 215 | 0 | 197
+hbabble5 | 0.5 | 0.3 | 8 | 99% | 212 | 3 | 281
+hbabble5 | 0.7 | 0.2 | 3 | 98% | 199 | 0 | 208
+hbabble5 | 0.85 | 0.2 | 3 | 92% | 181 | 0 | 163
+htest10 | 0.5 | 0.3 | 8 | 88% | 214 | 22 | 750
+htest10 | 0.7 | 0.2 | 3 | 99% | 247 | 35 | 460
+htest10 | 0.85 | 0.2 | 3 | 99% | 234 | 22 | 321
+
+Same sweep on the page's gym10 (Babble_1), this container:
+cond | threshold | min_silence | max_speech | calls with a segment | segments | segments on no line | seconds passed to ASR
+gym10 | 0.5 | 0.3 | 8 | 71% | 177 | 26 | 1005
+gym10 | 0.7 | 0.2 | 3 | 92% | 241 | 47 | 789
+gym10 | 0.85 | 0.2 | 3 | 95% | 232 | 34 | 612
+
+Confirm cost on held-out (gym VAD + guard; duplicates now count as wrong):
+482 logged events from streams_heldout/snap2_parakeet_hw_*_hw1.5_vad0.7-0.2-3_guard.json; duplicates count as wrong; 182 calls never logged (not in these counts)
+confidence bin | events | right
+0.00-0.60 | 46 | 30%
+0.60-0.75 | 110 | 70%
+0.75-0.90 | 91 | 79%
+0.90-1.00 | 235 | 89%
+ask if conf < T | asked | wrong events caught | wrong left in
+0.60 | 10% | 29% | 78 of 482
+0.75 | 32% | 59% | 45 of 482
+0.90 | 51% | 76% | 26 of 482
+1.01 | 100% | 100% | 0 of 482
+
+CAUSAL AUTO VAD (3:17 run, --vad auto_causal: the stock VAD runs for the first 60 s while the share is measured, then the
+gym setting starts at the next stock-segment boundary). On the held-out render, htest10 (the only held-out condition where auto picks gym):
+  auto 58.0%  vs  auto_causal 58.6% (g1 56.4 stock both, g2 40.0 -> 52.7, g3 68.5 -> 66.7)
+On this container's render of the page's gym conditions (results/streams_pagecheck, NOT the page's render, so compare only these rows):
+parser | system | cond | hw | vad | games | call_acc | live_acc 
+snap2 | parakeet_hw | gym10 | 1.5 | auto+guard | 3 | 0.525 | 0.494 
+snap2 | parakeet_hw | gym10 | 1.5 | auto_causal+guard | 3 | 0.531 | 0.5 
+snap2 | parakeet_hw | gym5 | 1.5 | auto+guard | 3 | 0.317 | 0.299 
+snap2 | parakeet_hw | gym5 | 1.5 | auto_causal+guard | 3 | 0.342 | 0.311 
+So the look-ahead cost nothing: the causal version is as good or slightly better.
+
+WHISPER base.en + snap v1, stock VAD, held-out render (same as the page's Whisper row):
+parser | system | cond | hw | vad | games | call_acc | live_acc 
+snap | whisper | hbabble10 | 2.0 | 0.5/0.3/8 | 3 | 0.39 | 0.366 
+snap | whisper | hbabble5 | 2.0 | 0.5/0.3/8 | 3 | 0.256 | 0.256 
+snap | whisper | hclean | 2.0 | 0.5/0.3/8 | 3 | 0.518 | 0.476 
+snap | whisper | htest10 | 2.0 | 0.5/0.3/8 | 3 | 0.372 | 0.354 
+Parakeet + name boost + snap2 (stock VAD + guard) leads it by +22 quiet, +19 / +20 babble, +13 second babble, as on the page.
+
+BOX SCORE FROM THE LIVE LOG, held-out render, snap2 Parakeet+boost+guard (mean of 3 games):
+setup | cond | wrong box cells per game | points off on the final score (both teams) | true points | games with the exact final score
+auto | hbabble10 | 47.0 | 16.3 | 42 | 0 of 3
+auto | hbabble5 | 49.0 | 17.7 | 42 | 0 of 3
+auto | hclean | 34.7 | 6.7 | 42 | 0 of 3
+auto | htest10 | 45.3 | 17.3 | 42 | 0 of 3
+auto_causal | htest10 | 42.7 | 16.7 | 42 | 0 of 3
+gym | hbabble10 | 46.3 | 16.0 | 42 | 0 of 3
+gym | hbabble5 | 55.7 | 17.7 | 42 | 0 of 3
+gym | hclean | 37.3 | 10.0 | 42 | 0 of 3
+gym | htest10 | 43.3 | 16.3 | 42 | 0 of 3
+ptt | hbabble10 | 38.0 | 13.0 | 42 | 0 of 3
+ptt | hbabble5 | 48.7 | 18.3 | 42 | 0 of 3
+ptt | hclean | 25.3 | 7.7 | 42 | 0 of 3
+ptt | htest10 | 44.0 | 14.7 | 42 | 0 of 3
+stock | hbabble10 | 47.0 | 16.3 | 42 | 0 of 3
+stock | hbabble5 | 49.0 | 17.7 | 42 | 0 of 3
+stock | hclean | 34.7 | 6.7 | 42 | 0 of 3
+stock | htest10 | 51.7 | 19.7 | 42 | 0 of 3
+No setup got the exact final score in any game, even quiet (about 7 of 42 points off). Without a confirm step the keeper
+can't trust the score, which makes 'ask when unsure' a requirement rather than an option.
+
+WHY THE NOISE FILES DIFFER (courtside/noise_share.py, noise alone, stock VAD):
+noise_train_Babble_1.wav 81 s, stock VAD reads 88% as speech
+noise_test_Babble_1.wav 61 s, stock VAD reads 77% as speech
+noise_train_Babble_2.wav 120 s, stock VAD reads 3% as speech
+noise_test_Babble_2.wav 31 s, stock VAD reads 70% as speech
+noise_train_Cafe_1.wav 120 s, stock VAD reads 1% as speech
+The page's gym noise (train Babble_1) reads as speech 88% of the time; the held-out babble (train Babble_2) 3%. That is why the
+stock detector breaks on one and not the other. The second held-out babble (test Babble_2, 70%) breaks it again, and there the
+gym setting wins (62% vs 50%). So what matters is whether the crowd sounds like nearby talkers, not the noise level.
+
+PUSH-TO-TALK WITH A HUMAN BUTTON (3:17 run, held-out render). ptt_tight = the exact call times (ideal). ptt_human = press 0.1 s
+early to 0.4 s late, release 0.1 s early to 0.3 s late (seeded). ptt_human_buf = the same presses, but the app keeps a rolling
+buffer and adds the 0.5 s before the press:
+parser | system | cond | hw | vad | games | call_acc | live_acc 
+snap2 | parakeet_hw | hbabble10 | 1.5 | ptt_human+guard | 3 | 0.391 | 0.384 
+snap2 | parakeet_hw | hbabble10 | 1.5 | ptt_human_buf+guard | 3 | 0.61 | 0.58 
+snap2 | parakeet_hw | hbabble10 | 1.5 | ptt_tight+guard | 3 | 0.616 | 0.592 
+snap2 | parakeet_hw | hbabble5 | 1.5 | ptt_human+guard | 3 | 0.299 | 0.293 
+snap2 | parakeet_hw | hbabble5 | 1.5 | ptt_human_buf+guard | 3 | 0.433 | 0.415 
+snap2 | parakeet_hw | hbabble5 | 1.5 | ptt_tight+guard | 3 | 0.488 | 0.482 
+snap2 | parakeet_hw | hclean | 1.5 | ptt_human+guard | 3 | 0.482 | 0.469 
+snap2 | parakeet_hw | hclean | 1.5 | ptt_human_buf+guard | 3 | 0.756 | 0.726 
+snap2 | parakeet_hw | hclean | 1.5 | ptt_tight+guard | 3 | 0.787 | 0.756 
+snap2 | parakeet_hw | htest10 | 1.5 | ptt_human+guard | 3 | 0.36 | 0.354 
+snap2 | parakeet_hw | htest10 | 1.5 | ptt_human_buf+guard | 3 | 0.61 | 0.586 
+snap2 | parakeet_hw | htest10 | 1.5 | ptt_tight+guard | 3 | 0.598 | 0.574 
+A late press clips the first word, usually the player's name, and costs 19 to 31 points. A 0.5 s rolling buffer gets back to
+within 0 to 6 points of the ideal button. Any push-to-talk product needs that buffer.
+
+BUFFER LENGTH (ptt_human_buf with CV_PTT_BUF=0.3 / 0.5 / 0.8 s, held-out; 0.5 rows above):
+buffer 0.3
+ cond | call_acc | live_acc 
+ hbabble10 | 0.641 | 0.616 
+ hbabble5 | 0.421 | 0.415 
+ hclean | 0.768 | 0.732 
+ htest10 | 0.623 | 0.592 
+buffer 0.8
+ cond | call_acc | live_acc 
+ hbabble10 | 0.592 | 0.561 
+ hbabble5 | 0.488 | 0.47 
+ hclean | 0.762 | 0.725 
+ htest10 | 0.592 | 0.561 
+0.3 to 0.8 s all land within about 3 points of each other, so the exact length doesn't matter much. 0.3-0.5 s is enough.

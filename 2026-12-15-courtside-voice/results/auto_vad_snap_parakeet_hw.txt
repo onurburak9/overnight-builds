@@ -1,0 +1,22 @@
+cond | game | speech share (first 60 s) | pick | call_acc stock | call_acc gym | call_acc auto
+clean | g1 | 0.16 | stock | 0.673 | 0.691 | 0.673
+clean | g2 | 0.15 | stock | 0.655 | 0.655 | 0.655
+clean | g3 | 0.15 | stock | 0.778 | 0.778 | 0.778
+gym10 | g1 | 0.82 | gym | 0.345 | 0.491 | 0.491
+gym10 | g2 | 0.67 | gym | 0.364 | 0.491 | 0.491
+gym10 | g3 | 0.77 | gym | 0.463 | 0.667 | 0.667
+gym5 | g1 | 0.95 | gym | 0.218 | 0.291 | 0.291
+gym5 | g2 | 0.92 | gym | 0.145 | 0.309 | 0.309
+gym5 | g3 | 0.92 | gym | 0.241 | 0.463 | 0.463
+other10 | g1 | 0.40 | stock | 0.582 | 0.527 | 0.582
+other10 | g2 | 0.37 | stock | 0.618 | 0.582 | 0.618
+other10 | g3 | 0.35 | stock | 0.685 | 0.648 | 0.685
+cafe10 | g1 | 0.30 | stock | 0.600 | 0.564 | 0.600
+cafe10 | g2 | 0.27 | stock | 0.600 | 0.582 | 0.600
+cafe10 | g3 | 0.27 | stock | 0.704 | 0.685 | 0.704
+cond | stock | gym | auto (mean of games)
+clean | 0.702 | 0.708 | 0.702
+gym10 | 0.391 | 0.549 | 0.549
+gym5 | 0.201 | 0.354 | 0.354
+other10 | 0.628 | 0.586 | 0.628
+cafe10 | 0.635 | 0.610 | 0.635

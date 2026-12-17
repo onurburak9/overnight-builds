@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight 2026-12-15: Courtside Voice</title>
+<meta name="claude:search" content="A voice stat keeper for pickup basketball, tested on synthetic game recordings. Press play on a game and watch spoken calls turn into a live score, a call feed and a box score checked against the truth; switch the speech system and the gym noise. Hardwood and scoreboard look, with result bars comparing speech systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3e2c3,#1c1510);--wood:light-dark(#e2bd85,#3a2a1c);--ink:light-dark(#221811,#f4e9d8);--mute:light-dark(#6b5643,#bfa98f);--card:light-dark(#fff8ec,#271d15);--line:light-dark(#d5b78c,#4a3726);--blue:light-dark(#1d5fc4,#6aa2ff);--gray:light-dark(#4d5560,#b7bec8);--ok:light-dark(#1d7a3a,#5fd17f);--bad:light-dark(#c8291e,#ff6b5e);--board:#141210;--lamp:#ffb31a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05}
+h1{font-size:clamp(34px,5vw,50px);margin:0 0 6px}h2{font-size:30px;margin:0 0 10px}h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;font-size:22px;margin:22px 0 8px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px}
+.court{background:var(--wood);background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.05) 46px 48px);border-bottom:6px solid var(--ink)}
+.lede{max-width:70ch;margin:0 0 14px;font-size:17px}
+.caveat{font-size:13px;color:var(--mute);margin:0 0 14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 14px}
+label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+select,button{font:16px Barlow,sans-serif;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{font-weight:600;cursor:pointer}button.play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:110px}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.board{background:var(--board);color:#f6efe3;border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.team{text-align:center}.team b{display:block;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.team .num{font-size:clamp(54px,9vw,92px);color:var(--lamp);text-shadow:0 0 18px rgba(255,179,26,.35)}
+.team small{display:block;color:#bdb3a3;font-size:14px}
+.clock{text-align:center;font:700 30px "Barlow Condensed",sans-serif;color:#ff5a4a}
+.clock small{display:block;font:500 13px Barlow,sans-serif;color:#bdb3a3}
+.strip{position:relative;height:46px;margin:14px 0 4px;background:var(--card);border-radius:8px;border:1px solid var(--line);cursor:pointer;overflow:hidden}
+.strip i{position:absolute;top:8px;bottom:8px;border-radius:3px}
+.strip .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.key{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:14px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.board{padding:10px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.feed{max-height:430px;overflow-y:auto;display:grid;gap:4px;padding-right:4px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 1.4em;gap:8px;padding:6px 8px;border-radius:8px;font-size:15px}
+.row.now{background:light-dark(#ffe9b8,#4a3415)}.row .t{color:var(--mute);font-variant-numeric:tabular-nums}
+.row .said{font-weight:600}.row .heard,.row .got{font-size:14px;color:var(--mute)}.row .got b{color:var(--ink);font-weight:600}
+.row .m{font-weight:700;text-align:center}.ok{color:var(--ok)}.bad{color:var(--bad)}.chat{opacity:.62}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.w{color:var(--bad);font-weight:700}td.w small{color:var(--mute);font-weight:400}
+.tm-Blue{color:var(--blue);font-weight:600}.tm-Gray{color:var(--gray);font-weight:600}
+.scroll{overflow-x:auto}
+.res{padding:28px 0 40px}
+.bars{display:grid;gap:10px;margin:8px 0 22px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar .track{display:flex;height:24px;background:light-dark(#ead6b4,#33261a);border-radius:5px;overflow:hidden}
+.bar .track i{display:block;height:100%}.bar .track i.v{background:var(--ok)}
+.bar em{font-style:normal;font-weight:700;margin-left:6px}
+.ov{margin:6px 0 10px}.ov summary{cursor:pointer;font-weight:700}.ov ol{columns:2 14em;margin:8px 0 0;padding-left:1.6em;font-size:14px}
+.cmd{background:light-dark(#ead6b4,#33261a);padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;margin:0 0 18px}
+.take{margin:6px 0 10px;padding-left:1.2em;line-height:1.5}.take li{margin:6px 0}
+.seg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 22px}
+.facts .card .num{font-size:42px;color:var(--bad)}.facts .card p{margin:4px 0 0;font-size:15px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:2.8em minmax(0,1fr) 1.2em}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+table.held{border-collapse:collapse;font-size:.9rem;min-width:560px}table.held th,table.held td{padding:.35rem .5rem;border-bottom:1px solid var(--line);text-align:left}table.held td:first-child{white-space:nowrap}
+.ask{color:var(--lamp);font-size:12px}.chips{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:4px}.chips button{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}.chips em{font-size:12px;color:var(--ink)}:root[data-theme=light] .ask{color:#8a5a00}@media (prefers-color-scheme:light){.ask{color:#8a5a00}}
+</style></head><body>
+<header class="court"><div class="wrap">
+<h1>Courtside Voice</h1>
+<p class="lede" id="lede">A phone on the bench hears the keeper's calls ("Mike three, no good", "board Dev", "scratch that") and keeps the box score. The words are the easier part: typed calls read right 88% of the time with the parser frozen before the test calls were written, and 99% after fixing what it missed. Hearing them is the hard part.</p>
+<p class="caveat">Synthetic test: three scripted games read by computer voices (Piper), with bench chatter and recorded crowd noise mixed in. Real voices in a real gym will do worse. The settings were tuned while looking at these same games; see "Held-out check" below for new voices and new noise.</p>
+<div class="ctrl">
+<label>Game<select id="game"><option value="g1">Game 1</option><option value="g2">Game 2</option><option value="g3">Game 3</option></select></label>
+<label>Noise<select id="cond"></select></label>
+<label>Speech system<select id="sys"></select></label>
+<button class="play" id="play" type="button">Play</button>
+</div>
+<div class="board" aria-live="off">
+<div class="team"><b class="tm-Blue" style="color:#8db8ff">BLUE</b><span class="num" id="sB">0</span><small id="tB">true 0</small></div>
+<div class="clock"><span id="clk">0:00</span><small id="acc">calls right</small></div>
+<div class="team"><b style="color:#d4d9df">GRAY</b><span class="num" id="sG">0</span><small id="tG">true 0</small></div>
+</div>
+<div class="strip" id="strip" role="slider" aria-label="Game timeline, press to jump" tabindex="0"></div>
+<div class="key"><span style="--c:var(--ok)">call right</span><span style="--c:var(--bad)">call missed or wrong</span><span style="--c:var(--mute)">chatter</span></div>
+<audio id="au" preload="none"></audio>
+</div></header>
+<main class="wrap">
+<div class="grid">
+<section class="card"><h2>Call feed</h2><p class="caveat">Logged events below 90% confidence show the question the phone would ask before logging. Answer it as the keeper: "No, say it again" logs the call as it was really said, and the counter above shows the calls right and the final score after your answers (made shots only; a spoken correction like "that was Nate" is not re-scored). The live score and box score show the run without asking.</p><div class="feed" id="feed"></div></section>
+<section class="card"><h2>Box score at the final whistle</h2><p class="caveat">Red cells differ from the truth (true value in small type).</p><div class="scroll"><table id="box"></table></div></section>
+</div>
+<section class="res">
+<h2 id="restitle">How each speech system did</h2>
+<div class="facts" id="facts"></div>
+<div class="seg" id="cseg" role="group" aria-label="Noise for the bars"></div>
+<p class="caveat">Share of calls heard as exactly the right event (player, type, points, made or missed), mean of three games. This counts everything heard on a call, parsed together; what the live log shows is 0 to 6 points lower (see the "logged" column in the held-out check).</p>
+<div class="bars" id="bars"></div>
+<p class="caveat" id="spread"></p>
+<h2>Where the misses come from</h2>
+<p class="caveat">Each spoken call, sorted: logged right; never reached the speech model (the voice detector merged or dropped it); heard wrong; or a grammar gap (wrong even on the typed words).</p>
+<div class="bars" id="split"></div>
+<h2>Does the voice detector even catch the call?</h2>
+<p class="caveat">Before any speech model runs, the voice detector has to cut each call out as its own piece. Share of spoken lines that get a piece of their own, by detector setting (speech threshold / silence that ends a piece / longest piece in seconds), and how many minutes of audio it passes on to the speech model across the three games. No speech model involved.</p>
+<div class="bars" id="vads"></div>
+<h2>Ask before logging?</h2>
+<p class="caveat">The phone can say "Mike three?" and wait for a yes when it is unsure. Each row is one rule (ask when confidence is below a cut-off): how many logged events it asks about, and how many of the wrong ones it catches. This count treats a second log of the same call as right; the held-out numbers further down count it as wrong (51% asked, 76% caught). Parakeet + name boost + snapping v2 with the gym voice detector setting, all noises, <span id="cn"></span> logged events.</p>
+<div class="bars" id="confirm"></div>
+<h3>Does asking fix the final score?</h3>
+<p class="caveat">A replay of the held-out games (always-on, noise-aware detector) with a keeper who always answers right, and a repeat that is always heard right, so "say it again" is a best case (with a real repeat heard right only about 4 times in 10, read it as "say it again, then tap if it fails"). "Delete" drops an event on a no; "say it again" logs the call the keeper repeats. Mean of three games; the true total is 42 points.</p>
+<div class="scroll"><table class="held"><thead><tr><th>Rule</th><th>Quiet: score off</th><th>Quiet: box cells wrong</th><th>Babble 10 dB: score off</th><th>Babble 10 dB: box cells wrong</th><th>Prompts a minute</th></tr></thead><tbody>
+<tr><td>Never ask</td><td>8</td><td>40</td><td>16</td><td>43</td><td>0</td></tr>
+<tr><td>Ask below 0.9, delete on no</td><td>19</td><td>40</td><td>23</td><td>43</td><td>3</td></tr>
+<tr><td>Ask below 0.9, say it again</td><td>6</td><td>19</td><td>16</td><td>33</td><td>3</td></tr>
+<tr><td>Ask every time, say it again</td><td>5</td><td>17</td><td>13</td><td>26</td><td>6 to 7</td></tr>
+</tbody></table></div>
+<p class="caveat">No replayed game ended on the true score, even when every event was confirmed: a call the phone never logged can't be asked about. This replay ran on a second render of the held-out audio, whose quiet accuracy sits about 4 points below the table further down (renders differ; see results/confirm_sim.txt).</p>
+<h2>Held-out check</h2>
+<p class="caveat">Everything above was tuned while looking at these games. To check it, the pipeline was frozen, and then the same game scripts were read by three new voices with new bench chatter. Two crowd-babble recordings never used before were mixed in. Share of calls logged right, mean of three games. The "logged" column counts a call as right only if exactly one event was logged for it and it is the right one.</p>
+<div class="scroll"><table class="held"><thead><tr><th>Setup</th><th>Quiet</th><th>New babble 10 dB</th><th>New babble 5 dB</th><th>Second new babble 10 dB</th></tr></thead><tbody>
+<tr><td>Ideal button (push-to-talk)</td><td>79% (76% logged)</td><td>62% (59%)</td><td>49% (48%)</td><td>60% (57%)</td></tr>
+<tr><td>Noise-aware detector</td><td>74% (69%)</td><td>58% (54%)</td><td>46% (44%)</td><td>58% (55%)</td></tr>
+<tr><td>Gym detector setting</td><td>70% (65%)</td><td>57% (54%)</td><td>40% (37%)</td><td>62% (59%)</td></tr>
+<tr><td>Stock detector setting</td><td>74% (69%)</td><td>58% (54%)</td><td>46% (44%)</td><td>50% (46%)</td></tr>
+<tr><td>Plain rules, no snapping (stock)</td><td>51% (46%)</td><td>39% (35%)</td><td>25% (23%)</td><td>37% (33%)</td></tr>
+</tbody></table></div>
+<p class="caveat">What held up: the quiet number, and snapping (+13 to +23 points over plain rules). What didn't: the new babble barely trips the stock voice detector (98 to 100% of calls get their own piece, against about 70% in the dense gym babble above). So the crowd failure and the big push-to-talk lead came from one dense babble recording. The difference is in the noise itself: the stock detector reads the first crowd recording alone as speech 88% of the time, and the new one 3%. On the second new recording (70%) it breaks again, and the gym setting wins there. A real gym recording would show which kind of crowd a real game is.</p>
+<p class="caveat">The final score is never exactly right. Built from what each setup actually logged, no game ended on the true score: about 7 of 42 points off in quiet, and 13 to 20 off in 10 dB babble. So asking when unsure, or a quick check at the end of the game, is part of the product, not an extra.</p>
+<h2>Try it with your own voice</h2>
+<p class="caveat">Every number above comes from synthetic voices. Read these 30 calls aloud, one recording each (01.wav, 02.wav ...), and the kit scores them with the best setup here.</p>
+<details class="card ov"><summary>The 30 calls</summary><ol id="card"></ol></details>
+<pre class="cmd">python -m courtside.own_voice card
+python -m courtside.own_voice score my_calls/</pre>
+<h2>What this means for a product</h2>
+<ul class="take">
+<li><b>Give the keeper a button, if the room is loud.</b> Push-to-talk here is an ideal button (the exact call times), so it is an upper bound. It beat always-on by 15 points in the dense gym babble, but led the noise-aware detector by only 2 to 4 points on new babble that the voice detector handles fine, and on one new recording the gym detector setting beat it.</li>
+<li><b>Keep half a second before the press.</b> A real thumb presses late. A press up to 0.4 s late clips the player's name and drops the button from 79% to 48% in quiet. A rolling 0.5 s buffer before the press brings it back to 76%.</li>
+<li><b>Listen to the room first.</b> A crowd keeps the stock voice detector switched on, so calls merge. Measuring how much of the first minute reads as speech picks a detector setting. It was tuned on these recordings, this version looks ahead (it measures the first minute, then applies its pick from the start), though a version that only switches after the first minute did as well, and on held-out noise it picked the better (or an equally good) setting on 8 of 12 streams.</li>
+<li><b>Ask only when unsure.</b> Asking "Mike three?" below a 0.9 confidence asks about under half the events and catches about three in four wrong ones (also on held-out audio: 51% asked, 76% caught). Calls never logged at all are not counted. When the keeper says no, ask them to say the call again rather than deleting it: in a replay where the keeper always answers right and the repeat is always heard right, deleting made the quiet final score worse (from 8 to 19 points off, out of 42), while "say it again" cut box-score errors from 40 to 19 cells at about 3 prompts a minute. In babble the box score improves, but the final score doesn't. And the repeat itself is often misheard too: said again in the same voice, only about 4 in 10 were heard right (54% in quiet), so after one failed try, offer a tap (pick the player and the stat) instead of asking again.</li>
+<li><b>Catch the calls that never got logged.</b> Even asking about every event, no replayed game ended on the true score, because a call the phone never heard can't be asked about. A short tone for every logged event (silence means it was missed) or a 30-second check against the players' own count at the end would cover that.</li>
+<li><b>Say "didn't catch that" out loud.</b> In babble, the biggest single loss is a call the phone heard but turned into nothing (23 to 40% of calls in babble and 15% in quiet, where it ties with mishearing; on held-out audio). With an ideal button, every such piece is a call, so asking "say again?" costs 1 to 3 prompts a minute. With the mic always on, more than half of those prompts would land on bench chatter or noise in 3 of 4 noise conditions (56% overall). That is a second reason for a button.</li>
+<li><b>Treat these as best-case numbers.</b> The voices are synthetic and the noise is mixed in, so a real gym will be harder.</li>
+</ul>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CN={clean:'Quiet gym',gym10:'Crowd noise (10 dB)',gym5:'Loud crowd (5 dB)',other10:'Other crowd recording (10 dB)',cafe10:'Cafe noise (10 dB)'};
+let D,cur,run,raf=0,barCond='gym10',FIX=new Set(),DROP=new Set(),BASE={ok:0,calls:0},ADJ={Blue:0,Gray:0},LC={};
+const shotPts=s=>{const m=/^(\w+) ([123]) made/.exec(s||'');return m?{team:(D.roster[m[1]]||''),pts:+m[2]}:null};
+const addPts=(s,k)=>{const p=shotPts(s);if(p&&p.team in ADJ)ADJ[p.team]+=k*p.pts};
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('lede').textContent='The results file did not load.'});
+function init(){
+  const conds=[...new Set(Object.values(D.games).flatMap(g=>Object.keys(g.runs).map(k=>k.split('|')[1])))];
+  $('cond').innerHTML=conds.map(c=>`<option value="${esc(c)}">${esc(CN[c]||c)}</option>`).join('');
+  $('cond').value=conds.includes('gym10')?'gym10':conds[0];
+  $('sys').innerHTML=D.systems.map(s=>`<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('');
+  ['game','cond','sys'].forEach(i=>$(i).addEventListener('change',load));
+  $('cseg').innerHTML=conds.filter(c=>D.split.some(r=>r.cond===c)).map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===barCond}">${esc(CN[c]||c)}</button>`).join('');
+  $('cseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;barCond=b.dataset.c;[...$('cseg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));bars()});
+  facts();bars();confirm();spread();card();load();
+  $('feed').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b)return;e.stopPropagation();
+    const row=b.closest('.row'),i=+row.dataset.i,l=cur.lines[i],r=run.lines[i],ch=b.parentNode;
+    let msg;
+    if(b.dataset.a==='yes')msg=r.ok?'You said yes: logged.':'You said yes, so it was logged, but it was wrong.';
+    else if(!r.ok&&l.call){FIX.add(i);addPts(LC[i]&&LC[i].ev,-1);addPts(l.truth,1);msg=`You said no and called it again: logged as ${esc(l.truth)}.`}
+    else{if(r.ok&&l.call)DROP.add(i);addPts(LC[i]&&LC[i].ev,-1);msg=r.ok?'You said no to a right call, so it was dropped.':'You said no: dropped.'}
+    ch.innerHTML=`<em>${msg}</em>`;
+    $('acc').textContent=`${BASE.ok} of ${BASE.calls} calls right`+((FIX.size||DROP.size)?` (${BASE.ok+FIX.size-DROP.size} after your answers; final score then Blue ${run.score.Blue+ADJ.Blue}, Gray ${run.score.Gray+ADJ.Gray}, true ${cur.truth_score.Blue}-${cur.truth_score.Gray})`:'');
+  });
+}
+function load(){
+  const g=$('game').value,c=$('cond').value,s=$('sys').value;cur=D.games[g];run=cur.runs[s+'|'+c];
+  const au=$('au');au.pause();$('play').textContent='Play';au.src=`audio/${g}_${c}.mp3`;
+  if(!run){$('feed').innerHTML='<p>No run for this choice.</p>';$('box').innerHTML='';$('strip').innerHTML='';return}
+  const T=cur.lines.at(-1).t1+2;
+  $('strip').innerHTML=cur.lines.map((l,i)=>`<i style="left:${l.t0/T*100}%;width:${Math.max(.4,(l.t1-l.t0)/T*100)}%;background:${l.call?(run.lines[i].ok?'var(--ok)':'var(--bad)'):'var(--mute)'};opacity:${l.call?1:.45}"></i>`).join('')+'<b class="ph" id="ph"></b>';
+  $('strip').dataset.T=T;
+  const lc={};(run.segs||[]).forEach(sg=>{if(sg.ev&&sg.line!=null&&(lc[sg.line]==null||sg.conf<lc[sg.line].conf))lc[sg.line]=sg});
+  $('feed').innerHTML=cur.lines.map((l,i)=>{const r=run.lines[i];return `<div class="row ${l.call?'':'chat'}" data-i="${i}" data-t="${l.t0}"><span class="t">${fmt(l.t0)}</span><span><span class="said">${esc(l.ref)}</span><br><span class="heard">heard: ${esc(r.heard||'(nothing)')}</span><br><span class="got">logged: <b>${esc(r.ev||'nothing')}</b>${l.call&&!r.ok?` &middot; truth: ${esc(l.truth)}`:''}${lc[i]&&lc[i].conf<0.9?`<br><span class="ask">unsure (${Math.round(lc[i].conf*100)}%): the phone would ask "${esc((lc[i].say||lc[i].ev).replace(/\.$/,''))}?"</span> <span class="chips"><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No, say it again</button></span>`:''}</span></span><span class="m ${r.ok?'ok':'bad'}">${l.call?(r.ok?'&#10003;':'&#10007;'):''}</span></div>`}).join('');
+  const calls=cur.lines.filter(l=>l.call).length,ok=cur.lines.filter((l,i)=>l.call&&run.lines[i].ok).length;
+  FIX=new Set();DROP=new Set();BASE={ok,calls};ADJ={Blue:0,Gray:0};LC=lc;$('acc').textContent=`${ok} of ${calls} calls right`;
+  $('tB').textContent='true '+cur.truth_score.Blue;$('tG').textContent='true '+cur.truth_score.Gray;
+  const cols=D.stats_cols;
+  $('box').innerHTML=`<thead><tr><th>Player</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+Object.keys(D.roster).map(p=>{const h=run.box[p],t=cur.truth_box[p];return `<tr><td class="tm-${esc(D.roster[p])}">${esc(p)}</td>${h.map((v,j)=>v===t[j]?`<td>${v}</td>`:`<td class="w">${v} <small>${t[j]}</small></td>`).join('')}</tr>`}).join('')+'</tbody>';
+  tick(0);
+}
+function tick(t){
+  const T=+$('strip').dataset.T;const ph=$('ph');if(ph)ph.style.left=(t/T*100)+'%';
+  $('clk').textContent=fmt(t);
+  let sc={Blue:0,Gray:0};for(const s of run.segs){if(s.t1<=t)sc=s.score;else break}
+  $('sB').textContent=sc.Blue;$('sG').textContent=sc.Gray;
+  let ci=-1;cur.lines.forEach((l,i)=>{if(l.t0<=t)ci=i});
+  const rows=$('feed').children;for(const r of rows)r.classList.toggle('now',+r.dataset.i===ci);
+  const nr=rows[ci];if(nr&&!$('au').paused){const f=$('feed');f.scrollTop=nr.offsetTop-f.offsetTop-f.clientHeight/3}
+}
+function loop(){tick($('au').currentTime);if(!$('au').paused)raf=requestAnimationFrame(loop)}
+$('play').addEventListener('click',()=>{const au=$('au');if(au.paused){au.play().then(()=>{$('play').textContent='Pause';loop()}).catch(()=>{$('play').textContent='Play'})}else{au.pause();$('play').textContent='Play'}});
+$('au').addEventListener('ended',()=>{$('play').textContent='Play'});
+function seek(x){const T=+$('strip').dataset.T,au=$('au');const t=Math.max(0,Math.min(T,x*T));try{au.currentTime=t}catch(e){}tick(t)}
+$('strip').addEventListener('click',e=>{const r=$('strip').getBoundingClientRect();seek((e.clientX-r.left)/r.width)});
+$('strip').addEventListener('keydown',e=>{if(!run)return;const T=+$('strip').dataset.T,t=$('au').currentTime||0;if(e.key==='ArrowRight'){seek((t+10)/T);e.preventDefault()}if(e.key==='ArrowLeft'){seek((t-10)/T);e.preventDefault()}});
+$('feed').addEventListener('click',e=>{if(e.target.closest('.chips'))return;const r=e.target.closest('.row');if(r)seek(+r.dataset.t/+$('strip').dataset.T)});
+function sumRow(id,c){return (D.sysrows[id]||{})[c]}
+function bars(){
+  vads();
+  const rows=D.systems.map(s=>({s,r:sumRow(s.id,barCond)})).filter(x=>x.r&&x.r.games===3);
+  $('bars').innerHTML=rows.map(({s,r})=>`<div class="bar"><span>${esc(s.label)}</span><span class="track"><i class="v" style="width:${r.call_acc*100}%"></i><em>${Math.round(r.call_acc*100)}%</em></span></div>`).join('')||'<p>No runs for this noise.</p>';
+  const cl=[['ok','var(--ok)','right'],['missed','var(--mute)','never reached the model'],['heard','var(--bad)','heard wrong'],['parser','var(--lamp)','grammar gap']];
+  $('split').innerHTML='<div class="key">'+cl.map(c=>`<span style="--c:${c[1]}">${c[2]}</span>`).join('')+'</div>'+D.split.filter(r=>r.cond===barCond&&(sumRow(r.sys,r.cond)||{}).games===3).map(r=>{const lab=(D.systems.find(s=>s.id===r.sys)||{}).label||r.sys;const v={ok:r.ok,missed:r.missed,heard:r.asr-r.missed,parser:r.parser};return `<div class="bar"><span>${esc(lab)}</span><span class="track">${cl.map(c=>`<i style="width:${v[c[0]]*100}%;background:${c[1]}" title="${c[2]} ${Math.round(v[c[0]]*100)}%"></i>`).join('')}</span></div>`}).join('');
+}
+const VS={'0.5/0.3/8':'Stock (0.5 / 0.3 s / 8 s)','0.7/0.2/3':'Gym setting (0.7 / 0.2 s / 3 s)','0.85/0.2/3':'Stricter (0.85 / 0.2 s / 3 s)'};
+function spread(){
+  const R=D.render_var||[];if(!R.length)return;
+  const f=(st,c)=>{const r=R.find(x=>x.setup===st&&x.cond===c);if(!r||!r.vals.length)return '';const v=r.vals.map(x=>Math.round(x*100));return `${Math.min(...v)} to ${Math.max(...v)}%`};
+  $('spread').textContent=`How steady are these numbers? Every system above ran on one voice render in one setup with pinned versions. ${R[0].vals.length} other renders of the same games in an earlier setup gave, at 10 dB crowd noise, ${f('gym VAD (always on)','gym10')} with the mic always on and ${f('push-to-talk (tight)','gym10')} with push-to-talk. Single games moved up to 20 points. The order of the systems and the push-to-talk lead held every time.`;
+}
+function card(){if(D.card)$('card').innerHTML=D.card.map(t=>`<li>${esc(t)}</li>`).join('')}
+function vads(){
+  const rows=(D.vad_sweep||[]).filter(r=>r.cond===barCond);
+  $('vads').innerHTML=rows.map(r=>`<div class="bar"><span>${esc(VS[r.setting]||r.setting)} &middot; ${Math.round(r.asr_s/60)} min sent on</span><span class="track"><i class="v" style="width:${r.covered*100}%"></i><em>${Math.round(r.covered*100)}%</em></span></div>`).join('')||'<p>No sweep for this noise.</p>';
+}
+function confirm(){
+  if(!D.confirm){return}$('cn').textContent=D.confirm_n;
+  $('confirm').innerHTML=D.confirm.map(r=>`<div class="bar"><span>Ask below ${r.T}: asks about ${Math.round(r.asked*100)}% of events, catches this share of the wrong ones</span><span class="track"><i class="v" style="width:${r.caught*100}%"></i><em>${Math.round(r.caught*100)}%</em></span></div>`).join('');
+}
+function facts(){
+  const pct=(id,c)=>{const r=sumRow(id,c);return r?Math.round(r.call_acc*100)+'%':'n/a'};
+  const find=f=>(D.systems.find(f)||{}).id;
+  const mic=find(s=>s.id.includes('_vadauto'))||find(s=>s.id.includes('_vad')&&s.id.startsWith('snap2_'))||find(s=>s.id.includes('_vad'))||D.systems[0].id;
+  const base=find(s=>s.id==='snap_parakeet_hw_hw1.5');const ptt=find(s=>s.id.includes('_ptt'));
+  const F=[[pct(mic,'clean'),'of calls right in a quiet gym with the mic always on (noise-aware detector, tuned on these games; 74% on held-out voices).'],
+    [pct(mic,'gym10'),`in dense crowd babble at 10 dB${base?`, up from ${pct(base,'gym10')} with stock detector settings and the first snapping version (the detector switch and snapping v2 together). The detector switches to its gym setting when a crowd keeps it on`:''}.`]];
+  if(ptt)F.push([pct(ptt,'gym10'),`at 10 dB with an ideal button (push-to-talk with the exact call times, an upper bound): the voice detector can't miss or merge a call or pick up chatter, though the speech model still mishears some. ${pct(ptt,'gym5')} at 5 dB.`]);
+  else F.push([pct(mic,'gym5'),'in a loud crowd at 5 dB.']);
+  $('facts').innerHTML=F.map(f=>`<div class="card"><span class="num">${esc(f[0])}</span><p>${esc(f[1])}</p></div>`).join('');
+}
+}
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+# versions in the 1:17 run's container (Dec 16); earlier containers were unpinned and gave different numbers
+sherpa-onnx==1.13.8
+onnxruntime==1.29.0
+numpy==2.5.3
+soundfile==0.14.0
+pytest

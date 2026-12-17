@@ -1,0 +1,14 @@
+4:17 run, same new held-out render as results/confirm_sim.txt. Per game: auto (look-ahead) pick vs stock and gym settings, call_acc.
+g1 hbabble10 share 0.245 picked stock: auto 0.600 stock 0.600 gym 0.600 best or tie
+g1 hbabble5 share 0.202 picked stock: auto 0.364 stock 0.364 gym 0.418 worse
+g1 hclean share 0.153 picked stock: auto 0.673 stock 0.673 gym 0.673 best or tie
+g1 htest10 share 0.459 picked stock: auto 0.473 stock 0.473 gym 0.582 worse
+g2 hbabble10 share 0.247 picked stock: auto 0.509 stock 0.509 gym 0.455 best or tie
+g2 hbabble5 share 0.254 picked stock: auto 0.309 stock 0.309 gym 0.236 best or tie
+g2 hclean share 0.155 picked stock: auto 0.673 stock 0.673 gym 0.655 best or tie
+g2 htest10 share 0.732 picked gym: auto 0.545 stock 0.345 gym 0.545 best or tie
+g3 hbabble10 share 0.224 picked stock: auto 0.667 stock 0.667 gym 0.704 worse
+g3 hbabble5 share 0.192 picked stock: auto 0.574 stock 0.574 gym 0.537 best or tie
+g3 hclean share 0.158 picked stock: auto 0.741 stock 0.741 gym 0.704 best or tie
+g3 htest10 share 0.682 picked gym: auto 0.667 stock 0.722 gym 0.667 worse
+picked the better or an equal setting on 8 of 12
