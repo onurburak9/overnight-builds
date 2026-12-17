@@ -1,0 +1,2591 @@
+{
+ "source": "/tmp/b10/D/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 715.289,
+ "segments": [
+  {
+   "start": 0.582,
+   "end": 1.514,
+   "text": "Okay, are we live",
+   "rms": 0.10705,
+   "rate": 4.292
+  },
+  {
+   "start": 1.67,
+   "end": 2.442,
+   "text": "I think we're",
+   "rms": 0.08432,
+   "rate": 3.886
+  },
+  {
+   "start": 2.566,
+   "end": 3.818,
+   "text": "The little red ducson.",
+   "rms": 0.07791,
+   "rate": 3.195
+  },
+  {
+   "start": 4.262,
+   "end": 6.122,
+   "text": "Hello hello welcome in everybody",
+   "rms": 0.10682,
+   "rate": 2.688
+  },
+  {
+   "start": 6.662,
+   "end": 7.146,
+   "text": "Hello",
+   "rms": 0.10782,
+   "rate": 2.066
+  },
+  {
+   "start": 7.302,
+   "end": 11.946,
+   "text": "Give us a second, my audio is doing the thing where it sounds like I'm recording from inside a bathroom.",
+   "rms": 0.10417,
+   "rate": 4.307
+  },
+  {
+   "start": 12.39,
+   "end": 15.64,
+   "text": "You always sound like you're in a bathroom.",
+   "rms": 0.07024,
+   "rate": 2.462,
+   "split_from": [
+    12.39,
+    20.778
+   ]
+  },
+  {
+   "start": 15.69,
+   "end": 17.04,
+   "text": "That's just your voice.",
+   "rms": 0.12433,
+   "rate": 2.963,
+   "split_from": [
+    12.39,
+    20.778
+   ]
+  },
+  {
+   "start": 17.09,
+   "end": 19.24,
+   "text": "Wow, 10 seconds in. Okay. Jack, can you hear me?",
+   "rms": 0.12143,
+   "rate": 4.651,
+   "split_from": [
+    12.39,
+    20.778
+   ]
+  },
+  {
+   "start": 19.29,
+   "end": 20.778,
+   "text": "Am I echoing?",
+   "rms": 0.12181,
+   "rate": 2.016,
+   "split_from": [
+    12.39,
+    20.778
+   ]
+  },
+  {
+   "start": 21.19,
+   "end": 22.24,
+   "text": "\"Tet says you're fine.",
+   "rms": 0.07665,
+   "rate": 3.81,
+   "split_from": [
+    21.19,
+    42.076
+   ]
+  },
+  {
+   "start": 22.29,
+   "end": 27.94,
+   "text": "Somebody says you sound like a podcast, which I think is a compliment, but I'm honestly not sure.\"",
+   "rms": 0.0651,
+   "rate": 3.186,
+   "split_from": [
+    21.19,
+    42.076
+   ]
+  },
+  {
+   "start": 27.99,
+   "end": 29.29,
+   "text": "\"I'll take it.",
+   "rms": 0.07329,
+   "rate": 2.308,
+   "split_from": [
+    21.19,
+    42.076
+   ]
+  },
+  {
+   "start": 29.34,
+   "end": 31.34,
+   "text": "So welcome to the watch along.",
+   "rms": 0.09815,
+   "rate": 3.0,
+   "split_from": [
+    21.19,
+    42.076
+   ]
+  },
+  {
+   "start": 31.39,
+   "end": 40.29,
+   "text": "If you're new, we watch the match together. We talk over it. We read chat, but we cannot show you the actual match for legal reasons, so you need to have it on yourself.\"",
+   "rms": 0.09445,
+   "rate": 3.82,
+   "split_from": [
+    21.19,
+    42.076
+   ]
+  },
+  {
+   "start": 40.34,
+   "end": 42.076,
+   "text": "\"Please do not ask us for a link.\"",
+   "rms": 0.0983,
+   "rate": 4.608,
+   "split_from": [
+    21.19,
+    42.076
+   ]
+  },
+  {
+   "start": 42.15,
+   "end": 44.3,
+   "text": "Every week someone asks for a link.",
+   "rms": 0.08834,
+   "rate": 3.256,
+   "split_from": [
+    42.15,
+    47.306
+   ]
+  },
+  {
+   "start": 44.35,
+   "end": 47.306,
+   "text": "We do not have a link, we barely have a string.",
+   "rms": 0.08941,
+   "rate": 3.721,
+   "split_from": [
+    42.15,
+    47.306
+   ]
+  },
+  {
+   "start": 47.494,
+   "end": 52.944,
+   "text": "Tonight is hard-boiled rovers against Stockley Town, a cup of third round, rovers at home.",
+   "rms": 0.08551,
+   "rate": 2.752,
+   "split_from": [
+    47.494,
+    70.428
+   ]
+  },
+  {
+   "start": 52.994,
+   "end": 53.994,
+   "text": "Cook off in about four minutes.",
+   "rms": 0.08633,
+   "rate": 6.0,
+   "split_from": [
+    47.494,
+    70.428
+   ]
+  },
+  {
+   "start": 54.044,
+   "end": 56.544,
+   "text": "And I'm going to say it up front.",
+   "rms": 0.05416,
+   "rate": 3.2,
+   "split_from": [
+    47.494,
+    70.428
+   ]
+  },
+  {
+   "start": 56.594,
+   "end": 63.994,
+   "text": "I think rovers win this comfortably. Stockley have been awful away from home all season. You say this every week and every week you are wrong.",
+   "rms": 0.10995,
+   "rate": 3.514,
+   "split_from": [
+    47.494,
+    70.428
+   ]
+  },
+  {
+   "start": 64.044,
+   "end": 65.694,
+   "text": "I was right once.",
+   "rms": 0.08556,
+   "rate": 2.424,
+   "split_from": [
+    47.494,
+    70.428
+   ]
+  },
+  {
+   "start": 65.744,
+   "end": 66.794,
+   "text": "Once. In March. And it was a friendly.",
+   "rms": 0.08877,
+   "rate": 7.619,
+   "split_from": [
+    47.494,
+    70.428
+   ]
+  },
+  {
+   "start": 66.844,
+   "end": 70.428,
+   "text": "Okay, before Cook off, a quick word from tonight's sponsor.",
+   "rms": 0.10127,
+   "rate": 2.79,
+   "split_from": [
+    47.494,
+    70.428
+   ]
+  },
+  {
+   "start": 70.502,
+   "end": 79.402,
+   "text": "Are you ready for the best deal you've ever seen? Seriously. This is insane, 30% off your first order with our code, the biggest discount they've ever done.",
+   "rms": 0.11814,
+   "rate": 3.146,
+   "split_from": [
+    70.502,
+    88.49
+   ]
+  },
+  {
+   "start": 79.452,
+   "end": 81.152,
+   "text": "Huge. Massive.",
+   "rms": 0.09678,
+   "rate": 1.176,
+   "split_from": [
+    70.502,
+    88.49
+   ]
+  },
+  {
+   "start": 81.202,
+   "end": 88.49,
+   "text": "Absolutely incredible value. It's the number one meal kit in the country apparently, and you get free delivery on your first three boxes.",
+   "rms": 0.09508,
+   "rate": 3.156,
+   "split_from": [
+    70.502,
+    88.49
+   ]
+  },
+  {
+   "start": 88.902,
+   "end": 91.852,
+   "text": "Code is in the description. Link is pinned in chat.",
+   "rms": 0.15019,
+   "rate": 3.39,
+   "split_from": [
+    88.902,
+    107.21
+   ]
+  },
+  {
+   "start": 91.902,
+   "end": 96.802,
+   "text": "Okay, that's the ad. We're legally done. Thank you, Miel. Kip people. Kings are coming out now.",
+   "rms": 0.11444,
+   "rate": 3.469,
+   "split_from": [
+    88.902,
+    107.21
+   ]
+  },
+  {
+   "start": 96.852,
+   "end": 101.002,
+   "text": "Rovers in the blue, Stockley and that sort of mustard y'all.",
+   "rms": 0.09827,
+   "rate": 2.651,
+   "split_from": [
+    88.902,
+    107.21
+   ]
+  },
+  {
+   "start": 101.052,
+   "end": 107.21,
+   "text": "That kid is a crime. I'm sorry, I'm sure the people of Stockley are lovely, but that is the color of a hospital waiting room.",
+   "rms": 0.13185,
+   "rate": 4.06,
+   "split_from": [
+    88.902,
+    107.21
+   ]
+  },
+  {
+   "start": 107.366,
+   "end": 112.666,
+   "text": "Gary from Stockley is in the chat, and he says and I quote, \"Leave our kid alone.\"",
+   "rms": 0.07289,
+   "rate": 3.208,
+   "split_from": [
+    107.366,
+    116.042
+   ]
+  },
+  {
+   "start": 112.716,
+   "end": 114.316,
+   "text": "Gary, we will not. \"Kakaf, here we go.",
+   "rms": 0.08361,
+   "rate": 5.0,
+   "split_from": [
+    107.366,
+    116.042
+   ]
+  },
+  {
+   "start": 114.366,
+   "end": 116.042,
+   "text": "Rovers did a started.\"",
+   "rms": 0.07281,
+   "rate": 2.387,
+   "split_from": [
+    107.366,
+    116.042
+   ]
+  },
+  {
+   "start": 116.294,
+   "end": 118.494,
+   "text": "Okay, early pressure from Rovers.",
+   "rms": 0.09493,
+   "rate": 2.273,
+   "split_from": [
+    116.294,
+    124.746
+   ]
+  },
+  {
+   "start": 118.544,
+   "end": 120.894,
+   "text": "They're pushing both fullbacks really high.",
+   "rms": 0.09378,
+   "rate": 2.553,
+   "split_from": [
+    116.294,
+    124.746
+   ]
+  },
+  {
+   "start": 120.944,
+   "end": 124.746,
+   "text": "Which is brave, given who's playing center back for them tonight.",
+   "rms": 0.1237,
+   "rate": 2.893,
+   "split_from": [
+    116.294,
+    124.746
+   ]
+  },
+  {
+   "start": 124.87,
+   "end": 126.09,
+   "text": "Both start.",
+   "rms": 0.06953,
+   "rate": 1.639
+  },
+  {
+   "start": 126.502,
+   "end": 129.552,
+   "text": "And just saying, he's a lovely man, he's just not fast.",
+   "rms": 0.13524,
+   "rate": 3.607,
+   "split_from": [
+    126.502,
+    138.122
+   ]
+  },
+  {
+   "start": 129.602,
+   "end": 131.502,
+   "text": "He runs like he's carrying shopping.",
+   "rms": 0.14339,
+   "rate": 3.158,
+   "split_from": [
+    126.502,
+    138.122
+   ]
+  },
+  {
+   "start": 131.552,
+   "end": 133.402,
+   "text": "Cats asking what we're eating tonight.",
+   "rms": 0.08591,
+   "rate": 3.243,
+   "split_from": [
+    126.502,
+    138.122
+   ]
+  },
+  {
+   "start": 133.452,
+   "end": 138.122,
+   "text": "I have tea and some crackers because I'm a responsible adult with a job in the morning.",
+   "rms": 0.09018,
+   "rate": 3.64,
+   "split_from": [
+    126.502,
+    138.122
+   ]
+  },
+  {
+   "start": 138.566,
+   "end": 141.738,
+   "text": "and I have if you can see this, a jar of pickle beans.",
+   "rms": 0.11011,
+   "rate": 4.098
+  },
+  {
+   "start": 141.894,
+   "end": 146.494,
+   "text": "No, but that way, you cannot eat pickled onions on stream people can hear you.",
+   "rms": 0.07092,
+   "rate": 3.261,
+   "split_from": [
+    141.894,
+    162.908
+   ]
+  },
+  {
+   "start": 146.544,
+   "end": 148.294,
+   "text": "That's the point, it's an experience.",
+   "rms": 0.0742,
+   "rate": 3.429,
+   "split_from": [
+    141.894,
+    162.908
+   ]
+  },
+  {
+   "start": 148.344,
+   "end": 149.744,
+   "text": "Listen to that crunch.",
+   "rms": 0.07669,
+   "rate": 2.857,
+   "split_from": [
+    141.894,
+    162.908
+   ]
+  },
+  {
+   "start": 149.794,
+   "end": 151.444,
+   "text": "That's the sound of quality.",
+   "rms": 0.05673,
+   "rate": 3.03,
+   "split_from": [
+    141.894,
+    162.908
+   ]
+  },
+  {
+   "start": 151.494,
+   "end": 158.394,
+   "text": "Chat is split. Half of them are saying, that's disgusting. And the other half are saying, they've also got a jar open right now.",
+   "rms": 0.06957,
+   "rate": 3.478,
+   "split_from": [
+    141.894,
+    162.908
+   ]
+  },
+  {
+   "start": 158.444,
+   "end": 160.144,
+   "text": "I didn't know this was a community.",
+   "rms": 0.07243,
+   "rate": 4.118,
+   "split_from": [
+    141.894,
+    162.908
+   ]
+  },
+  {
+   "start": 160.194,
+   "end": 161.794,
+   "text": "There are more of us than you think.",
+   "rms": 0.11972,
+   "rate": 5.0,
+   "split_from": [
+    141.894,
+    162.908
+   ]
+  },
+  {
+   "start": 161.844,
+   "end": 162.908,
+   "text": "We find each other.",
+   "rms": 0.09584,
+   "rate": 3.759,
+   "split_from": [
+    141.894,
+    162.908
+   ]
+  },
+  {
+   "start": 163.27,
+   "end": 165.22,
+   "text": "We don't talk about it at parties, but we know.",
+   "rms": 0.10926,
+   "rate": 5.128,
+   "split_from": [
+    163.27,
+    172.17
+   ]
+  },
+  {
+   "start": 165.27,
+   "end": 170.47,
+   "text": "Someone just said they're starting a pickled onion support group in the chat.",
+   "rms": 0.10601,
+   "rate": 2.5,
+   "split_from": [
+    163.27,
+    172.17
+   ]
+  },
+  {
+   "start": 170.52,
+   "end": 172.17,
+   "text": "Dev, you did this. This is your legacy now.",
+   "rms": 0.10614,
+   "rate": 5.455,
+   "split_from": [
+    163.27,
+    172.17
+   ]
+  },
+  {
+   "start": 172.518,
+   "end": 173.568,
+   "text": "Who nearly?",
+   "rms": 0.14796,
+   "rate": 1.905,
+   "split_from": [
+    172.518,
+    179.722
+   ]
+  },
+  {
+   "start": 173.618,
+   "end": 177.018,
+   "text": "Rover striker gets on the end of a cross just over the bar.",
+   "rms": 0.10176,
+   "rate": 3.824,
+   "split_from": [
+    172.518,
+    179.722
+   ]
+  },
+  {
+   "start": 177.068,
+   "end": 179.722,
+   "text": "That was a good ball in, the finish was not.",
+   "rms": 0.10911,
+   "rate": 3.768,
+   "split_from": [
+    172.518,
+    179.722
+   ]
+  },
+  {
+   "start": 180.166,
+   "end": 184.316,
+   "text": "Chats says he'd have to have could finish like he eats onions.",
+   "rms": 0.09366,
+   "rate": 2.892,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 184.366,
+   "end": 187.816,
+   "text": "He'd be in the national team. Okay, that one's actually good.",
+   "rms": 0.05478,
+   "rate": 3.188,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 187.866,
+   "end": 189.566,
+   "text": "Who said that? You surname is Mudlark.",
+   "rms": 0.09142,
+   "rate": 4.118,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 189.616,
+   "end": 192.616,
+   "text": "Mudlark, thank you and deeply hurt.",
+   "rms": 0.10657,
+   "rate": 2.0,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 192.666,
+   "end": 195.216,
+   "text": "Please never leave. Wait, wait, wait, what just happened?",
+   "rms": 0.08094,
+   "rate": 3.529,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 195.266,
+   "end": 196.316,
+   "text": "Did you see that?",
+   "rms": 0.06557,
+   "rate": 3.81,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 196.366,
+   "end": 197.616,
+   "text": "Oh my God. What was it?",
+   "rms": 0.1149,
+   "rate": 4.8,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 197.666,
+   "end": 198.966,
+   "text": "Was that a red card?",
+   "rms": 0.09774,
+   "rate": 3.846,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 199.016,
+   "end": 200.54,
+   "text": "That was insane. What was that?",
+   "rms": 0.12755,
+   "rate": 3.937,
+   "split_from": [
+    180.166,
+    200.54
+   ]
+  },
+  {
+   "start": 201.126,
+   "end": 206.776,
+   "text": "I don't know. My feet just froze right as he went in, and now it's jumped forward and everyone's standing around.",
+   "rms": 0.10008,
+   "rate": 3.717,
+   "split_from": [
+    201.126,
+    216.042
+   ]
+  },
+  {
+   "start": 206.826,
+   "end": 209.626,
+   "text": "I have no idea what happened.",
+   "rms": 0.13718,
+   "rate": 2.143,
+   "split_from": [
+    201.126,
+    216.042
+   ]
+  },
+  {
+   "start": 209.676,
+   "end": 211.376,
+   "text": "Mine froze too. Chat did anything happen.",
+   "rms": 0.14289,
+   "rate": 4.118,
+   "split_from": [
+    201.126,
+    216.042
+   ]
+  },
+  {
+   "start": 211.426,
+   "end": 214.026,
+   "text": "Chat says nothing happened. Somebody tied their boot.",
+   "rms": 0.11506,
+   "rate": 3.077,
+   "split_from": [
+    201.126,
+    216.042
+   ]
+  },
+  {
+   "start": 214.076,
+   "end": 216.042,
+   "text": "Great amazing huge moment.",
+   "rms": 0.11324,
+   "rate": 2.035,
+   "split_from": [
+    201.126,
+    216.042
+   ]
+  },
+  {
+   "start": 216.742,
+   "end": 218.842,
+   "text": "20 minutes gone, still no, no.",
+   "rms": 0.11278,
+   "rate": 2.857,
+   "split_from": [
+    216.742,
+    220.906
+   ]
+  },
+  {
+   "start": 218.892,
+   "end": 220.906,
+   "text": "It's been fairly even if I'm honest.",
+   "rms": 0.10877,
+   "rate": 3.476,
+   "split_from": [
+    216.742,
+    220.906
+   ]
+  },
+  {
+   "start": 221.126,
+   "end": 224.326,
+   "text": "Rovers have had most of the ball, but they keep going sideways.",
+   "rms": 0.08557,
+   "rate": 3.75,
+   "split_from": [
+    221.126,
+    243.356
+   ]
+  },
+  {
+   "start": 224.376,
+   "end": 230.026,
+   "text": "Every attack ends with someone passing it back to the center back, who then looks around like he's lost his keys.",
+   "rms": 0.07613,
+   "rate": 3.717,
+   "split_from": [
+    221.126,
+    243.356
+   ]
+  },
+  {
+   "start": 230.076,
+   "end": 232.076,
+   "text": "Chad is asking where I got my scarf.",
+   "rms": 0.12624,
+   "rate": 4.0,
+   "split_from": [
+    221.126,
+    243.356
+   ]
+  },
+  {
+   "start": 232.126,
+   "end": 234.526,
+   "text": "It was my sister's, and she doesn't know I have it.",
+   "rms": 0.15341,
+   "rate": 4.583,
+   "split_from": [
+    221.126,
+    243.356
+   ]
+  },
+  {
+   "start": 234.576,
+   "end": 235.626,
+   "text": "Please don't tell her.",
+   "rms": 0.14707,
+   "rate": 3.81,
+   "split_from": [
+    221.126,
+    243.356
+   ]
+  },
+  {
+   "start": 235.676,
+   "end": 238.276,
+   "text": "Somebody asks what time it is where we are.",
+   "rms": 0.08305,
+   "rate": 3.462,
+   "split_from": [
+    221.126,
+    243.356
+   ]
+  },
+  {
+   "start": 238.326,
+   "end": 240.826,
+   "text": "It's late. It's always late when we do this.",
+   "rms": 0.0752,
+   "rate": 3.6,
+   "split_from": [
+    221.126,
+    243.356
+   ]
+  },
+  {
+   "start": 240.876,
+   "end": 243.356,
+   "text": "Stockly look a lot more organized than I expected.",
+   "rms": 0.08334,
+   "rate": 3.629,
+   "split_from": [
+    221.126,
+    243.356
+   ]
+  },
+  {
+   "start": 243.526,
+   "end": 246.076,
+   "text": "They're sitting in two neat little lines and just waiting.",
+   "rms": 0.10839,
+   "rate": 3.922,
+   "split_from": [
+    243.526,
+    265.052
+   ]
+  },
+  {
+   "start": 246.126,
+   "end": 249.126,
+   "text": "You know, this ground always makes me think of my granddad.",
+   "rms": 0.10753,
+   "rate": 3.667,
+   "split_from": [
+    243.526,
+    265.052
+   ]
+  },
+  {
+   "start": 249.176,
+   "end": 253.276,
+   "text": "He brought me here every other Saturday, when I was little, and he won rule.",
+   "rms": 0.09505,
+   "rate": 3.659,
+   "split_from": [
+    243.526,
+    265.052
+   ]
+  },
+  {
+   "start": 253.326,
+   "end": 256.876,
+   "text": "We left before the final whistle every time, to beat the traffic.",
+   "rms": 0.09226,
+   "rate": 3.38,
+   "split_from": [
+    243.526,
+    265.052
+   ]
+  },
+  {
+   "start": 256.926,
+   "end": 260.326,
+   "text": "So for most of my childhood, I never saw a lake goal.",
+   "rms": 0.1413,
+   "rate": 3.529,
+   "split_from": [
+    243.526,
+    265.052
+   ]
+  },
+  {
+   "start": 260.376,
+   "end": 265.052,
+   "text": "I'd hear them. We'd be walking to the car. There'd be this enormous roar behind us.",
+   "rms": 0.15654,
+   "rate": 3.422,
+   "split_from": [
+    243.526,
+    265.052
+   ]
+  },
+  {
+   "start": 265.35,
+   "end": 269.3,
+   "text": "And he just say, sounds like a good one.",
+   "rms": 0.11961,
+   "rate": 2.278,
+   "split_from": [
+    265.35,
+    269.866
+   ]
+  },
+  {
+   "start": 269.35,
+   "end": 269.866,
+   "text": "That's so bleak.",
+   "rms": 0.00201,
+   "rate": 5.814,
+   "split_from": [
+    265.35,
+    269.866
+   ]
+  },
+  {
+   "start": 270.022,
+   "end": 281.322,
+   "text": "Years later, my nan told me he never cared about the traffic. He just couldn't handle the nerves at the end, so now every time there's a late goal, I sort of hear it the way he did.",
+   "rms": 0.09239,
+   "rate": 3.363,
+   "split_from": [
+    270.022,
+    290.14
+   ]
+  },
+  {
+   "start": 281.372,
+   "end": 283.272,
+   "text": "Okay, you cannot do that to me in the first half.",
+   "rms": 0.07784,
+   "rate": 5.789,
+   "split_from": [
+    270.022,
+    290.14
+   ]
+  },
+  {
+   "start": 283.322,
+   "end": 285.972,
+   "text": "I'm going to cry into my crackers.",
+   "rms": 0.0872,
+   "rate": 2.642,
+   "split_from": [
+    270.022,
+    290.14
+   ]
+  },
+  {
+   "start": 286.022,
+   "end": 288.672,
+   "text": "Sorry, sorry. Back to the mustard man.",
+   "rms": 0.15028,
+   "rate": 2.642,
+   "split_from": [
+    270.022,
+    290.14
+   ]
+  },
+  {
+   "start": 288.722,
+   "end": 290.14,
+   "text": "Oh no. Oh no. No. No. No. Sockley's score.",
+   "rms": 0.09071,
+   "rate": 6.347,
+   "split_from": [
+    270.022,
+    290.14
+   ]
+  },
+  {
+   "start": 290.214,
+   "end": 291.914,
+   "text": "Oh, that's a howler from the keeper.",
+   "rms": 0.12532,
+   "rate": 4.118,
+   "split_from": [
+    290.214,
+    297.066
+   ]
+  },
+  {
+   "start": 291.964,
+   "end": 294.714,
+   "text": "It goes straight through his hands.",
+   "rms": 0.09671,
+   "rate": 2.182,
+   "split_from": [
+    290.214,
+    297.066
+   ]
+  },
+  {
+   "start": 294.764,
+   "end": 297.066,
+   "text": "No one. Gary in the chat is going to be unbearable now.",
+   "rms": 0.13108,
+   "rate": 5.213,
+   "split_from": [
+    290.214,
+    297.066
+   ]
+  },
+  {
+   "start": 297.51,
+   "end": 300.106,
+   "text": "Gary has typed the word yes 14 times.",
+   "rms": 0.11163,
+   "rate": 3.082
+  },
+  {
+   "start": 300.262,
+   "end": 301.362,
+   "text": "in capitals.",
+   "rms": 0.08895,
+   "rate": 1.818,
+   "split_from": [
+    300.262,
+    321.884
+   ]
+  },
+  {
+   "start": 301.412,
+   "end": 303.062,
+   "text": "Actually watch the replay though.",
+   "rms": 0.08243,
+   "rate": 3.03,
+   "split_from": [
+    300.262,
+    321.884
+   ]
+  },
+  {
+   "start": 303.112,
+   "end": 306.512,
+   "text": "Everyone's going to blame the keeper and sure, he should hold it.",
+   "rms": 0.06968,
+   "rate": 3.529,
+   "split_from": [
+    300.262,
+    321.884
+   ]
+  },
+  {
+   "start": 306.562,
+   "end": 312.562,
+   "text": "But look at where the center back is when the ball's played, he's drifted over to cover a full back who isn't even there anymore.",
+   "rms": 0.07854,
+   "rate": 4.167,
+   "split_from": [
+    300.262,
+    321.884
+   ]
+  },
+  {
+   "start": 312.612,
+   "end": 317.312,
+   "text": "So the striker has all the time in the world to pick his spot. And the keeper has to guess early.",
+   "rms": 0.09344,
+   "rate": 4.468,
+   "split_from": [
+    300.262,
+    321.884
+   ]
+  },
+  {
+   "start": 317.362,
+   "end": 321.884,
+   "text": "When a keeper fumbles one like that, it's usually because he's been left alone for the whole move.",
+   "rms": 0.11141,
+   "rate": 3.981,
+   "split_from": [
+    300.262,
+    321.884
+   ]
+  },
+  {
+   "start": 322.15,
+   "end": 327.2,
+   "text": "The real mistake happened a few passes earlier, and nobody's going to talk about it.",
+   "rms": 0.09748,
+   "rate": 2.97,
+   "split_from": [
+    322.15,
+    338.026
+   ]
+  },
+  {
+   "start": 327.25,
+   "end": 328.6,
+   "text": "That's fair. That's really fair.",
+   "rms": 0.10302,
+   "rate": 3.704,
+   "split_from": [
+    322.15,
+    338.026
+   ]
+  },
+  {
+   "start": 328.65,
+   "end": 331.45,
+   "text": "I was about to roast the keeper and now I feel bad.",
+   "rms": 0.0839,
+   "rate": 4.286,
+   "split_from": [
+    322.15,
+    338.026
+   ]
+  },
+  {
+   "start": 331.5,
+   "end": 334.8,
+   "text": "That. Keep the questions coming.",
+   "rms": 0.10951,
+   "rate": 1.515,
+   "split_from": [
+    322.15,
+    338.026
+   ]
+  },
+  {
+   "start": 334.85,
+   "end": 336.25,
+   "text": "We love reading them. Even the rude ones.",
+   "rms": 0.17314,
+   "rate": 5.714,
+   "split_from": [
+    322.15,
+    338.026
+   ]
+  },
+  {
+   "start": 336.3,
+   "end": 338.026,
+   "text": "Especially the rude ones.",
+   "rms": 0.12615,
+   "rate": 2.317,
+   "split_from": [
+    322.15,
+    338.026
+   ]
+  },
+  {
+   "start": 338.278,
+   "end": 345.098,
+   "text": "Here's a good one. Someone called for an end paper says, \"First time ever watching football. Why does everyone fall over so much?\"",
+   "rms": 0.09687,
+   "rate": 3.372,
+   "split_from": [
+    338.278,
+    345.098
+   ]
+  },
+  {
+   "start": 345.254,
+   "end": 355.054,
+   "text": "Okay so, imagine you're at work and someone bumps into you, and if you fall over dramatically enough, your boss gives you a free shot at the other team's goal.",
+   "rms": 0.11235,
+   "rate": 3.061,
+   "split_from": [
+    345.254,
+    359.882
+   ]
+  },
+  {
+   "start": 355.104,
+   "end": 358.104,
+   "text": "You'd fall over too, you'd fall over constantly, you'd fall over in the lift.",
+   "rms": 0.12749,
+   "rate": 4.667,
+   "split_from": [
+    345.254,
+    359.882
+   ]
+  },
+  {
+   "start": 358.154,
+   "end": 359.882,
+   "text": "It's not cheating.",
+   "rms": 0.04284,
+   "rate": 1.736,
+   "split_from": [
+    345.254,
+    359.882
+   ]
+  },
+  {
+   "start": 360.39,
+   "end": 366.218,
+   "text": "Its incentives, its economics. They've just explained the entire sport with a workplace metaphor.",
+   "rms": 0.05358,
+   "rate": 2.402,
+   "split_from": [
+    360.39,
+    366.218
+   ]
+  },
+  {
+   "start": 366.406,
+   "end": 368.556,
+   "text": "I'm waiting years for someone to ask me that.",
+   "rms": 0.17071,
+   "rate": 4.186,
+   "split_from": [
+    366.406,
+    371.402
+   ]
+  },
+  {
+   "start": 368.606,
+   "end": 371.402,
+   "text": "Fern, thank you. You've given my life meaning.",
+   "rms": 0.13066,
+   "rate": 2.861,
+   "split_from": [
+    366.406,
+    371.402
+   ]
+  },
+  {
+   "start": 371.59,
+   "end": 373.59,
+   "text": "Russ given a foul there for basically nothing.",
+   "rms": 0.14955,
+   "rate": 4.0,
+   "split_from": [
+    371.59,
+    384.298
+   ]
+  },
+  {
+   "start": 373.64,
+   "end": 375.74,
+   "text": "The stock I had just sort of leaned on him.",
+   "rms": 0.13416,
+   "rate": 4.762,
+   "split_from": [
+    371.59,
+    384.298
+   ]
+  },
+  {
+   "start": 375.79,
+   "end": 377.54,
+   "text": "He's been pretty strict tonight.",
+   "rms": 0.07989,
+   "rate": 2.857,
+   "split_from": [
+    371.59,
+    384.298
+   ]
+  },
+  {
+   "start": 377.59,
+   "end": 380.44,
+   "text": "I don't mind it, honestly.",
+   "rms": 0.07141,
+   "rate": 1.754,
+   "split_from": [
+    371.59,
+    384.298
+   ]
+  },
+  {
+   "start": 380.49,
+   "end": 381.69,
+   "text": "He keeps things moving. Corner to Rovers.",
+   "rms": 0.08292,
+   "rate": 5.833,
+   "split_from": [
+    371.59,
+    384.298
+   ]
+  },
+  {
+   "start": 381.74,
+   "end": 384.298,
+   "text": "Comes to nothing clear to the near post.",
+   "rms": 0.06295,
+   "rate": 3.127,
+   "split_from": [
+    371.59,
+    384.298
+   ]
+  },
+  {
+   "start": 384.55,
+   "end": 386.0,
+   "text": "They've had about nine of those.",
+   "rms": 0.14944,
+   "rate": 4.138,
+   "split_from": [
+    384.55,
+    390.378
+   ]
+  },
+  {
+   "start": 386.05,
+   "end": 388.05,
+   "text": "I've stopped getting excited about corners.",
+   "rms": 0.12644,
+   "rate": 3.0,
+   "split_from": [
+    384.55,
+    390.378
+   ]
+  },
+  {
+   "start": 388.1,
+   "end": 390.378,
+   "text": "A corner to me is now just a short break.",
+   "rms": 0.17135,
+   "rate": 4.39,
+   "split_from": [
+    384.55,
+    390.378
+   ]
+  },
+  {
+   "start": 390.822,
+   "end": 392.922,
+   "text": "And that's half time now, one to stockly.",
+   "rms": 0.10576,
+   "rate": 3.81,
+   "split_from": [
+    390.822,
+    395.402
+   ]
+  },
+  {
+   "start": 392.972,
+   "end": 395.402,
+   "text": "I'm going to quietly not mention my prediction.",
+   "rms": 0.09351,
+   "rate": 3.292,
+   "split_from": [
+    390.822,
+    395.402
+   ]
+  },
+  {
+   "start": 395.814,
+   "end": 398.964,
+   "text": "I'll mention it, don't worry, I'll mention it for you.",
+   "rms": 0.13505,
+   "rate": 3.175,
+   "split_from": [
+    395.814,
+    407.178
+   ]
+  },
+  {
+   "start": 399.014,
+   "end": 407.178,
+   "text": "Let's look at the halftone stats because they're wild. Rovers have 68% possession, 68, 11 shots to stock lose 2, 7 corners.",
+   "rms": 0.11977,
+   "rate": 2.695,
+   "split_from": [
+    395.814,
+    407.178
+   ]
+  },
+  {
+   "start": 407.398,
+   "end": 408.778,
+   "text": "unbelievable numbers.",
+   "rms": 0.14559,
+   "rate": 1.449
+  },
+  {
+   "start": 408.966,
+   "end": 417.716,
+   "text": "Crazy. Expected goals. 1.4 to 0.3 pass. Accuracy 80. 9%. The most dominant half you'll ever see, and they're losing.",
+   "rms": 0.08525,
+   "rate": 2.286,
+   "split_from": [
+    408.966,
+    427.082
+   ]
+  },
+  {
+   "start": 417.766,
+   "end": 418.816,
+   "text": "Absolutely mental.",
+   "rms": 0.09884,
+   "rate": 1.905,
+   "split_from": [
+    408.966,
+    427.082
+   ]
+  },
+  {
+   "start": 418.866,
+   "end": 423.066,
+   "text": "Anyway, let me just scroll and see what else is on here.",
+   "rms": 0.19729,
+   "rate": 2.857,
+   "split_from": [
+    408.966,
+    427.082
+   ]
+  },
+  {
+   "start": 423.116,
+   "end": 425.566,
+   "text": "Vowels six each off sides, one each.",
+   "rms": 0.13213,
+   "rate": 2.857,
+   "split_from": [
+    408.966,
+    427.082
+   ]
+  },
+  {
+   "start": 425.616,
+   "end": 427.082,
+   "text": "Okay, that's all the stats.",
+   "rms": 0.16408,
+   "rate": 3.411,
+   "split_from": [
+    408.966,
+    427.082
+   ]
+  },
+  {
+   "start": 427.782,
+   "end": 435.146,
+   "text": "While we're waiting, a few housekeeping things, we're doing these every Tuesday for the rest of the season, same time unless Devscat gets sick again.",
+   "rms": 0.0996,
+   "rate": 3.395
+  },
+  {
+   "start": 435.302,
+   "end": 437.502,
+   "text": "That was one time and she was very ill.",
+   "rms": 0.10406,
+   "rate": 4.091,
+   "split_from": [
+    435.302,
+    438.954
+   ]
+  },
+  {
+   "start": 437.552,
+   "end": 438.954,
+   "text": "She ate a hair tie.",
+   "rms": 0.09807,
+   "rate": 3.566,
+   "split_from": [
+    435.302,
+    438.954
+   ]
+  },
+  {
+   "start": 439.366,
+   "end": 441.194,
+   "text": "She ate a hair tie that she's finally off",
+   "rms": 0.1814,
+   "rate": 4.923
+  },
+  {
+   "start": 441.382,
+   "end": 443.182,
+   "text": "and we don't need to talk about it on stream.",
+   "rms": 0.19222,
+   "rate": 5.556,
+   "split_from": [
+    441.382,
+    453.898
+   ]
+  },
+  {
+   "start": 443.232,
+   "end": 447.282,
+   "text": "Also, the mods have asked me to remind everyone that we don't do betting talk in chat.",
+   "rms": 0.10334,
+   "rate": 4.198,
+   "split_from": [
+    441.382,
+    453.898
+   ]
+  },
+  {
+   "start": 447.332,
+   "end": 448.632,
+   "text": "We're not that kind of stream.",
+   "rms": 0.0909,
+   "rate": 4.615,
+   "split_from": [
+    441.382,
+    453.898
+   ]
+  },
+  {
+   "start": 448.682,
+   "end": 451.282,
+   "text": "We're a pickled onion stream now, apparently.",
+   "rms": 0.09483,
+   "rate": 2.692,
+   "split_from": [
+    441.382,
+    453.898
+   ]
+  },
+  {
+   "start": 451.332,
+   "end": 453.898,
+   "text": "Cat is demanding you tell the own goal story.",
+   "rms": 0.12617,
+   "rate": 3.507,
+   "split_from": [
+    441.382,
+    453.898
+   ]
+  },
+  {
+   "start": 454.31,
+   "end": 455.114,
+   "text": "Oh come on.",
+   "rms": 0.18938,
+   "rate": 3.731
+  },
+  {
+   "start": 455.398,
+   "end": 456.074,
+   "text": "fine",
+   "rms": 0.1419,
+   "rate": 1.479
+  },
+  {
+   "start": 456.326,
+   "end": 459.85,
+   "text": "I played Sunday League for a while, and it might give you for a new team.",
+   "rms": 0.19354,
+   "rate": 4.54
+  },
+  {
+   "start": 460.038,
+   "end": 462.488,
+   "text": "The ball comes across the box and I go to clear it.",
+   "rms": 0.14526,
+   "rate": 4.898,
+   "split_from": [
+    460.038,
+    468.906
+   ]
+  },
+  {
+   "start": 462.538,
+   "end": 466.488,
+   "text": "I clear it beautifully, perfectly right into the taut corner of our own net.",
+   "rms": 0.1405,
+   "rate": 3.544,
+   "split_from": [
+    460.038,
+    468.906
+   ]
+  },
+  {
+   "start": 466.538,
+   "end": 468.906,
+   "text": "And my teammates who I'd known for maybe a week.",
+   "rms": 0.16729,
+   "rate": 4.223,
+   "split_from": [
+    460.038,
+    468.906
+   ]
+  },
+  {
+   "start": 469.03,
+   "end": 471.146,
+   "text": "I'll run over and celebrate it with me.",
+   "rms": 0.12285,
+   "rate": 3.781
+  },
+  {
+   "start": 471.27,
+   "end": 472.842,
+   "text": "celebration, Palon.",
+   "rms": 0.13448,
+   "rate": 1.272
+  },
+  {
+   "start": 473.158,
+   "end": 476.586,
+   "text": "Somebody did an E side, the other team had no idea what was going on.",
+   "rms": 0.15232,
+   "rate": 4.376
+  },
+  {
+   "start": 476.838,
+   "end": 480.638,
+   "text": "And from at day on, my nickname on that team was \"Keeper's Nightmare.\"",
+   "rms": 0.12581,
+   "rate": 3.421,
+   "split_from": [
+    476.838,
+    484.618
+   ]
+  },
+  {
+   "start": 480.688,
+   "end": 484.618,
+   "text": "They put it on a trophy at the end of the season, it's the only trophy I own.",
+   "rms": 0.10967,
+   "rate": 4.58,
+   "split_from": [
+    476.838,
+    484.618
+   ]
+  },
+  {
+   "start": 484.934,
+   "end": 486.434,
+   "text": "It's the best trophy, honestly.",
+   "rms": 0.05797,
+   "rate": 3.333,
+   "split_from": [
+    484.934,
+    496.938
+   ]
+  },
+  {
+   "start": 486.484,
+   "end": 489.184,
+   "text": "Anyone can get a winner's medal.",
+   "rms": 0.07702,
+   "rate": 2.222,
+   "split_from": [
+    484.934,
+    496.938
+   ]
+  },
+  {
+   "start": 489.234,
+   "end": 491.734,
+   "text": "Nobody else says that. Oh, I want to read this one properly.",
+   "rms": 0.10312,
+   "rate": 4.8,
+   "split_from": [
+    484.934,
+    496.938
+   ]
+  },
+  {
+   "start": 491.784,
+   "end": 496.938,
+   "text": "Someone called Quietlin says. I watched every one of these from a hospital bed last spring.",
+   "rms": 0.10142,
+   "rate": 3.104,
+   "split_from": [
+    484.934,
+    496.938
+   ]
+  },
+  {
+   "start": 497.126,
+   "end": 501.866,
+   "text": "and it was the only part of the week that felt normal. I'm home now. Just wanted you both to know.",
+   "rms": 0.0993,
+   "rate": 4.43,
+   "split_from": [
+    497.126,
+    501.866
+   ]
+  },
+  {
+   "start": 502.214,
+   "end": 504.364,
+   "text": "Wow. Okay, thank you really.",
+   "rms": 0.10731,
+   "rate": 2.326,
+   "split_from": [
+    502.214,
+    507.21
+   ]
+  },
+  {
+   "start": 504.414,
+   "end": 507.21,
+   "text": "We genuinely just sit here and talk nonsense.",
+   "rms": 0.12093,
+   "rate": 2.861,
+   "split_from": [
+    502.214,
+    507.21
+   ]
+  },
+  {
+   "start": 507.43,
+   "end": 510.666,
+   "text": "and it's easy to forget there are actual people on the other end of it.",
+   "rms": 0.1028,
+   "rate": 4.635
+  },
+  {
+   "start": 510.95,
+   "end": 512.45,
+   "text": "Then it, I'm so glad you're home.",
+   "rms": 0.12071,
+   "rate": 4.667,
+   "split_from": [
+    510.95,
+    528.266
+   ]
+  },
+  {
+   "start": 512.5,
+   "end": 515.15,
+   "text": "You're welcome here at every week, nonsense included.",
+   "rms": 0.10422,
+   "rate": 3.019,
+   "split_from": [
+    510.95,
+    528.266
+   ]
+  },
+  {
+   "start": 515.2,
+   "end": 519.2,
+   "text": "That's made my night more than anything the Rovers are going to do.",
+   "rms": 0.12615,
+   "rate": 3.25,
+   "split_from": [
+    510.95,
+    528.266
+   ]
+  },
+  {
+   "start": 519.25,
+   "end": 522.9,
+   "text": "Second half is starting. Rovers have made it change. Their number nine is off.",
+   "rms": 0.10969,
+   "rate": 3.836,
+   "split_from": [
+    510.95,
+    528.266
+   ]
+  },
+  {
+   "start": 522.95,
+   "end": 524.35,
+   "text": "Good. He was having an awful night.",
+   "rms": 0.0813,
+   "rate": 5.0,
+   "split_from": [
+    510.95,
+    528.266
+   ]
+  },
+  {
+   "start": 524.4,
+   "end": 528.266,
+   "text": "He's touched the ball about four times, and two of those were with his face.",
+   "rms": 0.06446,
+   "rate": 3.88,
+   "split_from": [
+    510.95,
+    528.266
+   ]
+  },
+  {
+   "start": 528.678,
+   "end": 532.528,
+   "text": "Hang on my stream deck has decided to play the Air Horn sound by itself.",
+   "rms": 0.09583,
+   "rate": 3.896,
+   "split_from": [
+    528.678,
+    545.642
+   ]
+  },
+  {
+   "start": 532.578,
+   "end": 534.178,
+   "text": "Sorry everyone that wasn't me.",
+   "rms": 0.11361,
+   "rate": 3.125,
+   "split_from": [
+    528.678,
+    545.642
+   ]
+  },
+  {
+   "start": 534.228,
+   "end": 535.628,
+   "text": "That was the machine.",
+   "rms": 0.09009,
+   "rate": 2.857,
+   "split_from": [
+    528.678,
+    545.642
+   ]
+  },
+  {
+   "start": 535.678,
+   "end": 537.128,
+   "text": "The machine wants us to have fun.",
+   "rms": 0.10213,
+   "rate": 4.828,
+   "split_from": [
+    528.678,
+    545.642
+   ]
+  },
+  {
+   "start": 537.178,
+   "end": 539.178,
+   "text": "Doc Lee have dropped even deeper.",
+   "rms": 0.06874,
+   "rate": 3.0,
+   "split_from": [
+    528.678,
+    545.642
+   ]
+  },
+  {
+   "start": 539.228,
+   "end": 543.028,
+   "text": "They've basically parked a bus, a coach, and a small ferry in front of the goal.",
+   "rms": 0.0887,
+   "rate": 4.211,
+   "split_from": [
+    528.678,
+    545.642
+   ]
+  },
+  {
+   "start": 543.078,
+   "end": 545.642,
+   "text": "Pre-kicked a rovers just outside the box.",
+   "rms": 0.10636,
+   "rate": 2.73,
+   "split_from": [
+    528.678,
+    545.642
+   ]
+  },
+  {
+   "start": 545.798,
+   "end": 547.898,
+   "text": "over the wall and just wide.",
+   "rms": 0.1379,
+   "rate": 2.857,
+   "split_from": [
+    545.798,
+    553.578
+   ]
+  },
+  {
+   "start": 547.948,
+   "end": 551.398,
+   "text": "Closer though. That's their best chance of the half so far.",
+   "rms": 0.08675,
+   "rate": 3.188,
+   "split_from": [
+    545.798,
+    553.578
+   ]
+  },
+  {
+   "start": 551.448,
+   "end": 553.578,
+   "text": "Keeper was watching it all the way.",
+   "rms": 0.10712,
+   "rate": 3.286,
+   "split_from": [
+    545.798,
+    553.578
+   ]
+  },
+  {
+   "start": 553.894,
+   "end": 560.494,
+   "text": "Kat wants to know if we've ever been to a match together, we have once, and it rained so hard that Jess's phone stopped working.",
+   "rms": 0.12803,
+   "rate": 3.788,
+   "split_from": [
+    553.894,
+    563.722
+   ]
+  },
+  {
+   "start": 560.544,
+   "end": 563.722,
+   "text": "It was a lovely day apart from that, we had chips.",
+   "rms": 0.10008,
+   "rate": 3.461,
+   "split_from": [
+    553.894,
+    563.722
+   ]
+  },
+  {
+   "start": 564.038,
+   "end": 565.386,
+   "text": "chips were also wet.",
+   "rms": 0.10763,
+   "rate": 2.967
+  },
+  {
+   "start": 565.67,
+   "end": 567.37,
+   "text": "Rover's looking a bit brighter now.",
+   "rms": 0.12438,
+   "rate": 3.529,
+   "split_from": [
+    565.67,
+    570.378
+   ]
+  },
+  {
+   "start": 567.42,
+   "end": 570.378,
+   "text": "A new lad up front is actually running at people.",
+   "rms": 0.11606,
+   "rate": 3.381,
+   "split_from": [
+    565.67,
+    570.378
+   ]
+  },
+  {
+   "start": 570.918,
+   "end": 573.218,
+   "text": "The center back has finally stopped wandering.",
+   "rms": 0.08338,
+   "rate": 3.043,
+   "split_from": [
+    570.918,
+    575.722
+   ]
+  },
+  {
+   "start": 573.268,
+   "end": 575.722,
+   "text": "Somebody had a word at half time.",
+   "rms": 0.07149,
+   "rate": 2.852,
+   "split_from": [
+    570.918,
+    575.722
+   ]
+  },
+  {
+   "start": 575.974,
+   "end": 578.124,
+   "text": "That says the onions are giving me powers.",
+   "rms": 0.127,
+   "rate": 3.721,
+   "split_from": [
+    575.974,
+    580.426
+   ]
+  },
+  {
+   "start": 578.174,
+   "end": 580.426,
+   "text": "I can either confirm nor deny that.",
+   "rms": 0.17146,
+   "rate": 3.108,
+   "split_from": [
+    575.974,
+    580.426
+   ]
+  },
+  {
+   "start": 580.678,
+   "end": 582.478,
+   "text": "penalty. That's a penalty.",
+   "rms": 0.10796,
+   "rate": 2.222,
+   "split_from": [
+    580.678,
+    597.29
+   ]
+  },
+  {
+   "start": 582.528,
+   "end": 585.128,
+   "text": "He's clipped his ankle, the refs pointing to the spot.",
+   "rms": 0.10488,
+   "rate": 3.846,
+   "split_from": [
+    580.678,
+    597.29
+   ]
+  },
+  {
+   "start": 585.178,
+   "end": 587.678,
+   "text": "This is it, this is the moment.",
+   "rms": 0.06449,
+   "rate": 2.8,
+   "split_from": [
+    580.678,
+    597.29
+   ]
+  },
+  {
+   "start": 587.728,
+   "end": 590.978,
+   "text": "Who's taking it? Substitute. He's been on the pitch for about ten minutes.",
+   "rms": 0.05589,
+   "rate": 4.0,
+   "split_from": [
+    580.678,
+    597.29
+   ]
+  },
+  {
+   "start": 591.028,
+   "end": 593.128,
+   "text": "Okay, okay, deep breath.",
+   "rms": 0.08114,
+   "rate": 1.905,
+   "split_from": [
+    580.678,
+    597.29
+   ]
+  },
+  {
+   "start": 593.178,
+   "end": 594.328,
+   "text": "I can't watch.",
+   "rms": 0.08131,
+   "rate": 2.609,
+   "split_from": [
+    580.678,
+    597.29
+   ]
+  },
+  {
+   "start": 594.378,
+   "end": 597.29,
+   "text": "I'm doing a granded thing. I'm looking at the ceiling.",
+   "rms": 0.10314,
+   "rate": 3.434,
+   "split_from": [
+    580.678,
+    597.29
+   ]
+  },
+  {
+   "start": 597.574,
+   "end": 599.274,
+   "text": "He runs up and oh he's skied it.",
+   "rms": 0.1024,
+   "rate": 4.706,
+   "split_from": [
+    597.574,
+    603.434
+   ]
+  },
+  {
+   "start": 599.324,
+   "end": 600.924,
+   "text": "That's gone into the carpar.",
+   "rms": 0.0945,
+   "rate": 3.125,
+   "split_from": [
+    597.574,
+    603.434
+   ]
+  },
+  {
+   "start": 600.974,
+   "end": 603.434,
+   "text": "That's gone further than your grand used to walk.",
+   "rms": 0.11269,
+   "rate": 3.659,
+   "split_from": [
+    597.574,
+    603.434
+   ]
+  },
+  {
+   "start": 603.814,
+   "end": 606.414,
+   "text": "No, don't tell me, it didn't go in did it?",
+   "rms": 0.11005,
+   "rate": 3.846,
+   "split_from": [
+    603.814,
+    608.266
+   ]
+  },
+  {
+   "start": 606.464,
+   "end": 608.266,
+   "text": "I could hear it not go in.",
+   "rms": 0.10012,
+   "rate": 3.885,
+   "split_from": [
+    603.814,
+    608.266
+   ]
+  },
+  {
+   "start": 608.518,
+   "end": 611.668,
+   "text": "Gary in the chat has posted a laughing face, just one.",
+   "rms": 0.07128,
+   "rate": 3.492,
+   "split_from": [
+    608.518,
+    614.506
+   ]
+  },
+  {
+   "start": 611.718,
+   "end": 614.506,
+   "text": "Somehow that's worse than the 14 yeses.",
+   "rms": 0.07,
+   "rate": 2.511,
+   "split_from": [
+    608.518,
+    614.506
+   ]
+  },
+  {
+   "start": 615.078,
+   "end": 616.478,
+   "text": "Gary I respect the restraint.",
+   "rms": 0.09233,
+   "rate": 3.571,
+   "split_from": [
+    615.078,
+    618.41
+   ]
+  },
+  {
+   "start": 616.528,
+   "end": 618.41,
+   "text": "I hate it but I respect it.",
+   "rms": 0.08575,
+   "rate": 3.719,
+   "split_from": [
+    615.078,
+    618.41
+   ]
+  },
+  {
+   "start": 618.662,
+   "end": 620.462,
+   "text": "Not long left in normal time now.",
+   "rms": 0.15923,
+   "rate": 3.889,
+   "split_from": [
+    618.662,
+    623.274
+   ]
+  },
+  {
+   "start": 620.512,
+   "end": 623.274,
+   "text": "Rovers have thrown pretty much everyone forward.",
+   "rms": 0.11129,
+   "rate": 2.534,
+   "split_from": [
+    618.662,
+    623.274
+   ]
+  },
+  {
+   "start": 623.398,
+   "end": 625.698,
+   "text": "Stockley have made a subbed waste a bit of time.",
+   "rms": 0.06727,
+   "rate": 4.348,
+   "split_from": [
+    623.398,
+    639.722
+   ]
+  },
+  {
+   "start": 625.748,
+   "end": 628.248,
+   "text": "Player coming off is walking like he's in a museum.",
+   "rms": 0.07214,
+   "rate": 4.0,
+   "split_from": [
+    623.398,
+    639.722
+   ]
+  },
+  {
+   "start": 628.298,
+   "end": 630.298,
+   "text": "Dad says he's being paid by the minute.",
+   "rms": 0.10523,
+   "rate": 4.0,
+   "split_from": [
+    623.398,
+    639.722
+   ]
+  },
+  {
+   "start": 630.348,
+   "end": 632.048,
+   "text": "Honestly, fair play to him.",
+   "rms": 0.10624,
+   "rate": 2.941,
+   "split_from": [
+    623.398,
+    639.722
+   ]
+  },
+  {
+   "start": 632.098,
+   "end": 633.198,
+   "text": "Rovers keep pushing.",
+   "rms": 0.09781,
+   "rate": 2.727,
+   "split_from": [
+    623.398,
+    639.722
+   ]
+  },
+  {
+   "start": 633.248,
+   "end": 637.448,
+   "text": "Stockley are just booting it anywhere now. Clearance goes out for a throw.",
+   "rms": 0.09613,
+   "rate": 3.095,
+   "split_from": [
+    623.398,
+    639.722
+   ]
+  },
+  {
+   "start": 637.498,
+   "end": 639.722,
+   "text": "Rovers corner, probably the last chance.",
+   "rms": 0.11489,
+   "rate": 2.698,
+   "split_from": [
+    623.398,
+    639.722
+   ]
+  },
+  {
+   "start": 639.974,
+   "end": 643.21,
+   "text": "The keeper is coming all the way up.",
+   "rms": 0.12137,
+   "rate": 2.472
+  },
+  {
+   "start": 643.494,
+   "end": 646.144,
+   "text": "This is the Bitcher Grand that would have left for.",
+   "rms": 0.07462,
+   "rate": 3.774,
+   "split_from": [
+    643.494,
+    652.586
+   ]
+  },
+  {
+   "start": 646.194,
+   "end": 648.694,
+   "text": "Paul N. Flicked on and it's the keeper.",
+   "rms": 0.09667,
+   "rate": 3.2,
+   "split_from": [
+    643.494,
+    652.586
+   ]
+  },
+  {
+   "start": 648.744,
+   "end": 650.094,
+   "text": "The goalkeeper has scored.",
+   "rms": 0.11272,
+   "rate": 2.963,
+   "split_from": [
+    643.494,
+    652.586
+   ]
+  },
+  {
+   "start": 650.144,
+   "end": 652.586,
+   "text": "The same keeper who dropped the first one.",
+   "rms": 0.08723,
+   "rate": 3.276,
+   "split_from": [
+    643.494,
+    652.586
+   ]
+  },
+  {
+   "start": 652.998,
+   "end": 654.798,
+   "text": "I'm standing up, I'm standing up.",
+   "rms": 0.21045,
+   "rate": 3.333,
+   "split_from": [
+    652.998,
+    665.226
+   ]
+  },
+  {
+   "start": 654.848,
+   "end": 656.348,
+   "text": "He's redeemed himself.",
+   "rms": 0.16408,
+   "rate": 2.0,
+   "split_from": [
+    652.998,
+    665.226
+   ]
+  },
+  {
+   "start": 656.398,
+   "end": 659.898,
+   "text": "When one. Get in. That's exactly what I was saying.",
+   "rms": 0.1179,
+   "rate": 2.857,
+   "split_from": [
+    652.998,
+    665.226
+   ]
+  },
+  {
+   "start": 659.948,
+   "end": 662.498,
+   "text": "It wasn't this fault. The universe agrees with me.",
+   "rms": 0.06912,
+   "rate": 3.529,
+   "split_from": [
+    652.998,
+    665.226
+   ]
+  },
+  {
+   "start": 662.548,
+   "end": 665.226,
+   "text": "Grandin, if you can hear this, that's what you missed.",
+   "rms": 0.15348,
+   "rate": 3.734,
+   "split_from": [
+    652.998,
+    665.226
+   ]
+  },
+  {
+   "start": 665.414,
+   "end": 666.602,
+   "text": "That's a good one.",
+   "rms": 0.11559,
+   "rate": 3.367
+  },
+  {
+   "start": 667.174,
+   "end": 668.524,
+   "text": "And that's full time one one.",
+   "rms": 0.08112,
+   "rate": 4.444,
+   "split_from": [
+    667.174,
+    676.714
+   ]
+  },
+  {
+   "start": 668.574,
+   "end": 671.074,
+   "text": "So it's a replay back at Stockley in 10 days.",
+   "rms": 0.08009,
+   "rate": 4.0,
+   "split_from": [
+    667.174,
+    676.714
+   ]
+  },
+  {
+   "start": 671.124,
+   "end": 672.274,
+   "text": "I need to lie down.",
+   "rms": 0.12835,
+   "rate": 4.348,
+   "split_from": [
+    667.174,
+    676.714
+   ]
+  },
+  {
+   "start": 672.324,
+   "end": 674.074,
+   "text": "My heart rate is not okay.",
+   "rms": 0.08498,
+   "rate": 3.429,
+   "split_from": [
+    667.174,
+    676.714
+   ]
+  },
+  {
+   "start": 674.124,
+   "end": 676.714,
+   "text": "I've eaten half a jar of onions out of stress.",
+   "rms": 0.10349,
+   "rate": 3.861,
+   "split_from": [
+    667.174,
+    676.714
+   ]
+  },
+  {
+   "start": 676.966,
+   "end": 681.066,
+   "text": "Okay so before we go next week is going to be the biggest stream we have ever done.",
+   "rms": 0.11733,
+   "rate": 4.39
+  },
+  {
+   "start": 681.222,
+   "end": 683.722,
+   "text": "three matches back to back, huge giveaway.",
+   "rms": 0.104,
+   "rate": 2.8,
+   "split_from": [
+    681.222,
+    685.45
+   ]
+  },
+  {
+   "start": 683.772,
+   "end": 685.45,
+   "text": "You do not want to miss it.",
+   "rms": 0.12529,
+   "rate": 4.172,
+   "split_from": [
+    681.222,
+    685.45
+   ]
+  },
+  {
+   "start": 685.702,
+   "end": 688.252,
+   "text": "The most epic night of the season, honestly.",
+   "rms": 0.05181,
+   "rate": 3.137,
+   "split_from": [
+    685.702,
+    705.756
+   ]
+  },
+  {
+   "start": 688.302,
+   "end": 691.752,
+   "text": "Special guest prizes to the works, it's going to be insane.",
+   "rms": 0.05845,
+   "rate": 3.188,
+   "split_from": [
+    685.702,
+    705.756
+   ]
+  },
+  {
+   "start": 691.802,
+   "end": 694.002,
+   "text": "Set your reminders right now.",
+   "rms": 0.05986,
+   "rate": 2.273,
+   "split_from": [
+    685.702,
+    705.756
+   ]
+  },
+  {
+   "start": 694.052,
+   "end": 700.552,
+   "text": "Actually, we haven't confirmed any guests yet, and I think the giveaway is the same mug from last time.",
+   "rms": 0.08752,
+   "rate": 2.923,
+   "split_from": [
+    685.702,
+    705.756
+   ]
+  },
+  {
+   "start": 700.602,
+   "end": 703.302,
+   "text": "But it'll be fun. Thank you all for hanging out.",
+   "rms": 0.10841,
+   "rate": 3.704,
+   "split_from": [
+    685.702,
+    705.756
+   ]
+  },
+  {
+   "start": 703.352,
+   "end": 705.756,
+   "text": "Thank you to the mods, and thank you to Gary.",
+   "rms": 0.07599,
+   "rate": 4.16,
+   "split_from": [
+    685.702,
+    705.756
+   ]
+  },
+  {
+   "start": 705.958,
+   "end": 709.066,
+   "text": "who I assume is now running laps around his living room.",
+   "rms": 0.10446,
+   "rate": 3.539
+  },
+  {
+   "start": 709.286,
+   "end": 713.186,
+   "text": "Thanks everyone, bring some water, put the onions back in the fridge.",
+   "rms": 0.0888,
+   "rate": 3.077,
+   "split_from": [
+    709.286,
+    714.826
+   ]
+  },
+  {
+   "start": 713.236,
+   "end": 714.826,
+   "text": "See you next Tuesday.",
+   "rms": 0.09492,
+   "rate": 2.516,
+   "split_from": [
+    709.286,
+    714.826
+   ]
+  }
+ ],
+ "timings": {
+  "load": 0.57,
+  "vad": 5.7,
+  "asr": 315.19
+ },
+ "resegmented": true,
+ "noise_aware": false
+}

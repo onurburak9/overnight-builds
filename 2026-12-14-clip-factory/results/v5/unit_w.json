@@ -1,0 +1,43 @@
+{
+ "method": "unit weights, AUC margin 0.1, signs learned on A+B (resegmented)",
+ "weights": {
+  "hook": -0.1,
+  "complete": 0.0,
+  "novelty": 0.1,
+  "density": 0.1,
+  "specifics": 0.0,
+  "turn": 0.0,
+  "length": 0.1,
+  "housekeeping": 0.0,
+  "invite": 0.1,
+  "reaction": 0.1,
+  "vague": -0.1,
+  "narrative": 0.1,
+  "sustained": 0.1,
+  "loudness": 0.0,
+  "rate": 0.0
+ },
+ "auc_AB": {
+  "hook": 0.227,
+  "complete": 0.45,
+  "novelty": 0.612,
+  "density": 0.741,
+  "specifics": 0.487,
+  "turn": 0.504,
+  "length": 0.738,
+  "housekeeping": 0.427,
+  "invite": 0.726,
+  "reaction": 0.73,
+  "vague": 0.339,
+  "narrative": 0.652,
+  "sustained": 0.831
+ },
+ "tune": [
+  0.7857142857142857,
+  0.012792725635072581
+ ],
+ "hold": [
+  0.5625,
+  0.0535260316083348
+ ]
+}

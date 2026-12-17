@@ -1,0 +1,1968 @@
+{
+ "streams": [
+  {
+   "id": "A",
+   "title": "Latency Budget, Episode 41: Lessons from Building Voice Agents",
+   "speakers": [
+    {
+     "name": "Maya",
+     "style": "engineer host, dry, precise, a bit sarcastic"
+    },
+    {
+     "name": "Dev",
+     "style": "product co-host, enthusiastic, opinionated, storyteller"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "Maya",
+     "text": "Okay, I think we're live. Are we live? The little light is on.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "We're live. Hi everybody, welcome back to Latency Budget. I'm Dev.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "And I'm Maya. Um, so today we're doing a sort of grab bag episode about building voice agents, stuff we've learned the hard way.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Mostly the hard way. Yeah. Before we start, quick housekeeping, we moved the newsletter to Thursdays, so if you were looking for it on Monday, that's why.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Right. And thank you to everyone who sent questions. We'll get to a few of those at the end, probably.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Probably. We say that every week.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "We do. Okay, so, I want to start with latency because that's, like, the whole name of the show.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Sure, yeah.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "So for people who are new, a voice agent is basically a pipeline. Speech comes in, you transcribe it, a model thinks about it, and then you turn the answer back into speech.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "And every one of those boxes adds time. And the user is just sitting there in silence.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah. And silence on a phone call feels way longer than silence in a chat window. Like, two seconds in a chat is nothing.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Two seconds on a call and people start saying hello, hello, are you there.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Exactly. Okay so, let me share my screen, I have the dashboard from last week. Can you see it?",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "I see your desktop. I see a lot of tabs.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Ignore the tabs. Okay, here. This is response time per turn across all the calls.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Okay.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Here's the thing about our stack, just so people know what they're looking at. We've got the streaming transcription on one box, then the router service, then the model call, then the speech service, and there's a queue between the router and the model.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "And the queue is in the same region now.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Same region as of version two point three. Before that it was cross region, and there were, I think, four hops total. Now it's three hops. And the config for that lives in the deploy file, the one with the yellow header.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "The yellow header file. Got it.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah. Um, so anyway.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Can I jump in with the thing I've been saying for like a month?",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Please, go ahead, you're going to anyway.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Stop optimizing average latency. Nobody experiences the average. A user has one call, and if that call hits your slow tail, that's the product to them.",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "Our average was eight hundred milliseconds and we were so proud. Our p ninety five was three point one seconds. One in twenty turns, the customer thought the line had died.",
+     "excited": true
+    },
+    {
+     "speaker": "Maya",
+     "text": "And that's the one they tell their friends about.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "That's the only one they tell their friends about. Nobody calls their sister to say the robot answered in eight hundred milliseconds.",
+     "excited": true
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah, fair. Okay. So, the tail. Where was the tail coming from?",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Mostly the model call, when the prompt got long. Long calls, long context, slower turns.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "How long are we talking, like how many turns before it gets slow?",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "It's not a clean line. Somewhere after twenty turns you start to feel it. But some calls are twenty turns of yes and no, and some are five turns of somebody reading their whole address and order history.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Right, and the order history ones are the worst.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "They're the worst. Someone read us a receipt once. The whole receipt.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Okay, and trimming, what does that actually mean for us? Like, we summarize the old turns?",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Kind of. We keep the last few turns word for word and squash the rest into a little summary. It's not perfect. Sometimes it forgets the person's name, which is bad.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah, forgetting the name is bad. People notice that immediately.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Right, right. Which makes sense.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Yeah. So we started trimming history. That helped some.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Okay. Um, I want to talk about interruptions next, because I think that's where most of our bugs actually are.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Barge in.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Barge in, yeah. So when a person starts talking while the agent is talking, the agent has to stop. Sounds simple.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "And it has to stop fast, too. If it keeps talking for a full second after you start, it feels like it's ignoring you.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah, and then the person talks louder, and then they're annoyed, and now the transcript is a mess because two voices overlapped.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "And then you have to figure out what it already said before it stopped. Because the model thinks it said the whole sentence.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Right. That's a whole other thing. We should do an episode just on that, honestly.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Write it down.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "I'm writing it down. Okay.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "It's not simple.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "It's really not. Okay, so story time. This is my favorite bug of the year.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Oh, the dog.",
+     "excited": true
+    },
+    {
+     "speaker": "Maya",
+     "text": "The dog. So we had a customer, a woman calling to reschedule a plumber, and her dog was barking in the background. And every time the dog barked, our agent stopped mid sentence and said, sorry, go ahead. And the dog would bark again.",
+     "excited": true
+    },
+    {
+     "speaker": "Maya",
+     "text": "And the agent would say, sorry, go ahead. It did this nine times. She finally just yelled, I am not the one talking, and hung up.",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "The agent was being so polite to the dog.",
+     "excited": true
+    },
+    {
+     "speaker": "Maya",
+     "text": "It was the most respectful conversation that dog has ever had.",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "Okay but the actual fix there was interesting.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah, so we stopped treating any sound as an interruption. Now it has to be speech, and it has to last a certain amount of time.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Which brings up the threshold stuff.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "So this is the part I actually want people to take away. We had the agent wait eight hundred milliseconds of silence before deciding the person was done talking, and users said it felt slow. So we dropped it to five hundred, and our hang ups went up, not down.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Because it started cutting people off.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "People pause in the middle of a phone number. Five five five, pause, and the agent jumps in. We ended up at six fifty, plus a rule that if the last thing sounded like an unfinished number or a word like and or so, we wait longer. That cut hang ups by about thirty percent compared to either extreme.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Thirty percent from one number and one rule.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "From one number and one rule.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Yeah. Okay, um, what else is on the list. Let me pull up our doc.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "It's the one called episode forty one, not the one called episode forty one final.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Of course. Okay, so the next thing is filler words.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Oh no. Okay. We disagree on this.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "We do. So my position is that the agent should say little things like, um, let me check, or one second, while the model is thinking. It covers the gap.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "And my position is that's lying. You're making the machine pretend to have a human hesitation so people don't notice it's slow.",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "It's not lying, it's manners! If a human receptionist goes silent for two seconds you'd think they hung up too. Let me check is true, it is literally checking.",
+     "excited": true
+    },
+    {
+     "speaker": "Maya",
+     "text": "Okay but you put um in there. It does not need to say um. Nobody needs a computer to say um. That's a costume, Dev.",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "Fine, I'll give you the um. I'm keeping let me check.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Okay. That's, yeah, I can live with that.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Wow, we resolved something on air.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "First time. Okay, testing. Let's talk about testing.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Wait, I want to say one more thing on the filler stuff, actually, sorry. The other option is you just make the model faster, and then you don't need any of it.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Which is the real answer.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Which is the real answer, but it's also the expensive answer. So in the meantime.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "In the meantime, let me check. Fine. Okay, now testing.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Yeah. So how do you even test a voice agent, is the question people ask us most.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Right. And the honest answer is, a lot of it is still people listening to calls.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "We have a whole afternoon every Friday where we just listen.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Call club.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Call club. With snacks.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Dev brings the weird chips.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "They're not weird, they're imported.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "They're seaweed flavored.",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "Which is a normal flavor in a lot of the world. Anyway.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Anyway. So, call club is, we pick like twenty calls at random, and a few from the bottom of the satisfaction scores, and we just listen and take notes.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "And it's honestly the most useful hour of the week. You hear stuff no dashboard shows you.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Like the dog.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Like the dog, yeah.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "But we also have the automated stuff. We have simulated callers, basically one model pretending to be a customer and calling the other one.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "And those are useful but they're too polite. Real callers are not polite.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Real callers are eating a sandwich in a car on the highway.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "With the window down.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah. Okay so, what did we learn from the test thing, though? Like the big one?",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "Oh, the big one is basically what we said about the second run. Once we switched to the other set, the numbers from before kind of lined up with that thing from the review.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Right, with the one that Sam flagged.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Yeah, the one Sam flagged. So that was good to confirm.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Okay. Cool.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Hmm. Oh, I wanted to say one thing about eval sets, actually.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Go.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Your eval set is a diary of your past mistakes, not a map of the future. Every test in there exists because something already broke. So when everything passes, all it tells you is that you're not making last year's mistakes.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "It says nothing about the new ones. The dog bug was not in anybody's test set until the dog showed up.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "That's good. That's going on a mug.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Ha, yeah, put it on a mug.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Okay. Uh, I see a question in the chat, someone's asking what speech service we use.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "We're not going to say, sorry. We switch every few months anyway.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah, it changes. Okay, product lessons. Do you want to do the cancellation story?",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Wait, before that, can I get water? I've been talking a lot.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Go, go. I'll read chat. Um, someone says hi from Lisbon. Hi Lisbon.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Okay, I'm back. Hi Lisbon.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Someone's also asking if we're hiring. I think the answer is sort of, check the website.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Sort of, yeah. Check the website.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Okay. Product lessons.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Yeah. So this one changed how I think about the whole thing.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Go for it.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "We built a flow for cancelling a gym membership. And the agent's voice was, you know, the default. Bright, chipper, very customer service.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "And we got this review, and I still remember it word for word. It said, I told it my husband died and that's why I was cancelling, and it said, oh no, I'm so sorry to hear that! in the same voice you'd use for a free smoothie.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Oof.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "And the words were fine. The words were correct. It was the tone.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "So now we pick tone per flow. Cancellations, billing problems, anything where someone might be upset, the voice is slower and lower. Nobody ever writes a ticket saying the agent was too calm.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah. That one hurt to read.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "It really did.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Um, okay. So, related to that, I have a number, a fun one, actually not fun, a painful one.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Is this the voicemail thing?",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "It's the voicemail thing.",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "Oh, I love this one. Tell it.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "So we had outbound calls for appointment reminders. And we didn't detect voicemail properly. So the agent would call, get the voicemail greeting, and treat the beep as the person saying something. And then it would wait, and say, sorry, I didn't catch that.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "And the voicemail would just keep recording. One call lasted eleven minutes. The agent apologized to an empty voicemail box forty times.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Forty times!",
+     "excited": true
+    },
+    {
+     "speaker": "Maya",
+     "text": "And we were paying per minute on every piece of the pipeline. That one week of bad voicemail handling cost us more than our whole office coffee budget for the year. Now there's a hard rule, if nobody has said a real word in thirty seconds, hang up.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "The coffee budget is not small, either.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "The coffee budget is very not small.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Okay. What's next. Uh, we have, let me look, we have about ten minutes left I think.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Let's do the reader question about, um, the one about multiple languages.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Oh right. So someone asked if we support switching languages mid call.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "And the answer is kind of. It mostly works if they switch at the start of a sentence.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "If they switch in the middle of a sentence it gets confused. Which, honestly, so do I.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah, same. Okay, here's another number thing, quick. So twenty two percent of our calls in October came in on Tuesdays.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Huh. Okay.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "And then eighteen percent on Wednesdays, and the rest kind of spread out. Mondays were nineteen, I think, or twenty.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "So pretty even.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Pretty even, yeah. I don't know why I wrote that down.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Ha. Okay. Um, I think one more thing I wanted to mention is just, like, logging.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Logs, yeah.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Log everything with timestamps per stage. If you can't tell which box was slow on a specific call, you can't fix it.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Right. We spent weeks guessing before we did that.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "We had one call where we were sure the model was slow, and it turned out the speech service was waiting on a font file. A font file. For audio.",
+     "excited": true
+    },
+    {
+     "speaker": "Dev",
+     "text": "Don't ask. We still don't fully understand that one.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Weeks. Okay, I think that's basically the episode.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Wait, actually, one quick thing. People keep asking about cost. Like, is it expensive to run these.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "It depends a lot on how long your calls are. Short calls, it's fine. Long calls, it adds up.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "And the voicemail thing taught us that the hard way.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Very hard way. Okay, now I think that's the episode.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Yeah. Thanks for hanging out, everybody. Next week we have a guest, we'll announce who on the newsletter.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Which comes out Thursday now.",
+     "excited": false
+    },
+    {
+     "speaker": "Maya",
+     "text": "Thursday. Okay, bye everyone.",
+     "excited": false
+    },
+    {
+     "speaker": "Dev",
+     "text": "Bye.",
+     "excited": false
+    }
+   ],
+   "highlights": [
+    {
+     "first_line": 23,
+     "last_line": 26,
+     "why": "Crisp contrarian take: averages hide the slow tail that users actually remember, with concrete p95 numbers and a punchline."
+    },
+    {
+     "first_line": 50,
+     "last_line": 53,
+     "why": "Funny self-contained story: agent politely yields to a barking dog nine times."
+    },
+    {
+     "first_line": 57,
+     "last_line": 60,
+     "why": "Concrete number-backed lesson on end-of-turn silence thresholds and a 30 percent hang-up reduction."
+    },
+    {
+     "first_line": 66,
+     "last_line": 70,
+     "why": "Heated on-air disagreement about agents using filler words, with a resolution."
+    },
+    {
+     "first_line": 102,
+     "last_line": 104,
+     "why": "Quotable one-liner about eval sets, with a short explanation."
+    },
+    {
+     "first_line": 117,
+     "last_line": 121,
+     "why": "Emotional product story about cheerful tone in a cancellation call and the lesson drawn."
+    },
+    {
+     "first_line": 128,
+     "last_line": 131,
+     "why": "Surprising costly story: agent apologizing to voicemail for eleven minutes."
+    }
+   ],
+   "decoys": [
+    {
+     "first_line": 16,
+     "last_line": 19,
+     "why": "Starts with 'here's the thing' and has numbers, but is just internal stack and config trivia."
+    },
+    {
+     "first_line": 95,
+     "last_line": 98,
+     "why": "Energetic question promising a big lesson, but the answer depends on unexplained earlier context."
+    },
+    {
+     "first_line": 139,
+     "last_line": 143,
+     "why": "Number-heavy stretch with no point; the speaker admits it is pointless."
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Sunday Hangs: Pickup Ball and Hot Sauce",
+   "speakers": [
+    {
+     "name": "Jordan",
+     "style": "laid-back host, keeps things moving, teasing"
+    },
+    {
+     "name": "Priya",
+     "style": "sharp, witty home fermenter, quick comebacks"
+    },
+    {
+     "name": "Marcus",
+     "style": "loud, competitive, stubborn, easily impressed"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "Jordan",
+     "text": "Alright, we're up. Hey chat, welcome to Sunday Hangs. I'm Jordan, I've got Priya and Marcus with me.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Hi everybody.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "What's up. My camera's doing the thing again, hold on.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "It's fine, you look like a painting. A blurry painting.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Okay, is that better? I unplugged it and plugged it back in.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Yeah, now we can see you. And your laundry.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Ignore the laundry.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "How was everybody's week, before we start? Priya, you had the thing with the car?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Oh, the car's fine. It was just a flat. I sat at the tire place for two hours watching a cooking show with no sound.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "What were they cooking?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "I genuinely don't know. Something with a lot of butter.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "That's every cooking show.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "My week was fine. Work, gym, work. I did finally fix my sink.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Yourself?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "With a video. Took three hours and one trip to the hardware store. But it doesn't drip anymore.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Proud of you, man.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, so the plan today is basketball for a bit, and then Priya brought hot sauce, which I'm a little scared of.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "You should be a little scared.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Here's the thing, before we start, quick schedule stuff. We're moving the stream to seven next week instead of six, and the week after that we might skip, because Marcus has a wedding.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "It's my cousin's wedding. It's on a Sunday, which, who does that.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "And the code for the shirts is still the same, it's the show name and the number twenty six, all caps. That works until the end of the month.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Got it.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Also thank you to everyone who came in from the clip last week, there's a bunch of new names in chat. Welcome.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Hi new people.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Welcome. We're not usually this organized.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "We're never this organized.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay. So, basketball. Marcus, how was the run on Thursday?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Wait, is this the Thursday at the rec center or the outdoor one?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Outdoor. The rec center's been closed for the floor thing.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Still? That's been like two months.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "They keep saying next week. It's always next week.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Okay, sorry, go ahead.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Thursday was good. Thursday was weird, actually. You know Glen?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Glen with the knee brace?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Glen with the knee brace. Okay, so you know how Glen calls every single foul. You breathe on him, foul. You look at him, foul.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Classic Glen.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "So Thursday we're all fed up, and this new guy finally goes, man, who do you think you are, a ref? And Glen just goes, yeah, and pulls out his phone and shows us. He's a certified high school referee, twelve years, he does it on weekends. We've been arguing calls with a professional the whole time.",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "No way.",
+     "excited": true
+    },
+    {
+     "speaker": "Marcus",
+     "text": "And the worst part is he was right on like every call. We just didn't want him to be.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "That is amazing. Okay, so is Glen still calling everything?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Oh, more than ever. He has the authority now.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Honestly, I kind of respect it.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Yeah, I mean, at least he knows the rules. Half the guys at our court think traveling is a feeling.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Traveling is a feeling. If it feels like traveling, it's traveling.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "That's not how it works.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "That's how it works at our court.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, um, how's the knee, by the way? Glen's, I mean, not yours.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Glen's knee is a mystery. He's had the brace for four years. Nobody's ever asked.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "He's been validated.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Yeah, um, so I wanted to bring up the scoring thing, because we argued about this in the group chat.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Oh, here we go.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "So at our court, we play games to eleven, by ones and twos. And Marcus wants twenty one.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Twenty one is real basketball. Eleven is a snack. You blink and it's over and you didn't even get warm.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "That's the point though! Eleven means more games, which means more people get on the court. You play to twenty one, there's ten guys sitting on the side for forty minutes getting cold and angry.",
+     "excited": true
+    },
+    {
+     "speaker": "Marcus",
+     "text": "But the games mean nothing! A team can get lucky for eleven points. Twenty one, the better team wins.",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "It's pickup, Marcus. Nobody is getting drafted. The better team is whoever showed up with legs that day.",
+     "excited": true
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Okay, that's, I mean, that's not wrong, but I'm still right.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I think we've solved nothing.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "As usual.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay chat is going crazy. Someone says play to fifteen. Compromise.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Fifteen is for cowards.",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "How is fifteen for cowards? It's literally in the middle.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "That's what makes it cowardly. Pick a side.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay. Um, real talk though, our court's been packed lately. Like Saturday there were four teams waiting.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "It's the weather. Everybody comes out when it's nice.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "And then November hits and it's just the six of us and Glen.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "And Glen's whistle.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Does he have a whistle now?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "I'm saying, it's only a matter of time.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, um, let me read some chat. Hold on. Let me get it up on the screen.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "While you do that, I'm getting a drink. Anybody want anything?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "You're at your house, Marcus. We're at our houses.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Right. I forgot how the internet works.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, it's loading. My laptop is so slow. I think it's from like twenty nineteen.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "You need a new laptop.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I need a lot of things.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Is it up?",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "It's up. Okay, so, big question from chat! Toast man asks, did you ever settle the thing with the green shorts guy?",
+     "excited": true
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Oh, the green shorts. Yeah, so we talked about that. Basically it's the same as last time, he said he'd come back on the Tuesday after the thing.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Right, after the thing at the park.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Yeah, so, we'll see. It's kind of on hold.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, Toast man, it's on hold. Next one.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Can I talk about hot sauce now? I've been holding these jars this whole time.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Yeah, go, go. Show the jars.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Okay, so this one is a habanero and mango, and this one is a red jalapeno with garlic. Both fermented for about three weeks.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Okay, can you explain the fermented part, because I don't know what that means. Like, is it rotten?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "It's not rotten. It's controlled rotten.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "That's not comforting.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Okay, so the actual rule that matters is salt. You weigh your peppers and your water together and you add two to three percent of that weight in salt. So a kilo of peppers and water, twenty to thirty grams of salt.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "My first batch I thought, I'll go light, one percent, healthier. Within a week there was fuzzy white mold all over the top and I had to throw out the whole jar. Salt is the thing that lets the good bacteria win.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "So you need a scale.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "You need a scale. Don't eyeball salt. Eyeballing salt is how you grow a science project.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, noted. Um, so how long do you leave it?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "And where do you even get a scale? Like a kitchen scale?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Yeah, a normal kitchen scale. They're cheap. I use mine for coffee too.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Priya weighs her coffee. Of course she does.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "It makes a difference!",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Depends. Two weeks, three weeks. You taste it.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "And where do you keep it while it's going? Like, the fridge?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "No, room temperature. Somewhere dark and not too hot. A cabinet is good.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "A cabinet. Not a closet.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "We'll get to the closet.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Oh, we're getting to the closet.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "You taste the controlled rot.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Yes, Marcus.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, I have to ask. Tell them about the closet.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Oh no. Okay.",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "So, you're supposed to let the gas out of the jar every day. They call it burping. And I went away for a long weekend and I did not burp the jar. And I'd put it in my bedroom closet because it was dark.",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "And my roommate is home, two in the morning, and she hears this huge bang. She thinks someone shot through the wall. She calls me crying. And when I get home, the lid is stuck in my ceiling and every shirt I own is orange.",
+     "excited": true
+    },
+    {
+     "speaker": "Marcus",
+     "text": "In the ceiling?",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "It's still there. I didn't patch it. It's like a trophy now.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "That's incredible.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Okay, I'm buying an airlock for you for your birthday.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "I have airlocks now. I learned.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "What's an airlock, for chat?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "It's a little plastic lid thing that lets gas out but doesn't let air in. They're cheap. You can get a pack of them for not much.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Wish I'd known about them before your shirts did.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Yeah, me too.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, so, are we tasting? Are we doing it?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Wait, which one first? I want the mild one first.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Neither of them is mild, but the mango one is friendlier at the start.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "At the start. I don't like that you said at the start.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Chat is saying do it, do it, do it.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Chat doesn't have to eat it.",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "We're doing it. Here, put some on a chip.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "How much?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Just a little. A little dot.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Okay. Oh, okay, that's, that's nice. That's actually sweet. That's fruity.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Wait for it.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Oh. Oh no. Okay, there it is. There it is.",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "Ha, that's the habanero catching up.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Marcus, describe it for chat. On a scale of one to ten.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "It's like, a seven. No, an eight. It keeps going up the longer I talk.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Stop talking then.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "I can't, it's my job.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "He's sweating already.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "I'm fine. I'm fine. Can somebody get me milk.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Okay, so, while Marcus recovers, the jalapeno one, here's the full breakdown. That one was four hundred grams of red jalapenos, sixty grams of garlic, and then the brine was six hundred grams of water, so a thousand and sixty, and then the salt from that.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "And then I took the same ratio as the batch from before, the one from the spring, but swapped the onion for, um, more garlic. And I blended it at day nineteen instead of day twenty one.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Cool, cool.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Okay, I'm back. I can feel my face again.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Do you want to try the jalapeno one?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Not right now. Give me like ten minutes.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I'll try it. Okay. Hmm.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Oh, that's good. That's garlicky. That's like a pizza sauce.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Right? That one goes on everything. Eggs, tacos, pizza.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I would put this on eggs. Can I keep this jar?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "You can have a jar. Not this jar, this jar is for the stream.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, fair.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Chat is asking if you sell it.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "No, I don't sell it. I just give it to people. Selling it is like a whole thing with permits.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Yeah, stay out of that.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Maybe someday. Like a little stand at the farmers market.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I would buy from that stand.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "I would watch from a safe distance.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "So actually this connects to basketball, because, Priya, tell the story about the other team.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Oh, yeah. Okay, so there's this crew from across town that comes to our court on Saturdays, and they're really good, and they are kind of, um, trash talkers.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "They're mean. Just say mean.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "They're mean, so I decided, peace offering. I brought a jar of the ghost pepper batch, and I said, hey, made this, try it, and they all loaded up their chips like tough guys. And then the game started, and two of their guys were just, like, bent over at half court, crying, asking for water. We won by nine, and they have not trash talked me once since.",
+     "excited": true
+    },
+    {
+     "speaker": "Jordan",
+     "text": "That's a war crime.",
+     "excited": true
+    },
+    {
+     "speaker": "Priya",
+     "text": "That was a gift.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Did they ever ask for the recipe?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "One of them did, actually. Quietly. Like, after.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Respect.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Okay, I'm still a little scared of you.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay so I have a thought about pickup, generally.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Go.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Pickup basketball is the only place on earth where a forty year old accountant genuinely believes he's a point guard. He's got the headband, he's calling plays, he's waving people off. And on Monday he's going to go back to doing spreadsheets like nothing happened.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "That's literally Dave.",
+     "excited": true
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I didn't say Dave. I'm not naming anybody.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "It's Dave.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, um, chat says we should make Dave a hot sauce.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Does Dave watch the stream?",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I don't think so. I hope not.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "If you're watching, Dave, we love you.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "We do love Dave. Dave brings the extra ball.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Dave is the backbone of the court, honestly.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "I could do a Dave sauce. Mild, but thinks it's hot.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Ha, that's perfect.",
+     "excited": true
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, um. What else. Oh, Priya, the glove thing.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Tell the glove thing. People need to hear it.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Yeah, this is actually a safety thing. So when I made the ghost pepper batch, I didn't wear gloves. I just washed my hands after, really well, twice, with soap. And then that night I went to take my contacts out.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Oh no.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "I could not open my eye for like forty minutes. I was sitting on the bathroom floor with a bag of frozen peas on my face. Soap doesn't get the pepper oil off. It just spreads it around.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Wear gloves. Every time. Even if you think you're fine, you're not fine.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "That's the lesson of the stream right there.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "I'm going to be honest, I'm never touching my eyes again after hearing that.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, I think we're about at time. Um, anybody have anything else?",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Wait, wait, before we go, are we playing this week? Like Wednesday?",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I can do Wednesday. Priya?",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Wednesday works. I'll bring the jalapeno one.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Yeah, bring the jalapeno one. That one I can actually handle.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Bring milk too.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, Wednesday at the usual spot. Chat, you're not invited, sorry.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Unless you're good.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Also somebody bring a pump. Every ball at that court is flat.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "I'll bring the pump.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "And I'll bring the gloves, apparently.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Unless you're good.",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "I just want to say, twenty one.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Eleven.",
+     "excited": false
+    },
+    {
+     "speaker": "Jordan",
+     "text": "Okay, bye everybody. Remember, next week's at seven.",
+     "excited": false
+    },
+    {
+     "speaker": "Priya",
+     "text": "Bye!",
+     "excited": false
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Peace.",
+     "excited": false
+    }
+   ],
+   "highlights": [
+    {
+     "first_line": 34,
+     "last_line": 38,
+     "why": "Surprising story: the guy who calls every foul turns out to be a certified referee."
+    },
+    {
+     "first_line": 52,
+     "last_line": 56,
+     "why": "Heated disagreement about playing pickup games to 11 vs 21, with a good punchline."
+    },
+    {
+     "first_line": 88,
+     "last_line": 91,
+     "why": "Concrete number-backed lesson on fermentation salt ratios, from a failed batch."
+    },
+    {
+     "first_line": 107,
+     "last_line": 110,
+     "why": "Funny disaster story: an unburped hot sauce jar explodes in a closet."
+    },
+    {
+     "first_line": 157,
+     "last_line": 161,
+     "why": "Funny story: ghost pepper sauce given to trash-talking rivals as a 'peace offering'."
+    },
+    {
+     "first_line": 168,
+     "last_line": 170,
+     "why": "Great one-liner about the forty-year-old accountant who thinks he's a point guard."
+    },
+    {
+     "first_line": 182,
+     "last_line": 185,
+     "why": "Vivid cautionary story about pepper oil, contact lenses, and why to wear gloves."
+    }
+   ],
+   "decoys": [
+    {
+     "first_line": 18,
+     "last_line": 20,
+     "why": "Opens with 'here's the thing' and numbers, but it's just schedule and promo-code housekeeping."
+    },
+    {
+     "first_line": 77,
+     "last_line": 80,
+     "why": "Energetic chat question, but it's an inside reference that needs prior context."
+    },
+    {
+     "first_line": 137,
+     "last_line": 139,
+     "why": "Number-dense recipe details that reference an earlier batch; dull and not standalone."
+    }
+   ]
+  }
+ ]
+}

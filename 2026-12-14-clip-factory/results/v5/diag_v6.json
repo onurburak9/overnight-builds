@@ -1,0 +1,406 @@
+{
+ "weights": {
+  "hook": -0.1,
+  "complete": 0.0,
+  "novelty": 0.1,
+  "density": 0.1,
+  "specifics": 0.0,
+  "turn": 0.0,
+  "length": 0.1,
+  "housekeeping": -0.1,
+  "invite": 0.1,
+  "reaction": 0.1,
+  "vague": -0.1,
+  "narrative": 0.1,
+  "sustained": 0.1,
+  "loudness": 0.0,
+  "rate": 0.0
+ },
+ "transcript": "transcript_rs.json",
+ "streams": {
+  "A": {
+   "misses": [
+    {
+     "label": 1,
+     "start": 248.41,
+     "end": 275.046,
+     "kind": "outranked",
+     "best_iou": 0.949,
+     "best_good_rank": 51,
+     "n_windows": 2188,
+     "score": 0.39057,
+     "kth_pick_score": 0.40093,
+     "gap": 0.0104,
+     "overlapping_pick_iou": 0.0,
+     "behind_on": [
+      [
+       "invite",
+       -0.0714
+      ],
+      [
+       "reaction",
+       -0.0571
+      ],
+      [
+       "density",
+       -0.0296
+      ]
+     ]
+    }
+   ],
+   "budget": {
+    "k": [
+     4,
+     7,
+     10,
+     14,
+     21
+    ],
+    "tuned": [
+     4,
+     6,
+     7,
+     7,
+     7
+    ],
+    "structure": [
+     2,
+     4,
+     5,
+     7,
+     7
+    ],
+    "random": [
+     1.32,
+     2.18,
+     3.34,
+     4.7,
+     5.46
+    ]
+   }
+  },
+  "B": {
+   "misses": [
+    {
+     "label": 1,
+     "start": 200.306,
+     "end": 232.316,
+     "kind": "outranked",
+     "best_iou": 0.988,
+     "best_good_rank": 251,
+     "n_windows": 3175,
+     "score": 0.34121,
+     "kth_pick_score": 0.45246,
+     "gap": 0.1112,
+     "overlapping_pick_iou": 0.0,
+     "behind_on": [
+      [
+       "invite",
+       -0.1
+      ],
+      [
+       "reaction",
+       -0.0571
+      ],
+      [
+       "narrative",
+       -0.028
+      ]
+     ]
+    },
+    {
+     "label": 4,
+     "start": 593.301,
+     "end": 623.183,
+     "kind": "outranked",
+     "best_iou": 0.996,
+     "best_good_rank": 116,
+     "n_windows": 3175,
+     "score": 0.38022,
+     "kth_pick_score": 0.45246,
+     "gap": 0.0722,
+     "overlapping_pick_iou": 0.0,
+     "behind_on": [
+      [
+       "reaction",
+       -0.0571
+      ],
+      [
+       "density",
+       -0.047
+      ],
+      [
+       "narrative",
+       -0.0304
+      ]
+     ]
+    }
+   ],
+   "budget": {
+    "k": [
+     4,
+     7,
+     10,
+     14,
+     21
+    ],
+    "tuned": [
+     3,
+     5,
+     5,
+     6,
+     7
+    ],
+    "structure": [
+     2,
+     3,
+     4,
+     7,
+     7
+    ],
+    "random": [
+     1.24,
+     2.14,
+     3.38,
+     4.42,
+     5.3
+    ]
+   }
+  },
+  "C": {
+   "misses": [
+    {
+     "label": 6,
+     "start": 715.14,
+     "end": 735.474,
+     "kind": "outranked",
+     "best_iou": 0.972,
+     "best_good_rank": 117,
+     "n_windows": 1566,
+     "score": 0.32588,
+     "kth_pick_score": 0.34949,
+     "gap": 0.0236,
+     "overlapping_pick_iou": 0.0,
+     "behind_on": [
+      [
+       "length",
+       -0.0567
+      ],
+      [
+       "reaction",
+       -0.05
+      ],
+      [
+       "narrative",
+       -0.0367
+      ]
+     ]
+    },
+    {
+     "label": 7,
+     "start": 736.111,
+     "end": 760.715,
+     "kind": "outranked",
+     "best_iou": 0.99,
+     "best_good_rank": 357,
+     "n_windows": 1566,
+     "score": 0.26695,
+     "kth_pick_score": 0.34949,
+     "gap": 0.0825,
+     "overlapping_pick_iou": 0.0,
+     "behind_on": [
+      [
+       "reaction",
+       -0.05
+      ],
+      [
+       "novelty",
+       -0.0393
+      ],
+      [
+       "narrative",
+       -0.0367
+      ]
+     ]
+    }
+   ],
+   "budget": {
+    "k": [
+     4,
+     8,
+     12,
+     16,
+     24
+    ],
+    "tuned": [
+     2,
+     6,
+     7,
+     8,
+     8
+    ],
+    "structure": [
+     3,
+     5,
+     8,
+     8,
+     8
+    ],
+    "random": [
+     1.42,
+     3.16,
+     4.56,
+     5.82,
+     6.42
+    ]
+   }
+  },
+  "D": {
+   "misses": [
+    {
+     "label": 0,
+     "start": 140.236,
+     "end": 170.259,
+     "kind": "outranked",
+     "best_iou": 0.98,
+     "best_good_rank": 254,
+     "n_windows": 2968,
+     "score": 0.31712,
+     "kth_pick_score": 0.35974,
+     "gap": 0.0426,
+     "overlapping_pick_iou": 0.0,
+     "behind_on": [
+      [
+       "novelty",
+       -0.0377
+      ],
+      [
+       "invite",
+       -0.025
+      ],
+      [
+       "reaction",
+       -0.025
+      ]
+     ]
+    },
+    {
+     "label": 5,
+     "start": 487.093,
+     "end": 514.252,
+     "kind": "outranked",
+     "best_iou": 0.932,
+     "best_good_rank": 331,
+     "n_windows": 2968,
+     "score": 0.29924,
+     "kth_pick_score": 0.35974,
+     "gap": 0.0605,
+     "overlapping_pick_iou": 0.0,
+     "behind_on": [
+      [
+       "length",
+       -0.07
+      ],
+      [
+       "narrative",
+       -0.0581
+      ],
+      [
+       "density",
+       -0.0437
+      ]
+     ]
+    },
+    {
+     "label": 7,
+     "start": 638.773,
+     "end": 661.923,
+     "kind": "outranked",
+     "best_iou": 0.957,
+     "best_good_rank": 324,
+     "n_windows": 2968,
+     "score": 0.3001,
+     "kth_pick_score": 0.35974,
+     "gap": 0.0596,
+     "overlapping_pick_iou": 0.0,
+     "behind_on": [
+      [
+       "sustained",
+       -0.0681
+      ],
+      [
+       "novelty",
+       -0.0439
+      ],
+      [
+       "narrative",
+       -0.0417
+      ]
+     ]
+    }
+   ],
+   "budget": {
+    "k": [
+     4,
+     8,
+     12,
+     16,
+     24
+    ],
+    "tuned": [
+     1,
+     5,
+     5,
+     7,
+     8
+    ],
+    "structure": [
+     2,
+     5,
+     6,
+     8,
+     8
+    ],
+    "random": [
+     1.68,
+     3.16,
+     4.6,
+     5.78,
+     5.98
+    ]
+   }
+  }
+ },
+ "budget_curve": {
+  "0.5": {
+   "tuned": 10,
+   "structure": 9,
+   "random": 5.66,
+   "labels": 30
+  },
+  "1.0": {
+   "tuned": 22,
+   "structure": 17,
+   "random": 10.64,
+   "labels": 30
+  },
+  "1.5": {
+   "tuned": 24,
+   "structure": 23,
+   "random": 15.879999999999999,
+   "labels": 30
+  },
+  "2.0": {
+   "tuned": 28,
+   "structure": 30,
+   "random": 20.720000000000002,
+   "labels": 30
+  },
+  "3.0": {
+   "tuned": 30,
+   "structure": 30,
+   "random": 23.16,
+   "labels": 30
+  }
+ }
+}

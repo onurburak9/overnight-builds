@@ -1,0 +1,600 @@
+{
+ "source": "/tmp/b5/A/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 740.877,
+ "segments": [
+  {
+   "start": 0.646,
+   "end": 2.026,
+   "text": "Okay, I think we're live.",
+   "rms": 0.08054,
+   "rate": 3.623
+  },
+  {
+   "start": 2.246,
+   "end": 2.89,
+   "text": "for we live",
+   "rms": 0.10108,
+   "rate": 4.658
+  },
+  {
+   "start": 3.43,
+   "end": 4.426,
+   "text": "The little weight is on.",
+   "rms": 0.07979,
+   "rate": 5.02
+  },
+  {
+   "start": 4.966,
+   "end": 5.546,
+   "text": "We're live",
+   "rms": 0.11041,
+   "rate": 3.448
+  },
+  {
+   "start": 5.83,
+   "end": 8.042,
+   "text": "Hi everybody welcome back to latency budget",
+   "rms": 0.08409,
+   "rate": 3.165
+  },
+  {
+   "start": 8.294,
+   "end": 9.066,
+   "text": "I'm Dev",
+   "rms": 0.08647,
+   "rate": 2.591
+  },
+  {
+   "start": 9.414,
+   "end": 10.218,
+   "text": "and I'm I",
+   "rms": 0.09112,
+   "rate": 3.731
+  },
+  {
+   "start": 10.342,
+   "end": 14.762,
+   "text": "So today we're doing a sort of grab bag episode about building voice agents.",
+   "rms": 0.06606,
+   "rate": 3.167
+  },
+  {
+   "start": 15.078,
+   "end": 18.858,
+   "text": "Stuff we've learned the hard way. Mostly the hard way. Yeah.",
+   "rms": 0.09583,
+   "rate": 2.91
+  },
+  {
+   "start": 19.142,
+   "end": 25.962,
+   "text": "Before we start, quick housekeeping. We move the newsletter to Thursday, so if you were looking for it on Monday, that's why.",
+   "rms": 0.11838,
+   "rate": 3.226
+  },
+  {
+   "start": 26.47,
+   "end": 39.85,
+   "text": "Right, hinky to everyone who sent questions. We'll get to a few of those at the end probably. Probably. We say that every week. We do. Okay, so I want to start with latency because that's like the whole name of the show.",
+   "rms": 0.08141,
+   "rate": 3.214
+  },
+  {
+   "start": 40.102,
+   "end": 53.93,
+   "text": "So for people who are new, a voice agent is basically a pipeline. Speech comes in, you transcribe it, a model thinks about it, and then you turn the answer back into speech. And every one of those boxes adds time, and the user is just sitting there in silence.",
+   "rms": 0.09998,
+   "rate": 3.616
+  },
+  {
+   "start": 54.15,
+   "end": 74.204,
+   "text": "Yeah, and silence on a phone call feels way longer than silence in a chat window. Like, two seconds in the chat is nothing. Two seconds on a call, and people start saying hello. Hello, are you there? Exactly. Okay, so, let me share my screen. I have the dashboard from last week. Can you see it? I see your desktop. I see a lot of tabs.",
+   "rms": 0.09021,
+   "rate": 3.341
+  },
+  {
+   "start": 74.822,
+   "end": 79.786,
+   "text": "Ignore the tabs. OK here. This is response time per turn across all the calls.",
+   "rms": 0.09573,
+   "rate": 3.022
+  },
+  {
+   "start": 80.23,
+   "end": 92.49,
+   "text": "Okay. Here's the thing about our stack just so people know what they're looking at. We've got the streaming transcription on one box, then the router service, then the model call, then the speech service, and there's a key between the router and the model.",
+   "rms": 0.09879,
+   "rate": 3.67
+  },
+  {
+   "start": 92.646,
+   "end": 94.538,
+   "text": "and the queue is in the same region now.",
+   "rms": 0.12343,
+   "rate": 4.757
+  },
+  {
+   "start": 94.758,
+   "end": 111.434,
+   "text": "Same region as a version 2.3. Before that it was cross region and there were I think 4 hops total. Now it's 3 hops and the config for that lives in the deploy file, the one with the yellow header. Yellow header file, got it. Yeah, I'm so anyway.",
+   "rms": 0.07846,
+   "rate": 2.938
+  },
+  {
+   "start": 111.59,
+   "end": 114.218,
+   "text": "Can I jump in with the thing I've been saying for like a month",
+   "rms": 0.15706,
+   "rate": 5.327
+  },
+  {
+   "start": 114.694,
+   "end": 131.69,
+   "text": "Please go ahead you're going to anyway. Stop optimizing average latency. Nobody experiences the average. The user has one call. And if that call hits your slow tail, that's the product to them. Our average was 800 milliseconds, and we were so proud. RP95 was 3.1 seconds.",
+   "rms": 0.11472,
+   "rate": 2.765
+  },
+  {
+   "start": 131.878,
+   "end": 152.508,
+   "text": "One in twenty turns, the customer thought the line had died. And that's the one they tell their friends about. That's the only one they tell their friends about. Nobody calls their sister to say to Robert answering 800 milliseconds. Yeah, fair. Okay. So the tale. Where was the tale coming from? Mostly the model call, when the prompt got along. Long calls, long context.",
+   "rms": 0.09435,
+   "rate": 3.151
+  },
+  {
+   "start": 152.582,
+   "end": 157.45,
+   "text": "How long are we talking, like how many turns before it gets slow?",
+   "rms": 0.09772,
+   "rate": 2.671
+  },
+  {
+   "start": 157.83,
+   "end": 161.386,
+   "text": "It's not a clean line, somewhere after 20 turns you start to feel it.",
+   "rms": 0.1401,
+   "rate": 3.937
+  },
+  {
+   "start": 161.542,
+   "end": 170.506,
+   "text": "But some calls are 20 turns of yes and no, and some are 5 turns of somebody reading their whole address and order history. Right, and the order history once are the worst.",
+   "rms": 0.11989,
+   "rate": 3.681
+  },
+  {
+   "start": 171.046,
+   "end": 179.882,
+   "text": "They're the worst. Someone read us a receipt once. The whole receipt. Okay, and trimming. What does that actually mean for us? Lake, we summarize the old turns.",
+   "rms": 0.08901,
+   "rate": 3.169
+  },
+  {
+   "start": 180.006,
+   "end": 195.21,
+   "text": "Kind of, we keep the last few turns word for word and squash the rest into a little summary. It's not perfect. Sometimes it forgets the person's name, which is bad. Yeah, forgetting the name is bad. People notice that immediately. Right, right? Which makes sense.",
+   "rms": 0.08552,
+   "rate": 3.026
+  },
+  {
+   "start": 195.334,
+   "end": 204.97,
+   "text": "Yeah, so we started trimming history. That helps some. Okay, um, I wanted to talk about Interruptions mixed, because I think that's where most of our bugs actually are.",
+   "rms": 0.1037,
+   "rate": 3.01
+  },
+  {
+   "start": 205.254,
+   "end": 218.026,
+   "text": "Barge in. Barge in, yeah, so when a person starts talking while the agent is talking, the agent has to stop. Sounds simple. And it has to stop fast, too. If it keeps talking for a full second after you start.",
+   "rms": 0.09192,
+   "rate": 3.21
+  },
+  {
+   "start": 218.342,
+   "end": 238.652,
+   "text": "It feels like it's ignoring you. Yeah, and then the person talks louder, and then they're annoyed, and now the transcript is a mess because two voices overlap. And then you have to figure out what it already said before it stopped, because the model thinks it said the whole sentence. Right, that's a whole other thing. We should do an episode just on that, honestly. Write it down.",
+   "rms": 0.08198,
+   "rate": 3.397
+  },
+  {
+   "start": 239.046,
+   "end": 259.292,
+   "text": "I'm writing it down. Okay. It's not simple. It's really not. Okay, so story time. This is my favorite bug of the year. Oh, the dog. The dog. So we had a customer, a woman calling to reschedule a plumber, and her dog was barking in the background. And every time the dog barked, our agent stopped mid-sentence and said, \"Sorry, go ahead.\"",
+   "rms": 0.09119,
+   "rate": 3.112
+  },
+  {
+   "start": 259.558,
+   "end": 271.626,
+   "text": "and the dog would bark again and the agent would say sorry go ahead it did this nine times she finally just yelled I am not the one talking and hung up the agent was being so polite to the dog",
+   "rms": 0.10545,
+   "rate": 3.397
+  },
+  {
+   "start": 272.102,
+   "end": 278.026,
+   "text": "It was the most respectful conversation that Dog has ever had. Okay, but the actual fix there was interesting.",
+   "rms": 0.0935,
+   "rate": 3.207
+  },
+  {
+   "start": 278.246,
+   "end": 287.85,
+   "text": "Yeah, so we stop treating any sound as an interruption. Now it has to be speech, and it has to last a certain amount of time. Which brings up the thrishled stuff.",
+   "rms": 0.10056,
+   "rate": 3.332
+  },
+  {
+   "start": 288.23,
+   "end": 300.97,
+   "text": "So this is the part I actually want people to take away. We had the agent wait 800 milliseconds of silence before deciding the person was done talking and users said it felt slow so we dropped it to 500 and our hang ups went up, not down.",
+   "rms": 0.10619,
+   "rate": 3.768
+  },
+  {
+   "start": 301.318,
+   "end": 313.034,
+   "text": "because it started cutting people off.",
+   "rms": 0.09689,
+   "rate": 0.512
+  },
+  {
+   "start": 313.158,
+   "end": 319.498,
+   "text": "or a word like in or so, we wait longer. That cut hang ups by about 30% compared to either extreme.",
+   "rms": 0.08475,
+   "rate": 3.312
+  },
+  {
+   "start": 319.718,
+   "end": 322.122,
+   "text": "30% for one number and one rule.",
+   "rms": 0.09629,
+   "rate": 2.912
+  },
+  {
+   "start": 322.694,
+   "end": 325.45,
+   "text": "from one number and one rule.",
+   "rms": 0.09394,
+   "rate": 2.177
+  },
+  {
+   "start": 325.734,
+   "end": 338.282,
+   "text": "Yeah. Okay, what else is on the list? Let me pull up our doc. It's the one called Episode 41, not the one called Episode 41 Final. Of course. Okay, so the next thing is filler words.",
+   "rms": 0.10228,
+   "rate": 2.949
+  },
+  {
+   "start": 338.726,
+   "end": 341.258,
+   "text": "Oh no, okay, we disagree on this.",
+   "rms": 0.10726,
+   "rate": 2.765
+  },
+  {
+   "start": 341.83,
+   "end": 349.898,
+   "text": "We do, so my position is that the agent should say little things like \"on\". Let me check, for one second, while the model is thinking. It covers the gap.",
+   "rms": 0.11933,
+   "rate": 3.718
+  },
+  {
+   "start": 350.182,
+   "end": 356.426,
+   "text": "My position is that's lying. You're making the machine pretend to have a human hesitation so people don't notice it's slow.",
+   "rms": 0.0917,
+   "rate": 3.363
+  },
+  {
+   "start": 356.774,
+   "end": 374.474,
+   "text": "It's not lying, it's manners. If a human receptionist goes silent for two seconds you'd think they hung up too. Let me check is true, it is literally checking. Okay but you put them in there, it does not need to say them. Nobody needs a computer to say them. That's a costume div. Fine, I'll give you the um, and keeping let me check.",
+   "rms": 0.13277,
+   "rate": 3.672
+  },
+  {
+   "start": 374.758,
+   "end": 382.186,
+   "text": "Okay, that's yeah, I can live with that. Why would result something on air? First time. Okay, testing. Let's talk about testing.",
+   "rms": 0.10321,
+   "rate": 2.962
+  },
+  {
+   "start": 382.31,
+   "end": 391.594,
+   "text": "Wait, I want to say one more thing on the filler stuff, actually sorry. The other option is you just make the muddle faster, and then you don't need any of it. Which is the real answer.",
+   "rms": 0.14939,
+   "rate": 3.985
+  },
+  {
+   "start": 391.878,
+   "end": 410.058,
+   "text": "Which is the real answer. But it's also the expensive answer. So in the meantime. In the meantime, let me check. Fine. Okay, now testing. Yeah. So how do you even test a voice agent? Is the question people ask this most? Right. And the honest answer is a lot of it is still people listening to calls.",
+   "rms": 0.12162,
+   "rate": 3.19
+  },
+  {
+   "start": 410.278,
+   "end": 414.634,
+   "text": "We have a whole afternoon every Friday where we just listen. Call Club.",
+   "rms": 0.10742,
+   "rate": 2.984
+  },
+  {
+   "start": 414.822,
+   "end": 416.778,
+   "text": "call club with sex.",
+   "rms": 0.11025,
+   "rate": 2.045
+  },
+  {
+   "start": 416.902,
+   "end": 433.93,
+   "text": "That brings the weird chips. They're not weird, they're imported. They're sea. We flavored. Which is a normal flavor in a lot of the world. Anyway. Anyway. So called club is, we pick like 20 calls at random, and a few from the bottom of the satisfaction scores, and we just listen and take notes.",
+   "rms": 0.09714,
+   "rate": 3.23
+  },
+  {
+   "start": 434.438,
+   "end": 440.202,
+   "text": "And it's honestly the most useful hour of the week. You hear stuff no dashboard shows you. Like the dog.",
+   "rms": 0.12637,
+   "rate": 3.47
+  },
+  {
+   "start": 440.326,
+   "end": 441.61,
+   "text": "Like a dog yeah.",
+   "rms": 0.14132,
+   "rate": 3.115
+  },
+  {
+   "start": 442.15,
+   "end": 449.034,
+   "text": "But we also have the automated stuff. We have simulated callers, basically one model pretending to be a customer and calling the other one.",
+   "rms": 0.122,
+   "rate": 3.486
+  },
+  {
+   "start": 449.286,
+   "end": 453.066,
+   "text": "and those are useful but they're too polite, real collars are not polite.",
+   "rms": 0.13454,
+   "rate": 3.439
+  },
+  {
+   "start": 453.382,
+   "end": 456.746,
+   "text": "Real callers are eating a sandwich in a car on the highway.",
+   "rms": 0.09894,
+   "rate": 3.567
+  },
+  {
+   "start": 457.414,
+   "end": 458.634,
+   "text": "the window down.",
+   "rms": 0.12221,
+   "rate": 2.459
+  },
+  {
+   "start": 459.11,
+   "end": 464.202,
+   "text": "Yeah, okay so, what did we learn from the test thing though? Like the big one?",
+   "rms": 0.10621,
+   "rate": 3.142
+  },
+  {
+   "start": 464.614,
+   "end": 478.538,
+   "text": "Oh, the big one is basically what we said about the second run. Once we switched to the other set, the numbers from before kind of lined up with that thing from the review. Right, with the one that Sam flagged. Yeah, the one Sam flagged, so that was good to confirm.",
+   "rms": 0.10435,
+   "rate": 3.735
+  },
+  {
+   "start": 478.79,
+   "end": 480.49,
+   "text": "Okay, cool.",
+   "rms": 0.08782,
+   "rate": 1.176
+  },
+  {
+   "start": 480.678,
+   "end": 485.354,
+   "text": "Oh, I wanted to say one thing about it all sets, actually. Go.",
+   "rms": 0.08768,
+   "rate": 2.78
+  },
+  {
+   "start": 485.67,
+   "end": 497.642,
+   "text": "Your Velset is a diary of your past mistakes, now a map of the future. Every test in there exists because something already broke, so when everything passes, all it tells you is that you're not making last year's mistakes.",
+   "rms": 0.08764,
+   "rate": 3.341
+  },
+  {
+   "start": 498.054,
+   "end": 514.442,
+   "text": "It says nothing about the new ones. The dog bug was not in anybody's test, said until the dog showed up. That's good. That's going on a mug. Ah yeah, put it on the mug. Okay, ah, I see a question in the chat. Someone's asking what speech service we use. We're not going to say sorry.",
+   "rms": 0.10377,
+   "rate": 3.478
+  },
+  {
+   "start": 514.726,
+   "end": 516.586,
+   "text": "We switch every few months anyway.",
+   "rms": 0.12945,
+   "rate": 3.226
+  },
+  {
+   "start": 516.902,
+   "end": 519.53,
+   "text": "Yeah, it changes. Ok, product lessons.",
+   "rms": 0.08528,
+   "rate": 2.283
+  },
+  {
+   "start": 519.686,
+   "end": 521.962,
+   "text": "Do you want to do the cancellation story?",
+   "rms": 0.11616,
+   "rate": 3.515
+  },
+  {
+   "start": 522.438,
+   "end": 525.418,
+   "text": "Wait before that, can I get water? I've been talking a lot.",
+   "rms": 0.16746,
+   "rate": 4.027
+  },
+  {
+   "start": 525.702,
+   "end": 533.034,
+   "text": "Go go go or eat chat. I'm someone says hi from Lisbon. Hi Lisbon. Okay I'm back. Hi Lisbon.",
+   "rms": 0.08712,
+   "rate": 2.591
+  },
+  {
+   "start": 533.382,
+   "end": 542.954,
+   "text": "Someone's also asking if we're hiring. I think the answer is sort of, check the website. Sort of, yeah. Check the website. Okay, product lessons.",
+   "rms": 0.08237,
+   "rate": 2.612
+  },
+  {
+   "start": 543.174,
+   "end": 546.538,
+   "text": "Yeah, so this one changed how I think about the whole thing.",
+   "rms": 0.0965,
+   "rate": 3.567
+  },
+  {
+   "start": 546.822,
+   "end": 555.594,
+   "text": "We built a flow for canceling a gym membership, and the agent's voice was, you know, the default. Bright, shipper, very customer service.",
+   "rms": 0.12271,
+   "rate": 2.622
+  },
+  {
+   "start": 556.006,
+   "end": 576.54,
+   "text": "And we got this review, and I still remember it word for word. It said, \"I told it my husband died and that's why I was canceling.\" And it said, \"Oh no, I'm so sorry to hear that.\" And the same voice you'd use for a free smoothie. And the words were fine, the words were correct, it was the tone. So now we pick tone per flow. Cancellations, spilling problems, anything where someone might be upset.",
+   "rms": 0.09433,
+   "rate": 3.75
+  },
+  {
+   "start": 577.126,
+   "end": 595.05,
+   "text": "The voice is slower and lower. Nobody ever writes a ticket saying the agent was too calm. Yeah, that one hurt to read. It really did. I'm okay. So, related to that, I have a number. A fun one. Actually, not fun. A painful one. Is this the voicemail thing? It's the voicemail thing.",
+   "rms": 0.08512,
+   "rate": 3.013
+  },
+  {
+   "start": 595.174,
+   "end": 615.228,
+   "text": "Oh, I love this one. Tell it. So we had outbound calls for appointment reminders, and we didn't detect voicemail properly, so the agent would call, get the voicemail greeting, and treat the beep as the person saying something. And then it would wait and say, \"Sorry, I didn't catch that.\" And the voicemail would just keep recording. When call lasted 11 minutes.",
+   "rms": 0.10598,
+   "rate": 3.142
+  },
+  {
+   "start": 615.302,
+   "end": 618.41,
+   "text": "He agent apologized to an empty voicemail box forty times.",
+   "rms": 0.11359,
+   "rate": 3.218
+  },
+  {
+   "start": 619.334,
+   "end": 620.298,
+   "text": "40 times.",
+   "rms": 0.12519,
+   "rate": 2.075
+  },
+  {
+   "start": 620.742,
+   "end": 642.012,
+   "text": "We were paying per minute on every piece of the pipeline. That one week of bad voicemail handling cost us more than our whole office coffee budget for the year. Now there's a hard rule. If nobody has said a real word in 30 seconds, hang up. The coffee budget is not small either. Coffee budget is very not small. Okay. What's next? Oh, we have. Let me look. We have about 10 minutes left, I think.",
+   "rms": 0.09988,
+   "rate": 3.62
+  },
+  {
+   "start": 642.726,
+   "end": 655.018,
+   "text": "Let's do the reader question about, on the one about multiple languages. Oh right, so someone asked if we support switching languages mid-call. And the answer is kind of. It mostly works if they switch at the start of a sentence.",
+   "rms": 0.09722,
+   "rate": 3.336
+  },
+  {
+   "start": 655.558,
+   "end": 660.33,
+   "text": "if they switch in the middle of a sentence it gets confused, which honesty so do I.",
+   "rms": 0.09679,
+   "rate": 3.562
+  },
+  {
+   "start": 660.518,
+   "end": 667.626,
+   "text": "Yeah, same. Ok, here's another number thing quick. So 22% of our calls in October came in on Tuesdays.",
+   "rms": 0.09273,
+   "rate": 2.673
+  },
+  {
+   "start": 668.006,
+   "end": 688.668,
+   "text": "Huh, okay. And then 18% on Wednesdays and the rest kind of spread out. Mondays were 19 I think or 20. So pretty even. Pretty even yeah. I don't know why I wrote that down. Huh, okay. Um, I think one more thing I wanted to mention is just like logging. Logs ya. Look everything with time-zams per stage.",
+   "rms": 0.09773,
+   "rate": 2.855
+  },
+  {
+   "start": 688.838,
+   "end": 692.586,
+   "text": "If you can't tell which box was slow on a specific call, you can fix it.",
+   "rms": 0.12178,
+   "rate": 4.269
+  },
+  {
+   "start": 692.71,
+   "end": 713.084,
+   "text": "Right, we spent weeks guessing before we did that. We had one call where we were sure the model was slow, and it turned out the speech service was waiting on a font file. The font file. For audio. Don't ask. We still don't fully understand that one. Weeks. Okay, I think that's basically the episode. Wait, actually, one quick thing. People keep asking about cost.",
+   "rms": 0.11174,
+   "rate": 3.239
+  },
+  {
+   "start": 713.414,
+   "end": 715.818,
+   "text": "Like, is it expensive to run these?",
+   "rms": 0.09793,
+   "rate": 2.912
+  },
+  {
+   "start": 716.518,
+   "end": 725.162,
+   "text": "It depends a lot on how long your calls are. Sure calls, it's fine. Long calls it adds up. And the voicemail thing taught us that the hard way.",
+   "rms": 0.11484,
+   "rate": 3.355
+  },
+  {
+   "start": 725.382,
+   "end": 734.73,
+   "text": "Very hard way. Okay now I think that's the episode. Yeah, thanks for hanging out everybody. Next week we have a guest. We'll announce who on the newcitor.",
+   "rms": 0.08785,
+   "rate": 2.995
+  },
+  {
+   "start": 734.918,
+   "end": 740.394,
+   "text": "Which comes out Thursday now. Thursday. Okay. Bye everyone. Bye.",
+   "rms": 0.08787,
+   "rate": 1.826
+  }
+ ],
+ "timings": {
+  "load": 0.63,
+  "vad": 4.13,
+  "asr": 154.61
+ }
+}

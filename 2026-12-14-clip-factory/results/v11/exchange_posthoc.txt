@@ -1,0 +1,8 @@
+tuned  lam 0.00  v5 22/30 decoys 3  v10 20/30 decoys 4  rescued -
+tuned  lam 0.05  v5 20/30 decoys 5  v10 19/30 decoys 5  rescued -
+tuned  lam 0.10  v5 20/30 decoys 6  v10 18/30 decoys 4  rescued v10:C8
+tuned  lam 0.20  v5 16/30 decoys 8  v10 18/30 decoys 4  rescued v5:C8 v10:C8
+ab     lam 0.00  v5 20/30 decoys 4  v10 19/30 decoys 5  rescued -
+ab     lam 0.05  v5 19/30 decoys 6  v10 19/30 decoys 6  rescued -
+ab     lam 0.10  v5 17/30 decoys 7  v10 17/30 decoys 5  rescued v10:C8
+ab     lam 0.20  v5 15/30 decoys 8  v10 17/30 decoys 5  rescued v5:C8 v10:C8

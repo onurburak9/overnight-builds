@@ -1,0 +1,179 @@
+{
+ "unit_ab": {
+  "hook": -0.1,
+  "complete": 0.0,
+  "novelty": 0.1,
+  "density": 0.1,
+  "specifics": 0.0,
+  "turn": 0.0,
+  "length": 0.1,
+  "housekeeping": 0.0,
+  "invite": 0.1,
+  "reaction": 0.1,
+  "vague": -0.1,
+  "narrative": 0.1,
+  "sustained": 0.1
+ },
+ "aucs_ab": {
+  "hook": 0.243,
+  "complete": 0.451,
+  "novelty": 0.612,
+  "density": 0.741,
+  "specifics": 0.501,
+  "turn": 0.504,
+  "length": 0.738,
+  "housekeeping": 0.427,
+  "invite": 0.622,
+  "reaction": 0.66,
+  "vague": 0.339,
+  "narrative": 0.652,
+  "sustained": 0.831
+ },
+ "methods": {
+  "frozen (11:40 PM)": {
+   "all": "14/30",
+   "CD": "7/16",
+   "per": {
+    "A": "5/7",
+    "B": "2/7",
+    "C": "3/8",
+    "D": "4/8"
+   },
+   "decoys": 9,
+   "sentence_cuts": 1,
+   "line_cuts": 35,
+   "minus_structure_CI95": [
+    -0.333,
+    0.143
+   ]
+  },
+  "v6 weights (housekeeping seen on D)": {
+   "all": "22/30",
+   "CD": "11/16",
+   "per": {
+    "A": "6/7",
+    "B": "5/7",
+    "C": "6/8",
+    "D": "5/8"
+   },
+   "decoys": 3,
+   "sentence_cuts": 2,
+   "line_cuts": 20,
+   "minus_structure_CI95": [
+    -0.033,
+    0.4
+   ]
+  },
+  "unit relearned on A+B (v9 features)": {
+   "all": "20/30",
+   "CD": "9/16",
+   "per": {
+    "A": "6/7",
+    "B": "5/7",
+    "C": "6/8",
+    "D": "3/8"
+   },
+   "decoys": 4,
+   "sentence_cuts": 2,
+   "line_cuts": 24,
+   "minus_structure_CI95": [
+    -0.188,
+    0.379
+   ]
+  },
+  "structure_only": {
+   "all": "17/30",
+   "CD": "10/16",
+   "per": {
+    "A": "4/7",
+    "B": "3/7",
+    "C": "5/8",
+    "D": "5/8"
+   },
+   "decoys": 4,
+   "sentence_cuts": 2,
+   "line_cuts": 30
+  },
+  "hook_only, 25-45 s": {
+   "all": "7/30",
+   "CD": "6/16",
+   "per": {
+    "A": "1/7",
+    "B": "0/7",
+    "C": "3/8",
+    "D": "3/8"
+   },
+   "decoys": 7,
+   "sentence_cuts": 0,
+   "line_cuts": 26,
+   "minus_structure_CI95": [
+    -0.536,
+    -0.129
+   ]
+  },
+  "loudness_only, 25-45 s": {
+   "all": "14/30",
+   "CD": "7/16",
+   "per": {
+    "A": "2/7",
+    "B": "5/7",
+    "C": "3/8",
+    "D": "4/8"
+   },
+   "decoys": 1,
+   "sentence_cuts": 1,
+   "line_cuts": 22,
+   "minus_structure_CI95": [
+    -0.433,
+    0.241
+   ]
+  },
+  "leave-one-out unit": {
+   "all": "15/30",
+   "CD": "9/16",
+   "per": {
+    "A": "4/7",
+    "B": "2/7",
+    "C": "5/8",
+    "D": "4/8"
+   },
+   "decoys": 6,
+   "sentence_cuts": 3,
+   "line_cuts": 27,
+   "minus_structure_CI95": [
+    -0.241,
+    0.1
+   ]
+  }
+ },
+ "loo_signs": {
+  "A": {
+   "hook": -0.1,
+   "length": 0.1,
+   "sustained": 0.1
+  },
+  "B": {
+   "length": 0.1,
+   "vague": -0.1,
+   "sustained": 0.1
+  },
+  "C": {
+   "hook": -0.1,
+   "length": 0.1,
+   "reaction": 0.1,
+   "vague": -0.1,
+   "sustained": 0.1
+  },
+  "D": {
+   "hook": -0.1,
+   "novelty": 0.1,
+   "density": 0.1,
+   "length": 0.1,
+   "invite": 0.1,
+   "vague": -0.1,
+   "narrative": 0.1,
+   "sustained": 0.1
+  }
+ },
+ "random_pooled": 0.373
+}

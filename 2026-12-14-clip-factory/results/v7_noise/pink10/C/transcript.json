@@ -1,0 +1,236 @@
+{
+ "source": "/tmp/b7_pink10/C/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 764.816,
+ "segments": [
+  {
+   "start": 0.582,
+   "end": 1.194,
+   "text": "Okay",
+   "rms": 0.07546,
+   "rate": 1.634
+  },
+  {
+   "start": 1.318,
+   "end": 2.186,
+   "text": "is the song",
+   "rms": 0.08135,
+   "rate": 3.456
+  },
+  {
+   "start": 2.374,
+   "end": 3.562,
+   "text": "in the back here me",
+   "rms": 0.07512,
+   "rate": 4.209
+  },
+  {
+   "start": 3.782,
+   "end": 6.282,
+   "text": "somebody give me a thumbs up. Great. Thank you.",
+   "rms": 0.0678,
+   "rate": 3.6
+  },
+  {
+   "start": 6.406,
+   "end": 27.388,
+   "text": "Before I start, the organizers asked me to say a couple of things. The way I pass word is on the whiteboard by the door. Pizza is in the kitchen. But please wait until after the talks, because last month it was gone before the second speaker. Also, they're recording this, so if you ask a question at the end, you will be on the internet forever. Just so you know what you're signing up for. Alright, hi, I'm Priya.",
+   "rms": 0.07172,
+   "rate": 3.813
+  },
+  {
+   "start": 27.462,
+   "end": 52.956,
+   "text": "I work on the platform team at a company called Larksport. We make routing software for regional delivery fleets, so, Vans, Box trucks, that kind of thing. I've been there about four years, which in start of time is roughly a geological era. I've seen three logos and two office moves. Tonight I'm going to talk about background jobs. Specifically, the time we ripped out our message broker and move all our job processing into posters.",
+   "rms": 0.08233,
+   "rate": 2.981
+  },
+  {
+   "start": 53.03,
+   "end": 75.804,
+   "text": "and then the time, about a year later, when we moved some of the DAC out. So this is not a talk that tells you posters is the answer to everything. This is more of a talk about how we were wrong in two different directions. Here's the thing, OK? Here's the agenda, and it's a big one. Number one, the background. Number two, the migration. Number three, the problems. Number four, the fix. And number five, lessons learned. And I promise you.",
+   "rms": 0.07739,
+   "rate": 3.645
+  },
+  {
+   "start": 75.878,
+   "end": 102.108,
+   "text": "by number 5 you're going to be blown away. Seriously, it's the most important slide in the whole deck. Do I have everyone's attention? Amazing. Actually, I just realized number 5 is mostly a list of links. So maybe adjust your expectations a little. Let's move on. OK, background. When I join, every background task went through a rabbit and cue cluster, sending notifications, generating invoices, recomputing ropes when a driver called in sick, all of it.",
+   "rms": 0.09524,
+   "rate": 2.936
+  },
+  {
+   "start": 102.182,
+   "end": 126.62,
+   "text": "and to be fair to rather than queue it mostly were. Problem was that it was a separate system. There were exactly two people understood, and one of them left about six months after I joined. So now one person understood it, and that person was on paternity leave, and that person's name was not Priya, which became relevant very quickly. The first real incident I handled there was on a Friday night. The driver had somehow gotten our founder's personal cell number, and he called him directly.",
+   "rms": 0.09153,
+   "rate": 3.601
+  },
+  {
+   "start": 126.694,
+   "end": 161.884,
+   "text": "His base statement hadn't gone out and neither had anyone else's in his region. A job that generates them had been published to the broker. The broker had acknowledged it and that it was simply never consumed. No error, nothing in the logs, it just wasn't there anymore. What I remember most is the founder forwarding me the voicemail. The driver wasn't angry, he was really polite. He said he had rent due on Monday and he just wanted to know whether he should be worried. The voicemail is the reason this talk exists. We got the statements out that night by the way.",
+   "rms": 0.10638,
+   "rate": 2.955
+  },
+  {
+   "start": 161.958,
+   "end": 194.684,
+   "text": "Afterwards we did a post mortem and the root cause was boring as they usually are. The consumer had crashed in a way that left the channel open and messages got stuck on it. Pixable but the bigger lesson was that we couldn't see what was happening at all. We had jobs in one system and the data they were about in another system and there was no way to ask a simple question like \"Show me every invoice that was supposed to be generated today and wasn't?\" So someone on the team and I'm not going to say it was me but it was me suggesting we just put the jobs in the database. Now, if you've been around",
+   "rms": 0.0851,
+   "rate": 3.667
+  },
+  {
+   "start": 194.758,
+   "end": 216.028,
+   "text": "And for a long time, it was good advice. Fowing a table with lots of workers used to mean they'd all fight over the same rows and sit there waiting on each other's locks. The posters added skip lock to while back, which lets a worker grab a row, lock it, and have every other worker just skip over it instead of waiting. That one feature changes the math a lot. So the core of our design was very simple.",
+   "rms": 0.10056,
+   "rate": 3.761
+  },
+  {
+   "start": 216.102,
+   "end": 237.532,
+   "text": "Jobs table with a status column, a payload column, a run at column, and an attempts counter. Workers select the next available row for updates get blocked, do the work and mark it done. There's also a heartbeat, so if a worker dies halfway through a job, another one can pick it up. But honestly, the first version was about 200 lines of code, and I will admit I was a little smug about it.",
+   "rms": 0.10247,
+   "rate": 3.5
+  },
+  {
+   "start": 237.606,
+   "end": 293.244,
+   "text": "part that actually sold me was this. When you and Q a job inside the same transaction that changes the data, they succeed together, or they fail together. You can't have an invoice row with no job to send it, and you can't have a job pointing at an invoice that got rolled back. Q is a promise to do something later. At the promise life somewhere else, you spend the rest of your life reconciling promises against reality. If it lives in the same place as the data, there's nothing to reconcile. That was the whole argument, and I still believe that, okay, I can see",
+   "rms": 0.08236,
+   "rate": 1.923
+  },
+  {
+   "start": 293.318,
+   "end": 313.82,
+   "text": "Now in fairness, this was on my laptop with empty payloads and no other traffic, so it tells you almost nothing about production. But it made a great slide for the planning me. So we migrated. Took about three months, mostly because we did it job type by job type, with both systems running side by side, and a little dashboard comparing what each one did. And that part went fine.",
+   "rms": 0.09514,
+   "rate": 3.463
+  },
+  {
+   "start": 313.894,
+   "end": 352.476,
+   "text": "Genuinely fine, I don't have a funny story about the migration itself, which I think is the nicest thing you can say about a migration. Problems started around month five and they started very quietly. One morning a database engineer messaged me and said, \"Hey, why is your jobs table 80 gigabytes?\" And I said, \"That's impossible. There are like four rows in it.\" And I went and checked, and there were in fact four rows in. Four live rows and several hundred million dead ones. Every time a job got picked up updated, finished and deleted, Postgres left.",
+   "rms": 0.08026,
+   "rate": 2.566
+  },
+  {
+   "start": 352.55,
+   "end": 378.684,
+   "text": "and physically the size of a small country. And every query that touched it was wading through all of that. Fixer was a mix of things. We tuned AutoVacuum much more aggressively for that one table. We stopped deleting finished jobs and started moving them into a partition history table. And now we drop old partitions instead of deleting rows. If you take one practical thing away tonight, partition anything that's a pen and then delete. Dropping a partition is basically free. Deleting 100 million rows is a weekend.",
+   "rms": 0.09279,
+   "rate": 3.406
+  },
+  {
+   "start": 378.758,
+   "end": 408.412,
+   "text": "Quick-tended, while I find my place in the slides, our office has a coffee machine that's connected to the network. For some reason, it has an icky address, and it shows up in our asset inventory. Every quarter, security asks who owns it, and every quarter, nobody does. It's the most reliable piece of infrastructure we have. It has never once been down. I don't know what it's running, and I'm afraid to find out. Okay, back to jobs. When we design the jobs table, each job type got a re-price strategy. But cough, fix delay, or no retry. And as a joke,",
+   "rms": 0.09607,
+   "rate": 3.473
+  },
+  {
+   "start": 408.486,
+   "end": 447.42,
+   "text": "One of the engineers added an option called hope, \"Foldman reed for I immediately forever.\" It wasn't documented, except for a comment in the code that said, \"Please do not use this.\" Much later, a new engineer setting up a sync with the partners API read the code, which made them the only person who ever had. They saw the option and picked hope because it sounded optimistic. The afternoon the partners API went down. They sent them more requests in a few hours than in the entire previous year. We removed hope that evening, and I think about it every time someone",
+   "rms": 0.0807,
+   "rate": 2.646
+  },
+  {
+   "start": 447.494,
+   "end": 507.452,
+   "text": "In the product, Team Launch live tracking. Live tracking means every VON sends its location every few seconds and lots of different things want to react to that. The map, the arrival estimates, the customer notifications, the analytics pipeline. And we tried to put that through the jobs table too because, bed end, the jobs table is our hammer and everything looked like a nail. And it fell over, not dramatically. Just got slower and slower until the arrival estimates were arriving after the vans did. What I eventually understood is that we've been treating all back",
+   "rms": 0.08258,
+   "rate": 1.618
+  },
+  {
+   "start": 507.526,
+   "end": 530.876,
+   "text": "So now location updates go through a streaming system and the jobs table handles the letters. Two systems, which is what we started with, except now each one is doing the thing it's actually good at. So what's the biggest lesson from all this? What's the secret? Honestly, the secret is monitoring. The number one most important thing you can do the absolute best investment you will ever make is monitoring everything.",
+   "rms": 0.09239,
+   "rate": 3.084
+  },
+  {
+   "start": 530.95,
+   "end": 553.788,
+   "text": "Seriously, I cannot stress this enough. Dashboards, alerts metrics, it's a total game changer. You're not monitoring what are you even doing. Monitoring. Monitoring. Monitoring. Okay, and this is the link slide I warned you about. There's a write up on our engineering blog, with the actual table schemas, and a couple of mailing list threads that helped us a lot with vacuum tuning. I'll post the slides in the Meetup channel tonight.",
+   "rms": 0.10619,
+   "rate": 3.196
+  },
+  {
+   "start": 553.862,
+   "end": 574.14,
+   "text": "and the obligatory bit. We are hiring, mostly bekinned, and a couple of data rolls, so come find me by the pizza, if that's interesting to you. That's it for me, thank you. I think we have about 10 minutes for questions. There's a mic going around, so please wait for it. Otherwise the recording just hears me saying great questions to silence. Hi, thanks, great talk.",
+   "rms": 0.09424,
+   "rate": 3.304
+  },
+  {
+   "start": 574.214,
+   "end": 599.1,
+   "text": "Did you look at advisory locks at all instead of skip-locked? I've seen a few libraries go that way. He did look at them. They worked, but they're tied to the database session and with our connection pooler that got confusing very fast. Skip-locked was just easier for us to reason about, though I wouldn't say advisory locks are wrong. Got it. Thanks. Hi, I'm Lena. I'm curious about the politics side. Moving your whole job system is a big ass.",
+   "rms": 0.11497,
+   "rate": 3.255
+  },
+  {
+   "start": 599.174,
+   "end": 622.62,
+   "text": "So how did you get leadership to agree to it? Honestly, I tried the normal way first. I made it deck, I had diagrams, I had a cost estimate, that went nowhere, everybody nodded, and nothing happened. So I printed out a month of the page or history for the broker. Every alert, every timestamp, every person who got woken up. It was a pretty thick stack of paper, and I put it on our VPs desk and didn't say anything.",
+   "rms": 0.10074,
+   "rate": 3.455
+  },
+  {
+   "start": 622.694,
+   "end": 643.452,
+   "text": "She read the whole thing. Then she walked over and asked me which of those have woken me up personally and I said, \"All of the ones at night.\" And she said, \"Okay, do it. The deck never came up again.\" \"That's great. I'm stealing that.\" Please do. Paper works. Nobody can close a tab on paper. Hey Marcus. So this is less of a question and more of a comment.",
+   "rms": 0.09874,
+   "rate": 3.42
+  },
+  {
+   "start": 643.846,
+   "end": 671.068,
+   "text": "We had a similar setup at my last job, except we were on my SQL. We did something kind of like your history table, but with a nightly crime job, and then later we moved to. I think it was a different approach. I'd have to check. Anyway, it was similar, so I guess my question is, did you consider my SQL? We didn't, mostly because we were already on posters for everything else, and adding a second database just for the queue would have defeated the point.",
+   "rms": 0.10774,
+   "rate": 3.233
+  },
+  {
+   "start": 671.142,
+   "end": 692.636,
+   "text": "that it sounds like you went through something similar, which is reassuring. Yeah, yeah. Totally. Can I sneak in another one? What's the craziest adage you've ever had? Like the absolute waddled us worst thing that ever went down, top three. Oh wow, okay. Number one. There was one that was really, really bad, unbelievable. But I can't actually talk about it, because it involved the customer.",
+   "rms": 0.12781,
+   "rate": 3.117
+  },
+  {
+   "start": 692.71,
+   "end": 719.42,
+   "text": "and our lawyers would be extremely upset with me. Number two and number three are honestly also under that umbrella. So sorry, the answer is I have great stories and you'll have to buy me a drink and sign something. Next question. One more for me if that's okay. If you were starting from scratch tomorrow, what would you do differently? I'd rate the part that deletes things first. Every system that's built at storage data eventually needs to forget data. And forgetting is always the part we bolt on at the end.",
+   "rms": 0.10189,
+   "rate": 3.482
+  },
+  {
+   "start": 719.494,
+   "end": 742.716,
+   "text": "Under pressure, after the disk fills up, the history table, the partitions, the retention policy, all of that should have been in the very first design. If you know how your date that dies, you know a lot about how it should live. I start there. Sorry, one last one. Do you still have the rabbit and you cluster running? Technically, yes, it's still running. We moved everything off it, and as far as we know, nothing uses it.",
+   "rms": 0.11394,
+   "rate": 3.402
+  },
+  {
+   "start": 742.79,
+   "end": 762.844,
+   "text": "But it still gets traffic and nobody knows from where. So why not just turn it off? Someone did suggest we unplug it and see who complains. And to be fair, that's exactly how we discovered our last few internal customers. One of them was the coffee machine. Okay, I think that's time. Thank you all really. Go get pizza before the next speaker starts.",
+   "rms": 0.09216,
+   "rate": 3.241
+  },
+  {
+   "start": 762.918,
+   "end": 764.65,
+   "text": "Thanks, Priya.",
+   "rms": 0.11761,
+   "rate": 1.155
+  }
+ ],
+ "timings": {
+  "load": 0.31,
+  "vad": 8.13,
+  "asr": 332.33
+ }
+}

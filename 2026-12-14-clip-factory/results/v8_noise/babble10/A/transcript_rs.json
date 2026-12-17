@@ -1,0 +1,278 @@
+{
+ "source": "/tmp/b8_babble10/A/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 741.508,
+ "segments": [
+  {
+   "start": 0.07,
+   "end": 73.852,
+   "text": "Okay, I think we're live. Are we live? Little light is on. We're live. Hi everybody, welcome back to \"Mate and See Bitch.\" I'm dead. And I'm I am, hummered. So today we're doing a sort of grabback episode about building voice agents. Stuff we've learned the hard way. Mostly the hard way. Yeah, before we start, quick housekeeping. We move the new singer for Thursdays. So if you are looking for her on Monday, that's why. Right, thank you to everyone who sent questions.",
+   "rms": 0.09425,
+   "rate": 1.152,
+   "split_from": [
+    0.07,
+    73.852
+   ]
+  },
+  {
+   "start": 73.926,
+   "end": 95.132,
+   "text": "I see your desk. I see a lot of tabs. Ignore the tabs. Okay here. This is response time for turn across all the calls. Okay. Here's the thing about our stack. Just so people know what they're looking at. We've got the streaming transcription on one box. Then the router service. Then the model call. Then the speech service. And there's a key between the router and the model.",
+   "rms": 0.10229,
+   "rate": 3.301,
+   "split_from": [
+    73.926,
+    95.132
+   ]
+  },
+  {
+   "start": 95.206,
+   "end": 127.74,
+   "text": "and the queue is in the same region now. Same region as version 2.3 before that it was cross region 1 and there were I think 4 hops total. Now it's 3 hops. I can fake with that list in the deploy file, the one with the yellow head. The yellow here file, about it. Yeah. So anyway. Can I jump in with the thing I've been saying for like a month? Please go ahead you're going to anyway. Stop optimizing average latency. Nobody experiences the average. The user has one crawl. If that call hits",
+   "rms": 0.10256,
+   "rate": 2.951,
+   "split_from": [
+    95.206,
+    127.74
+   ]
+  },
+  {
+   "start": 127.814,
+   "end": 188.06,
+   "text": "Our average was 800 milliseconds, and we were so proud. Our P95 was 3.1 seconds. 1 in 20 turns. The customer thought the line had died. That's the one they tell their friends about. That's the only one they tell their friends about. Nobody calls their sister to say the robot answer to me. They say the word is like it. Yeah, fair. OK. So the tail. Where was the tail coming from? Mostly the model calls. When the prompt got long. When calls. One context. Lower turns. How long are we talking?",
+   "rms": 0.10956,
+   "rate": 1.544,
+   "split_from": [
+    127.814,
+    188.06
+   ]
+  },
+  {
+   "start": 188.134,
+   "end": 237.5,
+   "text": "Sometimes it prevents persons needing which is bad. Yeah, forgetting the name is bad. People notice that a meat is right and right, which makes sense. Yeah, so we started trimming history. That helps us. Okay, um, I want to talk about interruptions next, because I think that's where most of our bugs actually are. Bargin. Bargin, yeah. Though when a person starts talking while the agent is talking, the agent has to stop. Sounds simple. And it has to stop fast too. If he keeps talking for a full second after you",
+   "rms": 0.09839,
+   "rate": 1.884,
+   "split_from": [
+    188.134,
+    237.5
+   ]
+  },
+  {
+   "start": 237.574,
+   "end": 272.156,
+   "text": "I'm writing it down. Okay. It's not simple. It's really not. Okay, so story time. This is my favorite bug of the year. Oh, the dog. The dog. So we had a customer, a woman calling to reschedule a plumber, and her dog was barking in the back room. And every time the dog barked, our agent stopped mid-sentence and said, \"Sorry, go ahead.\" And the dog would bark again. And the agent would say, \"Sorry, go ahead.\" It did this nine times. She finally just yelled,",
+   "rms": 0.10785,
+   "rate": 2.516,
+   "split_from": [
+    237.574,
+    272.156
+   ]
+  },
+  {
+   "start": 272.23,
+   "end": 301.34,
+   "text": "It was the most respectful conversation that dog has ever had. Okay, but the actual fix there was interesting. Yeah, so we stopped treating any sound as an interruption. Now it has to be speech, and it has to last a certain amount of time. Which brings up the threshold stuff. So this is the part I actually want people to take away. We had the agent wait 800 milliseconds in silence before deciding the person was then talking. And users said it felt slow. So we dropped it to 500, and our hang-ups went up not down.",
+   "rms": 0.10577,
+   "rate": 3.367,
+   "split_from": [
+    272.23,
+    301.34
+   ]
+  },
+  {
+   "start": 301.414,
+   "end": 323.036,
+   "text": "because it started cutting people off. People pause in the middle of a phone number. By by by pause in the age of jumps in, and ended up at 650 plus a rule that if the last thing sounded like an unfinished number or a word like any or so, we wait longer. That cut hang ups by about 30% compared to either extreme. 30% for one another.",
+   "rms": 0.09791,
+   "rate": 3.145,
+   "split_from": [
+    301.414,
+    323.036
+   ]
+  },
+  {
+   "start": 323.11,
+   "end": 347.356,
+   "text": "From one number and one rule. Yeah, okay, what else is on the list? Let me pull up our data. It's the one called episode 41. It's not the one called episode 41 final. Of course. Okay, so the next thing is for the words. Oh no, okay, we disagree on this. We do, so my position is that the agent should say little things like, \"Let me check.\" Or one second.",
+   "rms": 0.12036,
+   "rate": 2.97,
+   "split_from": [
+    323.11,
+    347.356
+   ]
+  },
+  {
+   "start": 347.43,
+   "end": 370.332,
+   "text": "while the model is thinking. It covers the gas. My position is that's line. You're making the machine pretend to have a human hesitation so people don't notice it's slow. It's not line, it's manner. If a human receptionist goes silent for two seconds you'd think they hung up too. Let me check, it's true. It is literally checking. Okay, but you put them in there. It does not need to say them. Nobody needs a computer to say them.",
+   "rms": 0.12009,
+   "rate": 3.493,
+   "split_from": [
+    347.43,
+    370.332
+   ]
+  },
+  {
+   "start": 370.406,
+   "end": 390.844,
+   "text": "That's a costume, Dave. Fine, I'll give you the um, I'm keeping let me check. Okay, that's yeah, I can live with that. While we resolve something on air. First time, okay, testing. Let's talk about testing. Wait, I want to say one more thing and the filler stuff. Actually, sorry. The other option is you just make the model faster, and then you don't need any of it.",
+   "rms": 0.13596,
+   "rate": 3.376,
+   "split_from": [
+    370.406,
+    390.844
+   ]
+  },
+  {
+   "start": 390.918,
+   "end": 411.292,
+   "text": "Which is the real answer. Which is the real answer. But it's also the expensive answer. So in the meantime. In the meantime, let me check. Buying. Okay. Now testing. Yeah. So how do you even test a voice agent? Is the question people ask us most? Right. And the honest answer is, a lot of it is still people listening to calls.",
+   "rms": 0.12819,
+   "rate": 3.092,
+   "split_from": [
+    390.918,
+    411.292
+   ]
+  },
+  {
+   "start": 411.494,
+   "end": 440.028,
+   "text": "We have a whole lot of you every Friday where we just listen. Fall Club. Fall Club with snacks. That brings the weird chicks. They're not weird, they're empowering. They're sea. We flavor. They're the normal flavor in a lot of worlds. Anyway. Anyway, so, call club is we pick like 20 calls it's random and a few from the bottom of the satisfaction scores and we just listen and take notes. And it's honestly the most useful hour to read. You hear stuff no dashboard shows you.",
+   "rms": 0.10771,
+   "rate": 3.084,
+   "split_from": [
+    411.494,
+    440.028
+   ]
+  },
+  {
+   "start": 440.102,
+   "end": 460.188,
+   "text": "like the dog. Like the dog, yeah. But we also have the automated stuff. We have simulated callers, basically one model pretending to be a customer and calling the other one. Those are useful, but they're too polite. Real callers are not polite. Real callers are even a sandwich in a car on the highway. With the window down.",
+   "rms": 0.11516,
+   "rate": 2.937,
+   "split_from": [
+    440.102,
+    460.188
+   ]
+  },
+  {
+   "start": 460.262,
+   "end": 499.932,
+   "text": "Yeah, okay, so what did we learn from the test thing goes? Like the big one? Oh, the big one is basically what we said about the second one. Once we switched to the other set, the numbers from four kind of lined up with that thing from review. Right, with the one that's same flag. Yes, but one same flag, so that was good to confirm. Okay, cool. Well, I wanted to say one thing about a wall set is actually... ...go. ...the revolve set in a diary where past mistakes are not met in the future.",
+   "rms": 0.10484,
+   "rate": 2.47,
+   "split_from": [
+    460.262,
+    499.932
+   ]
+  },
+  {
+   "start": 500.006,
+   "end": 523.196,
+   "text": "That dog dog does not mean anybody's deaths, sit until the dog showed up. That's good. That's going on a mug. Oh yeah, put it on a mug. Okay, I see a question in the chat. Someone's asking what speech service we use. We're not going to say sorry. We switch every few months anyway. Yeah, it changes. Okay, productlessness. Do you want to do the cancellation story?",
+   "rms": 0.1043,
+   "rate": 2.932,
+   "split_from": [
+    500.006,
+    523.196
+   ]
+  },
+  {
+   "start": 523.27,
+   "end": 543.964,
+   "text": "Wait before that, can I get water? I've been talking a lot. Go go. I'll read chat. Someone says hi from Lisbon. Hi Lisbon. Okay, I'm back. Hi Lisbon. Someone's also asking you for hire. I think the answer is sort of check the website. Sort of yeah. Check the website. Okay, product lessons.",
+   "rms": 0.10335,
+   "rate": 2.609,
+   "split_from": [
+    523.27,
+    543.964
+   ]
+  },
+  {
+   "start": 544.038,
+   "end": 568.444,
+   "text": "Yeah, so this one changed how I think about the whole thing. The ability flow for canceling a gym inversion. And the agents voice was, you know, the default, right, the chipper, very customer service. And we got this review. I still remember it work for work. It said, \"I totally husband died, and that's why I was canceling.\" I said, \"Well no, I'm so sorry to hear that.\" And the same voice it used for a free smoothie.",
+   "rms": 0.10694,
+   "rate": 3.237,
+   "split_from": [
+    544.038,
+    568.444
+   ]
+  },
+  {
+   "start": 568.518,
+   "end": 594.748,
+   "text": "And the words were fine, the words were correct. What was the tone? To now we picked a number of flow. Cancellations, feeling problems, anything where someone might be upset. The voice is slower and lower. Nobody ever likes a ticket saying the idea was too common. Yeah, that one hurt to read. But really did. Um, okay, so, related to that, I have a number. A fun one actually not finds painful. Is this the voicemail thing?",
+   "rms": 0.09839,
+   "rate": 2.974,
+   "split_from": [
+    568.518,
+    594.748
+   ]
+  },
+  {
+   "start": 594.822,
+   "end": 634.556,
+   "text": "It's the voicemail thing. Oh, I love this one. Tell it. So we had outbound calls for a appointment for mine. We didn't detect voicemail properly, so the agent would call, get the voicemail greeting, and treat the beavers the person saying something. And then it would wait and say, sorry, I didn't catch that. And the voicemail would just keep reporting. One call lasted 11 minutes. The agent apologized to an empty voicemail box 40 times. 40 times. And we were paying per minute on every piece",
+   "rms": 0.10891,
+   "rate": 2.215,
+   "split_from": [
+    594.822,
+    634.556
+   ]
+  },
+  {
+   "start": 634.63,
+   "end": 656.636,
+   "text": "Coffee budget is not small enough. Coffee budget is very not small. Okay, what's next? Oh, we have. Let me look. We have about 10 minutes left, I think. Let's do the reader question about it, but one about multiple languages. All right. Do someone ask if we support switching languages and recall? And the answer is kind of. It mostly works. They switch at the start of a sentence.",
+   "rms": 0.10391,
+   "rate": 3.181,
+   "split_from": [
+    634.63,
+    656.636
+   ]
+  },
+  {
+   "start": 656.71,
+   "end": 707.74,
+   "text": "But they switch in the middle of the sentence it gets confused. Which honestly so do I? Yes, same. Okay, here's another number thing quick. So 22% of our calls in October came in on Tuesdays. Oh, okay. And then 18% on Wednesdays. And the rest kind of spread out. Mondays were 19, I think were 20. So pretty even. Pretty even yes. I don't know why I wrote that down. Oh, okay. I'm betting one more thing I wanted to mention is just like Lothman.",
+   "rms": 0.11079,
+   "rate": 1.685,
+   "split_from": [
+    656.71,
+    707.74
+   ]
+  },
+  {
+   "start": 707.814,
+   "end": 729.372,
+   "text": "Weeps. Okay, I think that's basically the episode. Wait, actually. One quick thing. People keep asking about cost. Like, is it expensive to run these? It depends a lot on how long it calls on. Short calls, it's fine. On calls, it adds up. And a voicemail thing taught us that the hard way. Very hard way. Okay, now I think that's the episode.",
+   "rms": 0.12163,
+   "rate": 2.969,
+   "split_from": [
+    707.814,
+    729.372
+   ]
+  },
+  {
+   "start": 729.606,
+   "end": 741.536,
+   "text": "Yeah, thanks for hanging out, everybody. Next week we have a guest. We'll announce who won the newsletter. Which comes out Thursday now. Thursday. Okay, bye everyone. Bye.",
+   "rms": 0.08331,
+   "rate": 2.347,
+   "split_from": [
+    729.606,
+    741.536
+   ]
+  }
+ ],
+ "timings": {
+  "load": 0.54,
+  "vad": 7.22,
+  "asr": 227.18
+ },
+ "resegmented": true,
+ "noise_aware": false
+}
