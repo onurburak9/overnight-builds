@@ -1,0 +1,7 @@
+Tuning set (220 isolated blind calls, 4 non-game Piper voices, rendered in the 11:23 run), exact event:
+file system cond snap_v1 snap_v2
+pk parakeet clean 0.655 0.682
+pk parakeet gym10 0.541 0.577
+pkhw15 parakeet_hw clean 0.714 0.745
+pkhw15 parakeet_hw gym10 0.595 0.609
+Text only (reference words): games 0.962 both; calls.jsonl 0.986 both (no regression).

@@ -1,0 +1,11 @@
+601 logged events from snap2_parakeet_hw_*_hw1.5_vad0.7-0.2-3_guard.json
+confidence bin | events | right
+0.00-0.60 | 42 | 50%
+0.60-0.75 | 157 | 53%
+0.75-0.90 | 90 | 80%
+0.90-1.00 | 312 | 87%
+ask if conf < T | asked | wrong events caught | wrong left in
+0.60 | 7% | 14% | 133 of 601
+0.75 | 33% | 62% | 59 of 601
+0.90 | 48% | 73% | 41 of 601
+1.01 | 100% | 100% | 0 of 601
