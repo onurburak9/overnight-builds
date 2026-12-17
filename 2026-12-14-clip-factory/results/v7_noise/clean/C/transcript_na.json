@@ -1,0 +1,2378 @@
+{
+ "source": "/tmp/b7_clean/C/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 764.816,
+ "segments": [
+  {
+   "start": 0.582,
+   "end": 1.162,
+   "text": "Okay",
+   "rms": 0.0665,
+   "rate": 1.724
+  },
+  {
+   "start": 1.286,
+   "end": 2.154,
+   "text": "is the song",
+   "rms": 0.07159,
+   "rate": 3.456
+  },
+  {
+   "start": 2.342,
+   "end": 3.274,
+   "text": "in the back hear me",
+   "rms": 0.07682,
+   "rate": 5.365
+  },
+  {
+   "start": 3.814,
+   "end": 4.97,
+   "text": "somebody give me a thumbs up",
+   "rms": 0.08102,
+   "rate": 5.19
+  },
+  {
+   "start": 5.094,
+   "end": 5.866,
+   "text": "Rick, thank you",
+   "rms": 0.05674,
+   "rate": 3.886
+  },
+  {
+   "start": 6.374,
+   "end": 7.05,
+   "text": "before I start",
+   "rms": 0.08111,
+   "rate": 4.438
+  },
+  {
+   "start": 7.238,
+   "end": 9.706,
+   "text": "The organizers asked me to say a couple of things.",
+   "rms": 0.0579,
+   "rate": 4.052
+  },
+  {
+   "start": 9.926,
+   "end": 12.576,
+   "text": "The wife, I password is on the whiteboard by the door.",
+   "rms": 0.07555,
+   "rate": 4.151,
+   "split_from": [
+    9.926,
+    30.364
+   ]
+  },
+  {
+   "start": 12.626,
+   "end": 14.076,
+   "text": "The pizza is in the kitchen.",
+   "rms": 0.05704,
+   "rate": 4.138,
+   "split_from": [
+    9.926,
+    30.364
+   ]
+  },
+  {
+   "start": 14.126,
+   "end": 18.776,
+   "text": "But please wait until after the talks, because last month it was gone before the second speaker.",
+   "rms": 0.05193,
+   "rate": 3.656,
+   "split_from": [
+    9.926,
+    30.364
+   ]
+  },
+  {
+   "start": 18.826,
+   "end": 23.726,
+   "text": "Also, they're recording this, so if you ask a question at the end, you will be on the internet forever.",
+   "rms": 0.06549,
+   "rate": 4.082,
+   "split_from": [
+    9.926,
+    30.364
+   ]
+  },
+  {
+   "start": 23.776,
+   "end": 25.826,
+   "text": "Just so you know what you're signing up for.",
+   "rms": 0.06949,
+   "rate": 4.39,
+   "split_from": [
+    9.926,
+    30.364
+   ]
+  },
+  {
+   "start": 25.876,
+   "end": 27.276,
+   "text": "Alright, hi, I'm Priya.",
+   "rms": 0.1041,
+   "rate": 2.857,
+   "split_from": [
+    9.926,
+    30.364
+   ]
+  },
+  {
+   "start": 27.326,
+   "end": 30.364,
+   "text": "I work on the platform team at a company called Larkspore.",
+   "rms": 0.07827,
+   "rate": 3.621,
+   "split_from": [
+    9.926,
+    30.364
+   ]
+  },
+  {
+   "start": 30.598,
+   "end": 36.97,
+   "text": "We make routing software for regional delivery fleets, so vans, box trucks, that kind of thing.",
+   "rms": 0.07781,
+   "rate": 2.511
+  },
+  {
+   "start": 37.19,
+   "end": 41.69,
+   "text": "I've been there about 4 years, which in startup time is roughly a geological era.",
+   "rms": 0.09196,
+   "rate": 3.333,
+   "split_from": [
+    37.19,
+    44.106
+   ]
+  },
+  {
+   "start": 41.74,
+   "end": 44.106,
+   "text": "I've seen 3 logos and 2 office moves.",
+   "rms": 0.08523,
+   "rate": 3.381,
+   "split_from": [
+    37.19,
+    44.106
+   ]
+  },
+  {
+   "start": 44.582,
+   "end": 46.782,
+   "text": "Tonight I'm going to talk about background jobs.",
+   "rms": 0.07567,
+   "rate": 3.636,
+   "split_from": [
+    44.582,
+    63.786
+   ]
+  },
+  {
+   "start": 46.832,
+   "end": 52.932,
+   "text": "Specifically, the time we ripped out our message broker and moved all our job processing into posters.",
+   "rms": 0.0725,
+   "rate": 2.787,
+   "split_from": [
+    44.582,
+    63.786
+   ]
+  },
+  {
+   "start": 52.982,
+   "end": 56.532,
+   "text": "And then the time, about a year later, when we moved some of the DAC out.",
+   "rms": 0.07315,
+   "rate": 4.507,
+   "split_from": [
+    44.582,
+    63.786
+   ]
+  },
+  {
+   "start": 56.582,
+   "end": 60.282,
+   "text": "So this is not a talk that tells you posters is the answer to everything.",
+   "rms": 0.07841,
+   "rate": 4.054,
+   "split_from": [
+    44.582,
+    63.786
+   ]
+  },
+  {
+   "start": 60.332,
+   "end": 63.786,
+   "text": "This is more of a talk about how we were wrong in two different directions.",
+   "rms": 0.09092,
+   "rate": 4.343,
+   "split_from": [
+    44.582,
+    63.786
+   ]
+  },
+  {
+   "start": 64.006,
+   "end": 65.056,
+   "text": "Here's the thing, okay?",
+   "rms": 0.07753,
+   "rate": 3.81,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 65.106,
+   "end": 67.456,
+   "text": "Here's the agenda, and it's a big one.",
+   "rms": 0.06813,
+   "rate": 3.404,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 67.506,
+   "end": 68.756,
+   "text": "Number one, the background.",
+   "rms": 0.07384,
+   "rate": 3.2,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 68.806,
+   "end": 72.206,
+   "text": "Number two, the migration. Number three, the problems.",
+   "rms": 0.06307,
+   "rate": 2.353,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 72.256,
+   "end": 74.606,
+   "text": "Number four, the fix. And number five, lessons learned.",
+   "rms": 0.04903,
+   "rate": 3.83,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 74.656,
+   "end": 77.956,
+   "text": "And I promise you, by number five, you're going to be blown away.",
+   "rms": 0.06595,
+   "rate": 3.939,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 78.006,
+   "end": 81.456,
+   "text": "Seriously, it's the most important slide in the whole deck.",
+   "rms": 0.07478,
+   "rate": 2.899,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 81.506,
+   "end": 82.956,
+   "text": "Do I have everyone's attention?",
+   "rms": 0.08214,
+   "rate": 3.448,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 83.006,
+   "end": 87.772,
+   "text": "Amazing. Actually, I just realized number five is mostly a list of links.",
+   "rms": 0.08782,
+   "rate": 2.728,
+   "split_from": [
+    64.006,
+    87.772
+   ]
+  },
+  {
+   "start": 88.102,
+   "end": 89.994,
+   "text": "So maybe adjust your expectations a little.",
+   "rms": 0.1222,
+   "rate": 3.7
+  },
+  {
+   "start": 90.214,
+   "end": 91.082,
+   "text": "Let's move on.",
+   "rms": 0.10396,
+   "rate": 3.456
+  },
+  {
+   "start": 91.366,
+   "end": 92.33,
+   "text": "Ok background",
+   "rms": 0.10362,
+   "rate": 2.075
+  },
+  {
+   "start": 92.646,
+   "end": 96.496,
+   "text": "When I joined, every background task went through a rabbit and cue cluster.",
+   "rms": 0.08341,
+   "rate": 3.377,
+   "split_from": [
+    92.646,
+    113.308
+   ]
+  },
+  {
+   "start": 96.546,
+   "end": 102.096,
+   "text": "Thending notifications generating invoices, recomputing routes when a driver called in sick, all of it.",
+   "rms": 0.09339,
+   "rate": 2.703,
+   "split_from": [
+    92.646,
+    113.308
+   ]
+  },
+  {
+   "start": 102.146,
+   "end": 104.346,
+   "text": "And to be fair to rabbit and cue, it mostly worked.",
+   "rms": 0.064,
+   "rate": 5.0,
+   "split_from": [
+    92.646,
+    113.308
+   ]
+  },
+  {
+   "start": 104.396,
+   "end": 106.496,
+   "text": "The problem was that it was a separate system.",
+   "rms": 0.06291,
+   "rate": 4.286,
+   "split_from": [
+    92.646,
+    113.308
+   ]
+  },
+  {
+   "start": 106.546,
+   "end": 111.146,
+   "text": "There exactly two people understood, and one of them left about six months after I joined.",
+   "rms": 0.05742,
+   "rate": 3.478,
+   "split_from": [
+    92.646,
+    113.308
+   ]
+  },
+  {
+   "start": 111.196,
+   "end": 113.308,
+   "text": "So now one person understood it.",
+   "rms": 0.10738,
+   "rate": 2.841,
+   "split_from": [
+    92.646,
+    113.308
+   ]
+  },
+  {
+   "start": 113.382,
+   "end": 119.382,
+   "text": "and that person was on paternity leave, and that person's name was not Priya, which became relevant very quickly.",
+   "rms": 0.09059,
+   "rate": 3.167,
+   "split_from": [
+    113.382,
+    133.564
+   ]
+  },
+  {
+   "start": 119.432,
+   "end": 122.132,
+   "text": "The first real incident I handled there was on a Friday night.",
+   "rms": 0.10085,
+   "rate": 4.444,
+   "split_from": [
+    113.382,
+    133.564
+   ]
+  },
+  {
+   "start": 122.182,
+   "end": 126.532,
+   "text": "The driver had somehow gotten our founder's personal cell number, and he called him directly.",
+   "rms": 0.09288,
+   "rate": 3.448,
+   "split_from": [
+    113.382,
+    133.564
+   ]
+  },
+  {
+   "start": 126.582,
+   "end": 130.632,
+   "text": "His pay statement hadn't gone out, and neither had anyone else's in his region.",
+   "rms": 0.11805,
+   "rate": 3.457,
+   "split_from": [
+    113.382,
+    133.564
+   ]
+  },
+  {
+   "start": 130.682,
+   "end": 133.564,
+   "text": "The job that generates them had been published to the broker.",
+   "rms": 0.08975,
+   "rate": 3.817,
+   "split_from": [
+    113.382,
+    133.564
+   ]
+  },
+  {
+   "start": 133.894,
+   "end": 137.144,
+   "text": "broker had acknowledged it, and that it was simply never consumed.",
+   "rms": 0.09574,
+   "rate": 3.385,
+   "split_from": [
+    133.894,
+    140.234
+   ]
+  },
+  {
+   "start": 137.194,
+   "end": 140.234,
+   "text": "No error, nothing in the logs, it just wasn't there anymore.",
+   "rms": 0.13646,
+   "rate": 3.618,
+   "split_from": [
+    133.894,
+    140.234
+   ]
+  },
+  {
+   "start": 140.55,
+   "end": 143.53,
+   "text": "Whatever member most is the founder forwarding me the voicemail.",
+   "rms": 0.10137,
+   "rate": 3.356
+  },
+  {
+   "start": 143.718,
+   "end": 146.168,
+   "text": "The driver wasn't angry, he was really polite.",
+   "rms": 0.08997,
+   "rate": 3.265,
+   "split_from": [
+    143.718,
+    153.546
+   ]
+  },
+  {
+   "start": 146.218,
+   "end": 150.518,
+   "text": "He said he had rent due on Monday and he just wanted to know whether he should be worried.",
+   "rms": 0.09013,
+   "rate": 4.419,
+   "split_from": [
+    143.718,
+    153.546
+   ]
+  },
+  {
+   "start": 150.568,
+   "end": 153.546,
+   "text": "The voicemail is the reason this talk exists.",
+   "rms": 0.09176,
+   "rate": 2.686,
+   "split_from": [
+    143.718,
+    153.546
+   ]
+  },
+  {
+   "start": 153.958,
+   "end": 155.946,
+   "text": "We got the statements out that night, by the way",
+   "rms": 0.11609,
+   "rate": 5.03
+  },
+  {
+   "start": 156.102,
+   "end": 161.902,
+   "text": "We ran the job by hand from my laptop, which is its own kind of horror story, but everybody got paid.",
+   "rms": 0.09435,
+   "rate": 3.621,
+   "split_from": [
+    156.102,
+    179.804
+   ]
+  },
+  {
+   "start": 161.952,
+   "end": 165.452,
+   "text": "Afterwards we did a post mortem and the root cause was boring as they usually are.",
+   "rms": 0.07737,
+   "rate": 4.571,
+   "split_from": [
+    156.102,
+    179.804
+   ]
+  },
+  {
+   "start": 165.502,
+   "end": 169.952,
+   "text": "A consumer had crashed in a way that left the channel open and messages got stuck on it.",
+   "rms": 0.05874,
+   "rate": 4.045,
+   "split_from": [
+    156.102,
+    179.804
+   ]
+  },
+  {
+   "start": 170.002,
+   "end": 173.402,
+   "text": "Pixable that the bigger lesson was that we couldn't see what was happening at all.",
+   "rms": 0.07865,
+   "rate": 4.412,
+   "split_from": [
+    156.102,
+    179.804
+   ]
+  },
+  {
+   "start": 173.452,
+   "end": 179.804,
+   "text": "We had jobs in one system, in the data they were about in another system, and there was no way to ask a simple question like.",
+   "rms": 0.06449,
+   "rate": 4.093,
+   "split_from": [
+    156.102,
+    179.804
+   ]
+  },
+  {
+   "start": 180.038,
+   "end": 183.626,
+   "text": "Show me every invoice that was supposed to be generated today and wasn't.",
+   "rms": 0.06101,
+   "rate": 3.623
+  },
+  {
+   "start": 183.878,
+   "end": 189.866,
+   "text": "So someone on the team, and I'm not going to say it was me, but it was me suggested we just put the jobs in the database.",
+   "rms": 0.08812,
+   "rate": 4.509
+  },
+  {
+   "start": 190.726,
+   "end": 191.914,
+   "text": "if you've been around a while",
+   "rms": 0.13291,
+   "rate": 5.051
+  },
+  {
+   "start": 192.134,
+   "end": 194.634,
+   "text": "You've heard people saying never use your database as a queue.",
+   "rms": 0.11151,
+   "rate": 4.4
+  },
+  {
+   "start": 194.79,
+   "end": 195.85,
+   "text": "and for a long time.",
+   "rms": 0.14599,
+   "rate": 4.717
+  },
+  {
+   "start": 195.974,
+   "end": 196.938,
+   "text": "There was good advice.",
+   "rms": 0.07609,
+   "rate": 4.149
+  },
+  {
+   "start": 197.062,
+   "end": 203.338,
+   "text": "Keep pulling the table with lots of workers used to mean they'd all fight over the same rows and sit there waiting on each other's locks.",
+   "rms": 0.10117,
+   "rate": 4.143
+  },
+  {
+   "start": 203.782,
+   "end": 208.458,
+   "text": "The poofers at its skip lock to while back, which lets a worker grab a row, lock it.",
+   "rms": 0.08293,
+   "rate": 3.849
+  },
+  {
+   "start": 208.582,
+   "end": 211.232,
+   "text": "and have every other work or just skip over it instead of waiting.",
+   "rms": 0.08842,
+   "rate": 4.906,
+   "split_from": [
+    208.582,
+    213.578
+   ]
+  },
+  {
+   "start": 211.282,
+   "end": 213.578,
+   "text": "That one feature changes the math a lot.",
+   "rms": 0.07731,
+   "rate": 3.484,
+   "split_from": [
+    208.582,
+    213.578
+   ]
+  },
+  {
+   "start": 213.798,
+   "end": 215.948,
+   "text": "So the core of our design was very simple.",
+   "rms": 0.125,
+   "rate": 4.186,
+   "split_from": [
+    213.798,
+    224.618
+   ]
+  },
+  {
+   "start": 215.998,
+   "end": 221.548,
+   "text": "A jobs table with a status column, a payload column, a run at column, and an attempts counter.",
+   "rms": 0.08807,
+   "rate": 3.243,
+   "split_from": [
+    213.798,
+    224.618
+   ]
+  },
+  {
+   "start": 221.598,
+   "end": 224.618,
+   "text": "Workers select the next available row for update skip locked.",
+   "rms": 0.11318,
+   "rate": 3.311,
+   "split_from": [
+    213.798,
+    224.618
+   ]
+  },
+  {
+   "start": 224.838,
+   "end": 226.388,
+   "text": "Do the work and mark it done.",
+   "rms": 0.11471,
+   "rate": 4.516,
+   "split_from": [
+    224.838,
+    231.434
+   ]
+  },
+  {
+   "start": 226.438,
+   "end": 231.434,
+   "text": "There's also a heartbeat, so if a worker dies halfway through a job another one can pick it up.",
+   "rms": 0.09,
+   "rate": 3.803,
+   "split_from": [
+    224.838,
+    231.434
+   ]
+  },
+  {
+   "start": 231.59,
+   "end": 235.19,
+   "text": "But honestly, the first version was about 200 lines of code.",
+   "rms": 0.09488,
+   "rate": 3.056,
+   "split_from": [
+    231.59,
+    239.882
+   ]
+  },
+  {
+   "start": 235.24,
+   "end": 237.69,
+   "text": "And I will admit, I was a little smug about it.",
+   "rms": 0.09891,
+   "rate": 4.49,
+   "split_from": [
+    231.59,
+    239.882
+   ]
+  },
+  {
+   "start": 237.74,
+   "end": 239.882,
+   "text": "Part that actually sold me was this.",
+   "rms": 0.06868,
+   "rate": 3.268,
+   "split_from": [
+    231.59,
+    239.882
+   ]
+  },
+  {
+   "start": 240.07,
+   "end": 245.57,
+   "text": "When you and QA job inside the same transaction that changes the data, they succeed together, or they fail together.",
+   "rms": 0.0765,
+   "rate": 3.636,
+   "split_from": [
+    240.07,
+    248.202
+   ]
+  },
+  {
+   "start": 245.62,
+   "end": 248.202,
+   "text": "You can't have an invoice row with no job to send it.",
+   "rms": 0.0858,
+   "rate": 4.648,
+   "split_from": [
+    240.07,
+    248.202
+   ]
+  },
+  {
+   "start": 248.326,
+   "end": 251.242,
+   "text": "and you can't have a job pointing at an invoice that got rolled back.",
+   "rms": 0.08319,
+   "rate": 4.801
+  },
+  {
+   "start": 251.814,
+   "end": 254.25,
+   "text": "Thank you, is a promise to do something later.",
+   "rms": 0.07407,
+   "rate": 3.695
+  },
+  {
+   "start": 254.566,
+   "end": 259.616,
+   "text": "If you promise life somewhere else, you spend the rest of your life reconciling promises against reality.",
+   "rms": 0.05571,
+   "rate": 3.366,
+   "split_from": [
+    254.566,
+    274.78
+   ]
+  },
+  {
+   "start": 259.666,
+   "end": 263.366,
+   "text": "If it lives in the same place as the data, there's nothing to reconcile.",
+   "rms": 0.05928,
+   "rate": 3.784,
+   "split_from": [
+    254.566,
+    274.78
+   ]
+  },
+  {
+   "start": 263.416,
+   "end": 265.716,
+   "text": "That was the whole argument, and I still believe it.",
+   "rms": 0.07096,
+   "rate": 4.348,
+   "split_from": [
+    254.566,
+    274.78
+   ]
+  },
+  {
+   "start": 265.766,
+   "end": 271.516,
+   "text": "Okay, I can see someone in the front row already making the face, and yes, we will get to the bad parts.",
+   "rms": 0.06707,
+   "rate": 3.826,
+   "split_from": [
+    254.566,
+    274.78
+   ]
+  },
+  {
+   "start": 271.566,
+   "end": 274.78,
+   "text": "There are definitely bad parts, but first, the benchmarks.",
+   "rms": 0.06148,
+   "rate": 2.8,
+   "split_from": [
+    254.566,
+    274.78
+   ]
+  },
+  {
+   "start": 275.078,
+   "end": 276.628,
+   "text": "Look at this chart, this is incredible.",
+   "rms": 0.07983,
+   "rate": 4.516,
+   "split_from": [
+    275.078,
+    288.33
+   ]
+  },
+  {
+   "start": 276.678,
+   "end": 280.478,
+   "text": "We went from about 2,000 jobs a second to over 40,000 jobs a second.",
+   "rms": 0.06708,
+   "rate": 3.684,
+   "split_from": [
+    275.078,
+    288.33
+   ]
+  },
+  {
+   "start": 280.528,
+   "end": 282.828,
+   "text": "20 times faster, insane right.",
+   "rms": 0.06302,
+   "rate": 2.174,
+   "split_from": [
+    275.078,
+    288.33
+   ]
+  },
+  {
+   "start": 282.878,
+   "end": 285.978,
+   "text": "And you see the blue line here, versus the orange line here.",
+   "rms": 0.11582,
+   "rate": 3.871,
+   "split_from": [
+    275.078,
+    288.33
+   ]
+  },
+  {
+   "start": 286.028,
+   "end": 288.33,
+   "text": "And then this little spike right at the end.",
+   "rms": 0.10617,
+   "rate": 3.91,
+   "split_from": [
+    275.078,
+    288.33
+   ]
+  },
+  {
+   "start": 288.518,
+   "end": 291.21,
+   "text": "That's where we turned on the second worker pool. Huge.",
+   "rms": 0.11238,
+   "rate": 3.715,
+   "split_from": [
+    288.518,
+    291.21
+   ]
+  },
+  {
+   "start": 291.334,
+   "end": 292.906,
+   "text": "Absolutely massive improvement.",
+   "rms": 0.11331,
+   "rate": 1.908
+  },
+  {
+   "start": 293.414,
+   "end": 300.17,
+   "text": "Now in fairness, this was on my laptop with empty payloads and no other traffic, so it tells you almost nothing about production.",
+   "rms": 0.08854,
+   "rate": 3.404
+  },
+  {
+   "start": 300.39,
+   "end": 302.29,
+   "text": "but it made a great slide for the planning meeting.",
+   "rms": 0.09583,
+   "rate": 5.263,
+   "split_from": [
+    300.39,
+    303.882
+   ]
+  },
+  {
+   "start": 302.34,
+   "end": 303.882,
+   "text": "So we migrated.",
+   "rms": 0.0946,
+   "rate": 1.946,
+   "split_from": [
+    300.39,
+    303.882
+   ]
+  },
+  {
+   "start": 304.07,
+   "end": 309.61,
+   "text": "It took about three months, mostly because we did it job tape by job tape, with both systems running side by side.",
+   "rms": 0.10257,
+   "rate": 3.971
+  },
+  {
+   "start": 309.766,
+   "end": 312.074,
+   "text": "and a little dashboard comparing what each one did.",
+   "rms": 0.10473,
+   "rate": 3.899
+  },
+  {
+   "start": 312.582,
+   "end": 313.782,
+   "text": "and that part went fine.",
+   "rms": 0.06843,
+   "rate": 4.167,
+   "split_from": [
+    312.582,
+    329.802
+   ]
+  },
+  {
+   "start": 313.832,
+   "end": 315.182,
+   "text": "Genuinely fine.",
+   "rms": 0.08185,
+   "rate": 1.481,
+   "split_from": [
+    312.582,
+    329.802
+   ]
+  },
+  {
+   "start": 315.232,
+   "end": 320.782,
+   "text": "I don't have a funny story about the migration itself, which I think is the nicest thing you can say about a migration.",
+   "rms": 0.0699,
+   "rate": 4.144,
+   "split_from": [
+    312.582,
+    329.802
+   ]
+  },
+  {
+   "start": 320.832,
+   "end": 324.232,
+   "text": "Problems started around month 5 and they started very quietly.",
+   "rms": 0.0854,
+   "rate": 2.941,
+   "split_from": [
+    312.582,
+    329.802
+   ]
+  },
+  {
+   "start": 324.282,
+   "end": 329.802,
+   "text": "One morning a database engineer messaged me and said, \"Hey, why is your jobs table 80 gigabytes?\"",
+   "rms": 0.07336,
+   "rate": 3.08,
+   "split_from": [
+    312.582,
+    329.802
+   ]
+  },
+  {
+   "start": 329.926,
+   "end": 335.242,
+   "text": "And I said that's impossible, there are like four rows in it and I went and checked and there were in fact",
+   "rms": 0.08195,
+   "rate": 4.138
+  },
+  {
+   "start": 335.398,
+   "end": 339.198,
+   "text": "four rows in it, four live rows and several hundred million dead ones.",
+   "rms": 0.08293,
+   "rate": 3.421,
+   "split_from": [
+    335.398,
+    357.436
+   ]
+  },
+  {
+   "start": 339.248,
+   "end": 348.098,
+   "text": "Every time a job got picked up updated, finished and deleted, Postgres left behind an old version of that row and all of the vacuum couldn't keep up with how fast we were churning.",
+   "rms": 0.07658,
+   "rate": 3.842,
+   "split_from": [
+    335.398,
+    357.436
+   ]
+  },
+  {
+   "start": 348.148,
+   "end": 354.798,
+   "text": "So we had a table that was, logically, the size of a sticky note and physically the size of a small country.",
+   "rms": 0.07047,
+   "rate": 3.308,
+   "split_from": [
+    335.398,
+    357.436
+   ]
+  },
+  {
+   "start": 354.848,
+   "end": 357.436,
+   "text": "And every query that touched it was wading through all of that.",
+   "rms": 0.08255,
+   "rate": 4.637,
+   "split_from": [
+    335.398,
+    357.436
+   ]
+  },
+  {
+   "start": 357.766,
+   "end": 359.316,
+   "text": "Fix there was a mix of things.",
+   "rms": 0.07739,
+   "rate": 4.516,
+   "split_from": [
+    357.766,
+    369.514
+   ]
+  },
+  {
+   "start": 359.366,
+   "end": 362.316,
+   "text": "We tuned AutoVacuum much more aggressively for that one table.",
+   "rms": 0.10503,
+   "rate": 3.39,
+   "split_from": [
+    357.766,
+    369.514
+   ]
+  },
+  {
+   "start": 362.366,
+   "end": 369.514,
+   "text": "We stopped deleting finished jobs and started moving them into a partition history table, and now we drop old partitions instead of deleting rows.",
+   "rms": 0.08737,
+   "rate": 3.358,
+   "split_from": [
+    357.766,
+    369.514
+   ]
+  },
+  {
+   "start": 369.67,
+   "end": 373.674,
+   "text": "If you take one practical thing away tonight, partition anything that's pen and then delete.",
+   "rms": 0.09485,
+   "rate": 3.746
+  },
+  {
+   "start": 373.926,
+   "end": 375.978,
+   "text": "Dropping a partition is basically free.",
+   "rms": 0.10163,
+   "rate": 2.924
+  },
+  {
+   "start": 376.23,
+   "end": 378.474,
+   "text": "to leading 100 million roses a weekend.",
+   "rms": 0.10737,
+   "rate": 3.119
+  },
+  {
+   "start": 378.918,
+   "end": 381.002,
+   "text": "quick-tended while I find my place in the slides",
+   "rms": 0.11922,
+   "rate": 4.319
+  },
+  {
+   "start": 381.19,
+   "end": 383.882,
+   "text": "Our office has a coffee machine that's connected to the network.",
+   "rms": 0.09943,
+   "rate": 4.086
+  },
+  {
+   "start": 384.294,
+   "end": 386.378,
+   "text": "for some reason that has an IT address.",
+   "rms": 0.10462,
+   "rate": 3.839
+  },
+  {
+   "start": 386.534,
+   "end": 388.394,
+   "text": "and it shows up in our asset inventory.",
+   "rms": 0.11202,
+   "rate": 4.301
+  },
+  {
+   "start": 388.774,
+   "end": 390.954,
+   "text": "Every quarter security asks who owns it.",
+   "rms": 0.10076,
+   "rate": 3.211
+  },
+  {
+   "start": 391.11,
+   "end": 392.66,
+   "text": "and every quarter nobody does.",
+   "rms": 0.08379,
+   "rate": 3.226,
+   "split_from": [
+    391.11,
+    400.714
+   ]
+  },
+  {
+   "start": 392.71,
+   "end": 396.71,
+   "text": "It's the most reliable piece of infrastructure we have. It has never once been down.",
+   "rms": 0.07501,
+   "rate": 3.75,
+   "split_from": [
+    391.11,
+    400.714
+   ]
+  },
+  {
+   "start": 396.76,
+   "end": 399.41,
+   "text": "I don't know what it's running and I'm afraid to find out.",
+   "rms": 0.08566,
+   "rate": 4.528,
+   "split_from": [
+    391.11,
+    400.714
+   ]
+  },
+  {
+   "start": 399.46,
+   "end": 400.714,
+   "text": "Okay, back to jobs.",
+   "rms": 0.07948,
+   "rate": 3.19,
+   "split_from": [
+    391.11,
+    400.714
+   ]
+  },
+  {
+   "start": 400.934,
+   "end": 404.618,
+   "text": "When we design the jobs table, each job type got a reek rice strategy.",
+   "rms": 0.09953,
+   "rate": 3.8
+  },
+  {
+   "start": 404.902,
+   "end": 405.354,
+   "text": "off",
+   "rms": 0.08326,
+   "rate": 2.212
+  },
+  {
+   "start": 405.574,
+   "end": 407.174,
+   "text": "fixed delay or no retry.",
+   "rms": 0.09618,
+   "rate": 3.125,
+   "split_from": [
+    405.574,
+    428.188
+   ]
+  },
+  {
+   "start": 407.224,
+   "end": 411.074,
+   "text": "And as a joke, one of the engineers added an option called hope.",
+   "rms": 0.09399,
+   "rate": 3.377,
+   "split_from": [
+    405.574,
+    428.188
+   ]
+  },
+  {
+   "start": 411.124,
+   "end": 413.224,
+   "text": "Hope met retry immediately forever.",
+   "rms": 0.07562,
+   "rate": 2.381,
+   "split_from": [
+    405.574,
+    428.188
+   ]
+  },
+  {
+   "start": 413.274,
+   "end": 418.224,
+   "text": "It wasn't documented except for a comment in the code that said, \"Please do not use this.\"",
+   "rms": 0.06026,
+   "rate": 3.434,
+   "split_from": [
+    405.574,
+    428.188
+   ]
+  },
+  {
+   "start": 418.274,
+   "end": 424.924,
+   "text": "Much later, a new engineer setting up a sync with the partners API read the code, which made them the only person who ever had.",
+   "rms": 0.06584,
+   "rate": 3.759,
+   "split_from": [
+    405.574,
+    428.188
+   ]
+  },
+  {
+   "start": 424.974,
+   "end": 428.188,
+   "text": "They saw the option and picked hope because it sounded optimistic.",
+   "rms": 0.06763,
+   "rate": 3.423,
+   "split_from": [
+    405.574,
+    428.188
+   ]
+  },
+  {
+   "start": 428.582,
+   "end": 430.632,
+   "text": "Afternoon the partners APA went down.",
+   "rms": 0.07416,
+   "rate": 2.927,
+   "split_from": [
+    428.582,
+    439.466
+   ]
+  },
+  {
+   "start": 430.682,
+   "end": 434.482,
+   "text": "We sent them more requests in a few hours than in the entire previous year.",
+   "rms": 0.06455,
+   "rate": 3.947,
+   "split_from": [
+    428.582,
+    439.466
+   ]
+  },
+  {
+   "start": 434.532,
+   "end": 439.466,
+   "text": "We removed hope that evening, and I think about it every time someone says a joke is harmless.",
+   "rms": 0.06593,
+   "rate": 3.648,
+   "split_from": [
+    428.582,
+    439.466
+   ]
+  },
+  {
+   "start": 439.782,
+   "end": 443.582,
+   "text": "Okay, so after all that, we had a system that worked pretty well.",
+   "rms": 0.10508,
+   "rate": 3.421,
+   "split_from": [
+    439.782,
+    447.338
+   ]
+  },
+  {
+   "start": 443.632,
+   "end": 447.338,
+   "text": "Jobs were transactional, we could query them, we could see everything.",
+   "rms": 0.11082,
+   "rate": 2.968,
+   "split_from": [
+    439.782,
+    447.338
+   ]
+  },
+  {
+   "start": 447.526,
+   "end": 449.418,
+   "text": "and the product team watched live tracking.",
+   "rms": 0.14047,
+   "rate": 3.7
+  },
+  {
+   "start": 449.766,
+   "end": 453.514,
+   "text": "Live tracking means every van sends its location every few seconds.",
+   "rms": 0.06667,
+   "rate": 2.935
+  },
+  {
+   "start": 453.83,
+   "end": 456.23,
+   "text": "and lots of different things want to react to that.",
+   "rms": 0.06473,
+   "rate": 4.167,
+   "split_from": [
+    453.83,
+    461.258
+   ]
+  },
+  {
+   "start": 456.28,
+   "end": 461.258,
+   "text": "The map, the arrival estimates, the customer notifications, the analytics pipeline,",
+   "rms": 0.06541,
+   "rate": 2.21,
+   "split_from": [
+    453.83,
+    461.258
+   ]
+  },
+  {
+   "start": 461.51,
+   "end": 467.76,
+   "text": "And we tried to put that through the jobs table too because, bedan, the jobs table is our hammer and everything looked like a nail.",
+   "rms": 0.0642,
+   "rate": 4.0,
+   "split_from": [
+    461.51,
+    473.962
+   ]
+  },
+  {
+   "start": 467.81,
+   "end": 469.51,
+   "text": "And it fell over, not dramatically.",
+   "rms": 0.06713,
+   "rate": 3.529,
+   "split_from": [
+    461.51,
+    473.962
+   ]
+  },
+  {
+   "start": 469.56,
+   "end": 473.962,
+   "text": "It's just not slower and slower until the arrival estimates were arriving after the vans did.",
+   "rms": 0.08366,
+   "rate": 3.635,
+   "split_from": [
+    461.51,
+    473.962
+   ]
+  },
+  {
+   "start": 474.214,
+   "end": 479.464,
+   "text": "What I eventually understood is that we'd been treating all background work as one kind of thing.",
+   "rms": 0.07801,
+   "rate": 3.238,
+   "split_from": [
+    474.214,
+    486.506
+   ]
+  },
+  {
+   "start": 479.514,
+   "end": 484.114,
+   "text": "It isn't. Thumb work is a letter, it has to arrive exactly once, and it's fine if it takes a minute.",
+   "rms": 0.08755,
+   "rate": 4.565,
+   "split_from": [
+    474.214,
+    486.506
+   ]
+  },
+  {
+   "start": 484.164,
+   "end": 486.506,
+   "text": "Ingwas's pay statements password resets.",
+   "rms": 0.08101,
+   "rate": 2.135,
+   "split_from": [
+    474.214,
+    486.506
+   ]
+  },
+  {
+   "start": 486.822,
+   "end": 490.322,
+   "text": "Other work is more like someone shouting the location across a room.",
+   "rms": 0.07793,
+   "rate": 3.429,
+   "split_from": [
+    486.822,
+    506.058
+   ]
+  },
+  {
+   "start": 490.372,
+   "end": 493.522,
+   "text": "If you miss one, the next one is coming in a moment anyway.",
+   "rms": 0.0713,
+   "rate": 4.127,
+   "split_from": [
+    486.822,
+    506.058
+   ]
+  },
+  {
+   "start": 493.572,
+   "end": 496.972,
+   "text": "You don't want the durable, carefully tracked record of every shout.",
+   "rms": 0.06315,
+   "rate": 3.235,
+   "split_from": [
+    486.822,
+    506.058
+   ]
+  },
+  {
+   "start": 497.022,
+   "end": 499.222,
+   "text": "You want it fast and you want the old ones thrown away.",
+   "rms": 0.05898,
+   "rate": 5.455,
+   "split_from": [
+    486.822,
+    506.058
+   ]
+  },
+  {
+   "start": 499.272,
+   "end": 503.172,
+   "text": "Our mistake wasn't picking posters and it wasn't picking rabbit and cue before that.",
+   "rms": 0.0996,
+   "rate": 3.59,
+   "split_from": [
+    486.822,
+    506.058
+   ]
+  },
+  {
+   "start": 503.222,
+   "end": 506.058,
+   "text": "Our mistake was making the decision once for everything.",
+   "rms": 0.09864,
+   "rate": 3.173,
+   "split_from": [
+    486.822,
+    506.058
+   ]
+  },
+  {
+   "start": 506.342,
+   "end": 507.434,
+   "text": "and in defending it.",
+   "rms": 0.11068,
+   "rate": 3.663
+  },
+  {
+   "start": 507.654,
+   "end": 510.346,
+   "text": "So now location updates go through a streaming system.",
+   "rms": 0.09619,
+   "rate": 3.343
+  },
+  {
+   "start": 510.534,
+   "end": 512.106,
+   "text": "and the job's table handles.",
+   "rms": 0.10521,
+   "rate": 3.181
+  },
+  {
+   "start": 512.23,
+   "end": 512.874,
+   "text": "the letters.",
+   "rms": 0.06439,
+   "rate": 3.106
+  },
+  {
+   "start": 513.03,
+   "end": 513.866,
+   "text": "2 systems",
+   "rms": 0.09609,
+   "rate": 2.392
+  },
+  {
+   "start": 514.246,
+   "end": 515.53,
+   "text": "is what we started with.",
+   "rms": 0.10127,
+   "rate": 3.894
+  },
+  {
+   "start": 515.718,
+   "end": 518.568,
+   "text": "Except now each one is doing the thing it's actually good at.",
+   "rms": 0.10099,
+   "rate": 4.211,
+   "split_from": [
+    515.718,
+    536.412
+   ]
+  },
+  {
+   "start": 518.618,
+   "end": 521.868,
+   "text": "So what's the biggest lesson from all this?",
+   "rms": 0.08028,
+   "rate": 2.462,
+   "split_from": [
+    515.718,
+    536.412
+   ]
+  },
+  {
+   "start": 521.918,
+   "end": 524.318,
+   "text": "What's the secret? Honestly, the secret is monitoring.",
+   "rms": 0.07799,
+   "rate": 3.333,
+   "split_from": [
+    515.718,
+    536.412
+   ]
+  },
+  {
+   "start": 524.368,
+   "end": 530.718,
+   "text": "The number one most important thing you can do the absolute best investment you will ever make is monitoring everything.",
+   "rms": 0.08515,
+   "rate": 3.15,
+   "split_from": [
+    515.718,
+    536.412
+   ]
+  },
+  {
+   "start": 530.768,
+   "end": 533.218,
+   "text": "Seriously, I cannot stress this enough.",
+   "rms": 0.11206,
+   "rate": 2.449,
+   "split_from": [
+    515.718,
+    536.412
+   ]
+  },
+  {
+   "start": 533.268,
+   "end": 536.412,
+   "text": "Dashboards, alerts metrics, it's a total game changer.",
+   "rms": 0.1207,
+   "rate": 2.545,
+   "split_from": [
+    515.718,
+    536.412
+   ]
+  },
+  {
+   "start": 536.55,
+   "end": 539.178,
+   "text": "If you're not monitoring what are you even doing, monitoring.",
+   "rms": 0.12957,
+   "rate": 3.805
+  },
+  {
+   "start": 539.43,
+   "end": 540.458,
+   "text": "monitoring monitoring",
+   "rms": 0.15143,
+   "rate": 1.946
+  },
+  {
+   "start": 540.87,
+   "end": 543.32,
+   "text": "Okay, and this is the link slide I warned you about.",
+   "rms": 0.07915,
+   "rate": 4.49,
+   "split_from": [
+    540.87,
+    547.306
+   ]
+  },
+  {
+   "start": 543.37,
+   "end": 547.306,
+   "text": "There is a write up on our engineering blog with the actual table schemas.",
+   "rms": 0.07912,
+   "rate": 3.557,
+   "split_from": [
+    540.87,
+    547.306
+   ]
+  },
+  {
+   "start": 547.462,
+   "end": 551.018,
+   "text": "and a couple of mailing list threads that helped us a lot with vacuum tuning.",
+   "rms": 0.07533,
+   "rate": 4.218
+  },
+  {
+   "start": 551.27,
+   "end": 553.642,
+   "text": "I'll post the slides in the meetup channel tonight.",
+   "rms": 0.12536,
+   "rate": 3.794
+  },
+  {
+   "start": 553.926,
+   "end": 555.37,
+   "text": "and the obligatory bit.",
+   "rms": 0.11408,
+   "rate": 2.77
+  },
+  {
+   "start": 555.654,
+   "end": 561.898,
+   "text": "We are hiring, mostly bekinned, and a couple of data rolls, so come find me by the pizza, if that's interesting to you.",
+   "rms": 0.10044,
+   "rate": 3.684
+  },
+  {
+   "start": 562.278,
+   "end": 563.328,
+   "text": "That's it for me, thank you.",
+   "rms": 0.07608,
+   "rate": 5.714,
+   "split_from": [
+    562.278,
+    565.706
+   ]
+  },
+  {
+   "start": 563.378,
+   "end": 565.706,
+   "text": "I think we have about 10 minutes for questions.",
+   "rms": 0.07244,
+   "rate": 3.866,
+   "split_from": [
+    562.278,
+    565.706
+   ]
+  },
+  {
+   "start": 565.862,
+   "end": 568.562,
+   "text": "There's a mic going around, so please wait for it.",
+   "rms": 0.07508,
+   "rate": 3.704,
+   "split_from": [
+    565.862,
+    571.914
+   ]
+  },
+  {
+   "start": 568.612,
+   "end": 571.914,
+   "text": "Otherwise the recording just hears me saying great question to silence.",
+   "rms": 0.07592,
+   "rate": 3.331,
+   "split_from": [
+    565.862,
+    571.914
+   ]
+  },
+  {
+   "start": 572.646,
+   "end": 574.046,
+   "text": "Hi, thanks, great talk.",
+   "rms": 0.14537,
+   "rate": 2.857,
+   "split_from": [
+    572.646,
+    577.098
+   ]
+  },
+  {
+   "start": 574.096,
+   "end": 577.098,
+   "text": "Did you look at advisory locks at all instead of skip-locked?",
+   "rms": 0.13079,
+   "rate": 3.664,
+   "split_from": [
+    572.646,
+    577.098
+   ]
+  },
+  {
+   "start": 577.254,
+   "end": 579.37,
+   "text": "I've seen a few libraries go that way.",
+   "rms": 0.16556,
+   "rate": 3.781
+  },
+  {
+   "start": 579.718,
+   "end": 580.868,
+   "text": "We did look at them.",
+   "rms": 0.09049,
+   "rate": 4.348,
+   "split_from": [
+    579.718,
+    591.146
+   ]
+  },
+  {
+   "start": 580.918,
+   "end": 585.918,
+   "text": "They worked but they're tied to the database session and with our connection pooler that got confusing very fast.",
+   "rms": 0.11515,
+   "rate": 3.8,
+   "split_from": [
+    579.718,
+    591.146
+   ]
+  },
+  {
+   "start": 585.968,
+   "end": 591.146,
+   "text": "Skip-walk was just easier for us to reason about, though I wouldn't say advisory locks are wrong.",
+   "rms": 0.09479,
+   "rate": 3.283,
+   "split_from": [
+    579.718,
+    591.146
+   ]
+  },
+  {
+   "start": 591.366,
+   "end": 592.778,
+   "text": "got it. Thanks.",
+   "rms": 0.09461,
+   "rate": 2.125,
+   "split_from": [
+    591.366,
+    592.778
+   ]
+  },
+  {
+   "start": 593.03,
+   "end": 594.13,
+   "text": "Hi, I'm Lena.",
+   "rms": 0.1259,
+   "rate": 2.727,
+   "split_from": [
+    593.03,
+    598.954
+   ]
+  },
+  {
+   "start": 594.18,
+   "end": 596.33,
+   "text": "I'm curious about the politics side.",
+   "rms": 0.08661,
+   "rate": 2.791,
+   "split_from": [
+    593.03,
+    598.954
+   ]
+  },
+  {
+   "start": 596.38,
+   "end": 598.954,
+   "text": "Moving your whole job system is a big ass.",
+   "rms": 0.09651,
+   "rate": 3.497,
+   "split_from": [
+    593.03,
+    598.954
+   ]
+  },
+  {
+   "start": 599.494,
+   "end": 601.834,
+   "text": "So how did you get leadership to agree to it?",
+   "rms": 0.0786,
+   "rate": 4.274
+  },
+  {
+   "start": 602.47,
+   "end": 604.77,
+   "text": "Honestly, I tried the normal way first.",
+   "rms": 0.10705,
+   "rate": 3.043,
+   "split_from": [
+    602.47,
+    622.524
+   ]
+  },
+  {
+   "start": 604.82,
+   "end": 608.12,
+   "text": "I made a deck, I had diagrams, I had a cost estimate.",
+   "rms": 0.08763,
+   "rate": 3.636,
+   "split_from": [
+    602.47,
+    622.524
+   ]
+  },
+  {
+   "start": 608.17,
+   "end": 611.42,
+   "text": "It went nowhere, everybody nodded, and nothing happened.",
+   "rms": 0.09174,
+   "rate": 2.462,
+   "split_from": [
+    602.47,
+    622.524
+   ]
+  },
+  {
+   "start": 611.47,
+   "end": 614.42,
+   "text": "So I printed out a month of the page or history for the broker.",
+   "rms": 0.10648,
+   "rate": 4.746,
+   "split_from": [
+    602.47,
+    622.524
+   ]
+  },
+  {
+   "start": 614.47,
+   "end": 618.17,
+   "text": "Every alert, every timestamp, every person who got woken up.",
+   "rms": 0.10394,
+   "rate": 2.703,
+   "split_from": [
+    602.47,
+    622.524
+   ]
+  },
+  {
+   "start": 618.22,
+   "end": 622.524,
+   "text": "It was a pretty thick stack of paper, and I put it on our VP's desk and didn't say anything.",
+   "rms": 0.10742,
+   "rate": 4.647,
+   "split_from": [
+    602.47,
+    622.524
+   ]
+  },
+  {
+   "start": 622.79,
+   "end": 623.79,
+   "text": "She read the whole thing.",
+   "rms": 0.08107,
+   "rate": 5.0,
+   "split_from": [
+    622.79,
+    633.13
+   ]
+  },
+  {
+   "start": 623.84,
+   "end": 630.24,
+   "text": "Then she walked over and asked me which of those had woken the up personally and I said, \"All of the ones at night.\"",
+   "rms": 0.08057,
+   "rate": 3.75,
+   "split_from": [
+    622.79,
+    633.13
+   ]
+  },
+  {
+   "start": 630.29,
+   "end": 631.74,
+   "text": "And she said, \"Okay, do it.\"",
+   "rms": 0.07456,
+   "rate": 4.138,
+   "split_from": [
+    622.79,
+    633.13
+   ]
+  },
+  {
+   "start": 631.79,
+   "end": 633.13,
+   "text": "The deck never came up again. \"That's great.\"",
+   "rms": 0.07973,
+   "rate": 5.97,
+   "split_from": [
+    622.79,
+    633.13
+   ]
+  },
+  {
+   "start": 633.286,
+   "end": 634.698,
+   "text": "I'm stealing that.",
+   "rms": 0.10097,
+   "rate": 2.125
+  },
+  {
+   "start": 635.238,
+   "end": 636.81,
+   "text": "Please do, paper works.",
+   "rms": 0.12574,
+   "rate": 2.545
+  },
+  {
+   "start": 637.158,
+   "end": 639.178,
+   "text": "Nobody can close a tab on paper.",
+   "rms": 0.10964,
+   "rate": 3.465
+  },
+  {
+   "start": 639.558,
+   "end": 640.618,
+   "text": "Hey Marcus",
+   "rms": 0.10099,
+   "rate": 1.887
+  },
+  {
+   "start": 640.806,
+   "end": 643.722,
+   "text": "So this is less of a question and more of a comment.",
+   "rms": 0.11508,
+   "rate": 4.115
+  },
+  {
+   "start": 643.846,
+   "end": 648.394,
+   "text": "We had a similar setup at my last job, except we were on my SQL.",
+   "rms": 0.10642,
+   "rate": 3.298
+  },
+  {
+   "start": 648.582,
+   "end": 653.082,
+   "text": "We did something kind of like your history table, but with a nightly cron job.",
+   "rms": 0.10182,
+   "rate": 3.333,
+   "split_from": [
+    648.582,
+    670.812
+   ]
+  },
+  {
+   "start": 653.132,
+   "end": 654.932,
+   "text": "And then later we moved to.",
+   "rms": 0.1174,
+   "rate": 3.333,
+   "split_from": [
+    648.582,
+    670.812
+   ]
+  },
+  {
+   "start": 654.982,
+   "end": 657.082,
+   "text": "I think it was a different approach.",
+   "rms": 0.0783,
+   "rate": 3.333,
+   "split_from": [
+    648.582,
+    670.812
+   ]
+  },
+  {
+   "start": 657.132,
+   "end": 658.182,
+   "text": "I'd have to check.",
+   "rms": 0.05683,
+   "rate": 3.81,
+   "split_from": [
+    648.582,
+    670.812
+   ]
+  },
+  {
+   "start": 658.232,
+   "end": 659.732,
+   "text": "Anyway, it was similar.",
+   "rms": 0.14744,
+   "rate": 2.667,
+   "split_from": [
+    648.582,
+    670.812
+   ]
+  },
+  {
+   "start": 659.782,
+   "end": 661.782,
+   "text": "So I guess my question is, did you consider Maya as well?",
+   "rms": 0.0986,
+   "rate": 6.0,
+   "split_from": [
+    648.582,
+    670.812
+   ]
+  },
+  {
+   "start": 661.832,
+   "end": 670.812,
+   "text": "We didn't mostly because we were already on posters for everything else and adding a second database just for the he would have defeated the point.",
+   "rms": 0.1076,
+   "rate": 2.895,
+   "split_from": [
+    648.582,
+    670.812
+   ]
+  },
+  {
+   "start": 671.142,
+   "end": 675.592,
+   "text": "But it sounds like you went through something similar, which is reassuring.",
+   "rms": 0.09503,
+   "rate": 2.697,
+   "split_from": [
+    671.142,
+    684.17
+   ]
+  },
+  {
+   "start": 675.642,
+   "end": 676.692,
+   "text": "Yeah, yeah, totally.",
+   "rms": 0.08812,
+   "rate": 2.857,
+   "split_from": [
+    671.142,
+    684.17
+   ]
+  },
+  {
+   "start": 676.742,
+   "end": 677.942,
+   "text": "Can I sneak in another one?",
+   "rms": 0.19611,
+   "rate": 5.0,
+   "split_from": [
+    671.142,
+    684.17
+   ]
+  },
+  {
+   "start": 677.992,
+   "end": 679.942,
+   "text": "What's the craziest outage you've ever had?",
+   "rms": 0.14848,
+   "rate": 3.59,
+   "split_from": [
+    671.142,
+    684.17
+   ]
+  },
+  {
+   "start": 679.992,
+   "end": 684.17,
+   "text": "Like the absolute wildest worst thing that ever went down, top three.",
+   "rms": 0.14916,
+   "rate": 2.872,
+   "split_from": [
+    671.142,
+    684.17
+   ]
+  },
+  {
+   "start": 684.454,
+   "end": 685.554,
+   "text": "Oh wow okay.",
+   "rms": 0.1497,
+   "rate": 2.727,
+   "split_from": [
+    684.454,
+    705.852
+   ]
+  },
+  {
+   "start": 685.604,
+   "end": 689.104,
+   "text": "Number one, there was one that was really, really bad, unbelievable.",
+   "rms": 0.11875,
+   "rate": 3.143,
+   "split_from": [
+    684.454,
+    705.852
+   ]
+  },
+  {
+   "start": 689.154,
+   "end": 694.854,
+   "text": "I can't actually talk about it because it involved the customer and our lawyers would be extremely upset with me.",
+   "rms": 0.10254,
+   "rate": 3.509,
+   "split_from": [
+    684.454,
+    705.852
+   ]
+  },
+  {
+   "start": 694.904,
+   "end": 698.204,
+   "text": "Number two and number three are honestly also under that umbrella.",
+   "rms": 0.07149,
+   "rate": 3.333,
+   "split_from": [
+    684.454,
+    705.852
+   ]
+  },
+  {
+   "start": 698.254,
+   "end": 703.804,
+   "text": "So sorry, the answer is I have great stories and you'll have to buy me a drink and sign something.",
+   "rms": 0.06091,
+   "rate": 3.604,
+   "split_from": [
+    684.454,
+    705.852
+   ]
+  },
+  {
+   "start": 703.854,
+   "end": 705.852,
+   "text": "Next question. One more for me if that's okay.",
+   "rms": 0.11833,
+   "rate": 4.505,
+   "split_from": [
+    684.454,
+    705.852
+   ]
+  },
+  {
+   "start": 706.118,
+   "end": 708.042,
+   "text": "if you are starting from scratch tomorrow.",
+   "rms": 0.14336,
+   "rate": 3.638
+  },
+  {
+   "start": 708.294,
+   "end": 709.962,
+   "text": "What would you do differently?",
+   "rms": 0.11501,
+   "rate": 2.998
+  },
+  {
+   "start": 710.246,
+   "end": 712.298,
+   "text": "I'd rate the part that deletes things first.",
+   "rms": 0.1025,
+   "rate": 3.899
+  },
+  {
+   "start": 712.486,
+   "end": 716.554,
+   "text": "Every system I've built this storage data eventually needs to forget data.",
+   "rms": 0.10483,
+   "rate": 2.95
+  },
+  {
+   "start": 716.742,
+   "end": 719.37,
+   "text": "and forgetting is always the part we bolt on at the end.",
+   "rms": 0.12149,
+   "rate": 4.566
+  },
+  {
+   "start": 719.494,
+   "end": 727.294,
+   "text": "Under pressure, after the disc fills up, the history table, the partitions, the retention policy, all of that should have been in the very first design.",
+   "rms": 0.09015,
+   "rate": 3.333,
+   "split_from": [
+    719.494,
+    729.162
+   ]
+  },
+  {
+   "start": 727.344,
+   "end": 729.162,
+   "text": "If you know how your date that dies.",
+   "rms": 0.08897,
+   "rate": 4.4,
+   "split_from": [
+    719.494,
+    729.162
+   ]
+  },
+  {
+   "start": 729.286,
+   "end": 732.394,
+   "text": "You know a lot about how it should live. I start there.",
+   "rms": 0.09588,
+   "rate": 3.861,
+   "split_from": [
+    729.286,
+    732.394
+   ]
+  },
+  {
+   "start": 732.678,
+   "end": 734.028,
+   "text": "Sorry one last one.",
+   "rms": 0.15528,
+   "rate": 2.963,
+   "split_from": [
+    732.678,
+    745.77
+   ]
+  },
+  {
+   "start": 734.078,
+   "end": 737.228,
+   "text": "Do you still have the rabbit ink? You cluster running?",
+   "rms": 0.14567,
+   "rate": 3.175,
+   "split_from": [
+    732.678,
+    745.77
+   ]
+  },
+  {
+   "start": 737.278,
+   "end": 739.078,
+   "text": "Technically yes it's still running.",
+   "rms": 0.10973,
+   "rate": 2.778,
+   "split_from": [
+    732.678,
+    745.77
+   ]
+  },
+  {
+   "start": 739.128,
+   "end": 745.77,
+   "text": "We moved everything off it and as far as we know nothing uses it but it still gets traffic and nobody knows from where.",
+   "rms": 0.10016,
+   "rate": 3.613,
+   "split_from": [
+    732.678,
+    745.77
+   ]
+  },
+  {
+   "start": 745.926,
+   "end": 747.498,
+   "text": "So why not just turn it off?",
+   "rms": 0.16023,
+   "rate": 4.453
+  },
+  {
+   "start": 747.686,
+   "end": 751.386,
+   "text": "Someone did suggest we unplug it and see who complains.",
+   "rms": 0.06516,
+   "rate": 2.703,
+   "split_from": [
+    747.686,
+    764.042
+   ]
+  },
+  {
+   "start": 751.436,
+   "end": 755.736,
+   "text": "And to be fair, that's exactly how we discovered our last few internal customers.",
+   "rms": 0.07155,
+   "rate": 3.256,
+   "split_from": [
+    747.686,
+    764.042
+   ]
+  },
+  {
+   "start": 755.786,
+   "end": 757.786,
+   "text": "One of them was the coffee machine.",
+   "rms": 0.06353,
+   "rate": 3.5,
+   "split_from": [
+    747.686,
+    764.042
+   ]
+  },
+  {
+   "start": 757.836,
+   "end": 759.286,
+   "text": "Okay, I think that's time.",
+   "rms": 0.07223,
+   "rate": 3.448,
+   "split_from": [
+    747.686,
+    764.042
+   ]
+  },
+  {
+   "start": 759.336,
+   "end": 760.386,
+   "text": "Thank you all really.",
+   "rms": 0.08003,
+   "rate": 3.81,
+   "split_from": [
+    747.686,
+    764.042
+   ]
+  },
+  {
+   "start": 760.436,
+   "end": 762.786,
+   "text": "Go get pizza before the next speaker starts.",
+   "rms": 0.05612,
+   "rate": 3.404,
+   "split_from": [
+    747.686,
+    764.042
+   ]
+  },
+  {
+   "start": 762.836,
+   "end": 764.042,
+   "text": "Thanks Priya.",
+   "rms": 0.13842,
+   "rate": 1.658,
+   "split_from": [
+    747.686,
+    764.042
+   ]
+  }
+ ],
+ "timings": {
+  "load": 0.4,
+  "vad": 5.95,
+  "asr": 327.64
+ },
+ "resegmented": true
+}

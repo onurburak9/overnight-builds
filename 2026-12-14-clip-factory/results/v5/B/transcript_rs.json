@@ -1,0 +1,2856 @@
+{
+ "source": "/tmp/b5/B/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 764.984,
+ "segments": [
+  {
+   "start": 0.614,
+   "end": 1.322,
+   "text": "Alright we're up",
+   "rms": 0.09452,
+   "rate": 4.237
+  },
+  {
+   "start": 1.574,
+   "end": 2.25,
+   "text": "hit chat",
+   "rms": 0.08466,
+   "rate": 2.959
+  },
+  {
+   "start": 2.47,
+   "end": 3.818,
+   "text": "Welcome to Sunday hangs.",
+   "rms": 0.07163,
+   "rate": 2.967
+  },
+  {
+   "start": 4.262,
+   "end": 6.474,
+   "text": "I'm Jordan, I've got Priya and Marcus with me",
+   "rms": 0.07505,
+   "rate": 4.069
+  },
+  {
+   "start": 7.046,
+   "end": 7.946,
+   "text": "Hi everybody.",
+   "rms": 0.08175,
+   "rate": 2.222
+  },
+  {
+   "start": 8.39,
+   "end": 11.59,
+   "text": "What's up? Like Cameron's doing the thing again, hold on.",
+   "rms": 0.07737,
+   "rate": 3.125,
+   "split_from": [
+    8.39,
+    14.954
+   ]
+  },
+  {
+   "start": 11.64,
+   "end": 13.44,
+   "text": "It's fine you look like a painting.",
+   "rms": 0.0786,
+   "rate": 3.889,
+   "split_from": [
+    8.39,
+    14.954
+   ]
+  },
+  {
+   "start": 13.49,
+   "end": 14.954,
+   "text": "A blurry painting.",
+   "rms": 0.08514,
+   "rate": 2.049,
+   "split_from": [
+    8.39,
+    14.954
+   ]
+  },
+  {
+   "start": 15.398,
+   "end": 16.598,
+   "text": "Ok is that better?",
+   "rms": 0.10825,
+   "rate": 3.333,
+   "split_from": [
+    15.398,
+    19.242
+   ]
+  },
+  {
+   "start": 16.648,
+   "end": 19.242,
+   "text": "I unplugged it and plugged it back in.",
+   "rms": 0.10608,
+   "rate": 3.084,
+   "split_from": [
+    15.398,
+    19.242
+   ]
+  },
+  {
+   "start": 19.622,
+   "end": 21.022,
+   "text": "Yeah, now we can see you.",
+   "rms": 0.1207,
+   "rate": 4.286,
+   "split_from": [
+    19.622,
+    22.41
+   ]
+  },
+  {
+   "start": 21.072,
+   "end": 22.41,
+   "text": "And your laundry.",
+   "rms": 0.11091,
+   "rate": 2.242,
+   "split_from": [
+    19.622,
+    22.41
+   ]
+  },
+  {
+   "start": 22.598,
+   "end": 24.01,
+   "text": "Ignore the laundry.",
+   "rms": 0.11452,
+   "rate": 2.125
+  },
+  {
+   "start": 24.326,
+   "end": 26.376,
+   "text": "How was everybody's week before we start?",
+   "rms": 0.07055,
+   "rate": 3.415,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 26.426,
+   "end": 28.626,
+   "text": "Priya, you had the thing with the car?",
+   "rms": 0.0645,
+   "rate": 3.636,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 28.676,
+   "end": 29.926,
+   "text": "Oh, the car's fine.",
+   "rms": 0.09374,
+   "rate": 3.2,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 29.976,
+   "end": 31.426,
+   "text": "It was just a flat.",
+   "rms": 0.08114,
+   "rate": 3.448,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 31.476,
+   "end": 36.526,
+   "text": "I sat at the tire place for two hours watching a cooking show with no sound.",
+   "rms": 0.09036,
+   "rate": 3.168,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 36.576,
+   "end": 38.076,
+   "text": "What were they cooking? I genuinely don't know.",
+   "rms": 0.14525,
+   "rate": 5.333,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 38.126,
+   "end": 40.776,
+   "text": "Something with a lot of better.",
+   "rms": 0.10444,
+   "rate": 2.264,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 40.826,
+   "end": 42.276,
+   "text": "That's every cooking show.",
+   "rms": 0.12908,
+   "rate": 2.759,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 42.326,
+   "end": 43.676,
+   "text": "My week was fine.",
+   "rms": 0.12657,
+   "rate": 2.963,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 43.726,
+   "end": 45.532,
+   "text": "Work, gym work. I did finally fix my sink.",
+   "rms": 0.11739,
+   "rate": 4.983,
+   "split_from": [
+    24.326,
+    45.532
+   ]
+  },
+  {
+   "start": 45.99,
+   "end": 47.146,
+   "text": "yourself",
+   "rms": 0.08834,
+   "rate": 0.865
+  },
+  {
+   "start": 47.334,
+   "end": 53.578,
+   "text": "with a video, took 3 hours and one trip to the hardware store, but it doesn't trip anymore.",
+   "rms": 0.13322,
+   "rate": 2.883
+  },
+  {
+   "start": 53.702,
+   "end": 60.152,
+   "text": "proud of you, man. Okay, so the plan today is best to ball for a bit, and then Priya brought hot sauce, which I'm a little scared of.",
+   "rms": 0.08793,
+   "rate": 4.341,
+   "split_from": [
+    53.702,
+    67.722
+   ]
+  },
+  {
+   "start": 60.202,
+   "end": 62.052,
+   "text": "You should be a little scared.",
+   "rms": 0.08454,
+   "rate": 3.243,
+   "split_from": [
+    53.702,
+    67.722
+   ]
+  },
+  {
+   "start": 62.102,
+   "end": 65.052,
+   "text": "Here's the thing before we start, quick schedule stuff.",
+   "rms": 0.07149,
+   "rate": 3.051,
+   "split_from": [
+    53.702,
+    67.722
+   ]
+  },
+  {
+   "start": 65.102,
+   "end": 67.722,
+   "text": "We're moving to stream to seven next week instead of six.",
+   "rms": 0.06585,
+   "rate": 4.198,
+   "split_from": [
+    53.702,
+    67.722
+   ]
+  },
+  {
+   "start": 67.878,
+   "end": 71.306,
+   "text": "and the week after that we might skip because Marcus has a wedding.",
+   "rms": 0.06619,
+   "rate": 3.792
+  },
+  {
+   "start": 71.526,
+   "end": 72.876,
+   "text": "It's my cousin's wedding.",
+   "rms": 0.13181,
+   "rate": 2.963,
+   "split_from": [
+    71.526,
+    75.466
+   ]
+  },
+  {
+   "start": 72.926,
+   "end": 75.466,
+   "text": "It's on a Sunday witch who does that.",
+   "rms": 0.1444,
+   "rate": 3.15,
+   "split_from": [
+    71.526,
+    75.466
+   ]
+  },
+  {
+   "start": 75.59,
+   "end": 84.042,
+   "text": "And the code for the shirts is still the same, it's the show name, and the number 26 all caps that works until the end of the month. Got it.",
+   "rms": 0.09841,
+   "rate": 3.549,
+   "split_from": [
+    75.59,
+    84.042
+   ]
+  },
+  {
+   "start": 84.262,
+   "end": 89.612,
+   "text": "Also thank you to everyone who came in from the clip last week. There's a bunch of new names in check.",
+   "rms": 0.1096,
+   "rate": 3.925,
+   "split_from": [
+    84.262,
+    91.082
+   ]
+  },
+  {
+   "start": 89.662,
+   "end": 91.082,
+   "text": "Welcome. Hi new people.",
+   "rms": 0.12686,
+   "rate": 2.817,
+   "split_from": [
+    84.262,
+    91.082
+   ]
+  },
+  {
+   "start": 91.622,
+   "end": 94.25,
+   "text": "Welcome, we're not usually this organized.",
+   "rms": 0.13478,
+   "rate": 2.283
+  },
+  {
+   "start": 94.406,
+   "end": 95.946,
+   "text": "were never this organized.",
+   "rms": 0.06317,
+   "rate": 2.597
+  },
+  {
+   "start": 96.07,
+   "end": 100.32,
+   "text": "Okay, tell basketball. Marcus, how was the run on Thursday?",
+   "rms": 0.06151,
+   "rate": 2.353,
+   "split_from": [
+    96.07,
+    109.482
+   ]
+  },
+  {
+   "start": 100.37,
+   "end": 103.82,
+   "text": "Wait, is this the Thursday at the rec center or the outdoor one?",
+   "rms": 0.08001,
+   "rate": 3.768,
+   "split_from": [
+    96.07,
+    109.482
+   ]
+  },
+  {
+   "start": 103.87,
+   "end": 107.07,
+   "text": "Outdoor! The rec center's been closed for the floor thing.",
+   "rms": 0.0785,
+   "rate": 3.125,
+   "split_from": [
+    96.07,
+    109.482
+   ]
+  },
+  {
+   "start": 107.12,
+   "end": 109.482,
+   "text": "Still, it's been like two months.",
+   "rms": 0.11908,
+   "rate": 2.54,
+   "split_from": [
+    96.07,
+    109.482
+   ]
+  },
+  {
+   "start": 110.086,
+   "end": 111.434,
+   "text": "Keep saying next week.",
+   "rms": 0.15359,
+   "rate": 2.967
+  },
+  {
+   "start": 111.814,
+   "end": 113.162,
+   "text": "It's always next week.",
+   "rms": 0.12461,
+   "rate": 2.967
+  },
+  {
+   "start": 113.382,
+   "end": 114.826,
+   "text": "Okay, sorry, go ahead.",
+   "rms": 0.14809,
+   "rate": 2.77
+  },
+  {
+   "start": 115.43,
+   "end": 117.802,
+   "text": "Thursday was good, Thursday was weird.",
+   "rms": 0.13054,
+   "rate": 2.53
+  },
+  {
+   "start": 117.99,
+   "end": 120.09,
+   "text": "Actually, you know Glenn?",
+   "rms": 0.0954,
+   "rate": 1.905,
+   "split_from": [
+    117.99,
+    121.674
+   ]
+  },
+  {
+   "start": 120.14,
+   "end": 121.674,
+   "text": "Glenn with the knee brace?",
+   "rms": 0.12546,
+   "rate": 3.259,
+   "split_from": [
+    117.99,
+    121.674
+   ]
+  },
+  {
+   "start": 121.926,
+   "end": 123.114,
+   "text": "Then with a new brace.",
+   "rms": 0.13937,
+   "rate": 4.209
+  },
+  {
+   "start": 123.43,
+   "end": 126.922,
+   "text": "Okay so you know how Glenn calls every single foul.",
+   "rms": 0.10188,
+   "rate": 2.864
+  },
+  {
+   "start": 127.11,
+   "end": 128.41,
+   "text": "You breathe on him, Foul.",
+   "rms": 0.13862,
+   "rate": 3.846,
+   "split_from": [
+    127.11,
+    130.922
+   ]
+  },
+  {
+   "start": 128.46,
+   "end": 130.922,
+   "text": "You look at him, Foul.",
+   "rms": 0.10131,
+   "rate": 2.031,
+   "split_from": [
+    127.11,
+    130.922
+   ]
+  },
+  {
+   "start": 131.238,
+   "end": 132.906,
+   "text": "So Thursday were all fed up.",
+   "rms": 0.108,
+   "rate": 3.597
+  },
+  {
+   "start": 133.382,
+   "end": 135.626,
+   "text": "And this new guy finally goes man.",
+   "rms": 0.0999,
+   "rate": 3.119
+  },
+  {
+   "start": 135.942,
+   "end": 137.61,
+   "text": "Who do you think you are, ref?",
+   "rms": 0.10374,
+   "rate": 4.197
+  },
+  {
+   "start": 137.734,
+   "end": 141.884,
+   "text": "and Glenn just goes, \"Yeah\" and pulls out his phone and shows us.",
+   "rms": 0.10775,
+   "rate": 3.133,
+   "split_from": [
+    137.734,
+    145.194
+   ]
+  },
+  {
+   "start": 141.934,
+   "end": 145.194,
+   "text": "He's a certified high school referee 12 years.",
+   "rms": 0.1044,
+   "rate": 2.454,
+   "split_from": [
+    137.734,
+    145.194
+   ]
+  },
+  {
+   "start": 145.606,
+   "end": 146.858,
+   "text": "He does it on weekends.",
+   "rms": 0.10085,
+   "rate": 3.994
+  },
+  {
+   "start": 147.142,
+   "end": 150.09,
+   "text": "We've been arguing calls with the professional the whole time.",
+   "rms": 0.10047,
+   "rate": 3.392
+  },
+  {
+   "start": 150.342,
+   "end": 154.154,
+   "text": "No way. And the worst part is he was right on like every call.",
+   "rms": 0.13515,
+   "rate": 3.673,
+   "split_from": [
+    150.342,
+    154.154
+   ]
+  },
+  {
+   "start": 154.31,
+   "end": 155.946,
+   "text": "We just didn't want him to be.",
+   "rms": 0.13029,
+   "rate": 4.279
+  },
+  {
+   "start": 156.358,
+   "end": 157.508,
+   "text": "That is amazing.",
+   "rms": 0.10524,
+   "rate": 2.609,
+   "split_from": [
+    156.358,
+    176.17
+   ]
+  },
+  {
+   "start": 157.558,
+   "end": 159.958,
+   "text": "Okay, so is Glenn still calling everything?",
+   "rms": 0.09418,
+   "rate": 2.917,
+   "split_from": [
+    156.358,
+    176.17
+   ]
+  },
+  {
+   "start": 160.008,
+   "end": 162.758,
+   "text": "Oh, more than ever, he has the authority now.",
+   "rms": 0.12236,
+   "rate": 3.273,
+   "split_from": [
+    156.358,
+    176.17
+   ]
+  },
+  {
+   "start": 162.808,
+   "end": 164.808,
+   "text": "Honestly, I kind of respect it.",
+   "rms": 0.11535,
+   "rate": 3.0,
+   "split_from": [
+    156.358,
+    176.17
+   ]
+  },
+  {
+   "start": 164.858,
+   "end": 166.908,
+   "text": "Yeah, I mean, at least he knows the rules.",
+   "rms": 0.07687,
+   "rate": 4.39,
+   "split_from": [
+    156.358,
+    176.17
+   ]
+  },
+  {
+   "start": 166.958,
+   "end": 171.258,
+   "text": "Half the guys that our court think traveling is a feeling.",
+   "rms": 0.07883,
+   "rate": 2.558,
+   "split_from": [
+    156.358,
+    176.17
+   ]
+  },
+  {
+   "start": 171.308,
+   "end": 174.308,
+   "text": "Traveling is a feeling. If it feels like traveling, it's traveling.",
+   "rms": 0.06059,
+   "rate": 3.667,
+   "split_from": [
+    156.358,
+    176.17
+   ]
+  },
+  {
+   "start": 174.358,
+   "end": 176.17,
+   "text": "That's not how it works.",
+   "rms": 0.07117,
+   "rate": 2.759,
+   "split_from": [
+    156.358,
+    176.17
+   ]
+  },
+  {
+   "start": 176.294,
+   "end": 178.144,
+   "text": "That's how it works at our court.",
+   "rms": 0.12462,
+   "rate": 3.784,
+   "split_from": [
+    176.294,
+    182.474
+   ]
+  },
+  {
+   "start": 178.194,
+   "end": 180.094,
+   "text": "Okay, I'm house to need by the way.",
+   "rms": 0.0972,
+   "rate": 4.211,
+   "split_from": [
+    176.294,
+    182.474
+   ]
+  },
+  {
+   "start": 180.144,
+   "end": 182.474,
+   "text": "Blends I mean, not yours.",
+   "rms": 0.06797,
+   "rate": 2.146,
+   "split_from": [
+    176.294,
+    182.474
+   ]
+  },
+  {
+   "start": 182.758,
+   "end": 186.314,
+   "text": "Clint lands near his mystery, he's had the brace for four years.",
+   "rms": 0.08304,
+   "rate": 3.375
+  },
+  {
+   "start": 186.438,
+   "end": 187.882,
+   "text": "Nobody's ever asked.",
+   "rms": 0.08669,
+   "rate": 2.078
+  },
+  {
+   "start": 188.23,
+   "end": 189.58,
+   "text": "He's been validated.",
+   "rms": 0.10151,
+   "rate": 2.222,
+   "split_from": [
+    188.23,
+    207.306
+   ]
+  },
+  {
+   "start": 189.63,
+   "end": 195.13,
+   "text": "Yeah, so I wanted to bring out the scoring thing because we argued about this in the group chat.",
+   "rms": 0.09191,
+   "rate": 3.455,
+   "split_from": [
+    188.23,
+    207.306
+   ]
+  },
+  {
+   "start": 195.18,
+   "end": 200.18,
+   "text": "Oh, here we go. So at our court, we play games to 11 by 1s and 2s.",
+   "rms": 0.11506,
+   "rate": 3.4,
+   "split_from": [
+    188.23,
+    207.306
+   ]
+  },
+  {
+   "start": 200.23,
+   "end": 202.78,
+   "text": "And Marcus wants 21. 21 is real basketball.",
+   "rms": 0.13293,
+   "rate": 3.137,
+   "split_from": [
+    188.23,
+    207.306
+   ]
+  },
+  {
+   "start": 202.83,
+   "end": 204.33,
+   "text": "11 is a snack.",
+   "rms": 0.10207,
+   "rate": 2.667,
+   "split_from": [
+    188.23,
+    207.306
+   ]
+  },
+  {
+   "start": 204.38,
+   "end": 207.306,
+   "text": "You blink and it's over and you didn't even get warm.",
+   "rms": 0.15177,
+   "rate": 3.759,
+   "split_from": [
+    188.23,
+    207.306
+   ]
+  },
+  {
+   "start": 207.846,
+   "end": 208.846,
+   "text": "That's a point though.",
+   "rms": 0.12998,
+   "rate": 4.0,
+   "split_from": [
+    207.846,
+    217.162
+   ]
+  },
+  {
+   "start": 208.896,
+   "end": 211.846,
+   "text": "Eleven means more games, which means more people get on the court.",
+   "rms": 0.17387,
+   "rate": 4.068,
+   "split_from": [
+    207.846,
+    217.162
+   ]
+  },
+  {
+   "start": 211.896,
+   "end": 217.162,
+   "text": "You played a twenty-one. There's ten guys sitting on the side for forty minutes getting cold and angry.",
+   "rms": 0.15104,
+   "rate": 3.418,
+   "split_from": [
+    207.846,
+    217.162
+   ]
+  },
+  {
+   "start": 217.382,
+   "end": 218.858,
+   "text": "But the games mean nothing.",
+   "rms": 0.13781,
+   "rate": 3.388
+  },
+  {
+   "start": 219.078,
+   "end": 220.928,
+   "text": "team can get lucky for 11 points.",
+   "rms": 0.10088,
+   "rate": 3.784,
+   "split_from": [
+    219.078,
+    223.082
+   ]
+  },
+  {
+   "start": 220.978,
+   "end": 223.082,
+   "text": "21, the better team wins.",
+   "rms": 0.09206,
+   "rate": 2.376,
+   "split_from": [
+    219.078,
+    223.082
+   ]
+  },
+  {
+   "start": 223.462,
+   "end": 224.712,
+   "text": "Did you make up Marcus?",
+   "rms": 0.09923,
+   "rate": 4.0,
+   "split_from": [
+    223.462,
+    232.458
+   ]
+  },
+  {
+   "start": 224.762,
+   "end": 226.162,
+   "text": "Nobody's getting drafted.",
+   "rms": 0.12398,
+   "rate": 2.143,
+   "split_from": [
+    223.462,
+    232.458
+   ]
+  },
+  {
+   "start": 226.212,
+   "end": 228.812,
+   "text": "The better team is whoever showed up with legs a day.",
+   "rms": 0.14645,
+   "rate": 4.231,
+   "split_from": [
+    223.462,
+    232.458
+   ]
+  },
+  {
+   "start": 228.862,
+   "end": 232.458,
+   "text": "Okay that's, I mean that's not wrong, but I'm still right.",
+   "rms": 0.10813,
+   "rate": 3.059,
+   "split_from": [
+    223.462,
+    232.458
+   ]
+  },
+  {
+   "start": 233.158,
+   "end": 234.762,
+   "text": "I think we solved nothing.",
+   "rms": 0.10018,
+   "rate": 3.117
+  },
+  {
+   "start": 235.014,
+   "end": 237.664,
+   "text": "As usual. A kid shed is going crazy.",
+   "rms": 0.10801,
+   "rate": 3.019,
+   "split_from": [
+    235.014,
+    242.442
+   ]
+  },
+  {
+   "start": 237.714,
+   "end": 239.514,
+   "text": "Someone says play to 15.",
+   "rms": 0.08024,
+   "rate": 2.778,
+   "split_from": [
+    235.014,
+    242.442
+   ]
+  },
+  {
+   "start": 239.564,
+   "end": 242.442,
+   "text": "Compromise. 15 is for cowards.",
+   "rms": 0.07771,
+   "rate": 1.737,
+   "split_from": [
+    235.014,
+    242.442
+   ]
+  },
+  {
+   "start": 243.27,
+   "end": 244.938,
+   "text": "How is 15 for cowards?",
+   "rms": 0.1314,
+   "rate": 2.998
+  },
+  {
+   "start": 245.094,
+   "end": 246.602,
+   "text": "It's literally in the middle.",
+   "rms": 0.13003,
+   "rate": 3.316
+  },
+  {
+   "start": 247.142,
+   "end": 248.842,
+   "text": "That's what makes it cowardly.",
+   "rms": 0.13531,
+   "rate": 2.941,
+   "split_from": [
+    247.142,
+    258.826
+   ]
+  },
+  {
+   "start": 248.892,
+   "end": 250.092,
+   "text": "Pick a side. Okay.",
+   "rms": 0.13253,
+   "rate": 3.333,
+   "split_from": [
+    247.142,
+    258.826
+   ]
+  },
+  {
+   "start": 250.142,
+   "end": 253.492,
+   "text": "Um, real talk though, our courtsmen packed lately.",
+   "rms": 0.08868,
+   "rate": 2.388,
+   "split_from": [
+    247.142,
+    258.826
+   ]
+  },
+  {
+   "start": 253.542,
+   "end": 255.642,
+   "text": "Like Saturday, there were four teams waiting.",
+   "rms": 0.07593,
+   "rate": 3.333,
+   "split_from": [
+    247.142,
+    258.826
+   ]
+  },
+  {
+   "start": 255.692,
+   "end": 256.692,
+   "text": "It's the weather.",
+   "rms": 0.08214,
+   "rate": 3.0,
+   "split_from": [
+    247.142,
+    258.826
+   ]
+  },
+  {
+   "start": 256.742,
+   "end": 258.826,
+   "text": "Everybody comes out when it's nice.",
+   "rms": 0.07746,
+   "rate": 2.879,
+   "split_from": [
+    247.142,
+    258.826
+   ]
+  },
+  {
+   "start": 259.462,
+   "end": 262.858,
+   "text": "and then november hits and it's just the six of us and glen",
+   "rms": 0.13392,
+   "rate": 3.828
+  },
+  {
+   "start": 263.334,
+   "end": 264.906,
+   "text": "and Glenn's whistle.",
+   "rms": 0.11253,
+   "rate": 1.908
+  },
+  {
+   "start": 265.19,
+   "end": 266.59,
+   "text": "Does he have a whistle now?",
+   "rms": 0.09516,
+   "rate": 4.286,
+   "split_from": [
+    265.19,
+    274.218
+   ]
+  },
+  {
+   "start": 266.64,
+   "end": 269.49,
+   "text": "And saying, it's only a matter of time.",
+   "rms": 0.13583,
+   "rate": 2.807,
+   "split_from": [
+    265.19,
+    274.218
+   ]
+  },
+  {
+   "start": 269.54,
+   "end": 271.54,
+   "text": "Okay, let me read some chat.",
+   "rms": 0.09287,
+   "rate": 3.0,
+   "split_from": [
+    265.19,
+    274.218
+   ]
+  },
+  {
+   "start": 271.59,
+   "end": 274.218,
+   "text": "Hold on, let me get it up on the screen.",
+   "rms": 0.11421,
+   "rate": 3.805,
+   "split_from": [
+    265.19,
+    274.218
+   ]
+  },
+  {
+   "start": 274.374,
+   "end": 276.124,
+   "text": "Why you do that, I'm getting a drink.",
+   "rms": 0.16337,
+   "rate": 4.571,
+   "split_from": [
+    274.374,
+    277.706
+   ]
+  },
+  {
+   "start": 276.174,
+   "end": 277.706,
+   "text": "Anybody want anything?",
+   "rms": 0.19331,
+   "rate": 1.958,
+   "split_from": [
+    274.374,
+    277.706
+   ]
+  },
+  {
+   "start": 278.086,
+   "end": 279.434,
+   "text": "You're at your house, Marcus.",
+   "rms": 0.16239,
+   "rate": 3.709
+  },
+  {
+   "start": 279.718,
+   "end": 280.81,
+   "text": "We're at our houses.",
+   "rms": 0.15068,
+   "rate": 3.663
+  },
+  {
+   "start": 281.062,
+   "end": 281.738,
+   "text": "rate",
+   "rms": 0.08608,
+   "rate": 1.479
+  },
+  {
+   "start": 281.862,
+   "end": 283.658,
+   "text": "I forgot how the internet works.",
+   "rms": 0.08711,
+   "rate": 3.341
+  },
+  {
+   "start": 283.942,
+   "end": 285.092,
+   "text": "Ok, it's loading.",
+   "rms": 0.11638,
+   "rate": 2.609,
+   "split_from": [
+    283.942,
+    288.618
+   ]
+  },
+  {
+   "start": 285.142,
+   "end": 288.618,
+   "text": "My laptop is so slow, I think it's from like 2019.",
+   "rms": 0.10604,
+   "rate": 3.165,
+   "split_from": [
+    283.942,
+    288.618
+   ]
+  },
+  {
+   "start": 288.902,
+   "end": 290.052,
+   "text": "You need a new laptop.",
+   "rms": 0.20603,
+   "rate": 4.348,
+   "split_from": [
+    288.902,
+    291.498
+   ]
+  },
+  {
+   "start": 290.102,
+   "end": 291.498,
+   "text": "I need a lot of things.",
+   "rms": 0.07909,
+   "rate": 4.298,
+   "split_from": [
+    288.902,
+    291.498
+   ]
+  },
+  {
+   "start": 292.006,
+   "end": 296.746,
+   "text": "Is it up? It's up. Okay, so big question from Chateau Smann asks.",
+   "rms": 0.10674,
+   "rate": 2.743,
+   "split_from": [
+    292.006,
+    296.746
+   ]
+  },
+  {
+   "start": 297.286,
+   "end": 299.686,
+   "text": "Did you ever settle the thing with the green short sky?",
+   "rms": 0.11227,
+   "rate": 4.583,
+   "split_from": [
+    297.286,
+    301.162
+   ]
+  },
+  {
+   "start": 299.736,
+   "end": 301.162,
+   "text": "Both the green shorts.",
+   "rms": 0.12877,
+   "rate": 2.805,
+   "split_from": [
+    297.286,
+    301.162
+   ]
+  },
+  {
+   "start": 301.414,
+   "end": 303.364,
+   "text": "Yeah, so we talked about that.",
+   "rms": 0.14403,
+   "rate": 3.077,
+   "split_from": [
+    301.414,
+    310.058
+   ]
+  },
+  {
+   "start": 303.414,
+   "end": 308.014,
+   "text": "Basically it's the same as last time. He said he'd come back on the Tuesday after the thing.",
+   "rms": 0.10421,
+   "rate": 3.913,
+   "split_from": [
+    301.414,
+    310.058
+   ]
+  },
+  {
+   "start": 308.064,
+   "end": 310.058,
+   "text": "Right after the thing at the park.",
+   "rms": 0.09745,
+   "rate": 3.511,
+   "split_from": [
+    301.414,
+    310.058
+   ]
+  },
+  {
+   "start": 310.246,
+   "end": 311.546,
+   "text": "Yeah, so we'll see.",
+   "rms": 0.12031,
+   "rate": 3.077,
+   "split_from": [
+    310.246,
+    316.33
+   ]
+  },
+  {
+   "start": 311.596,
+   "end": 313.146,
+   "text": "It's kind of on hold.",
+   "rms": 0.10945,
+   "rate": 3.226,
+   "split_from": [
+    310.246,
+    316.33
+   ]
+  },
+  {
+   "start": 313.196,
+   "end": 316.33,
+   "text": "Ok toast man, it's on hold. Next one.",
+   "rms": 0.11701,
+   "rate": 2.553,
+   "split_from": [
+    310.246,
+    316.33
+   ]
+  },
+  {
+   "start": 316.838,
+   "end": 318.638,
+   "text": "Can I talk about hot sauce now?",
+   "rms": 0.12373,
+   "rate": 3.889,
+   "split_from": [
+    316.838,
+    321.194
+   ]
+  },
+  {
+   "start": 318.688,
+   "end": 321.194,
+   "text": "I've been holding these jars this whole time.",
+   "rms": 0.12054,
+   "rate": 3.192,
+   "split_from": [
+    316.838,
+    321.194
+   ]
+  },
+  {
+   "start": 321.478,
+   "end": 322.186,
+   "text": "Yeah",
+   "rms": 0.0511,
+   "rate": 1.412
+  },
+  {
+   "start": 322.438,
+   "end": 323.438,
+   "text": "Go, go, go, show the jars.",
+   "rms": 0.11369,
+   "rate": 6.0,
+   "split_from": [
+    322.438,
+    335.434
+   ]
+  },
+  {
+   "start": 323.488,
+   "end": 331.288,
+   "text": "Okay, so this one is a Habanero and Mendo. And this one is a red jalapeno with garlic, both fermented for about three weeks.",
+   "rms": 0.12089,
+   "rate": 3.077,
+   "split_from": [
+    322.438,
+    335.434
+   ]
+  },
+  {
+   "start": 331.338,
+   "end": 335.434,
+   "text": "Okay, can you explain the fermented part, because I don't know what that means.",
+   "rms": 0.08157,
+   "rate": 3.418,
+   "split_from": [
+    322.438,
+    335.434
+   ]
+  },
+  {
+   "start": 335.654,
+   "end": 336.938,
+   "text": "Like is a rotten?",
+   "rms": 0.09076,
+   "rate": 3.115
+  },
+  {
+   "start": 337.222,
+   "end": 339.222,
+   "text": "It's not rotten, it's control rotten.",
+   "rms": 0.08803,
+   "rate": 3.0,
+   "split_from": [
+    337.222,
+    343.946
+   ]
+  },
+  {
+   "start": 339.272,
+   "end": 340.572,
+   "text": "That's not comforting.",
+   "rms": 0.07835,
+   "rate": 2.308,
+   "split_from": [
+    337.222,
+    343.946
+   ]
+  },
+  {
+   "start": 340.622,
+   "end": 343.946,
+   "text": "Okay, so the actual rule that matters is salt.",
+   "rms": 0.10962,
+   "rate": 2.708,
+   "split_from": [
+    337.222,
+    343.946
+   ]
+  },
+  {
+   "start": 344.07,
+   "end": 348.522,
+   "text": "You weigh your peppers and your water together and you add 2 to 3% of that wheat in salt.",
+   "rms": 0.11879,
+   "rate": 4.268
+  },
+  {
+   "start": 348.71,
+   "end": 353.802,
+   "text": "So a kilo of peppers and water, 20 to 30 grams of salt, my first batch I thought.",
+   "rms": 0.10929,
+   "rate": 3.535
+  },
+  {
+   "start": 354.054,
+   "end": 361.254,
+   "text": "I'll go light, 1% healthier, within a week there was fuzzy white, mole all over the top, and I had to throw out the whole jar.",
+   "rms": 0.11993,
+   "rate": 3.611,
+   "split_from": [
+    354.054,
+    366.058
+   ]
+  },
+  {
+   "start": 361.304,
+   "end": 364.404,
+   "text": "Salt is the thing that lets the good back carry a win.",
+   "rms": 0.09907,
+   "rate": 3.871,
+   "split_from": [
+    354.054,
+    366.058
+   ]
+  },
+  {
+   "start": 364.454,
+   "end": 366.058,
+   "text": "So you need a scale.",
+   "rms": 0.20329,
+   "rate": 3.117,
+   "split_from": [
+    354.054,
+    366.058
+   ]
+  },
+  {
+   "start": 366.534,
+   "end": 371.498,
+   "text": "You need a scale, don't eyeball salt, eyeball insult is how you grow a science project.",
+   "rms": 0.16127,
+   "rate": 3.223
+  },
+  {
+   "start": 372.006,
+   "end": 373.456,
+   "text": "Ok, noted.",
+   "rms": 0.07531,
+   "rate": 1.379,
+   "split_from": [
+    372.006,
+    378.634
+   ]
+  },
+  {
+   "start": 373.506,
+   "end": 375.156,
+   "text": "I'm so how long do you leave it?",
+   "rms": 0.1143,
+   "rate": 4.848,
+   "split_from": [
+    372.006,
+    378.634
+   ]
+  },
+  {
+   "start": 375.206,
+   "end": 376.906,
+   "text": "And where do you even get a scale?",
+   "rms": 0.17253,
+   "rate": 4.706,
+   "split_from": [
+    372.006,
+    378.634
+   ]
+  },
+  {
+   "start": 376.956,
+   "end": 378.634,
+   "text": "Like a kitchen scale?",
+   "rms": 0.12477,
+   "rate": 2.384,
+   "split_from": [
+    372.006,
+    378.634
+   ]
+  },
+  {
+   "start": 379.238,
+   "end": 379.914,
+   "text": "Yeah",
+   "rms": 0.10489,
+   "rate": 1.479
+  },
+  {
+   "start": 380.102,
+   "end": 382.202,
+   "text": "a normal kitchen scale, air cheap.",
+   "rms": 0.11287,
+   "rate": 2.857,
+   "split_from": [
+    380.102,
+    384.138
+   ]
+  },
+  {
+   "start": 382.252,
+   "end": 384.138,
+   "text": "I use mine for coffee too.",
+   "rms": 0.1152,
+   "rate": 3.181,
+   "split_from": [
+    380.102,
+    384.138
+   ]
+  },
+  {
+   "start": 384.55,
+   "end": 385.55,
+   "text": "for you ways her coffee.",
+   "rms": 0.11863,
+   "rate": 5.0,
+   "split_from": [
+    384.55,
+    386.858
+   ]
+  },
+  {
+   "start": 385.6,
+   "end": 386.858,
+   "text": "Of course she does.",
+   "rms": 0.08804,
+   "rate": 3.18,
+   "split_from": [
+    384.55,
+    386.858
+   ]
+  },
+  {
+   "start": 387.398,
+   "end": 395.402,
+   "text": "It makes a difference. Depends. Two weeks, three weeks. You taste it. And where do you keep it while it's going? Like the fridge?",
+   "rms": 0.08864,
+   "rate": 2.999,
+   "split_from": [
+    387.398,
+    395.402
+   ]
+  },
+  {
+   "start": 395.686,
+   "end": 396.886,
+   "text": "No room temperature.",
+   "rms": 0.15138,
+   "rate": 2.5,
+   "split_from": [
+    395.686,
+    400.778
+   ]
+  },
+  {
+   "start": 396.936,
+   "end": 398.786,
+   "text": "Somewhere dark and not too hot.",
+   "rms": 0.12851,
+   "rate": 3.243,
+   "split_from": [
+    395.686,
+    400.778
+   ]
+  },
+  {
+   "start": 398.836,
+   "end": 400.778,
+   "text": "A cabinet is good.",
+   "rms": 0.09635,
+   "rate": 2.06,
+   "split_from": [
+    395.686,
+    400.778
+   ]
+  },
+  {
+   "start": 400.998,
+   "end": 403.114,
+   "text": "cabinet, not a closet.",
+   "rms": 0.08004,
+   "rate": 1.89
+  },
+  {
+   "start": 403.494,
+   "end": 404.97,
+   "text": "We'll get to the closet.",
+   "rms": 0.06008,
+   "rate": 3.388
+  },
+  {
+   "start": 405.286,
+   "end": 406.986,
+   "text": "or we're getting to the closet.",
+   "rms": 0.0671,
+   "rate": 3.529
+  },
+  {
+   "start": 407.398,
+   "end": 409.098,
+   "text": "You taste the controlled rut.",
+   "rms": 0.10956,
+   "rate": 2.941
+  },
+  {
+   "start": 409.318,
+   "end": 410.318,
+   "text": "Yes, Marcus.",
+   "rms": 0.07298,
+   "rate": 2.0,
+   "split_from": [
+    409.318,
+    429.596
+   ]
+  },
+  {
+   "start": 410.368,
+   "end": 411.868,
+   "text": "Okay, I have to ask.",
+   "rms": 0.0785,
+   "rate": 3.333,
+   "split_from": [
+    409.318,
+    429.596
+   ]
+  },
+  {
+   "start": 411.918,
+   "end": 413.068,
+   "text": "Tell them about the closet.",
+   "rms": 0.08127,
+   "rate": 4.348,
+   "split_from": [
+    409.318,
+    429.596
+   ]
+  },
+  {
+   "start": 413.118,
+   "end": 417.668,
+   "text": "Oh no. Okay. So, you're supposed to let the gas out of the jar every day.",
+   "rms": 0.12022,
+   "rate": 3.516,
+   "split_from": [
+    409.318,
+    429.596
+   ]
+  },
+  {
+   "start": 417.718,
+   "end": 422.468,
+   "text": "They call it burping, and I went away for a long weekend, and I did not burp the jar.",
+   "rms": 0.11579,
+   "rate": 4.0,
+   "split_from": [
+    409.318,
+    429.596
+   ]
+  },
+  {
+   "start": 422.518,
+   "end": 425.168,
+   "text": "And I put it in my bedroom closet because it was dark.",
+   "rms": 0.10641,
+   "rate": 4.528,
+   "split_from": [
+    409.318,
+    429.596
+   ]
+  },
+  {
+   "start": 425.218,
+   "end": 429.596,
+   "text": "Then my roommate is home, two in the morning, and she hears this huge bang.",
+   "rms": 0.13473,
+   "rate": 3.426,
+   "split_from": [
+    409.318,
+    429.596
+   ]
+  },
+  {
+   "start": 429.67,
+   "end": 431.62,
+   "text": "She thinks someone shot through the wall.",
+   "rms": 0.11809,
+   "rate": 3.59,
+   "split_from": [
+    429.67,
+    437.13
+   ]
+  },
+  {
+   "start": 431.67,
+   "end": 433.12,
+   "text": "She calls me crying.",
+   "rms": 0.13111,
+   "rate": 2.759,
+   "split_from": [
+    429.67,
+    437.13
+   ]
+  },
+  {
+   "start": 433.17,
+   "end": 437.13,
+   "text": "And when I get home, the lid is stuck in my ceiling and every shirt I own is orange.",
+   "rms": 0.13123,
+   "rate": 4.798,
+   "split_from": [
+    429.67,
+    437.13
+   ]
+  },
+  {
+   "start": 437.606,
+   "end": 438.606,
+   "text": "In the ceiling?",
+   "rms": 0.23538,
+   "rate": 3.0,
+   "split_from": [
+    437.606,
+    443.85
+   ]
+  },
+  {
+   "start": 438.656,
+   "end": 439.656,
+   "text": "It's still there.",
+   "rms": 0.07012,
+   "rate": 3.0,
+   "split_from": [
+    437.606,
+    443.85
+   ]
+  },
+  {
+   "start": 439.706,
+   "end": 442.156,
+   "text": "I didn't patch it. It's like a trophy now.",
+   "rms": 0.0891,
+   "rate": 3.673,
+   "split_from": [
+    437.606,
+    443.85
+   ]
+  },
+  {
+   "start": 442.206,
+   "end": 443.85,
+   "text": "That's incredible.",
+   "rms": 0.07092,
+   "rate": 1.217,
+   "split_from": [
+    437.606,
+    443.85
+   ]
+  },
+  {
+   "start": 444.038,
+   "end": 447.988,
+   "text": "Okay, I'm buying an airlock for you for your birthday.",
+   "rms": 0.11078,
+   "rate": 2.532,
+   "split_from": [
+    444.038,
+    451.082
+   ]
+  },
+  {
+   "start": 448.038,
+   "end": 449.188,
+   "text": "I have airlocks now, I learned.",
+   "rms": 0.08302,
+   "rate": 5.217,
+   "split_from": [
+    444.038,
+    451.082
+   ]
+  },
+  {
+   "start": 449.238,
+   "end": 451.082,
+   "text": "What's an airlock for chat?",
+   "rms": 0.08151,
+   "rate": 2.711,
+   "split_from": [
+    444.038,
+    451.082
+   ]
+  },
+  {
+   "start": 451.206,
+   "end": 455.656,
+   "text": "It's a little plastic lid thing that lets gas up but doesn't let air in.",
+   "rms": 0.08141,
+   "rate": 3.371,
+   "split_from": [
+    451.206,
+    458.058
+   ]
+  },
+  {
+   "start": 455.706,
+   "end": 458.058,
+   "text": "They're cheap. You can get a pack of them for not much.",
+   "rms": 0.09859,
+   "rate": 5.102,
+   "split_from": [
+    451.206,
+    458.058
+   ]
+  },
+  {
+   "start": 458.502,
+   "end": 461.866,
+   "text": "which had known about them before your shirts did. Yummy too.",
+   "rms": 0.10812,
+   "rate": 3.27,
+   "split_from": [
+    458.502,
+    461.866
+   ]
+  },
+  {
+   "start": 462.214,
+   "end": 469.002,
+   "text": "Okay so, are we tasting? Are we doing it? Wait which one first? I want the mild one first.",
+   "rms": 0.088,
+   "rate": 2.799,
+   "split_from": [
+    462.214,
+    469.002
+   ]
+  },
+  {
+   "start": 469.318,
+   "end": 473.968,
+   "text": "Neither of them is mild, but the manga want is friendlier at the start.",
+   "rms": 0.11723,
+   "rate": 3.011,
+   "split_from": [
+    469.318,
+    477.802
+   ]
+  },
+  {
+   "start": 474.018,
+   "end": 475.868,
+   "text": "At the start. I don't like that you said at the start.",
+   "rms": 0.10572,
+   "rate": 6.486,
+   "split_from": [
+    469.318,
+    477.802
+   ]
+  },
+  {
+   "start": 475.918,
+   "end": 477.802,
+   "text": "Chaddis saying do it, do it.",
+   "rms": 0.07543,
+   "rate": 3.185,
+   "split_from": [
+    469.318,
+    477.802
+   ]
+  },
+  {
+   "start": 478.086,
+   "end": 478.954,
+   "text": "Do it.",
+   "rms": 0.05739,
+   "rate": 2.304
+  },
+  {
+   "start": 479.334,
+   "end": 484.01,
+   "text": "chat doesn't have to eat it. we're doing it. here puts them on a chip. how much?",
+   "rms": 0.11104,
+   "rate": 3.636
+  },
+  {
+   "start": 484.294,
+   "end": 486.602,
+   "text": "Just a little, a little dot.",
+   "rms": 0.11275,
+   "rate": 2.6
+  },
+  {
+   "start": 486.982,
+   "end": 489.834,
+   "text": "Okay, okay, that's that's nice.",
+   "rms": 0.11647,
+   "rate": 1.753
+  },
+  {
+   "start": 490.182,
+   "end": 492.618,
+   "text": "That's actually sweet, that's fruity.",
+   "rms": 0.10852,
+   "rate": 2.053
+  },
+  {
+   "start": 492.806,
+   "end": 493.802,
+   "text": "Wait for it.",
+   "rms": 0.1244,
+   "rate": 3.012
+  },
+  {
+   "start": 494.022,
+   "end": 495.422,
+   "text": "Oh, oh no.",
+   "rms": 0.147,
+   "rate": 2.143,
+   "split_from": [
+    494.022,
+    496.842
+   ]
+  },
+  {
+   "start": 495.472,
+   "end": 496.842,
+   "text": "Ok there it is.",
+   "rms": 0.16805,
+   "rate": 2.92,
+   "split_from": [
+    494.022,
+    496.842
+   ]
+  },
+  {
+   "start": 497.254,
+   "end": 497.898,
+   "text": "There it is",
+   "rms": 0.15025,
+   "rate": 4.658
+  },
+  {
+   "start": 498.886,
+   "end": 501.258,
+   "text": "Ha, doesn't have an arrow catching up.",
+   "rms": 0.11661,
+   "rate": 2.951
+  },
+  {
+   "start": 501.606,
+   "end": 504.956,
+   "text": "Marcus describe it for chat, on a scale of 1 to 10.",
+   "rms": 0.10939,
+   "rate": 3.582,
+   "split_from": [
+    501.606,
+    507.242
+   ]
+  },
+  {
+   "start": 505.006,
+   "end": 507.242,
+   "text": "It's like a 7, no an 8.",
+   "rms": 0.103,
+   "rate": 3.131,
+   "split_from": [
+    501.606,
+    507.242
+   ]
+  },
+  {
+   "start": 507.462,
+   "end": 510.662,
+   "text": "It keeps going up the longer I talk, stop talking then.",
+   "rms": 0.11026,
+   "rate": 3.438,
+   "split_from": [
+    507.462,
+    512.746
+   ]
+  },
+  {
+   "start": 510.712,
+   "end": 512.746,
+   "text": "I can't, it's my job.",
+   "rms": 0.07443,
+   "rate": 2.458,
+   "split_from": [
+    507.462,
+    512.746
+   ]
+  },
+  {
+   "start": 513.254,
+   "end": 514.504,
+   "text": "He's sweating already.",
+   "rms": 0.12229,
+   "rate": 2.4,
+   "split_from": [
+    513.254,
+    533.308
+   ]
+  },
+  {
+   "start": 514.554,
+   "end": 515.704,
+   "text": "I'm fine. I'm fine.",
+   "rms": 0.08345,
+   "rate": 3.478,
+   "split_from": [
+    513.254,
+    533.308
+   ]
+  },
+  {
+   "start": 515.754,
+   "end": 518.054,
+   "text": "Can somebody get me a milk?",
+   "rms": 0.12452,
+   "rate": 2.609,
+   "split_from": [
+    513.254,
+    533.308
+   ]
+  },
+  {
+   "start": 518.104,
+   "end": 522.954,
+   "text": "Okay, so, while Marcus recovers the jalapeno one, here's the full breakdown.",
+   "rms": 0.11818,
+   "rate": 2.474,
+   "split_from": [
+    513.254,
+    533.308
+   ]
+  },
+  {
+   "start": 523.004,
+   "end": 533.308,
+   "text": "That one was 400 grams of red jalapenos, 60 grams of garlic, and then the brine was 600 grams of water. So, a thousand and sixty. And then the salt from that.",
+   "rms": 0.09912,
+   "rate": 3.106,
+   "split_from": [
+    513.254,
+    533.308
+   ]
+  },
+  {
+   "start": 533.99,
+   "end": 545.19,
+   "text": "Okay. And then I took the same ratio as the batch from before. The one from the spring, but swapped the onion for on more garlic. And I blended it at day 19 instead of day 21.",
+   "rms": 0.11498,
+   "rate": 3.304,
+   "split_from": [
+    533.99,
+    548.49
+   ]
+  },
+  {
+   "start": 545.24,
+   "end": 546.54,
+   "text": "Cool. Okay I'm back.",
+   "rms": 0.10241,
+   "rate": 3.077,
+   "split_from": [
+    533.99,
+    548.49
+   ]
+  },
+  {
+   "start": 546.59,
+   "end": 548.49,
+   "text": "I can feel my face again.",
+   "rms": 0.1141,
+   "rate": 3.158,
+   "split_from": [
+    533.99,
+    548.49
+   ]
+  },
+  {
+   "start": 548.678,
+   "end": 551.628,
+   "text": "You want to try the whole panda one?",
+   "rms": 0.11684,
+   "rate": 2.712,
+   "split_from": [
+    548.678,
+    555.402
+   ]
+  },
+  {
+   "start": 551.678,
+   "end": 553.128,
+   "text": "Not right now. You mean like 10 minutes.",
+   "rms": 0.12471,
+   "rate": 5.517,
+   "split_from": [
+    548.678,
+    555.402
+   ]
+  },
+  {
+   "start": 553.178,
+   "end": 555.402,
+   "text": "I'll try it. Okay. Him.",
+   "rms": 0.05669,
+   "rate": 2.248,
+   "split_from": [
+    548.678,
+    555.402
+   ]
+  },
+  {
+   "start": 555.526,
+   "end": 556.626,
+   "text": "Oh, that's good.",
+   "rms": 0.09019,
+   "rate": 2.727,
+   "split_from": [
+    555.526,
+    559.242
+   ]
+  },
+  {
+   "start": 556.676,
+   "end": 559.242,
+   "text": "That's garlicky. That's like a pizza sauce.",
+   "rms": 0.06465,
+   "rate": 2.728,
+   "split_from": [
+    555.526,
+    559.242
+   ]
+  },
+  {
+   "start": 559.622,
+   "end": 561.922,
+   "text": "Right? That one goes on everything.",
+   "rms": 0.14858,
+   "rate": 2.609,
+   "split_from": [
+    559.622,
+    571.242
+   ]
+  },
+  {
+   "start": 561.972,
+   "end": 563.672,
+   "text": "Eggs tacos pizza.",
+   "rms": 0.10474,
+   "rate": 1.765,
+   "split_from": [
+    559.622,
+    571.242
+   ]
+  },
+  {
+   "start": 563.722,
+   "end": 565.322,
+   "text": "I would put this on eggs.",
+   "rms": 0.09498,
+   "rate": 3.75,
+   "split_from": [
+    559.622,
+    571.242
+   ]
+  },
+  {
+   "start": 565.372,
+   "end": 566.422,
+   "text": "Can I keep this jar?",
+   "rms": 0.08478,
+   "rate": 4.762,
+   "split_from": [
+    559.622,
+    571.242
+   ]
+  },
+  {
+   "start": 566.472,
+   "end": 567.522,
+   "text": "You can have a jar.",
+   "rms": 0.16553,
+   "rate": 4.762,
+   "split_from": [
+    559.622,
+    571.242
+   ]
+  },
+  {
+   "start": 567.572,
+   "end": 571.242,
+   "text": "Not this jar, this jar is for the stream. Okay, fair.",
+   "rms": 0.11775,
+   "rate": 2.997,
+   "split_from": [
+    559.622,
+    571.242
+   ]
+  },
+  {
+   "start": 571.398,
+   "end": 572.998,
+   "text": "Pat is asking if you sell it.",
+   "rms": 0.11115,
+   "rate": 4.375,
+   "split_from": [
+    571.398,
+    577.962
+   ]
+  },
+  {
+   "start": 573.048,
+   "end": 574.348,
+   "text": "No, I don't sell it.",
+   "rms": 0.17676,
+   "rate": 3.846,
+   "split_from": [
+    571.398,
+    577.962
+   ]
+  },
+  {
+   "start": 574.398,
+   "end": 577.962,
+   "text": "I just give it to people, selling it is like a whole thing with permits.",
+   "rms": 0.13688,
+   "rate": 4.209,
+   "split_from": [
+    571.398,
+    577.962
+   ]
+  },
+  {
+   "start": 578.566,
+   "end": 580.266,
+   "text": "Yeah, stay out of there.",
+   "rms": 0.0973,
+   "rate": 2.941
+  },
+  {
+   "start": 580.55,
+   "end": 583.594,
+   "text": "Maybe someday, like a little stand at the farmer's market.",
+   "rms": 0.14526,
+   "rate": 3.285
+  },
+  {
+   "start": 583.91,
+   "end": 585.26,
+   "text": "I would buy from that stand.",
+   "rms": 0.10382,
+   "rate": 4.444,
+   "split_from": [
+    583.91,
+    587.338
+   ]
+  },
+  {
+   "start": 585.31,
+   "end": 587.338,
+   "text": "I would watch from a safe distance.",
+   "rms": 0.07762,
+   "rate": 3.452,
+   "split_from": [
+    583.91,
+    587.338
+   ]
+  },
+  {
+   "start": 588.166,
+   "end": 593.13,
+   "text": "So actually this connects to basketball because Priya tell the story about the other team.",
+   "rms": 0.06963,
+   "rate": 3.022
+  },
+  {
+   "start": 593.35,
+   "end": 601.95,
+   "text": "Oh yeah, okay, so there's this crew from across town that comes to our court on Saturdays, and they're really good, and they are kind of um, trash talkers.",
+   "rms": 0.11487,
+   "rate": 3.372,
+   "split_from": [
+    593.35,
+    611.978
+   ]
+  },
+  {
+   "start": 602.0,
+   "end": 603.0,
+   "text": "They're mean. Just say mean.",
+   "rms": 0.14381,
+   "rate": 5.0,
+   "split_from": [
+    593.35,
+    611.978
+   ]
+  },
+  {
+   "start": 603.05,
+   "end": 605.85,
+   "text": "They're mean, so I decided peace offering.",
+   "rms": 0.15064,
+   "rate": 2.5,
+   "split_from": [
+    593.35,
+    611.978
+   ]
+  },
+  {
+   "start": 605.9,
+   "end": 611.978,
+   "text": "I brought a jar of the ghost pepper batch, and I said, \"Hey, made this, try it,\" and they all loaded up their chips like tough guys.",
+   "rms": 0.13186,
+   "rate": 4.442,
+   "split_from": [
+    593.35,
+    611.978
+   ]
+  },
+  {
+   "start": 612.326,
+   "end": 617.066,
+   "text": "And then the game started, and two of their guys were just like bent over a half-court crying.",
+   "rms": 0.13147,
+   "rate": 3.797
+  },
+  {
+   "start": 617.222,
+   "end": 618.272,
+   "text": "asking for war.",
+   "rms": 0.08435,
+   "rate": 2.857,
+   "split_from": [
+    617.222,
+    621.258
+   ]
+  },
+  {
+   "start": 618.322,
+   "end": 621.258,
+   "text": "We won by 9 and they have not trash-taught me one since.",
+   "rms": 0.14707,
+   "rate": 4.087,
+   "split_from": [
+    617.222,
+    621.258
+   ]
+  },
+  {
+   "start": 621.414,
+   "end": 623.214,
+   "text": "That's a war crime.",
+   "rms": 0.09861,
+   "rate": 2.222,
+   "split_from": [
+    621.414,
+    625.642
+   ]
+  },
+  {
+   "start": 623.264,
+   "end": 625.642,
+   "text": "That was a gift. Did they ever ask for the recipe?",
+   "rms": 0.12614,
+   "rate": 4.626,
+   "split_from": [
+    621.414,
+    625.642
+   ]
+  },
+  {
+   "start": 626.054,
+   "end": 627.754,
+   "text": "One of them did, actually.",
+   "rms": 0.17766,
+   "rate": 2.941,
+   "split_from": [
+    626.054,
+    629.898
+   ]
+  },
+  {
+   "start": 627.804,
+   "end": 629.898,
+   "text": "Quietly. Like after.",
+   "rms": 0.14285,
+   "rate": 1.433,
+   "split_from": [
+    626.054,
+    629.898
+   ]
+  },
+  {
+   "start": 630.15,
+   "end": 631.21,
+   "text": "respect",
+   "rms": 0.06636,
+   "rate": 0.943
+  },
+  {
+   "start": 631.43,
+   "end": 633.642,
+   "text": "Okay, I'm still a little scared of you.",
+   "rms": 0.1138,
+   "rate": 3.617
+  },
+  {
+   "start": 633.766,
+   "end": 636.266,
+   "text": "Ok so I have a thought about pickup generally.",
+   "rms": 0.08532,
+   "rate": 3.6
+  },
+  {
+   "start": 636.486,
+   "end": 643.136,
+   "text": "Go. Pick up basketball as the only place on earth where a forty-year-old accountant genuinely believes he's a point guard.",
+   "rms": 0.06633,
+   "rate": 3.008,
+   "split_from": [
+    636.486,
+    655.498
+   ]
+  },
+  {
+   "start": 643.186,
+   "end": 650.586,
+   "text": "He's not the headband, he's calling plays, he's waving people off, and on Monday he's going to go back to doing spread.",
+   "rms": 0.06444,
+   "rate": 2.973,
+   "split_from": [
+    636.486,
+    655.498
+   ]
+  },
+  {
+   "start": 650.636,
+   "end": 652.386,
+   "text": "Sheets like nothing happened.",
+   "rms": 0.09864,
+   "rate": 2.286,
+   "split_from": [
+    636.486,
+    655.498
+   ]
+  },
+  {
+   "start": 652.436,
+   "end": 653.736,
+   "text": "That's literally Dave. I didn't say Dave.",
+   "rms": 0.08361,
+   "rate": 5.385,
+   "split_from": [
+    636.486,
+    655.498
+   ]
+  },
+  {
+   "start": 653.786,
+   "end": 655.498,
+   "text": "I'm not naming anybody.",
+   "rms": 0.10382,
+   "rate": 2.336,
+   "split_from": [
+    636.486,
+    655.498
+   ]
+  },
+  {
+   "start": 656.038,
+   "end": 657.162,
+   "text": "Stay",
+   "rms": 0.06649,
+   "rate": 0.89
+  },
+  {
+   "start": 657.542,
+   "end": 660.778,
+   "text": "Okay um, chat says we should make Dave a hot sauce.",
+   "rms": 0.11411,
+   "rate": 3.399
+  },
+  {
+   "start": 661.574,
+   "end": 663.178,
+   "text": "to stay watch the stream.",
+   "rms": 0.11228,
+   "rate": 3.117
+  },
+  {
+   "start": 663.366,
+   "end": 664.458,
+   "text": "I don't think so.",
+   "rms": 0.08148,
+   "rate": 3.663
+  },
+  {
+   "start": 664.614,
+   "end": 667.214,
+   "text": "I hope not. If you're watching Dave, we love you.",
+   "rms": 0.13021,
+   "rate": 3.846,
+   "split_from": [
+    664.614,
+    670.602
+   ]
+  },
+  {
+   "start": 667.264,
+   "end": 668.764,
+   "text": "We do love Dave.",
+   "rms": 0.07779,
+   "rate": 2.667,
+   "split_from": [
+    664.614,
+    670.602
+   ]
+  },
+  {
+   "start": 668.814,
+   "end": 670.602,
+   "text": "He brings the extra ball.",
+   "rms": 0.05652,
+   "rate": 2.796,
+   "split_from": [
+    664.614,
+    670.602
+   ]
+  },
+  {
+   "start": 670.982,
+   "end": 673.61,
+   "text": "Dave is the backbone of the court, honestly.",
+   "rms": 0.06914,
+   "rate": 3.044
+  },
+  {
+   "start": 673.734,
+   "end": 677.034,
+   "text": "I could do a Dave sauce, mild but thinks it's hot.",
+   "rms": 0.12952,
+   "rate": 3.333
+  },
+  {
+   "start": 677.254,
+   "end": 679.05,
+   "text": "Ah, that's perfect",
+   "rms": 0.12127,
+   "rate": 1.67
+  },
+  {
+   "start": 679.206,
+   "end": 682.656,
+   "text": "Ok Em. What else? I'll pre-ed the glove thing.",
+   "rms": 0.07068,
+   "rate": 2.609,
+   "split_from": [
+    679.206,
+    685.322
+   ]
+  },
+  {
+   "start": 682.706,
+   "end": 685.322,
+   "text": "Hell the glove thing. People need to hear it.",
+   "rms": 0.07761,
+   "rate": 3.44,
+   "split_from": [
+    679.206,
+    685.322
+   ]
+  },
+  {
+   "start": 685.606,
+   "end": 691.456,
+   "text": "Yeah, this is actually a safety thing, so when I made the ghost pepper batch, I didn't wear gloves.",
+   "rms": 0.10568,
+   "rate": 3.248,
+   "split_from": [
+    685.606,
+    697.802
+   ]
+  },
+  {
+   "start": 691.506,
+   "end": 694.306,
+   "text": "I just washed my hands after really well twice with soap.",
+   "rms": 0.10707,
+   "rate": 3.929,
+   "split_from": [
+    685.606,
+    697.802
+   ]
+  },
+  {
+   "start": 694.356,
+   "end": 697.802,
+   "text": "And then that night, I went to take my contacts out.",
+   "rms": 0.09897,
+   "rate": 3.192,
+   "split_from": [
+    685.606,
+    697.802
+   ]
+  },
+  {
+   "start": 697.958,
+   "end": 699.146,
+   "text": "Oh no.",
+   "rms": 0.1611,
+   "rate": 1.684
+  },
+  {
+   "start": 699.462,
+   "end": 701.612,
+   "text": "I could not open my eye for like 40 minutes.",
+   "rms": 0.20636,
+   "rate": 4.651,
+   "split_from": [
+    699.462,
+    706.154
+   ]
+  },
+  {
+   "start": 701.662,
+   "end": 706.154,
+   "text": "I was sitting on the bathroom floor with a bag of frozen peas on my face.",
+   "rms": 0.13139,
+   "rate": 3.562,
+   "split_from": [
+    699.462,
+    706.154
+   ]
+  },
+  {
+   "start": 706.342,
+   "end": 707.992,
+   "text": "So it doesn't get the pepper oil off.",
+   "rms": 0.1465,
+   "rate": 4.848,
+   "split_from": [
+    706.342,
+    711.05
+   ]
+  },
+  {
+   "start": 708.042,
+   "end": 709.692,
+   "text": "You just spread it around.",
+   "rms": 0.12884,
+   "rate": 3.03,
+   "split_from": [
+    706.342,
+    711.05
+   ]
+  },
+  {
+   "start": 709.742,
+   "end": 711.05,
+   "text": "Wear gloves.",
+   "rms": 0.07356,
+   "rate": 1.529,
+   "split_from": [
+    706.342,
+    711.05
+   ]
+  },
+  {
+   "start": 711.206,
+   "end": 714.656,
+   "text": "Every time. Even if you think you're fine, you're not fine.",
+   "rms": 0.11115,
+   "rate": 3.188,
+   "split_from": [
+    711.206,
+    721.29
+   ]
+  },
+  {
+   "start": 714.706,
+   "end": 716.856,
+   "text": "That's the lesson of the stream right there.",
+   "rms": 0.1186,
+   "rate": 3.721,
+   "split_from": [
+    711.206,
+    721.29
+   ]
+  },
+  {
+   "start": 716.906,
+   "end": 721.29,
+   "text": "I'm going to be honest. I'm never touching my eyes again after hearing that.",
+   "rms": 0.09919,
+   "rate": 3.193,
+   "split_from": [
+    711.206,
+    721.29
+   ]
+  },
+  {
+   "start": 721.926,
+   "end": 726.538,
+   "text": "I think we're about at time. Anybody have anything else?",
+   "rms": 0.06584,
+   "rate": 2.168,
+   "split_from": [
+    721.926,
+    726.538
+   ]
+  },
+  {
+   "start": 726.694,
+   "end": 729.194,
+   "text": "Wait, wait, before we go, are we playing this week?",
+   "rms": 0.15469,
+   "rate": 4.0,
+   "split_from": [
+    726.694,
+    732.266
+   ]
+  },
+  {
+   "start": 729.244,
+   "end": 731.294,
+   "text": "Like Wednesday?",
+   "rms": 0.14787,
+   "rate": 0.976,
+   "split_from": [
+    726.694,
+    732.266
+   ]
+  },
+  {
+   "start": 731.344,
+   "end": 732.266,
+   "text": "I can do Wednesday. Freya?",
+   "rms": 0.08057,
+   "rate": 5.423,
+   "split_from": [
+    726.694,
+    732.266
+   ]
+  },
+  {
+   "start": 732.806,
+   "end": 733.834,
+   "text": "Wednesday works.",
+   "rms": 0.15961,
+   "rate": 1.946
+  },
+  {
+   "start": 734.086,
+   "end": 735.69,
+   "text": "I'll bring the jalapeno one",
+   "rms": 0.17337,
+   "rate": 3.117
+  },
+  {
+   "start": 736.422,
+   "end": 739.946,
+   "text": "Yeah, bring the jalapeno on, that one I can actually handle.",
+   "rms": 0.09675,
+   "rate": 3.121
+  },
+  {
+   "start": 740.198,
+   "end": 741.61,
+   "text": "Bring milk too.",
+   "rms": 0.1532,
+   "rate": 2.125
+  },
+  {
+   "start": 741.734,
+   "end": 744.184,
+   "text": "Ok Wednesday at the usual spot.",
+   "rms": 0.07639,
+   "rate": 2.449,
+   "split_from": [
+    741.734,
+    751.434
+   ]
+  },
+  {
+   "start": 744.234,
+   "end": 746.284,
+   "text": "Check you're not invited, sorry.",
+   "rms": 0.11316,
+   "rate": 2.439,
+   "split_from": [
+    741.734,
+    751.434
+   ]
+  },
+  {
+   "start": 746.334,
+   "end": 747.334,
+   "text": "Unless you're good.",
+   "rms": 0.13693,
+   "rate": 3.0,
+   "split_from": [
+    741.734,
+    751.434
+   ]
+  },
+  {
+   "start": 747.384,
+   "end": 749.034,
+   "text": "Also somebody bring a pump.",
+   "rms": 0.15784,
+   "rate": 3.03,
+   "split_from": [
+    741.734,
+    751.434
+   ]
+  },
+  {
+   "start": 749.084,
+   "end": 751.434,
+   "text": "Every ball at that court is flat.",
+   "rms": 0.1461,
+   "rate": 2.979,
+   "split_from": [
+    741.734,
+    751.434
+   ]
+  },
+  {
+   "start": 751.622,
+   "end": 755.472,
+   "text": "I'll bring the pump. And I'll bring the gloves apparently.",
+   "rms": 0.11261,
+   "rate": 2.597,
+   "split_from": [
+    751.622,
+    757.642
+   ]
+  },
+  {
+   "start": 755.522,
+   "end": 757.642,
+   "text": "Unless you're good. I just want to say 21.",
+   "rms": 0.10632,
+   "rate": 4.245,
+   "split_from": [
+    751.622,
+    757.642
+   ]
+  },
+  {
+   "start": 757.894,
+   "end": 758.954,
+   "text": "11",
+   "rms": 0.11645,
+   "rate": 0.943
+  },
+  {
+   "start": 759.398,
+   "end": 760.698,
+   "text": "Okay, bye everybody.",
+   "rms": 0.12989,
+   "rate": 2.308,
+   "split_from": [
+    759.398,
+    764.234
+   ]
+  },
+  {
+   "start": 760.748,
+   "end": 764.234,
+   "text": "Remember next week sits seven. Bye. Peace.",
+   "rms": 0.09156,
+   "rate": 2.008,
+   "split_from": [
+    759.398,
+    764.234
+   ]
+  }
+ ],
+ "timings": {
+  "load": 0.47,
+  "vad": 4.33,
+  "asr": 103.1
+ },
+ "resegmented": true
+}

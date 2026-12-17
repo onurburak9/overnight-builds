@@ -1,0 +1,10 @@
+{"streams":[{"id":"T","title":"tiny","speakers":[{"name":"Ana","style":"host"},{"name":"Bo","style":"guest"}],
+"lines":[
+{"speaker":"Ana","text":"Welcome back, everyone. Let me share my screen first."},
+{"speaker":"Bo","text":"Sure. Can you hear me okay?"},
+{"speaker":"Ana","text":"Yes. So, tell us the story about the night the agent kept talking over customers."},
+{"speaker":"Bo","text":"We shipped a new voice model on a Friday. By Saturday morning, every caller who paused to think got interrupted. The fix was one setting: we waited three hundred milliseconds longer before deciding a turn was over."},
+{"speaker":"Ana","text":"Three hundred milliseconds. That is wild."},
+{"speaker":"Bo","text":"Yeah. Anyway, um, right."}
+],
+"highlights":[{"first_line":2,"last_line":4,"why":"story"}],"decoys":[]}]}

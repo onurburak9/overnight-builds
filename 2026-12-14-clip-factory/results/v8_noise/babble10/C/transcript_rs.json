@@ -1,0 +1,164 @@
+{
+ "source": "/tmp/b8_babble10/C/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 766.064,
+ "segments": [
+  {
+   "start": 0.102,
+   "end": 140.956,
+   "text": "Kays this on, can the back hear me? Somebody give me a thumbs up, great thank you. Before I start, the organizers ask me to say a couple of things. The wife I passport is on the whiteboard by the door. Pizza is in the kitchen, but please wait until after the talks, because last month it was gone before the second statement. Also, the recording is, so if you ask a question again, you will be on the internet for a while, just so you know what you're signing up for. Alright, hi, I'm Priya. I work on the platform team at a company called Mark.",
+   "rms": 0.08583,
+   "rate": 0.76,
+   "split_from": [
+    0.102,
+    140.956
+   ]
+  },
+  {
+   "start": 141.03,
+   "end": 191.356,
+   "text": "What I remember Mosk is the founder for the meat voicemail. A driver wasn't angry, he was really polite. He said he had rent due on Monday, and he just wanted to know whether he should be worried. That voicemail is the reason this talk exists. We got the statements out that night, by the way. We ran the job by hand from my laptop, which is its own kind of horror story. Everybody got paid. Afterwards, we did a post, Mortem, and the root cause was boring, as they usually are. The consumer had crashed in a way that left the channel open. The messages got stuck on you.",
+   "rms": 0.08566,
+   "rate": 2.186,
+   "split_from": [
+    141.03,
+    191.356
+   ]
+  },
+  {
+   "start": 191.43,
+   "end": 255.932,
+   "text": "Now, if you've been around a while, you've heard people say never use your database as a queue. For a long time, it was good advice. Pulling a table with lots of workers used to meet, they'd all fight over the same rows and sit there waiting on each other's locks. But Post-Prosetted Skip locked a while back which lets a worker grab a row block and have every other worker just skip over it instead of waiting. That one feature changes the math a lot. So the core of our design was very simple. A jobs table with a status column, a payload column, a runnic column,",
+   "rms": 0.09752,
+   "rate": 1.674,
+   "split_from": [
+    191.43,
+    255.932
+   ]
+  },
+  {
+   "start": 256.006,
+   "end": 331.836,
+   "text": "spend the rest of your life reconciling promises in reality. If it lives in the same place as the data, there's nothing to reconcile. That was the whole argument, and I still believe it. Okay, I can see someone in the front row already making a face, and yes, we will get to the bad parts. There are definitely bad parts. But first, the benchmarks. Look at this chart, this is incredible. We went from about 2000 jobs a second to over 40,000 jobs a second, 20 times faster, it's saying right, and you see the blue line here, versus the orange line here, and then",
+   "rms": 0.0867,
+   "rate": 1.398,
+   "split_from": [
+    256.006,
+    331.836
+   ]
+  },
+  {
+   "start": 331.91,
+   "end": 390.204,
+   "text": "There are like four rows in it, and I went and checked and there were, in fact, four rows in it, four lived rows and several hundred million dead ones. Every time a job got picked up, updated, finished and deleted, posters left behind an old version of that row, and AutoVacuum couldn't keep up with how fast we were churning, so we had a table that was, logically, the size of a sticky note, and physically the size of a small country, and every query that touch door was waiting for all of that. Fixed there was a mix of things, who tuned AutoVacuum",
+   "rms": 0.09514,
+   "rate": 1.801,
+   "split_from": [
+    331.91,
+    390.204
+   ]
+  },
+  {
+   "start": 390.278,
+   "end": 513.404,
+   "text": "Every quarter, security asks who owns it, and every quarter, nobody does. It's the most reliable piece of infrastructure we have. It has never once been down. I don't know what it's running, and I'm afraid to find out. I gave back to jobs. When we designed the jobs table, each job type got a re-grice strategy. Buck off, fixed the leg, or no retry. As a joke, one of the engineers added an option called \"Hold Meant Retry Immediately\" for forever. It wasn't documented, except for a comment in the code that says, \"These do not use this.\"",
+   "rms": 0.08373,
+   "rate": 0.804,
+   "split_from": [
+    390.278,
+    513.404
+   ]
+  },
+  {
+   "start": 513.478,
+   "end": 540.796,
+   "text": "and the jobs table handles the letters. Few systems, which is what we started with, except now each one is doing the thing it's actually good at. So what's the biggest lesson from all this? What's the secret? Honestly, the secret is monitoring. The number one most important thing you can do. The absolute best investment you will ever make is monitoring everything. Seriously, I cannot stress this enough. Dashboards, alerts, metrics, is a total game changer. If you're not monitoring them,",
+   "rms": 0.0976,
+   "rate": 3.002,
+   "split_from": [
+    513.478,
+    540.796
+   ]
+  },
+  {
+   "start": 540.87,
+   "end": 575.676,
+   "text": "What are you even doing? Monitoring? Monitoring? Okay, and this is the link slide I warned you about. There's a write-up on our engineering blog with the actual table schemas, a couple of mailing list threads that helped us a lot with that use to manage. I'll post the slides in the Meetup channel tonight, in the obligatory bit. We are hiring, mostly becanned, and a couple of data roles. So come find me by the pizza, if that's interesting to you. That's it for me, thank you. I think we have about 10 minutes for questions. There's a mic going around.",
+   "rms": 0.0908,
+   "rate": 2.931,
+   "split_from": [
+    540.87,
+    575.676
+   ]
+  },
+  {
+   "start": 575.75,
+   "end": 598.684,
+   "text": "I think it's a great talk. Did you look at advisory locks at all instead of skip lock? I've seen a few libraries go that way. We did look at them. They were, but they're tied to the database session with our connection pooler that got confusing very fast. Skip lockers just easier for us to reason about, though I wouldn't say advisory locks are wrong. Without it, thanks. Hi, I'm Leland. I'm curious about the politics side.",
+   "rms": 0.11708,
+   "rate": 3.401,
+   "split_from": [
+    575.75,
+    598.684
+   ]
+  },
+  {
+   "start": 598.758,
+   "end": 636.476,
+   "text": "\"Herving your whole job system as a big ass, so how did you get leadership to agree to it?\" \"Honestly, I tried the normal way first. I made a deck, I had diagrams, I had a cost system, it went nowhere, everybody nodded and nothing happened. So I printed out a month of the pager history for the broken. Every alert, every timestamp, every person who got woken up. It was a pretty thick stack of paper and I put it on our VP's desk and didn't say anything. She read the whole thing, then she walked over and asked me which of those had woken me up personally and I",
+   "rms": 0.09484,
+   "rate": 2.943,
+   "split_from": [
+    598.758,
+    636.476
+   ]
+  },
+  {
+   "start": 636.55,
+   "end": 664.988,
+   "text": "Please do paper works. Nobody can close the tab on paper. Hey Marcus, so this is less of a question and more of a comment. We had a similar setup at my last job, except we were on my school and we did something kind of like your history table, but with a nightly cron job and then later removed too. I think it was a different approach. I have to check. Anyway, it was similar. So I guess my question is, did you consider my as well?",
+   "rms": 0.11667,
+   "rate": 3.094,
+   "split_from": [
+    636.55,
+    664.988
+   ]
+  },
+  {
+   "start": 665.062,
+   "end": 711.388,
+   "text": "We didn't, mostly because we were already on post-scars for everything else, and adding a second database just for the queue would have defeated the point. But it sounds like you went through something similar, which is reassuring. Yeah, yeah, totally. Can I sneak in another one? What's the craziest out did you've ever had? Like the absolute wildest, worst thing that ever went down top three. Oh wow, okay. Number one, there was one that was really, really bad, unbelievable. I can't actually talk about it, because it involved the customer, and our lawyers would",
+   "rms": 0.11516,
+   "rate": 2.072,
+   "split_from": [
+    665.062,
+    711.388
+   ]
+  },
+  {
+   "start": 711.462,
+   "end": 765.404,
+   "text": "I'd write the part that deletes things first. Every system I've built that stores Daida. Eventually needs to forget Daida and forgetting is always the part we bolt on at the end under pressure after the disk fills up. A history table, partitions, the retention policy, all of that should have been in the very first design. You know how your date dies. You know a lot about how it should live. Let's start there. Sorry, one last line. Do you still have the rabbit? You cluster running? Technically, yes, it's still running.",
+   "rms": 0.10218,
+   "rate": 1.724,
+   "split_from": [
+    711.462,
+    765.404
+   ]
+  },
+  {
+   "start": 765.478,
+   "end": 766.08,
+   "text": "are now going",
+   "rms": 0.02738,
+   "rate": 4.983
+  }
+ ],
+ "timings": {
+  "load": 0.96,
+  "vad": 14.39,
+  "asr": 154.75
+ },
+ "resegmented": true,
+ "noise_aware": false
+}

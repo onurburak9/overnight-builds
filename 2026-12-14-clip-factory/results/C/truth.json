@@ -1,0 +1,1968 @@
+{
+ "id": "C",
+ "title": "Meetup talk: We Put Our Job Queue in Postgres (and Then Took Some of It Out)",
+ "duration": 766.786,
+ "seed": 7,
+ "lines": [
+  {
+   "i": 0,
+   "speaker": "Priya",
+   "start": 0.6,
+   "end": 5.315,
+   "text": "Okay, is this on? Can the back hear me? Somebody give me a thumbs up. Great, thank you."
+  },
+  {
+   "i": 1,
+   "speaker": "Priya",
+   "start": 5.753,
+   "end": 18.429,
+   "text": "Before I start, the organizers asked me to say a couple of things. The wifi password is on the whiteboard by the door. The pizza is in the kitchen, but please wait until after the talks, because last month it was gone before the second speaker."
+  },
+  {
+   "i": 2,
+   "speaker": "Priya",
+   "start": 18.857,
+   "end": 26.05,
+   "text": "Also, they're recording this, so if you ask a question at the end, you will be on the internet forever. Just so you know what you're signing up for."
+  },
+  {
+   "i": 3,
+   "speaker": "Priya",
+   "start": 26.324,
+   "end": 36.064,
+   "text": "Alright, hi, I'm Priya. I work on the platform team at a company called Larkspur. We make routing software for regional delivery fleets, so, vans, box trucks, that kind of thing."
+  },
+  {
+   "i": 4,
+   "speaker": "Priya",
+   "start": 36.603,
+   "end": 43.772,
+   "text": "I've been there about four years, which in startup time is roughly a geological era. I've seen three logos and two office moves."
+  },
+  {
+   "i": 5,
+   "speaker": "Priya",
+   "start": 44.242,
+   "end": 56.366,
+   "text": "Tonight I'm going to talk about background jobs. Specifically, the time we ripped out our message broker and moved all our job processing into Postgres. And then the time, about a year later, when we moved some of it back out."
+  },
+  {
+   "i": 6,
+   "speaker": "Priya",
+   "start": 56.755,
+   "end": 63.135,
+   "text": "So this is not a talk that tells you Postgres is the answer to everything. This is more of a talk about how we were wrong in two different directions."
+  },
+  {
+   "i": 7,
+   "speaker": "Priya",
+   "start": 63.685,
+   "end": 73.166,
+   "text": "Here's the thing, okay? Here's the agenda, and it's a big one. Number one, the background, number two, the migration, number three, the problems, number four, the fix, and number five, lessons learned."
+  },
+  {
+   "i": 8,
+   "speaker": "Priya",
+   "start": 73.457,
+   "end": 81.797,
+   "text": "And I promise you, by number five you're going to be blown away. Seriously, it's the most important slide in the whole deck. Do I have everyone's attention? Amazing."
+  },
+  {
+   "i": 9,
+   "speaker": "Priya",
+   "start": 82.11,
+   "end": 89.232,
+   "text": "Actually, I just realized number five is mostly a list of links. So maybe adjust your expectations a little. Let's move on."
+  },
+  {
+   "i": 10,
+   "speaker": "Priya",
+   "start": 89.612,
+   "end": 99.988,
+   "text": "Okay, background. When I joined, every background task went through a RabbitMQ cluster. Sending notifications, generating invoices, recomputing routes when a driver called in sick, all of it."
+  },
+  {
+   "i": 11,
+   "speaker": "Priya",
+   "start": 100.259,
+   "end": 109.269,
+   "text": "And to be fair to RabbitMQ, it mostly worked. The problem was that it was a separate system that exactly two people understood, and one of them left about six months after I joined."
+  },
+  {
+   "i": 12,
+   "speaker": "Priya",
+   "start": 109.669,
+   "end": 117.593,
+   "text": "So now one person understood it. And that person was on paternity leave. And that person's name was not Priya, which became relevant very quickly."
+  },
+  {
+   "i": 13,
+   "speaker": "Priya",
+   "start": 118.002,
+   "end": 125.134,
+   "text": "The first real incident I handled there was on a Friday night. A driver had somehow gotten our founder's personal cell number, and he called him directly."
+  },
+  {
+   "i": 14,
+   "speaker": "Priya",
+   "start": 125.629,
+   "end": 139.431,
+   "text": "His pay statement hadn't gone out, and neither had anyone else's in his region. The job that generates them had been published to the broker, the broker had acknowledged it, and then it was simply never consumed. No error, nothing in the logs, it just wasn't there anymore."
+  },
+  {
+   "i": 15,
+   "speaker": "Priya",
+   "start": 139.865,
+   "end": 152.351,
+   "text": "What I remember most is the founder forwarding me the voicemail. The driver wasn't angry, he was really polite. He said he had rent due on Monday and he just wanted to know whether he should be worried. That voicemail is the reason this talk exists."
+  },
+  {
+   "i": 16,
+   "speaker": "Priya",
+   "start": 152.702,
+   "end": 160.095,
+   "text": "We got the statements out that night, by the way. We ran the job by hand from my laptop, which is its own kind of horror story, but everybody got paid."
+  },
+  {
+   "i": 17,
+   "speaker": "Priya",
+   "start": 160.491,
+   "end": 172.55,
+   "text": "Afterwards we did a post-mortem, and the root cause was boring, as they usually are. A consumer had crashed in a way that left a channel open, and messages got stuck on it. Fixable, but the bigger lesson was that we couldn't see what was happening at all."
+  },
+  {
+   "i": 18,
+   "speaker": "Priya",
+   "start": 172.971,
+   "end": 182.977,
+   "text": "We had jobs in one system and the data they were about in another system, and there was no way to ask a simple question like, show me every invoice that was supposed to be generated today and wasn't."
+  },
+  {
+   "i": 19,
+   "speaker": "Priya",
+   "start": 183.495,
+   "end": 189.608,
+   "text": "So someone on the team, and I'm not going to say it was me, but it was me, suggested we just put the jobs in the database."
+  },
+  {
+   "i": 20,
+   "speaker": "Priya",
+   "start": 189.968,
+   "end": 202.741,
+   "text": "Now, if you've been around a while, you've heard people say never use your database as a queue. And for a long time that was good advice. Polling a table with lots of workers used to mean they'd all fight over the same rows and sit there waiting on each other's locks."
+  },
+  {
+   "i": 21,
+   "speaker": "Priya",
+   "start": 203.194,
+   "end": 212.47,
+   "text": "But Postgres added skip locked a while back, which lets a worker grab a row, lock it, and have every other worker just skip over it instead of waiting. That one feature changes the math a lot."
+  },
+  {
+   "i": 22,
+   "speaker": "Priya",
+   "start": 213.051,
+   "end": 225.713,
+   "text": "So the core of our design was very simple. A jobs table, with a status column, a payload column, a run at column, and an attempts counter. Workers select the next available row for update skip locked, do the work, and mark it done."
+  },
+  {
+   "i": 23,
+   "speaker": "Priya",
+   "start": 225.984,
+   "end": 231.217,
+   "text": "There's also a heartbeat, so if a worker dies halfway through a job, another one can pick it up."
+  },
+  {
+   "i": 24,
+   "speaker": "Priya",
+   "start": 231.815,
+   "end": 237.188,
+   "text": "But honestly, the first version was about two hundred lines of code. And I will admit I was a little smug about it."
+  },
+  {
+   "i": 25,
+   "speaker": "Priya",
+   "start": 237.573,
+   "end": 251.4,
+   "text": "The part that actually sold me was this. When you enqueue a job inside the same transaction that changes the data, they succeed together or they fail together. You can't have an invoice row with no job to send it, and you can't have a job pointing at an invoice that got rolled back."
+  },
+  {
+   "i": 26,
+   "speaker": "Priya",
+   "start": 251.812,
+   "end": 264.889,
+   "text": "A queue is a promise to do something later. If the promise lives somewhere else, you spend the rest of your life reconciling promises against reality. If it lives in the same place as the data, there's nothing to reconcile. That was the whole argument, and I still believe it."
+  },
+  {
+   "i": 27,
+   "speaker": "Priya",
+   "start": 265.16,
+   "end": 272.582,
+   "text": "Okay, I can see someone in the front row already making a face, and yes, we will get to the bad parts. There are definitely bad parts."
+  },
+  {
+   "i": 28,
+   "speaker": "Priya",
+   "start": 272.919,
+   "end": 282.726,
+   "text": "But first, the benchmarks! Look at this chart, this is incredible. We went from about two thousand jobs a second to over forty thousand jobs a second. Twenty times faster, insane, right?"
+  },
+  {
+   "i": 29,
+   "speaker": "Priya",
+   "start": 283.004,
+   "end": 293.462,
+   "text": "And you see the blue line here, versus the orange line here, and then this little spike right at the end, that's where we turned on the second worker pool. Huge. Absolutely massive improvement."
+  },
+  {
+   "i": 30,
+   "speaker": "Priya",
+   "start": 294.021,
+   "end": 304.036,
+   "text": "Now, in fairness, this was on my laptop, with empty payloads and no other traffic, so it tells you almost nothing about production. But it made a great slide for the planning meeting."
+  },
+  {
+   "i": 31,
+   "speaker": "Priya",
+   "start": 304.383,
+   "end": 313.995,
+   "text": "So we migrated. It took about three months, mostly because we did it job type by job type, with both systems running side by side and a little dashboard comparing what each one did."
+  },
+  {
+   "i": 32,
+   "speaker": "Priya",
+   "start": 314.554,
+   "end": 322.554,
+   "text": "And that part went fine. Genuinely fine. I don't have a funny story about the migration itself, which I think is the nicest thing you can say about a migration."
+  },
+  {
+   "i": 33,
+   "speaker": "Priya",
+   "start": 322.866,
+   "end": 326.043,
+   "text": "The problems started around month five, and they started very quietly."
+  },
+  {
+   "i": 34,
+   "speaker": "Priya",
+   "start": 326.463,
+   "end": 337.814,
+   "text": "One morning a database engineer messaged me and said, hey, why is your jobs table eighty gigabytes. And I said, that's impossible, there are like four rows in it. And I went and checked, and there were, in fact, four rows in it."
+  },
+  {
+   "i": 35,
+   "speaker": "Priya",
+   "start": 338.065,
+   "end": 349.984,
+   "text": "Four live rows, and several hundred million dead ones. Every time a job got picked up, updated, finished and deleted, Postgres left behind an old version of that row, and autovacuum couldn't keep up with how fast we were churning."
+  },
+  {
+   "i": 36,
+   "speaker": "Priya",
+   "start": 350.432,
+   "end": 359.514,
+   "text": "So we had a table that was, logically, the size of a sticky note, and physically the size of a small country. And every query that touched it was wading through all of that."
+  },
+  {
+   "i": 37,
+   "speaker": "Priya",
+   "start": 359.944,
+   "end": 371.756,
+   "text": "The fix there was a mix of things. We tuned autovacuum much more aggressively for that one table. We stopped deleting finished jobs and started moving them into a partitioned history table, and now we drop old partitions instead of deleting rows."
+  },
+  {
+   "i": 38,
+   "speaker": "Priya",
+   "start": 372.025,
+   "end": 380.755,
+   "text": "If you take one practical thing away tonight, partition anything that's append and then delete. Dropping a partition is basically free. Deleting a hundred million rows is a weekend."
+  },
+  {
+   "i": 39,
+   "speaker": "Priya",
+   "start": 381.311,
+   "end": 390.781,
+   "text": "Quick tangent while I find my place in the slides. Our office has a coffee machine that's connected to the network, for some reason. It has an IP address, and it shows up in our asset inventory."
+  },
+  {
+   "i": 40,
+   "speaker": "Priya",
+   "start": 391.171,
+   "end": 403.02,
+   "text": "Every quarter, security asks who owns it, and every quarter, nobody does. It's the most reliable piece of infrastructure we have, it has never once been down. I don't know what it's running and I'm afraid to find out. Okay, back to jobs."
+  },
+  {
+   "i": 41,
+   "speaker": "Priya",
+   "start": 403.292,
+   "end": 413.006,
+   "text": "When we designed the jobs table, each job type got a retry strategy. Backoff, fixed delay, or no retry. And as a joke, one of the engineers added an option called hope."
+  },
+  {
+   "i": 42,
+   "speaker": "Priya",
+   "start": 413.313,
+   "end": 420.511,
+   "text": "Hope meant retry immediately, forever. It wasn't documented, except for a comment in the code that said, please do not use this."
+  },
+  {
+   "i": 43,
+   "speaker": "Priya",
+   "start": 420.761,
+   "end": 430.482,
+   "text": "Much later, a new engineer setting up a sync with a partner's API read the code, which made them the only person who ever had. They saw the option and picked hope, because it sounded optimistic."
+  },
+  {
+   "i": 44,
+   "speaker": "Priya",
+   "start": 430.859,
+   "end": 441.555,
+   "text": "That afternoon the partner's API went down. We sent them more requests in a few hours than in the entire previous year. We removed hope that evening, and I think about it every time someone says a joke is harmless."
+  },
+  {
+   "i": 45,
+   "speaker": "Priya",
+   "start": 442.02,
+   "end": 451.842,
+   "text": "Okay. So after all that, we had a system that worked pretty well. Jobs were transactional, we could query them, we could see everything. Then the product team launched live tracking."
+  },
+  {
+   "i": 46,
+   "speaker": "Priya",
+   "start": 452.214,
+   "end": 463.644,
+   "text": "Live tracking means every van sends its location every few seconds, and lots of different things want to react to that. The map, the arrival estimates, the customer notifications, the analytics pipeline."
+  },
+  {
+   "i": 47,
+   "speaker": "Priya",
+   "start": 464.191,
+   "end": 476.949,
+   "text": "And we tried to put that through the jobs table too, because by then the jobs table was our hammer and everything looked like a nail. And it fell over, not dramatically. It just got slower and slower until the arrival estimates were arriving after the vans did."
+  },
+  {
+   "i": 48,
+   "speaker": "Priya",
+   "start": 477.368,
+   "end": 489.612,
+   "text": "What I eventually understood is that we'd been treating all background work as one kind of thing. It isn't. Some work is a letter, it has to arrive exactly once, and it's fine if it takes a minute. Invoices, pay statements, password resets."
+  },
+  {
+   "i": 49,
+   "speaker": "Priya",
+   "start": 489.982,
+   "end": 502.621,
+   "text": "Other work is more like someone shouting a location across a room. If you miss one, the next one is coming in a moment anyway. You don't want a durable, carefully tracked record of every shout, you want it fast, and you want the old ones thrown away."
+  },
+  {
+   "i": 50,
+   "speaker": "Priya",
+   "start": 502.928,
+   "end": 510.6,
+   "text": "Our mistake wasn't picking Postgres, and it wasn't picking RabbitMQ before that. Our mistake was making the decision once, for everything, and then defending it."
+  },
+  {
+   "i": 51,
+   "speaker": "Priya",
+   "start": 511.035,
+   "end": 521.773,
+   "text": "So now location updates go through a streaming system, and the jobs table handles the letters. Two systems, which is what we started with, except now each one is doing the thing it's actually good at."
+  },
+  {
+   "i": 52,
+   "speaker": "Priya",
+   "start": 522.032,
+   "end": 534.357,
+   "text": "So what's the biggest lesson from all this? What's the secret? Honestly, the secret is monitoring. The number one most important thing you can do, the absolute best investment you will ever make, is monitoring everything."
+  },
+  {
+   "i": 53,
+   "speaker": "Priya",
+   "start": 534.909,
+   "end": 544.185,
+   "text": "Seriously, I cannot stress this enough. Dashboards, alerts, metrics, it's a total game changer. If you're not monitoring, what are you even doing? Monitoring, monitoring, monitoring."
+  },
+  {
+   "i": 54,
+   "speaker": "Priya",
+   "start": 544.563,
+   "end": 554.226,
+   "text": "Okay, and this is the links slide I warned you about. There's a write up on our engineering blog with the actual table schemas, and a couple of mailing list threads that helped us a lot with vacuum tuning."
+  },
+  {
+   "i": 55,
+   "speaker": "Priya",
+   "start": 554.662,
+   "end": 565.317,
+   "text": "I'll post the slides in the meetup channel tonight. And, the obligatory bit, we are hiring, mostly backend and a couple of data roles, so come find me by the pizza if that's interesting to you."
+  },
+  {
+   "i": 56,
+   "speaker": "Priya",
+   "start": 565.645,
+   "end": 575.345,
+   "text": "That's it for me, thank you. I think we have about ten minutes for questions. There's a mic going around, so please wait for it, otherwise the recording just hears me saying great question to silence."
+  },
+  {
+   "i": 57,
+   "speaker": "Tom",
+   "start": 576.134,
+   "end": 582.469,
+   "text": "Hi, thanks, great talk. Did you look at advisory locks at all, instead of skip locked? I've seen a few libraries go that way."
+  },
+  {
+   "i": 58,
+   "speaker": "Priya",
+   "start": 583.174,
+   "end": 594.207,
+   "text": "We did look at them. They work, but they're tied to the database session, and with our connection pooler that got confusing very fast. Skip locked was just easier for us to reason about, though I wouldn't say advisory locks are wrong."
+  },
+  {
+   "i": 59,
+   "speaker": "Tom",
+   "start": 594.624,
+   "end": 595.7,
+   "text": "Got it. Thanks."
+  },
+  {
+   "i": 60,
+   "speaker": "Lena",
+   "start": 596.06,
+   "end": 604.837,
+   "text": "Hi, I'm Lena. I'm curious about the politics side. Moving your whole job system is a big ask, so how did you get leadership to agree to it?"
+  },
+  {
+   "i": 61,
+   "speaker": "Priya",
+   "start": 605.704,
+   "end": 614.755,
+   "text": "Honestly, I tried the normal way first. I made a deck, I had diagrams, I had a cost estimate. It went nowhere, everybody nodded, and nothing happened."
+  },
+  {
+   "i": 62,
+   "speaker": "Priya",
+   "start": 615.351,
+   "end": 625.434,
+   "text": "So I printed out a month of the pager history for the broker. Every alert, every timestamp, every person who got woken up. It was a pretty thick stack of paper, and I put it on our VP's desk and didn't say anything."
+  },
+  {
+   "i": 63,
+   "speaker": "Priya",
+   "start": 625.761,
+   "end": 635.23,
+   "text": "She read the whole thing. Then she walked over and asked me which of those had woken me up personally, and I said, all of the ones at night. And she said, okay, do it. The deck never came up again."
+  },
+  {
+   "i": 64,
+   "speaker": "Lena",
+   "start": 635.533,
+   "end": 637.929,
+   "text": "That's great. I'm stealing that."
+  },
+  {
+   "i": 65,
+   "speaker": "Priya",
+   "start": 638.709,
+   "end": 642.403,
+   "text": "Please do. Paper works. Nobody can close a tab on paper."
+  },
+  {
+   "i": 66,
+   "speaker": "Marcus",
+   "start": 643.153,
+   "end": 651.353,
+   "text": "Hey, Marcus. So this is less of a question and more of a comment. We had a similar setup at my last job, except we were on MySQL."
+  },
+  {
+   "i": 67,
+   "speaker": "Marcus",
+   "start": 651.921,
+   "end": 666.615,
+   "text": "And we did something kind of like your history table, but with a nightly cron job, and then later we moved to, I think it was a different approach, I'd have to check. Anyway, it was similar. So I guess my question is, did you consider MySQL?"
+  },
+  {
+   "i": 68,
+   "speaker": "Priya",
+   "start": 667.124,
+   "end": 677.209,
+   "text": "We didn't, mostly because we were already on Postgres for everything else, and adding a second database just for the queue would have defeated the point. But it sounds like you went through something similar, which is reassuring."
+  },
+  {
+   "i": 69,
+   "speaker": "Marcus",
+   "start": 677.608,
+   "end": 679.266,
+   "text": "Yeah, yeah. Totally."
+  },
+  {
+   "i": 70,
+   "speaker": "Tom",
+   "start": 679.713,
+   "end": 686.781,
+   "text": "Can I sneak in another one? What's the craziest outage you've ever had? Like the absolute wildest, worst thing that ever went down, top three?"
+  },
+  {
+   "i": 71,
+   "speaker": "Priya",
+   "start": 687.475,
+   "end": 698.662,
+   "text": "Oh, wow, okay. Number one, there was one that was really, really bad, unbelievable. But I can't actually talk about it, because it involved a customer, and our lawyers would be extremely upset with me."
+  },
+  {
+   "i": 72,
+   "speaker": "Priya",
+   "start": 698.965,
+   "end": 707.974,
+   "text": "Number two and number three are honestly also under that umbrella. So, sorry, the answer is I have great stories and you'll have to buy me a drink and sign something. Next question."
+  },
+  {
+   "i": 73,
+   "speaker": "Lena",
+   "start": 708.234,
+   "end": 713.332,
+   "text": "One more from me, if that's okay. If you were starting from scratch tomorrow, what would you do differently?"
+  },
+  {
+   "i": 74,
+   "speaker": "Priya",
+   "start": 713.975,
+   "end": 724.224,
+   "text": "I'd write the part that deletes things first. Every system I've built that stores data eventually needs to forget data, and forgetting is always the part we bolt on at the end, under pressure, after the disk fills up."
+  },
+  {
+   "i": 75,
+   "speaker": "Priya",
+   "start": 724.52,
+   "end": 734.68,
+   "text": "The history table, the partitions, the retention policy, all of that should have been in the very first design. If you know how your data dies, you know a lot about how it should live. I'd start there."
+  },
+  {
+   "i": 76,
+   "speaker": "Marcus",
+   "start": 735.317,
+   "end": 739.682,
+   "text": "Sorry, one last one. Do you still have the RabbitMQ cluster running?"
+  },
+  {
+   "i": 77,
+   "speaker": "Priya",
+   "start": 740.157,
+   "end": 748.489,
+   "text": "Technically, yes, it's still running. We moved everything off it, and as far as we know, nothing uses it. But it still gets traffic, and nobody knows from where."
+  },
+  {
+   "i": 78,
+   "speaker": "Marcus",
+   "start": 748.797,
+   "end": 750.284,
+   "text": "So why not just turn it off?"
+  },
+  {
+   "i": 79,
+   "speaker": "Priya",
+   "start": 750.614,
+   "end": 759.431,
+   "text": "Someone did suggest we unplug it and see who complains. And to be fair, that's exactly how we discovered our last few internal customers. One of them was the coffee machine."
+  },
+  {
+   "i": 80,
+   "speaker": "Priya",
+   "start": 759.828,
+   "end": 764.547,
+   "text": "Okay, I think that's time. Thank you all, really. Go get pizza before the next speaker starts."
+  },
+  {
+   "i": 81,
+   "speaker": "Tom",
+   "start": 764.962,
+   "end": 765.786,
+   "text": "Thanks, Priya."
+  }
+ ],
+ "sentences": [
+  {
+   "line": 0,
+   "start": 0.6,
+   "end": 1.703,
+   "text": "Okay, is this on?"
+  },
+  {
+   "line": 0,
+   "start": 1.887,
+   "end": 2.852,
+   "text": "Can the back hear me?"
+  },
+  {
+   "line": 0,
+   "start": 3.241,
+   "end": 4.504,
+   "text": "Somebody give me a thumbs up."
+  },
+  {
+   "line": 0,
+   "start": 4.659,
+   "end": 5.315,
+   "text": "Great, thank you."
+  },
+  {
+   "line": 1,
+   "start": 5.753,
+   "end": 9.184,
+   "text": "Before I start, the organizers asked me to say a couple of things."
+  },
+  {
+   "line": 1,
+   "start": 9.501,
+   "end": 11.89,
+   "text": "The wifi password is on the whiteboard by the door."
+  },
+  {
+   "line": 1,
+   "start": 12.034,
+   "end": 18.429,
+   "text": "The pizza is in the kitchen, but please wait until after the talks, because last month it was gone before the second speaker."
+  },
+  {
+   "line": 2,
+   "start": 18.857,
+   "end": 24.208,
+   "text": "Also, they're recording this, so if you ask a question at the end, you will be on the internet forever."
+  },
+  {
+   "line": 2,
+   "start": 24.397,
+   "end": 26.05,
+   "text": "Just so you know what you're signing up for."
+  },
+  {
+   "line": 3,
+   "start": 26.324,
+   "end": 27.483,
+   "text": "Alright, hi, I'm Priya."
+  },
+  {
+   "line": 3,
+   "start": 27.883,
+   "end": 30.525,
+   "text": "I work on the platform team at a company called Larkspur."
+  },
+  {
+   "line": 3,
+   "start": 30.704,
+   "end": 36.064,
+   "text": "We make routing software for regional delivery fleets, so, vans, box trucks, that kind of thing."
+  },
+  {
+   "line": 4,
+   "start": 36.603,
+   "end": 41.159,
+   "text": "I've been there about four years, which in startup time is roughly a geological era."
+  },
+  {
+   "line": 4,
+   "start": 41.459,
+   "end": 43.772,
+   "text": "I've seen three logos and two office moves."
+  },
+  {
+   "line": 5,
+   "start": 44.242,
+   "end": 46.465,
+   "text": "Tonight I'm going to talk about background jobs."
+  },
+  {
+   "line": 5,
+   "start": 46.714,
+   "end": 52.613,
+   "text": "Specifically, the time we ripped out our message broker and moved all our job processing into Postgres."
+  },
+  {
+   "line": 5,
+   "start": 52.86,
+   "end": 56.366,
+   "text": "And then the time, about a year later, when we moved some of it back out."
+  },
+  {
+   "line": 6,
+   "start": 56.755,
+   "end": 59.753,
+   "text": "So this is not a talk that tells you Postgres is the answer to everything."
+  },
+  {
+   "line": 6,
+   "start": 60.011,
+   "end": 63.135,
+   "text": "This is more of a talk about how we were wrong in two different directions."
+  },
+  {
+   "line": 7,
+   "start": 63.685,
+   "end": 64.803,
+   "text": "Here's the thing, okay?"
+  },
+  {
+   "line": 7,
+   "start": 64.977,
+   "end": 66.392,
+   "text": "Here's the agenda, and it's a big one."
+  },
+  {
+   "line": 7,
+   "start": 66.745,
+   "end": 73.166,
+   "text": "Number one, the background, number two, the migration, number three, the problems, number four, the fix, and number five, lessons learned."
+  },
+  {
+   "line": 8,
+   "start": 73.457,
+   "end": 76.142,
+   "text": "And I promise you, by number five you're going to be blown away."
+  },
+  {
+   "line": 8,
+   "start": 76.287,
+   "end": 79.581,
+   "text": "Seriously, it's the most important slide in the whole deck."
+  },
+  {
+   "line": 8,
+   "start": 79.767,
+   "end": 81.074,
+   "text": "Do I have everyone's attention?"
+  },
+  {
+   "line": 8,
+   "start": 81.2,
+   "end": 81.797,
+   "text": "Amazing."
+  },
+  {
+   "line": 9,
+   "start": 82.11,
+   "end": 86.006,
+   "text": "Actually, I just realized number five is mostly a list of links."
+  },
+  {
+   "line": 9,
+   "start": 86.201,
+   "end": 88.24,
+   "text": "So maybe adjust your expectations a little."
+  },
+  {
+   "line": 9,
+   "start": 88.474,
+   "end": 89.232,
+   "text": "Let's move on."
+  },
+  {
+   "line": 10,
+   "start": 89.612,
+   "end": 90.605,
+   "text": "Okay, background."
+  },
+  {
+   "line": 10,
+   "start": 90.978,
+   "end": 94.366,
+   "text": "When I joined, every background task went through a RabbitMQ cluster."
+  },
+  {
+   "line": 10,
+   "start": 94.592,
+   "end": 99.988,
+   "text": "Sending notifications, generating invoices, recomputing routes when a driver called in sick, all of it."
+  },
+  {
+   "line": 11,
+   "start": 100.259,
+   "end": 102.611,
+   "text": "And to be fair to RabbitMQ, it mostly worked."
+  },
+  {
+   "line": 11,
+   "start": 102.763,
+   "end": 109.269,
+   "text": "The problem was that it was a separate system that exactly two people understood, and one of them left about six months after I joined."
+  },
+  {
+   "line": 12,
+   "start": 109.669,
+   "end": 111.16,
+   "text": "So now one person understood it."
+  },
+  {
+   "line": 12,
+   "start": 111.353,
+   "end": 113.486,
+   "text": "And that person was on paternity leave."
+  },
+  {
+   "line": 12,
+   "start": 113.883,
+   "end": 117.593,
+   "text": "And that person's name was not Priya, which became relevant very quickly."
+  },
+  {
+   "line": 13,
+   "start": 118.002,
+   "end": 120.432,
+   "text": "The first real incident I handled there was on a Friday night."
+  },
+  {
+   "line": 13,
+   "start": 120.57,
+   "end": 125.134,
+   "text": "A driver had somehow gotten our founder's personal cell number, and he called him directly."
+  },
+  {
+   "line": 14,
+   "start": 125.629,
+   "end": 129.354,
+   "text": "His pay statement hadn't gone out, and neither had anyone else's in his region."
+  },
+  {
+   "line": 14,
+   "start": 129.647,
+   "end": 135.969,
+   "text": "The job that generates them had been published to the broker, the broker had acknowledged it, and then it was simply never consumed."
+  },
+  {
+   "line": 14,
+   "start": 136.195,
+   "end": 139.431,
+   "text": "No error, nothing in the logs, it just wasn't there anymore."
+  },
+  {
+   "line": 15,
+   "start": 139.865,
+   "end": 143.013,
+   "text": "What I remember most is the founder forwarding me the voicemail."
+  },
+  {
+   "line": 15,
+   "start": 143.318,
+   "end": 145.765,
+   "text": "The driver wasn't angry, he was really polite."
+  },
+  {
+   "line": 15,
+   "start": 145.98,
+   "end": 149.727,
+   "text": "He said he had rent due on Monday and he just wanted to know whether he should be worried."
+  },
+  {
+   "line": 15,
+   "start": 150.041,
+   "end": 152.351,
+   "text": "That voicemail is the reason this talk exists."
+  },
+  {
+   "line": 16,
+   "start": 152.702,
+   "end": 154.559,
+   "text": "We got the statements out that night, by the way."
+  },
+  {
+   "line": 16,
+   "start": 154.819,
+   "end": 160.095,
+   "text": "We ran the job by hand from my laptop, which is its own kind of horror story, but everybody got paid."
+  },
+  {
+   "line": 17,
+   "start": 160.491,
+   "end": 164.57,
+   "text": "Afterwards we did a post-mortem, and the root cause was boring, as they usually are."
+  },
+  {
+   "line": 17,
+   "start": 164.872,
+   "end": 168.772,
+   "text": "A consumer had crashed in a way that left a channel open, and messages got stuck on it."
+  },
+  {
+   "line": 17,
+   "start": 169.144,
+   "end": 172.55,
+   "text": "Fixable, but the bigger lesson was that we couldn't see what was happening at all."
+  },
+  {
+   "line": 18,
+   "start": 172.971,
+   "end": 182.977,
+   "text": "We had jobs in one system and the data they were about in another system, and there was no way to ask a simple question like, show me every invoice that was supposed to be generated today and wasn't."
+  },
+  {
+   "line": 19,
+   "start": 183.495,
+   "end": 189.608,
+   "text": "So someone on the team, and I'm not going to say it was me, but it was me, suggested we just put the jobs in the database."
+  },
+  {
+   "line": 20,
+   "start": 189.968,
+   "end": 194.287,
+   "text": "Now, if you've been around a while, you've heard people say never use your database as a queue."
+  },
+  {
+   "line": 20,
+   "start": 194.57,
+   "end": 196.407,
+   "text": "And for a long time that was good advice."
+  },
+  {
+   "line": 20,
+   "start": 196.567,
+   "end": 202.741,
+   "text": "Polling a table with lots of workers used to mean they'd all fight over the same rows and sit there waiting on each other's locks."
+  },
+  {
+   "line": 21,
+   "start": 203.194,
+   "end": 210.388,
+   "text": "But Postgres added skip locked a while back, which lets a worker grab a row, lock it, and have every other worker just skip over it instead of waiting."
+  },
+  {
+   "line": 21,
+   "start": 210.526,
+   "end": 212.47,
+   "text": "That one feature changes the math a lot."
+  },
+  {
+   "line": 22,
+   "start": 213.051,
+   "end": 215.152,
+   "text": "So the core of our design was very simple."
+  },
+  {
+   "line": 22,
+   "start": 215.537,
+   "end": 220.824,
+   "text": "A jobs table, with a status column, a payload column, a run at column, and an attempts counter."
+  },
+  {
+   "line": 22,
+   "start": 221.081,
+   "end": 225.713,
+   "text": "Workers select the next available row for update skip locked, do the work, and mark it done."
+  },
+  {
+   "line": 23,
+   "start": 225.984,
+   "end": 231.217,
+   "text": "There's also a heartbeat, so if a worker dies halfway through a job, another one can pick it up."
+  },
+  {
+   "line": 24,
+   "start": 231.815,
+   "end": 234.903,
+   "text": "But honestly, the first version was about two hundred lines of code."
+  },
+  {
+   "line": 24,
+   "start": 235.077,
+   "end": 237.188,
+   "text": "And I will admit I was a little smug about it."
+  },
+  {
+   "line": 25,
+   "start": 237.573,
+   "end": 239.303,
+   "text": "The part that actually sold me was this."
+  },
+  {
+   "line": 25,
+   "start": 239.688,
+   "end": 245.441,
+   "text": "When you enqueue a job inside the same transaction that changes the data, they succeed together or they fail together."
+  },
+  {
+   "line": 25,
+   "start": 245.724,
+   "end": 251.4,
+   "text": "You can't have an invoice row with no job to send it, and you can't have a job pointing at an invoice that got rolled back."
+  },
+  {
+   "line": 26,
+   "start": 251.812,
+   "end": 253.676,
+   "text": "A queue is a promise to do something later."
+  },
+  {
+   "line": 26,
+   "start": 254.0,
+   "end": 259.218,
+   "text": "If the promise lives somewhere else, you spend the rest of your life reconciling promises against reality."
+  },
+  {
+   "line": 26,
+   "start": 259.584,
+   "end": 262.672,
+   "text": "If it lives in the same place as the data, there's nothing to reconcile."
+  },
+  {
+   "line": 26,
+   "start": 262.872,
+   "end": 264.889,
+   "text": "That was the whole argument, and I still believe it."
+  },
+  {
+   "line": 27,
+   "start": 265.16,
+   "end": 270.809,
+   "text": "Okay, I can see someone in the front row already making a face, and yes, we will get to the bad parts."
+  },
+  {
+   "line": 27,
+   "start": 271.029,
+   "end": 272.582,
+   "text": "There are definitely bad parts."
+  },
+  {
+   "line": 28,
+   "start": 272.919,
+   "end": 274.642,
+   "text": "But first, the benchmarks!"
+  },
+  {
+   "line": 28,
+   "start": 275.008,
+   "end": 276.597,
+   "text": "Look at this chart, this is incredible."
+  },
+  {
+   "line": 28,
+   "start": 276.755,
+   "end": 280.64,
+   "text": "We went from about two thousand jobs a second to over forty thousand jobs a second."
+  },
+  {
+   "line": 28,
+   "start": 280.974,
+   "end": 282.726,
+   "text": "Twenty times faster, insane, right?"
+  },
+  {
+   "line": 29,
+   "start": 283.004,
+   "end": 290.897,
+   "text": "And you see the blue line here, versus the orange line here, and then this little spike right at the end, that's where we turned on the second worker pool."
+  },
+  {
+   "line": 29,
+   "start": 291.044,
+   "end": 291.602,
+   "text": "Huge."
+  },
+  {
+   "line": 29,
+   "start": 291.915,
+   "end": 293.462,
+   "text": "Absolutely massive improvement."
+  },
+  {
+   "line": 30,
+   "start": 294.021,
+   "end": 301.657,
+   "text": "Now, in fairness, this was on my laptop, with empty payloads and no other traffic, so it tells you almost nothing about production."
+  },
+  {
+   "line": 30,
+   "start": 301.973,
+   "end": 304.036,
+   "text": "But it made a great slide for the planning meeting."
+  },
+  {
+   "line": 31,
+   "start": 304.383,
+   "end": 305.192,
+   "text": "So we migrated."
+  },
+  {
+   "line": 31,
+   "start": 305.578,
+   "end": 313.995,
+   "text": "It took about three months, mostly because we did it job type by job type, with both systems running side by side and a little dashboard comparing what each one did."
+  },
+  {
+   "line": 32,
+   "start": 314.554,
+   "end": 315.639,
+   "text": "And that part went fine."
+  },
+  {
+   "line": 32,
+   "start": 315.995,
+   "end": 316.996,
+   "text": "Genuinely fine."
+  },
+  {
+   "line": 32,
+   "start": 317.257,
+   "end": 322.554,
+   "text": "I don't have a funny story about the migration itself, which I think is the nicest thing you can say about a migration."
+  },
+  {
+   "line": 33,
+   "start": 322.866,
+   "end": 326.043,
+   "text": "The problems started around month five, and they started very quietly."
+  },
+  {
+   "line": 34,
+   "start": 326.463,
+   "end": 331.781,
+   "text": "One morning a database engineer messaged me and said, hey, why is your jobs table eighty gigabytes."
+  },
+  {
+   "line": 34,
+   "start": 331.956,
+   "end": 334.504,
+   "text": "And I said, that's impossible, there are like four rows in it."
+  },
+  {
+   "line": 34,
+   "start": 334.666,
+   "end": 337.814,
+   "text": "And I went and checked, and there were, in fact, four rows in it."
+  },
+  {
+   "line": 35,
+   "start": 338.065,
+   "end": 340.409,
+   "text": "Four live rows, and several hundred million dead ones."
+  },
+  {
+   "line": 35,
+   "start": 340.677,
+   "end": 349.984,
+   "text": "Every time a job got picked up, updated, finished and deleted, Postgres left behind an old version of that row, and autovacuum couldn't keep up with how fast we were churning."
+  },
+  {
+   "line": 36,
+   "start": 350.432,
+   "end": 356.642,
+   "text": "So we had a table that was, logically, the size of a sticky note, and physically the size of a small country."
+  },
+  {
+   "line": 36,
+   "start": 356.905,
+   "end": 359.514,
+   "text": "And every query that touched it was wading through all of that."
+  },
+  {
+   "line": 37,
+   "start": 359.944,
+   "end": 361.521,
+   "text": "The fix there was a mix of things."
+  },
+  {
+   "line": 37,
+   "start": 361.661,
+   "end": 364.446,
+   "text": "We tuned autovacuum much more aggressively for that one table."
+  },
+  {
+   "line": 37,
+   "start": 364.819,
+   "end": 371.756,
+   "text": "We stopped deleting finished jobs and started moving them into a partitioned history table, and now we drop old partitions instead of deleting rows."
+  },
+  {
+   "line": 38,
+   "start": 372.025,
+   "end": 376.072,
+   "text": "If you take one practical thing away tonight, partition anything that's append and then delete."
+  },
+  {
+   "line": 38,
+   "start": 376.334,
+   "end": 378.345,
+   "text": "Dropping a partition is basically free."
+  },
+  {
+   "line": 38,
+   "start": 378.661,
+   "end": 380.755,
+   "text": "Deleting a hundred million rows is a weekend."
+  },
+  {
+   "line": 39,
+   "start": 381.311,
+   "end": 383.625,
+   "text": "Quick tangent while I find my place in the slides."
+  },
+  {
+   "line": 39,
+   "start": 383.807,
+   "end": 387.241,
+   "text": "Our office has a coffee machine that's connected to the network, for some reason."
+  },
+  {
+   "line": 39,
+   "start": 387.429,
+   "end": 390.781,
+   "text": "It has an IP address, and it shows up in our asset inventory."
+  },
+  {
+   "line": 40,
+   "start": 391.171,
+   "end": 394.967,
+   "text": "Every quarter, security asks who owns it, and every quarter, nobody does."
+  },
+  {
+   "line": 40,
+   "start": 395.091,
+   "end": 399.258,
+   "text": "It's the most reliable piece of infrastructure we have, it has never once been down."
+  },
+  {
+   "line": 40,
+   "start": 399.474,
+   "end": 401.69,
+   "text": "I don't know what it's running and I'm afraid to find out."
+  },
+  {
+   "line": 40,
+   "start": 401.885,
+   "end": 403.02,
+   "text": "Okay, back to jobs."
+  },
+  {
+   "line": 41,
+   "start": 403.292,
+   "end": 407.023,
+   "text": "When we designed the jobs table, each job type got a retry strategy."
+  },
+  {
+   "line": 41,
+   "start": 407.261,
+   "end": 409.159,
+   "text": "Backoff, fixed delay, or no retry."
+  },
+  {
+   "line": 41,
+   "start": 409.384,
+   "end": 413.006,
+   "text": "And as a joke, one of the engineers added an option called hope."
+  },
+  {
+   "line": 42,
+   "start": 413.313,
+   "end": 415.333,
+   "text": "Hope meant retry immediately, forever."
+  },
+  {
+   "line": 42,
+   "start": 415.686,
+   "end": 420.511,
+   "text": "It wasn't documented, except for a comment in the code that said, please do not use this."
+  },
+  {
+   "line": 43,
+   "start": 420.761,
+   "end": 427.017,
+   "text": "Much later, a new engineer setting up a sync with a partner's API read the code, which made them the only person who ever had."
+  },
+  {
+   "line": 43,
+   "start": 427.387,
+   "end": 430.482,
+   "text": "They saw the option and picked hope, because it sounded optimistic."
+  },
+  {
+   "line": 44,
+   "start": 430.859,
+   "end": 433.126,
+   "text": "That afternoon the partner's API went down."
+  },
+  {
+   "line": 44,
+   "start": 433.295,
+   "end": 437.019,
+   "text": "We sent them more requests in a few hours than in the entire previous year."
+  },
+  {
+   "line": 44,
+   "start": 437.25,
+   "end": 441.555,
+   "text": "We removed hope that evening, and I think about it every time someone says a joke is harmless."
+  },
+  {
+   "line": 45,
+   "start": 442.02,
+   "end": 442.586,
+   "text": "Okay."
+  },
+  {
+   "line": 45,
+   "start": 442.752,
+   "end": 445.88,
+   "text": "So after all that, we had a system that worked pretty well."
+  },
+  {
+   "line": 45,
+   "start": 446.186,
+   "end": 449.524,
+   "text": "Jobs were transactional, we could query them, we could see everything."
+  },
+  {
+   "line": 45,
+   "start": 449.917,
+   "end": 451.842,
+   "text": "Then the product team launched live tracking."
+  },
+  {
+   "line": 46,
+   "start": 452.214,
+   "end": 458.58,
+   "text": "Live tracking means every van sends its location every few seconds, and lots of different things want to react to that."
+  },
+  {
+   "line": 46,
+   "start": 458.756,
+   "end": 463.644,
+   "text": "The map, the arrival estimates, the customer notifications, the analytics pipeline."
+  },
+  {
+   "line": 47,
+   "start": 464.191,
+   "end": 470.322,
+   "text": "And we tried to put that through the jobs table too, because by then the jobs table was our hammer and everything looked like a nail."
+  },
+  {
+   "line": 47,
+   "start": 470.656,
+   "end": 472.362,
+   "text": "And it fell over, not dramatically."
+  },
+  {
+   "line": 47,
+   "start": 472.566,
+   "end": 476.949,
+   "text": "It just got slower and slower until the arrival estimates were arriving after the vans did."
+  },
+  {
+   "line": 48,
+   "start": 477.368,
+   "end": 481.931,
+   "text": "What I eventually understood is that we'd been treating all background work as one kind of thing."
+  },
+  {
+   "line": 48,
+   "start": 482.054,
+   "end": 482.554,
+   "text": "It isn't."
+  },
+  {
+   "line": 48,
+   "start": 482.888,
+   "end": 487.098,
+   "text": "Some work is a letter, it has to arrive exactly once, and it's fine if it takes a minute."
+  },
+  {
+   "line": 48,
+   "start": 487.314,
+   "end": 489.612,
+   "text": "Invoices, pay statements, password resets."
+  },
+  {
+   "line": 49,
+   "start": 489.982,
+   "end": 493.185,
+   "text": "Other work is more like someone shouting a location across a room."
+  },
+  {
+   "line": 49,
+   "start": 493.352,
+   "end": 496.414,
+   "text": "If you miss one, the next one is coming in a moment anyway."
+  },
+  {
+   "line": 49,
+   "start": 496.656,
+   "end": 502.621,
+   "text": "You don't want a durable, carefully tracked record of every shout, you want it fast, and you want the old ones thrown away."
+  },
+  {
+   "line": 50,
+   "start": 502.928,
+   "end": 506.543,
+   "text": "Our mistake wasn't picking Postgres, and it wasn't picking RabbitMQ before that."
+  },
+  {
+   "line": 50,
+   "start": 506.728,
+   "end": 510.6,
+   "text": "Our mistake was making the decision once, for everything, and then defending it."
+  },
+  {
+   "line": 51,
+   "start": 511.035,
+   "end": 516.464,
+   "text": "So now location updates go through a streaming system, and the jobs table handles the letters."
+  },
+  {
+   "line": 51,
+   "start": 516.699,
+   "end": 521.773,
+   "text": "Two systems, which is what we started with, except now each one is doing the thing it's actually good at."
+  },
+  {
+   "line": 52,
+   "start": 522.032,
+   "end": 524.17,
+   "text": "So what's the biggest lesson from all this?"
+  },
+  {
+   "line": 52,
+   "start": 524.415,
+   "end": 525.158,
+   "text": "What's the secret?"
+  },
+  {
+   "line": 52,
+   "start": 525.395,
+   "end": 527.168,
+   "text": "Honestly, the secret is monitoring."
+  },
+  {
+   "line": 52,
+   "start": 527.453,
+   "end": 534.357,
+   "text": "The number one most important thing you can do, the absolute best investment you will ever make, is monitoring everything."
+  },
+  {
+   "line": 53,
+   "start": 534.909,
+   "end": 536.739,
+   "text": "Seriously, I cannot stress this enough."
+  },
+  {
+   "line": 53,
+   "start": 536.94,
+   "end": 539.908,
+   "text": "Dashboards, alerts, metrics, it's a total game changer."
+  },
+  {
+   "line": 53,
+   "start": 540.054,
+   "end": 542.095,
+   "text": "If you're not monitoring, what are you even doing?"
+  },
+  {
+   "line": 53,
+   "start": 542.239,
+   "end": 544.185,
+   "text": "Monitoring, monitoring, monitoring."
+  },
+  {
+   "line": 54,
+   "start": 544.563,
+   "end": 547.135,
+   "text": "Okay, and this is the links slide I warned you about."
+  },
+  {
+   "line": 54,
+   "start": 547.285,
+   "end": 554.226,
+   "text": "There's a write up on our engineering blog with the actual table schemas, and a couple of mailing list threads that helped us a lot with vacuum tuning."
+  },
+  {
+   "line": 55,
+   "start": 554.662,
+   "end": 556.773,
+   "text": "I'll post the slides in the meetup channel tonight."
+  },
+  {
+   "line": 55,
+   "start": 557.039,
+   "end": 565.317,
+   "text": "And, the obligatory bit, we are hiring, mostly backend and a couple of data roles, so come find me by the pizza if that's interesting to you."
+  },
+  {
+   "line": 56,
+   "start": 565.645,
+   "end": 566.575,
+   "text": "That's it for me, thank you."
+  },
+  {
+   "line": 56,
+   "start": 566.796,
+   "end": 569.115,
+   "text": "I think we have about ten minutes for questions."
+  },
+  {
+   "line": 56,
+   "start": 569.461,
+   "end": 575.345,
+   "text": "There's a mic going around, so please wait for it, otherwise the recording just hears me saying great question to silence."
+  },
+  {
+   "line": 57,
+   "start": 576.134,
+   "end": 577.225,
+   "text": "Hi, thanks, great talk."
+  },
+  {
+   "line": 57,
+   "start": 577.486,
+   "end": 580.447,
+   "text": "Did you look at advisory locks at all, instead of skip locked?"
+  },
+  {
+   "line": 57,
+   "start": 580.765,
+   "end": 582.469,
+   "text": "I've seen a few libraries go that way."
+  },
+  {
+   "line": 58,
+   "start": 583.174,
+   "end": 583.977,
+   "text": "We did look at them."
+  },
+  {
+   "line": 58,
+   "start": 584.372,
+   "end": 589.336,
+   "text": "They work, but they're tied to the database session, and with our connection pooler that got confusing very fast."
+  },
+  {
+   "line": 58,
+   "start": 589.474,
+   "end": 594.207,
+   "text": "Skip locked was just easier for us to reason about, though I wouldn't say advisory locks are wrong."
+  },
+  {
+   "line": 59,
+   "start": 594.624,
+   "end": 595.146,
+   "text": "Got it."
+  },
+  {
+   "line": 59,
+   "start": 595.271,
+   "end": 595.7,
+   "text": "Thanks."
+  },
+  {
+   "line": 60,
+   "start": 596.06,
+   "end": 598.03,
+   "text": "Hi, I'm Lena."
+  },
+  {
+   "line": 60,
+   "start": 598.189,
+   "end": 600.287,
+   "text": "I'm curious about the politics side."
+  },
+  {
+   "line": 60,
+   "start": 600.515,
+   "end": 604.837,
+   "text": "Moving your whole job system is a big ask, so how did you get leadership to agree to it?"
+  },
+  {
+   "line": 61,
+   "start": 605.704,
+   "end": 608.178,
+   "text": "Honestly, I tried the normal way first."
+  },
+  {
+   "line": 61,
+   "start": 608.458,
+   "end": 611.729,
+   "text": "I made a deck, I had diagrams, I had a cost estimate."
+  },
+  {
+   "line": 61,
+   "start": 612.057,
+   "end": 614.755,
+   "text": "It went nowhere, everybody nodded, and nothing happened."
+  },
+  {
+   "line": 62,
+   "start": 615.351,
+   "end": 617.838,
+   "text": "So I printed out a month of the pager history for the broker."
+  },
+  {
+   "line": 62,
+   "start": 618.056,
+   "end": 621.134,
+   "text": "Every alert, every timestamp, every person who got woken up."
+  },
+  {
+   "line": 62,
+   "start": 621.524,
+   "end": 625.434,
+   "text": "It was a pretty thick stack of paper, and I put it on our VP's desk and didn't say anything."
+  },
+  {
+   "line": 63,
+   "start": 625.761,
+   "end": 626.767,
+   "text": "She read the whole thing."
+  },
+  {
+   "line": 63,
+   "start": 626.888,
+   "end": 631.698,
+   "text": "Then she walked over and asked me which of those had woken me up personally, and I said, all of the ones at night."
+  },
+  {
+   "line": 63,
+   "start": 632.052,
+   "end": 633.759,
+   "text": "And she said, okay, do it."
+  },
+  {
+   "line": 63,
+   "start": 633.938,
+   "end": 635.23,
+   "text": "The deck never came up again."
+  },
+  {
+   "line": 64,
+   "start": 635.533,
+   "end": 636.44,
+   "text": "That's great."
+  },
+  {
+   "line": 64,
+   "start": 636.805,
+   "end": 637.929,
+   "text": "I'm stealing that."
+  },
+  {
+   "line": 65,
+   "start": 638.709,
+   "end": 639.361,
+   "text": "Please do."
+  },
+  {
+   "line": 65,
+   "start": 639.49,
+   "end": 640.28,
+   "text": "Paper works."
+  },
+  {
+   "line": 65,
+   "start": 640.67,
+   "end": 642.403,
+   "text": "Nobody can close a tab on paper."
+  },
+  {
+   "line": 66,
+   "start": 643.153,
+   "end": 644.0,
+   "text": "Hey, Marcus."
+  },
+  {
+   "line": 66,
+   "start": 644.333,
+   "end": 646.789,
+   "text": "So this is less of a question and more of a comment."
+  },
+  {
+   "line": 66,
+   "start": 647.186,
+   "end": 651.353,
+   "text": "We had a similar setup at my last job, except we were on MySQL."
+  },
+  {
+   "line": 67,
+   "start": 651.921,
+   "end": 661.193,
+   "text": "And we did something kind of like your history table, but with a nightly cron job, and then later we moved to, I think it was a different approach, I'd have to check."
+  },
+  {
+   "line": 67,
+   "start": 661.476,
+   "end": 662.707,
+   "text": "Anyway, it was similar."
+  },
+  {
+   "line": 67,
+   "start": 662.877,
+   "end": 666.615,
+   "text": "So I guess my question is, did you consider MySQL?"
+  },
+  {
+   "line": 68,
+   "start": 667.124,
+   "end": 673.724,
+   "text": "We didn't, mostly because we were already on Postgres for everything else, and adding a second database just for the queue would have defeated the point."
+  },
+  {
+   "line": 68,
+   "start": 674.116,
+   "end": 677.209,
+   "text": "But it sounds like you went through something similar, which is reassuring."
+  },
+  {
+   "line": 69,
+   "start": 677.608,
+   "end": 678.43,
+   "text": "Yeah, yeah."
+  },
+  {
+   "line": 69,
+   "start": 678.674,
+   "end": 679.266,
+   "text": "Totally."
+  },
+  {
+   "line": 70,
+   "start": 679.713,
+   "end": 680.874,
+   "text": "Can I sneak in another one?"
+  },
+  {
+   "line": 70,
+   "start": 681.017,
+   "end": 682.939,
+   "text": "What's the craziest outage you've ever had?"
+  },
+  {
+   "line": 70,
+   "start": 683.229,
+   "end": 686.781,
+   "text": "Like the absolute wildest, worst thing that ever went down, top three?"
+  },
+  {
+   "line": 71,
+   "start": 687.475,
+   "end": 688.34,
+   "text": "Oh, wow, okay."
+  },
+  {
+   "line": 71,
+   "start": 688.599,
+   "end": 692.605,
+   "text": "Number one, there was one that was really, really bad, unbelievable."
+  },
+  {
+   "line": 71,
+   "start": 692.857,
+   "end": 698.662,
+   "text": "But I can't actually talk about it, because it involved a customer, and our lawyers would be extremely upset with me."
+  },
+  {
+   "line": 72,
+   "start": 698.965,
+   "end": 701.809,
+   "text": "Number two and number three are honestly also under that umbrella."
+  },
+  {
+   "line": 72,
+   "start": 701.973,
+   "end": 706.984,
+   "text": "So, sorry, the answer is I have great stories and you'll have to buy me a drink and sign something."
+  },
+  {
+   "line": 72,
+   "start": 707.138,
+   "end": 707.974,
+   "text": "Next question."
+  },
+  {
+   "line": 73,
+   "start": 708.234,
+   "end": 709.961,
+   "text": "One more from me, if that's okay."
+  },
+  {
+   "line": 73,
+   "start": 710.243,
+   "end": 713.332,
+   "text": "If you were starting from scratch tomorrow, what would you do differently?"
+  },
+  {
+   "line": 74,
+   "start": 713.975,
+   "end": 715.85,
+   "text": "I'd write the part that deletes things first."
+  },
+  {
+   "line": 74,
+   "start": 716.097,
+   "end": 724.224,
+   "text": "Every system I've built that stores data eventually needs to forget data, and forgetting is always the part we bolt on at the end, under pressure, after the disk fills up."
+  },
+  {
+   "line": 75,
+   "start": 724.52,
+   "end": 730.235,
+   "text": "The history table, the partitions, the retention policy, all of that should have been in the very first design."
+  },
+  {
+   "line": 75,
+   "start": 730.39,
+   "end": 733.654,
+   "text": "If you know how your data dies, you know a lot about how it should live."
+  },
+  {
+   "line": 75,
+   "start": 733.897,
+   "end": 734.68,
+   "text": "I'd start there."
+  },
+  {
+   "line": 76,
+   "start": 735.317,
+   "end": 736.791,
+   "text": "Sorry, one last one."
+  },
+  {
+   "line": 76,
+   "start": 737.115,
+   "end": 739.682,
+   "text": "Do you still have the RabbitMQ cluster running?"
+  },
+  {
+   "line": 77,
+   "start": 740.157,
+   "end": 742.021,
+   "text": "Technically, yes, it's still running."
+  },
+  {
+   "line": 77,
+   "start": 742.342,
+   "end": 745.803,
+   "text": "We moved everything off it, and as far as we know, nothing uses it."
+  },
+  {
+   "line": 77,
+   "start": 746.055,
+   "end": 748.489,
+   "text": "But it still gets traffic, and nobody knows from where."
+  },
+  {
+   "line": 78,
+   "start": 748.797,
+   "end": 750.284,
+   "text": "So why not just turn it off?"
+  },
+  {
+   "line": 79,
+   "start": 750.614,
+   "end": 753.34,
+   "text": "Someone did suggest we unplug it and see who complains."
+  },
+  {
+   "line": 79,
+   "start": 753.57,
+   "end": 757.713,
+   "text": "And to be fair, that's exactly how we discovered our last few internal customers."
+  },
+  {
+   "line": 79,
+   "start": 757.934,
+   "end": 759.431,
+   "text": "One of them was the coffee machine."
+  },
+  {
+   "line": 80,
+   "start": 759.828,
+   "end": 761.191,
+   "text": "Okay, I think that's time."
+  },
+  {
+   "line": 80,
+   "start": 761.375,
+   "end": 762.254,
+   "text": "Thank you all, really."
+  },
+  {
+   "line": 80,
+   "start": 762.429,
+   "end": 764.547,
+   "text": "Go get pizza before the next speaker starts."
+  },
+  {
+   "line": 81,
+   "start": 764.962,
+   "end": 765.786,
+   "text": "Thanks, Priya."
+  }
+ ],
+ "highlights": [
+  {
+   "start": 118.002,
+   "end": 152.351,
+   "first_line": 13,
+   "last_line": 15
+  },
+  {
+   "start": 237.573,
+   "end": 264.889,
+   "first_line": 25,
+   "last_line": 26
+  },
+  {
+   "start": 326.463,
+   "end": 359.514,
+   "first_line": 34,
+   "last_line": 36
+  },
+  {
+   "start": 403.292,
+   "end": 441.555,
+   "first_line": 41,
+   "last_line": 44
+  },
+  {
+   "start": 477.368,
+   "end": 510.6,
+   "first_line": 48,
+   "last_line": 50
+  },
+  {
+   "start": 605.704,
+   "end": 635.23,
+   "first_line": 61,
+   "last_line": 63
+  },
+  {
+   "start": 713.975,
+   "end": 734.68,
+   "first_line": 74,
+   "last_line": 75
+  },
+  {
+   "start": 735.317,
+   "end": 759.431,
+   "first_line": 76,
+   "last_line": 79
+  }
+ ],
+ "decoys": [
+  {
+   "start": 63.685,
+   "end": 89.232,
+   "first_line": 7,
+   "last_line": 9
+  },
+  {
+   "start": 272.919,
+   "end": 304.036,
+   "first_line": 28,
+   "last_line": 30
+  },
+  {
+   "start": 522.032,
+   "end": 544.185,
+   "first_line": 52,
+   "last_line": 53
+  },
+  {
+   "start": 679.713,
+   "end": 707.974,
+   "first_line": 70,
+   "last_line": 72
+  }
+ ]
+}

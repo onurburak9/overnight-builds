@@ -1,0 +1,124 @@
+{
+ "source": "/tmp/b7_babble10/C/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 764.816,
+ "segments": [
+  {
+   "start": 0.646,
+   "end": 63.932,
+   "text": "The UK is a song in the back here me. Somebody give me a thumbs up and a great thank you. Foreshart organizers ask me to say a couple of things. The white, I pass word is on the whiteboard by the door. Pizza is in the kitchen. But please wait until after the topic. It is last month that we've gone before to second speak. Also they're recording this, so if you ask a question at the end, you will be on the internet forever. Just so you know what you're signing up for. Alright, hi, I'm Priya. I work on the platform team at a company called Larksport.",
+   "rms": 0.07905,
+   "rate": 1.738
+  },
+  {
+   "start": 64.006,
+   "end": 133.724,
+   "text": "Here's the thing, okay? Here's the agenda, and it's a big one. Number one, the background. Number two, migration. Number three, the problems. Number four, fix. And number five, lessons learned. And I promise you, by number five, you're going to be blown away. Seriously. It's the most important slide in the whole day. Do I have everyone's attention? Amazing. Actually, I just realized number five is mostly a list of links. So maybe adjust your expectations a little. Let's move on. Okay, background. And I joined.",
+   "rms": 0.08962,
+   "rate": 1.248
+  },
+  {
+   "start": 133.798,
+   "end": 190.012,
+   "text": "The broker had acknowledged it, and then it was simply never consumed. No error, nothing in the logs, it just wasn't there anymore. What I remember most is the founder forwarding me the voicemail. The driver wasn't angry, he was really polite. He said he had rent due on Monday, and he just wanted to know whether he should be worried. That voicemail is the reason this talk exists. We got the statements out that night, by the way. We ran the job by hand from my laptop, which is its own kind of horror story, but everybody got pain. Afterwards we did a post-mortem.",
+   "rms": 0.09148,
+   "rate": 1.868
+  },
+  {
+   "start": 190.086,
+   "end": 226.428,
+   "text": "Now, if you've been around a while, you've heard people saying never use your databases a queue. And for a long time, it was good advice. Fowing a table with lots of workers used to mean they'd all fight over the same rows and sit there waiting on each other's locks. The poofers at us skip walk to while back, which lets a worker grab a row of blocking. And if every other worker just skip over it and set a way, that one feature changes the map a lot. So the core of our design was very simple. Jobs table with the status column, the payload column.",
+   "rms": 0.10335,
+   "rate": 2.972
+  },
+  {
+   "start": 226.502,
+   "end": 254.492,
+   "text": "There's also a heartbeat, so if a worker dies halfway through a job, another one can pick it off. But honestly, the first version was about 200 lines of code, and I will admit, I was a little smug about it. Part that actually sold me was this. When you include a job inside the same transaction that changes to the agent, they succeed together, or they fail together. You can't have an invoice row with no job to send it, and you can't have a job pointing at an invoice that got rolled back. Hugh is a promise to do something later.",
+   "rms": 0.08872,
+   "rate": 3.68
+  },
+  {
+   "start": 254.566,
+   "end": 286.108,
+   "text": "I promise life somewhere else. You spend the rest of your life reconciling promises against reality. If it lives in the same place as the data, there's nothing to reconcile. That was the whole argument, and I still believe that, okay, I can see someone in the front row already making a face, and yes, we will get to the bad parts. There are definitely bad parts. But first, the benchmarks. Look at this chart, this is incredible. Look at it for about 2,000 jobs a second to over 40,000 jobs a second, 20 times faster, insane right, and you see the blue line here.",
+   "rms": 0.07585,
+   "rate": 3.329
+  },
+  {
+   "start": 286.182,
+   "end": 404.572,
+   "text": "And then this little spike right at the end, that's where we turned on the second worker pool. Huge. Absolutely massive improvement. Now in fairness, this was on my laptop with empty payloads and no other traffic, so it tells you almost nothing about production. But it made a great slide for the planning you need. So we migrated. Took about three months, mostly because we did it job type by job type, with both systems running side by side, and a little dashboard comparing what each one did. And that part went fine. Genuinely fine. I don't have",
+   "rms": 0.09264,
+   "rate": 0.836
+  },
+  {
+   "start": 404.646,
+   "end": 510.3,
+   "text": "a cough, fixed delay, or no retry. And as a joke, one of the engineers added an option called hope. Hope met retry immediately forever. It wasn't documented except for a comment in the code that said, \"Please do not use this.\" Much later, the new engineers setting up a sync with the partners API read the code, which made them the only person who ever had. They saw the option \"picked hope\" because it sounded optimistic. Afternoon, the partners API went down. We sent them more requests in a few hours than in the entire previous year.",
+   "rms": 0.08504,
+   "rate": 0.928
+  },
+  {
+   "start": 510.374,
+   "end": 536.476,
+   "text": "and the jobs table handles the letters, two systems, which is what we started with, except now each one is doing the thing it's actually good at. So what's the biggest lesson from all this? What's the secret? Honestly, the secret is monetary. The number one most important thing you can do the absolute best investment you would ever make is monitoring everything. Seriously, I cannot stress this enough. Dashboards, alerts, metrics, it's a total game changer.",
+   "rms": 0.09866,
+   "rate": 2.95
+  },
+  {
+   "start": 536.55,
+   "end": 556.604,
+   "text": "If you're not monitoring, what are you even doing? Monitoring. Monitoring. Monitoring. Okay, and this is the link slide I warned you about. There's a write-up on our engineering blog, the actual table schemes, and a couple of mailing list threads that helped us a lot with vacuum tuning. I'll post the slides in the meat of channel tonight, and give obligatory bit. We are hiring.",
+   "rms": 0.10475,
+   "rate": 3.291
+  },
+  {
+   "start": 556.678,
+   "end": 579.068,
+   "text": "Mostly, but can do a couple of data roles, so come find me by the pizza. If that's interesting to you, that's it for me, thank you. I think we have about 10 minutes for questions. There's a mic going around, so please wait for it. Otherwise, the recording just hears me saying great questions to silence. Hi, thanks, great talk. Did you look at advisor locks at all, instead of skip locked? I've seen a few libraries go that way.",
+   "rms": 0.10772,
+   "rate": 3.618
+  },
+  {
+   "start": 579.142,
+   "end": 599.196,
+   "text": "He did look at them. They worked but they're tied to the database session and with our connection pooler they got confusing very fast. Skip Walk was just easier for us to reason about, though I wouldn't say advisory locks are wrong. Got it. Thanks. Hi, I'm new. I'm curious about the politics side. Moving your whole job system is a big ass.",
+   "rms": 0.10205,
+   "rate": 3.142
+  },
+  {
+   "start": 599.27,
+   "end": 635.036,
+   "text": "So how did you get leadership to agree to him? Honestly, I tried the normal way first. I made a deck, I had diagrams, I had a cost estimate, it went nowhere, everybody nodded, and nothing happened. So I printed out a month of the page or history for the broker. Every alert, every time stand, every person who got woken up. It was a pretty thick stack of paper, and I put it on our VP's desk and didn't say anything. She read the whole thing. Then she walked over and asked me which of those had woken me up personally, and I said, \"All of the ones in that area.\"",
+   "rms": 0.09507,
+   "rate": 3.131
+  },
+  {
+   "start": 635.11,
+   "end": 655.324,
+   "text": "Please do, paper works. Nobody can close a tab on paper. Hey Marcus, so this is less of a question and more of a comment. We had a similar setup at my last job, except we were on my SQL. We did something kind of like your history table, but with a nightly crime job, and then later we moved to your work.",
+   "rms": 0.10842,
+   "rate": 3.117
+  },
+  {
+   "start": 655.398,
+   "end": 676.604,
+   "text": "I think it was a different approach, and I have to check. Anyway, it was similar, so I guess my question is, did you consider Maya as well? We didn't, mostly because we were already on posters for everything else, and adding a second diabetes just for the hue would have defeated the point. But it sounds like you went through something similar, which is reassuring. Yeah, yeah, totally.",
+   "rms": 0.10541,
+   "rate": 3.254
+  },
+  {
+   "start": 676.678,
+   "end": 764.732,
+   "text": "Can I sneak a little one? What's the craziest outage you've ever had? Like the absolute wattle-less worst thing that ever went down, top three. Oh wow, okay. Number one, there was one that was really, really bad, unbelievable. I can't actually talk about it because it involved the customer and our lawyers would be extremely upset with you. Number two and number three are honestly also under that road. So sorry, the answer is I have a brief story and you'll have to buy me a drink and sign some next question. One more for me if that's okay.",
+   "rms": 0.10905,
+   "rate": 1.136
+  }
+ ],
+ "timings": {
+  "load": 0.83,
+  "vad": 11.46,
+  "asr": 188.0
+ }
+}

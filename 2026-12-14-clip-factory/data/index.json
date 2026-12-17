@@ -1,0 +1,457 @@
+{
+ "streams": [
+  {
+   "id": "A",
+   "title": "Latency Budget, Episode 41: Lessons from Building Voice Agents",
+   "duration": 740.877,
+   "labels": 7
+  },
+  {
+   "id": "B",
+   "title": "Sunday Hangs: Pickup Ball and Hot Sauce",
+   "duration": 764.984,
+   "labels": 7
+  },
+  {
+   "id": "C",
+   "title": "Meetup talk: We Put Our Job Queue in Postgres (and Then Took Some of It Out)",
+   "duration": 768.726,
+   "labels": 8
+  },
+  {
+   "id": "D",
+   "title": "Cup Watch-Along: Harborview Rovers vs Stockley Town",
+   "duration": 711.775,
+   "labels": 8
+  }
+ ],
+ "summary": {
+  "factory_text": {
+   "recall": 0.6666666666666666,
+   "ci95": [
+    0.5,
+    0.8333333333333334
+   ],
+   "recall_iou50": 0.6333333333333333,
+   "per_stream": {
+    "A": "6/7",
+    "B": "5/7",
+    "C": "6/8",
+    "D": "3/8"
+   },
+   "precision": 0.5928126731680721,
+   "decoy_hits": 4,
+   "boundary_bad": 2
+  },
+  "factory_all": {
+   "recall": 0.6666666666666666,
+   "ci95": [
+    0.5,
+    0.8333333333333334
+   ],
+   "recall_iou50": 0.6333333333333333,
+   "per_stream": {
+    "A": "6/7",
+    "B": "5/7",
+    "C": "6/8",
+    "D": "3/8"
+   },
+   "precision": 0.5928126731680721,
+   "decoy_hits": 4,
+   "boundary_bad": 2
+  },
+  "structure_only": {
+   "recall": 0.5666666666666667,
+   "ci95": [
+    0.36666666666666664,
+    0.7333333333333333
+   ],
+   "recall_iou50": 0.4,
+   "per_stream": {
+    "A": "4/7",
+    "B": "3/7",
+    "C": "5/8",
+    "D": "5/8"
+   },
+   "precision": 0.4122287647125914,
+   "decoy_hits": 4,
+   "boundary_bad": 2
+  },
+  "hook_only": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.2,
+   "per_stream": {
+    "A": "2/7",
+    "B": "3/7",
+    "C": "3/8",
+    "D": "5/8"
+   },
+   "precision": 0.307510833293897,
+   "decoy_hits": 5,
+   "boundary_bad": 1
+  },
+  "loudness_only": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.3,
+   "per_stream": {
+    "A": "2/7",
+    "B": "4/7",
+    "C": "3/8",
+    "D": "4/8"
+   },
+   "precision": 0.4061445933515134,
+   "decoy_hits": 2,
+   "boundary_bad": 0
+  },
+  "random_100": {
+   "recall_mean": 0.33834821428571427,
+   "precision_mean": 0.3052537660575904,
+   "decoy_hits_mean": 0.985
+  },
+  "wer": {
+   "A": 0.0767,
+   "B": 0.0876,
+   "C": 0.0566,
+   "D": 0.0749
+  }
+ },
+ "summary_frozen": {
+  "factory_text": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.3,
+   "per_stream": {
+    "A": "4/7",
+    "B": "2/7",
+    "C": "3/8",
+    "D": "4/8"
+   },
+   "precision": 0.3650819990152,
+   "decoy_hits": 9,
+   "boundary_bad": 1
+  },
+  "factory_all": {
+   "recall": 0.4,
+   "ci95": [
+    0.23333333333333334,
+    0.5666666666666667
+   ],
+   "recall_iou50": 0.3,
+   "per_stream": {
+    "A": "4/7",
+    "B": "4/7",
+    "C": "1/8",
+    "D": "3/8"
+   },
+   "precision": 0.36223534135761454,
+   "decoy_hits": 10,
+   "boundary_bad": 0
+  },
+  "structure_only": {
+   "recall": 0.5666666666666667,
+   "ci95": [
+    0.36666666666666664,
+    0.7333333333333333
+   ],
+   "recall_iou50": 0.4,
+   "per_stream": {
+    "A": "4/7",
+    "B": "3/7",
+    "C": "5/8",
+    "D": "5/8"
+   },
+   "precision": 0.4122287647125914,
+   "decoy_hits": 4,
+   "boundary_bad": 2
+  },
+  "hook_only": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.2,
+   "per_stream": {
+    "A": "2/7",
+    "B": "3/7",
+    "C": "3/8",
+    "D": "5/8"
+   },
+   "precision": 0.307510833293897,
+   "decoy_hits": 5,
+   "boundary_bad": 1
+  },
+  "loudness_only": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.3,
+   "per_stream": {
+    "A": "2/7",
+    "B": "4/7",
+    "C": "3/8",
+    "D": "4/8"
+   },
+   "precision": 0.4061445933515134,
+   "decoy_hits": 2,
+   "boundary_bad": 0
+  },
+  "random_100": {
+   "recall_mean": 0.3555357142857143,
+   "precision_mean": 0.3035986200752141,
+   "decoy_hits_mean": 1.0375
+  },
+  "wer": {
+   "A": 0.0767,
+   "B": 0.0876,
+   "C": 0.0566,
+   "D": 0.0749
+  }
+ },
+ "summary_edges": {
+  "factory_text": {
+   "recall": 0.6333333333333333,
+   "ci95": [
+    0.4666666666666667,
+    0.8
+   ],
+   "recall_iou50": 0.6,
+   "per_stream": {
+    "A": "6/7",
+    "B": "5/7",
+    "C": "5/8",
+    "D": "3/8"
+   },
+   "precision": 0.5566856022853697,
+   "decoy_hits": 5,
+   "boundary_bad": 0
+  },
+  "factory_all": {
+   "recall": 0.6333333333333333,
+   "ci95": [
+    0.4666666666666667,
+    0.8
+   ],
+   "recall_iou50": 0.6,
+   "per_stream": {
+    "A": "6/7",
+    "B": "5/7",
+    "C": "5/8",
+    "D": "3/8"
+   },
+   "precision": 0.5566856022853697,
+   "decoy_hits": 5,
+   "boundary_bad": 0
+  },
+  "structure_only": {
+   "recall": 0.5666666666666667,
+   "ci95": [
+    0.36666666666666664,
+    0.7333333333333333
+   ],
+   "recall_iou50": 0.4,
+   "per_stream": {
+    "A": "4/7",
+    "B": "3/7",
+    "C": "5/8",
+    "D": "5/8"
+   },
+   "precision": 0.4122287647125914,
+   "decoy_hits": 4,
+   "boundary_bad": 2
+  },
+  "hook_only": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.2,
+   "per_stream": {
+    "A": "2/7",
+    "B": "3/7",
+    "C": "3/8",
+    "D": "5/8"
+   },
+   "precision": 0.307510833293897,
+   "decoy_hits": 5,
+   "boundary_bad": 1
+  },
+  "loudness_only": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.3,
+   "per_stream": {
+    "A": "2/7",
+    "B": "4/7",
+    "C": "3/8",
+    "D": "4/8"
+   },
+   "precision": 0.4061445933515134,
+   "decoy_hits": 2,
+   "boundary_bad": 0
+  },
+  "random_100": {
+   "recall_mean": 0.3495982142857143,
+   "precision_mean": 0.30978554842660067,
+   "decoy_hits_mean": 0.9575
+  },
+  "wer": {
+   "A": 0.0767,
+   "B": 0.0876,
+   "C": 0.0566,
+   "D": 0.0749
+  }
+ },
+ "budget": {
+  "curve": {
+   "0.5": {
+    "tuned": 10,
+    "structure": 9,
+    "random": 5.66,
+    "labels": 30
+   },
+   "1.0": {
+    "tuned": 22,
+    "structure": 17,
+    "random": 10.64,
+    "labels": 30
+   },
+   "1.5": {
+    "tuned": 24,
+    "structure": 23,
+    "random": 15.879999999999999,
+    "labels": 30
+   },
+   "2.0": {
+    "tuned": 28,
+    "structure": 30,
+    "random": 20.720000000000002,
+    "labels": 30
+   },
+   "3.0": {
+    "tuned": 30,
+    "structure": 30,
+    "random": 23.16,
+    "labels": 30
+   }
+  },
+  "miss_kinds": {
+   "outranked": 8
+  }
+ },
+ "summary_v6": {
+  "factory_text": {
+   "recall": 0.7333333333333333,
+   "ci95": [
+    0.5666666666666667,
+    0.9
+   ],
+   "recall_iou50": 0.7,
+   "per_stream": {
+    "A": "6/7",
+    "B": "5/7",
+    "C": "6/8",
+    "D": "5/8"
+   },
+   "precision": 0.6366870419746086,
+   "decoy_hits": 3,
+   "boundary_bad": 2
+  },
+  "factory_all": {
+   "recall": 0.7333333333333333,
+   "ci95": [
+    0.5666666666666667,
+    0.9
+   ],
+   "recall_iou50": 0.7,
+   "per_stream": {
+    "A": "6/7",
+    "B": "5/7",
+    "C": "6/8",
+    "D": "5/8"
+   },
+   "precision": 0.6366870419746086,
+   "decoy_hits": 3,
+   "boundary_bad": 2
+  },
+  "structure_only": {
+   "recall": 0.5666666666666667,
+   "ci95": [
+    0.36666666666666664,
+    0.7333333333333333
+   ],
+   "recall_iou50": 0.4,
+   "per_stream": {
+    "A": "4/7",
+    "B": "3/7",
+    "C": "5/8",
+    "D": "5/8"
+   },
+   "precision": 0.4122287647125914,
+   "decoy_hits": 4,
+   "boundary_bad": 2
+  },
+  "hook_only": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.2,
+   "per_stream": {
+    "A": "2/7",
+    "B": "3/7",
+    "C": "3/8",
+    "D": "5/8"
+   },
+   "precision": 0.307510833293897,
+   "decoy_hits": 5,
+   "boundary_bad": 1
+  },
+  "loudness_only": {
+   "recall": 0.43333333333333335,
+   "ci95": [
+    0.26666666666666666,
+    0.6
+   ],
+   "recall_iou50": 0.3,
+   "per_stream": {
+    "A": "2/7",
+    "B": "4/7",
+    "C": "3/8",
+    "D": "4/8"
+   },
+   "precision": 0.4061445933515134,
+   "decoy_hits": 2,
+   "boundary_bad": 0
+  },
+  "random_100": {
+   "recall_mean": 0.3420982142857143,
+   "precision_mean": 0.30475812633964977,
+   "decoy_hits_mean": 0.98
+  },
+  "wer": {
+   "A": 0.0767,
+   "B": 0.0876,
+   "C": 0.0566,
+   "D": 0.0749
+  }
+ }
+}

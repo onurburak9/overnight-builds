@@ -1,0 +1,724 @@
+{
+ "summary": {
+  "factory_text": {
+   "recall": 0.7142857142857143,
+   "ci95": [
+    0.5,
+    0.9285714285714286
+   ],
+   "recall_iou50": 0.6428571428571429,
+   "per_stream": {
+    "A": "6/7",
+    "B": "4/7"
+   },
+   "precision": 0.5842182912246354,
+   "decoy_hits": 2,
+   "boundary_bad": 7
+  },
+  "factory_all": {
+   "recall": 0.7142857142857143,
+   "ci95": [
+    0.5,
+    0.9285714285714286
+   ],
+   "recall_iou50": 0.6428571428571429,
+   "per_stream": {
+    "A": "6/7",
+    "B": "4/7"
+   },
+   "precision": 0.5842182912246354,
+   "decoy_hits": 2,
+   "boundary_bad": 7
+  },
+  "structure_only": {
+   "recall": 0.42857142857142855,
+   "ci95": [
+    0.14285714285714285,
+    0.7142857142857143
+   ],
+   "recall_iou50": 0.2857142857142857,
+   "per_stream": {
+    "A": "3/7",
+    "B": "3/7"
+   },
+   "precision": 0.35798670974378377,
+   "decoy_hits": 1,
+   "boundary_bad": 11
+  },
+  "hook_only": {
+   "recall": 0.35714285714285715,
+   "ci95": [
+    0.14285714285714285,
+    0.5714285714285714
+   ],
+   "recall_iou50": 0.2857142857142857,
+   "per_stream": {
+    "A": "2/7",
+    "B": "3/7"
+   },
+   "precision": 0.25799418422830883,
+   "decoy_hits": 3,
+   "boundary_bad": 6
+  },
+  "loudness_only": {
+   "recall": 0.5,
+   "ci95": [
+    0.21428571428571427,
+    0.7857142857142857
+   ],
+   "recall_iou50": 0.42857142857142855,
+   "per_stream": {
+    "A": "3/7",
+    "B": "4/7"
+   },
+   "precision": 0.5339872406237498,
+   "decoy_hits": 0,
+   "boundary_bad": 6
+  },
+  "random_100": {
+   "recall_mean": 0.3385714285714286,
+   "precision_mean": 0.28780200267859335,
+   "decoy_hits_mean": 0.845
+  },
+  "wer": {
+   "A": 0.3251,
+   "B": 0.2923
+  }
+ },
+ "per_stream": {
+  "A": {
+   "factory_text": {
+    "hits": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "hits_iou50": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "precision": 0.7166418378228767,
+    "decoy_hits": 0,
+    "boundary_bad": 4,
+    "clips": [
+     {
+      "start": 120.531,
+      "end": 163.439,
+      "score": 0.43431
+     },
+     {
+      "start": 188.097,
+      "end": 229.909,
+      "score": 0.44944
+     },
+     {
+      "start": 287.655,
+      "end": 321.539,
+      "score": 0.52508
+     },
+     {
+      "start": 339.735,
+      "end": 375.231,
+      "score": 0.46546
+     },
+     {
+      "start": 488.437,
+      "end": 505.731,
+      "score": 0.39969
+     },
+     {
+      "start": 548.363,
+      "end": 585.543,
+      "score": 0.42194
+     },
+     {
+      "start": 599.247,
+      "end": 636.355,
+      "score": 0.49353
+     }
+    ]
+   },
+   "factory_all": {
+    "hits": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "hits_iou50": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "precision": 0.7166418378228767,
+    "decoy_hits": 0,
+    "boundary_bad": 4,
+    "clips": [
+     {
+      "start": 120.531,
+      "end": 163.439,
+      "score": 0.43431
+     },
+     {
+      "start": 188.097,
+      "end": 229.909,
+      "score": 0.44944
+     },
+     {
+      "start": 287.655,
+      "end": 321.539,
+      "score": 0.52508
+     },
+     {
+      "start": 339.735,
+      "end": 375.231,
+      "score": 0.46546
+     },
+     {
+      "start": 488.437,
+      "end": 505.731,
+      "score": 0.39969
+     },
+     {
+      "start": 548.363,
+      "end": 585.543,
+      "score": 0.42194
+     },
+     {
+      "start": 599.247,
+      "end": 636.355,
+      "score": 0.49353
+     }
+    ]
+   },
+   "structure_only": {
+    "hits": [
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     true
+    ],
+    "hits_iou50": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "precision": 0.3517630453802595,
+    "decoy_hits": 1,
+    "boundary_bad": 5,
+    "clips": [
+     {
+      "start": 10.695,
+      "end": 45.395,
+      "score": 0.18601
+     },
+     {
+      "start": 138.889,
+      "end": 175.339,
+      "score": 0.19747
+     },
+     {
+      "start": 196.459,
+      "end": 229.909,
+      "score": 0.32728
+     },
+     {
+      "start": 287.655,
+      "end": 321.539,
+      "score": 0.52508
+     },
+     {
+      "start": 465.337,
+      "end": 499.969,
+      "score": 0.25117
+     },
+     {
+      "start": 596.697,
+      "end": 631.647,
+      "score": 0.38359
+     },
+     {
+      "start": 673.535,
+      "end": 707.777,
+      "score": 0.28211
+     }
+    ]
+   },
+   "loudness_only": {
+    "hits": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false
+    ],
+    "hits_iou50": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false
+    ],
+    "precision": 0.4014326522918085,
+    "decoy_hits": 0,
+    "boundary_bad": 5,
+    "clips": [
+     {
+      "start": 112.431,
+      "end": 134.939,
+      "score": 0.10133
+     },
+     {
+      "start": 157.039,
+      "end": 175.339,
+      "score": 0.16506
+     },
+     {
+      "start": 262.499,
+      "end": 278.305,
+      "score": 0.34154
+     },
+     {
+      "start": 334.635,
+      "end": 350.605,
+      "score": 0.09897
+     },
+     {
+      "start": 357.555,
+      "end": 375.231,
+      "score": 0.28195
+     },
+     {
+      "start": 381.731,
+      "end": 399.343,
+      "score": 0.08482
+     },
+     {
+      "start": 680.635,
+      "end": 710.689,
+      "score": 0.22839
+     }
+    ]
+   },
+   "hook_only": {
+    "hits": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "hits_iou50": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "precision": 0.21661410865070319,
+    "decoy_hits": 2,
+    "boundary_bad": 4,
+    "clips": [
+     {
+      "start": 77.201,
+      "end": 125.581,
+      "score": 0.10525
+     },
+     {
+      "start": 157.039,
+      "end": 206.459,
+      "score": 0.20423
+     },
+     {
+      "start": 368.305,
+      "end": 406.843,
+      "score": 0.0845
+     },
+     {
+      "start": 434.869,
+      "end": 479.487,
+      "score": 0.02031
+     },
+     {
+      "start": 520.581,
+      "end": 574.493,
+      "score": 0.02034
+     },
+     {
+      "start": 581.093,
+      "end": 640.305,
+      "score": 0.13443
+     },
+     {
+      "start": 664.735,
+      "end": 716.939,
+      "score": 0.03265
+     }
+    ]
+   },
+   "random_100": {
+    "recall_mean": 0.4157142857142857,
+    "precision_mean": 0.339852318355469,
+    "decoy_hits_mean": 0.72
+   },
+   "wer": 0.3251377702416278
+  },
+  "B": {
+   "factory_text": {
+    "hits": [
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     false
+    ],
+    "hits_iou50": [
+     true,
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "precision": 0.4517947446263942,
+    "decoy_hits": 2,
+    "boundary_bad": 3,
+    "clips": [
+     {
+      "start": 53.863,
+      "end": 92.047,
+      "score": 0.48998
+     },
+     {
+      "start": 126.747,
+      "end": 156.235,
+      "score": 0.49781
+     },
+     {
+      "start": 242.365,
+      "end": 265.233,
+      "score": 0.49307
+     },
+     {
+      "start": 409.305,
+      "end": 436.947,
+      "score": 0.54915
+     },
+     {
+      "start": 517.729,
+      "end": 554.497,
+      "score": 0.47998
+     },
+     {
+      "start": 592.625,
+      "end": 625.439,
+      "score": 0.41844
+     },
+     {
+      "start": 633.441,
+      "end": 671.503,
+      "score": 0.47627
+     }
+    ]
+   },
+   "factory_all": {
+    "hits": [
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     false
+    ],
+    "hits_iou50": [
+     true,
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "precision": 0.4517947446263942,
+    "decoy_hits": 2,
+    "boundary_bad": 3,
+    "clips": [
+     {
+      "start": 53.863,
+      "end": 92.047,
+      "score": 0.48998
+     },
+     {
+      "start": 126.747,
+      "end": 156.235,
+      "score": 0.49781
+     },
+     {
+      "start": 242.365,
+      "end": 265.233,
+      "score": 0.49307
+     },
+     {
+      "start": 409.305,
+      "end": 436.947,
+      "score": 0.54915
+     },
+     {
+      "start": 517.729,
+      "end": 554.497,
+      "score": 0.47998
+     },
+     {
+      "start": 592.625,
+      "end": 625.439,
+      "score": 0.41844
+     },
+     {
+      "start": 633.441,
+      "end": 671.503,
+      "score": 0.47627
+     }
+    ]
+   },
+   "structure_only": {
+    "hits": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "hits_iou50": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "precision": 0.3642103741073081,
+    "decoy_hits": 0,
+    "boundary_bad": 6,
+    "clips": [
+     {
+      "start": 28.763,
+      "end": 64.463,
+      "score": 0.31661
+     },
+     {
+      "start": 100.497,
+      "end": 134.947,
+      "score": 0.35174
+     },
+     {
+      "start": 145.473,
+      "end": 182.029,
+      "score": 0.27703
+     },
+     {
+      "start": 202.229,
+      "end": 238.815,
+      "score": 0.31341
+     },
+     {
+      "start": 436.947,
+      "end": 472.647,
+      "score": 0.22832
+     },
+     {
+      "start": 625.439,
+      "end": 660.453,
+      "score": 0.33036
+     },
+     {
+      "start": 694.103,
+      "end": 729.063,
+      "score": 0.16016
+     }
+    ]
+   },
+   "loudness_only": {
+    "hits": [
+     false,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "hits_iou50": [
+     false,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "precision": 0.6665418289556911,
+    "decoy_hits": 0,
+    "boundary_bad": 1,
+    "clips": [
+     {
+      "start": 202.229,
+      "end": 218.173,
+      "score": 0.24933
+     },
+     {
+      "start": 261.783,
+      "end": 279.009,
+      "score": 0.02706
+     },
+     {
+      "start": 359.479,
+      "end": 375.501,
+      "score": 0.01645
+     },
+     {
+      "start": 419.455,
+      "end": 436.947,
+      "score": 0.39544
+     },
+     {
+      "start": 560.847,
+      "end": 577.019,
+      "score": 0.09295
+     },
+     {
+      "start": 592.625,
+      "end": 611.777,
+      "score": 0.32849
+     },
+     {
+      "start": 690.653,
+      "end": 708.801,
+      "score": 0.1763
+     }
+    ]
+   },
+   "hook_only": {
+    "hits": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    "hits_iou50": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    "precision": 0.2993742598059145,
+    "decoy_hits": 1,
+    "boundary_bad": 2,
+    "clips": [
+     {
+      "start": 6.309,
+      "end": 53.863,
+      "score": 0.03406
+     },
+     {
+      "start": 112.397,
+      "end": 167.635,
+      "score": 0.1544
+     },
+     {
+      "start": 184.979,
+      "end": 242.365,
+      "score": 0.15057
+     },
+     {
+      "start": 261.783,
+      "end": 317.221,
+      "score": -0.05401
+     },
+     {
+      "start": 334.371,
+      "end": 393.449,
+      "score": 0.12307
+     },
+     {
+      "start": 446.447,
+      "end": 484.385,
+      "score": 0.12331
+     },
+     {
+      "start": 705.003,
+      "end": 731.809,
+      "score": 0.15069
+     }
+    ]
+   },
+   "random_100": {
+    "recall_mean": 0.26142857142857145,
+    "precision_mean": 0.23575168700171772,
+    "decoy_hits_mean": 0.97
+   },
+   "wer": 0.29228100607111884
+  }
+ },
+ "weights": {
+  "hook": -0.1,
+  "complete": 0.0,
+  "novelty": 0.1,
+  "density": 0.1,
+  "specifics": 0.0,
+  "turn": 0.0,
+  "length": 0.1,
+  "housekeeping": -0.1,
+  "invite": 0.1,
+  "reaction": 0.1,
+  "vague": -0.1,
+  "narrative": 0.1,
+  "sustained": 0.1,
+  "loudness": 0.0,
+  "rate": 0.0
+ },
+ "transcript": "transcript_na.json"
+}

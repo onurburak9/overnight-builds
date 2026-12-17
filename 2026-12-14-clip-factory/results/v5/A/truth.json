@@ -1,0 +1,3119 @@
+{
+ "id": "A",
+ "title": "Latency Budget, Episode 41: Lessons from Building Voice Agents",
+ "duration": 740.877,
+ "seed": 7,
+ "lines": [
+  {
+   "i": 0,
+   "speaker": "Maya",
+   "start": 0.6,
+   "end": 4.388,
+   "text": "Okay, I think we're live. Are we live? The little light is on."
+  },
+  {
+   "i": 1,
+   "speaker": "Dev",
+   "start": 4.94,
+   "end": 8.85,
+   "text": "We're live. Hi everybody, welcome back to Latency Budget. I'm Dev."
+  },
+  {
+   "i": 2,
+   "speaker": "Maya",
+   "start": 9.381,
+   "end": 16.423,
+   "text": "And I'm Maya. Um, so today we're doing a sort of grab bag episode about building voice agents, stuff we've learned the hard way."
+  },
+  {
+   "i": 3,
+   "speaker": "Dev",
+   "start": 16.625,
+   "end": 25.643,
+   "text": "Mostly the hard way. Yeah. Before we start, quick housekeeping, we moved the newsletter to Thursdays, so if you were looking for it on Monday, that's why."
+  },
+  {
+   "i": 4,
+   "speaker": "Maya",
+   "start": 26.413,
+   "end": 31.2,
+   "text": "Right. And thank you to everyone who sent questions. We'll get to a few of those at the end, probably."
+  },
+  {
+   "i": 5,
+   "speaker": "Dev",
+   "start": 31.821,
+   "end": 33.869,
+   "text": "Probably. We say that every week."
+  },
+  {
+   "i": 6,
+   "speaker": "Maya",
+   "start": 34.317,
+   "end": 39.258,
+   "text": "We do. Okay, so, I want to start with latency because that's, like, the whole name of the show."
+  },
+  {
+   "i": 7,
+   "speaker": "Dev",
+   "start": 40.052,
+   "end": 40.644,
+   "text": "Sure, yeah."
+  },
+  {
+   "i": 8,
+   "speaker": "Maya",
+   "start": 40.882,
+   "end": 49.328,
+   "text": "So for people who are new, a voice agent is basically a pipeline. Speech comes in, you transcribe it, a model thinks about it, and then you turn the answer back into speech."
+  },
+  {
+   "i": 9,
+   "speaker": "Dev",
+   "start": 49.614,
+   "end": 53.676,
+   "text": "And every one of those boxes adds time. And the user is just sitting there in silence."
+  },
+  {
+   "i": 10,
+   "speaker": "Maya",
+   "start": 54.105,
+   "end": 60.528,
+   "text": "Yeah. And silence on a phone call feels way longer than silence in a chat window. Like, two seconds in a chat is nothing."
+  },
+  {
+   "i": 11,
+   "speaker": "Dev",
+   "start": 60.723,
+   "end": 64.613,
+   "text": "Two seconds on a call and people start saying hello, hello, are you there."
+  },
+  {
+   "i": 12,
+   "speaker": "Maya",
+   "start": 65.084,
+   "end": 70.934,
+   "text": "Exactly. Okay so, let me share my screen, I have the dashboard from last week. Can you see it?"
+  },
+  {
+   "i": 13,
+   "speaker": "Dev",
+   "start": 71.424,
+   "end": 74.112,
+   "text": "I see your desktop. I see a lot of tabs."
+  },
+  {
+   "i": 14,
+   "speaker": "Maya",
+   "start": 74.786,
+   "end": 79.623,
+   "text": "Ignore the tabs. Okay, here. This is response time per turn across all the calls."
+  },
+  {
+   "i": 15,
+   "speaker": "Dev",
+   "start": 80.167,
+   "end": 80.822,
+   "text": "Okay."
+  },
+  {
+   "i": 16,
+   "speaker": "Maya",
+   "start": 81.188,
+   "end": 92.147,
+   "text": "Here's the thing about our stack, just so people know what they're looking at. We've got the streaming transcription on one box, then the router service, then the model call, then the speech service, and there's a queue between the router and the model."
+  },
+  {
+   "i": 17,
+   "speaker": "Dev",
+   "start": 92.611,
+   "end": 94.189,
+   "text": "And the queue is in the same region now."
+  },
+  {
+   "i": 18,
+   "speaker": "Maya",
+   "start": 94.706,
+   "end": 106.593,
+   "text": "Same region as of version two point three. Before that it was cross region, and there were, I think, four hops total. Now it's three hops. And the config for that lives in the deploy file, the one with the yellow header."
+  },
+  {
+   "i": 19,
+   "speaker": "Dev",
+   "start": 107.316,
+   "end": 109.041,
+   "text": "The yellow header file. Got it."
+  },
+  {
+   "i": 20,
+   "speaker": "Maya",
+   "start": 109.426,
+   "end": 110.971,
+   "text": "Yeah. Um, so anyway."
+  },
+  {
+   "i": 21,
+   "speaker": "Dev",
+   "start": 111.556,
+   "end": 113.852,
+   "text": "Can I jump in with the thing I've been saying for like a month?"
+  },
+  {
+   "i": 22,
+   "speaker": "Maya",
+   "start": 114.711,
+   "end": 116.216,
+   "text": "Please, go ahead, you're going to anyway."
+  },
+  {
+   "i": 23,
+   "speaker": "Dev",
+   "start": 116.412,
+   "end": 125.313,
+   "text": "Stop optimizing average latency. Nobody experiences the average. A user has one call, and if that call hits your slow tail, that's the product to them."
+  },
+  {
+   "i": 24,
+   "speaker": "Dev",
+   "start": 125.911,
+   "end": 134.849,
+   "text": "Our average was eight hundred milliseconds and we were so proud. Our p ninety five was three point one seconds. One in twenty turns, the customer thought the line had died."
+  },
+  {
+   "i": 25,
+   "speaker": "Maya",
+   "start": 135.288,
+   "end": 136.964,
+   "text": "And that's the one they tell their friends about."
+  },
+  {
+   "i": 26,
+   "speaker": "Dev",
+   "start": 137.46,
+   "end": 143.123,
+   "text": "That's the only one they tell their friends about. Nobody calls their sister to say the robot answered in eight hundred milliseconds."
+  },
+  {
+   "i": 27,
+   "speaker": "Maya",
+   "start": 143.317,
+   "end": 147.952,
+   "text": "Yeah, fair. Okay. So, the tail. Where was the tail coming from?"
+  },
+  {
+   "i": 28,
+   "speaker": "Dev",
+   "start": 148.288,
+   "end": 153.559,
+   "text": "Mostly the model call, when the prompt got long. Long calls, long context, slower turns."
+  },
+  {
+   "i": 29,
+   "speaker": "Maya",
+   "start": 153.769,
+   "end": 156.885,
+   "text": "How long are we talking, like how many turns before it gets slow?"
+  },
+  {
+   "i": 30,
+   "speaker": "Dev",
+   "start": 157.698,
+   "end": 167.695,
+   "text": "It's not a clean line. Somewhere after twenty turns you start to feel it. But some calls are twenty turns of yes and no, and some are five turns of somebody reading their whole address and order history."
+  },
+  {
+   "i": 31,
+   "speaker": "Maya",
+   "start": 168.054,
+   "end": 170.225,
+   "text": "Right, and the order history ones are the worst."
+  },
+  {
+   "i": 32,
+   "speaker": "Dev",
+   "start": 171.038,
+   "end": 174.441,
+   "text": "They're the worst. Someone read us a receipt once. The whole receipt."
+  },
+  {
+   "i": 33,
+   "speaker": "Maya",
+   "start": 174.723,
+   "end": 179.46,
+   "text": "Okay, and trimming, what does that actually mean for us? Like, we summarize the old turns?"
+  },
+  {
+   "i": 34,
+   "speaker": "Dev",
+   "start": 179.974,
+   "end": 189.163,
+   "text": "Kind of. We keep the last few turns word for word and squash the rest into a little summary. It's not perfect. Sometimes it forgets the person's name, which is bad."
+  },
+  {
+   "i": 35,
+   "speaker": "Maya",
+   "start": 189.316,
+   "end": 192.463,
+   "text": "Yeah, forgetting the name is bad. People notice that immediately."
+  },
+  {
+   "i": 36,
+   "speaker": "Maya",
+   "start": 192.911,
+   "end": 194.765,
+   "text": "Right, right. Which makes sense."
+  },
+  {
+   "i": 37,
+   "speaker": "Dev",
+   "start": 195.302,
+   "end": 198.426,
+   "text": "Yeah. So we started trimming history. That helped some."
+  },
+  {
+   "i": 38,
+   "speaker": "Maya",
+   "start": 198.616,
+   "end": 204.417,
+   "text": "Okay. Um, I want to talk about interruptions next, because I think that's where most of our bugs actually are."
+  },
+  {
+   "i": 39,
+   "speaker": "Dev",
+   "start": 205.223,
+   "end": 205.85,
+   "text": "Barge in."
+  },
+  {
+   "i": 40,
+   "speaker": "Maya",
+   "start": 206.299,
+   "end": 212.764,
+   "text": "Barge in, yeah. So when a person starts talking while the agent is talking, the agent has to stop. Sounds simple."
+  },
+  {
+   "i": 41,
+   "speaker": "Dev",
+   "start": 212.961,
+   "end": 219.673,
+   "text": "And it has to stop fast, too. If it keeps talking for a full second after you start, it feels like it's ignoring you."
+  },
+  {
+   "i": 42,
+   "speaker": "Maya",
+   "start": 219.945,
+   "end": 226.703,
+   "text": "Yeah, and then the person talks louder, and then they're annoyed, and now the transcript is a mess because two voices overlapped."
+  },
+  {
+   "i": 43,
+   "speaker": "Dev",
+   "start": 226.853,
+   "end": 232.298,
+   "text": "And then you have to figure out what it already said before it stopped. Because the model thinks it said the whole sentence."
+  },
+  {
+   "i": 44,
+   "speaker": "Maya",
+   "start": 232.721,
+   "end": 237.224,
+   "text": "Right. That's a whole other thing. We should do an episode just on that, honestly."
+  },
+  {
+   "i": 45,
+   "speaker": "Dev",
+   "start": 237.835,
+   "end": 238.636,
+   "text": "Write it down."
+  },
+  {
+   "i": 46,
+   "speaker": "Maya",
+   "start": 239.047,
+   "end": 240.858,
+   "text": "I'm writing it down. Okay."
+  },
+  {
+   "i": 47,
+   "speaker": "Dev",
+   "start": 241.645,
+   "end": 242.597,
+   "text": "It's not simple."
+  },
+  {
+   "i": 48,
+   "speaker": "Maya",
+   "start": 243.111,
+   "end": 246.956,
+   "text": "It's really not. Okay, so story time. This is my favorite bug of the year."
+  },
+  {
+   "i": 49,
+   "speaker": "Dev",
+   "start": 247.363,
+   "end": 248.139,
+   "text": "Oh, the dog."
+  },
+  {
+   "i": 50,
+   "speaker": "Maya",
+   "start": 248.41,
+   "end": 260.916,
+   "text": "The dog. So we had a customer, a woman calling to reschedule a plumber, and her dog was barking in the background. And every time the dog barked, our agent stopped mid sentence and said, sorry, go ahead. And the dog would bark again."
+  },
+  {
+   "i": 51,
+   "speaker": "Maya",
+   "start": 261.351,
+   "end": 268.854,
+   "text": "And the agent would say, sorry, go ahead. It did this nine times. She finally just yelled, I am not the one talking, and hung up."
+  },
+  {
+   "i": 52,
+   "speaker": "Dev",
+   "start": 269.024,
+   "end": 271.339,
+   "text": "The agent was being so polite to the dog."
+  },
+  {
+   "i": 53,
+   "speaker": "Maya",
+   "start": 272.136,
+   "end": 275.046,
+   "text": "It was the most respectful conversation that dog has ever had."
+  },
+  {
+   "i": 54,
+   "speaker": "Dev",
+   "start": 275.471,
+   "end": 277.638,
+   "text": "Okay but the actual fix there was interesting."
+  },
+  {
+   "i": 55,
+   "speaker": "Maya",
+   "start": 278.187,
+   "end": 285.341,
+   "text": "Yeah, so we stopped treating any sound as an interruption. Now it has to be speech, and it has to last a certain amount of time."
+  },
+  {
+   "i": 56,
+   "speaker": "Dev",
+   "start": 285.658,
+   "end": 287.388,
+   "text": "Which brings up the threshold stuff."
+  },
+  {
+   "i": 57,
+   "speaker": "Maya",
+   "start": 288.177,
+   "end": 300.588,
+   "text": "So this is the part I actually want people to take away. We had the agent wait eight hundred milliseconds of silence before deciding the person was done talking, and users said it felt slow. So we dropped it to five hundred, and our hang ups went up, not down."
+  },
+  {
+   "i": 58,
+   "speaker": "Dev",
+   "start": 301.293,
+   "end": 302.999,
+   "text": "Because it started cutting people off."
+  },
+  {
+   "i": 59,
+   "speaker": "Maya",
+   "start": 303.416,
+   "end": 319.293,
+   "text": "People pause in the middle of a phone number. Five five five, pause, and the agent jumps in. We ended up at six fifty, plus a rule that if the last thing sounded like an unfinished number or a word like and or so, we wait longer. That cut hang ups by about thirty percent compared to either extreme."
+  },
+  {
+   "i": 60,
+   "speaker": "Dev",
+   "start": 319.653,
+   "end": 321.811,
+   "text": "Thirty percent from one number and one rule."
+  },
+  {
+   "i": 61,
+   "speaker": "Maya",
+   "start": 322.678,
+   "end": 324.826,
+   "text": "From one number and one rule."
+  },
+  {
+   "i": 62,
+   "speaker": "Dev",
+   "start": 325.717,
+   "end": 329.648,
+   "text": "Yeah. Okay, um, what else is on the list. Let me pull up our doc."
+  },
+  {
+   "i": 63,
+   "speaker": "Maya",
+   "start": 329.963,
+   "end": 334.174,
+   "text": "It's the one called episode forty one, not the one called episode forty one final."
+  },
+  {
+   "i": 64,
+   "speaker": "Dev",
+   "start": 334.477,
+   "end": 337.953,
+   "text": "Of course. Okay, so the next thing is filler words."
+  },
+  {
+   "i": 65,
+   "speaker": "Maya",
+   "start": 338.733,
+   "end": 341.02,
+   "text": "Oh no. Okay. We disagree on this."
+  },
+  {
+   "i": 66,
+   "speaker": "Dev",
+   "start": 341.77,
+   "end": 349.383,
+   "text": "We do. So my position is that the agent should say little things like, um, let me check, or one second, while the model is thinking. It covers the gap."
+  },
+  {
+   "i": 67,
+   "speaker": "Maya",
+   "start": 350.215,
+   "end": 356.17,
+   "text": "And my position is that's lying. You're making the machine pretend to have a human hesitation so people don't notice it's slow."
+  },
+  {
+   "i": 68,
+   "speaker": "Dev",
+   "start": 356.679,
+   "end": 364.789,
+   "text": "It's not lying, it's manners! If a human receptionist goes silent for two seconds you'd think they hung up too. Let me check is true, it is literally checking."
+  },
+  {
+   "i": 69,
+   "speaker": "Maya",
+   "start": 365.188,
+   "end": 371.04,
+   "text": "Okay but you put um in there. It does not need to say um. Nobody needs a computer to say um. That's a costume, Dev."
+  },
+  {
+   "i": 70,
+   "speaker": "Dev",
+   "start": 371.487,
+   "end": 374.082,
+   "text": "Fine, I'll give you the um. I'm keeping let me check."
+  },
+  {
+   "i": 71,
+   "speaker": "Maya",
+   "start": 374.776,
+   "end": 376.919,
+   "text": "Okay. That's, yeah, I can live with that."
+  },
+  {
+   "i": 72,
+   "speaker": "Dev",
+   "start": 377.182,
+   "end": 378.509,
+   "text": "Wow, we resolved something on air."
+  },
+  {
+   "i": 73,
+   "speaker": "Maya",
+   "start": 378.769,
+   "end": 381.632,
+   "text": "First time. Okay, testing. Let's talk about testing."
+  },
+  {
+   "i": 74,
+   "speaker": "Dev",
+   "start": 382.275,
+   "end": 389.811,
+   "text": "Wait, I want to say one more thing on the filler stuff, actually, sorry. The other option is you just make the model faster, and then you don't need any of it."
+  },
+  {
+   "i": 75,
+   "speaker": "Maya",
+   "start": 390.059,
+   "end": 391.218,
+   "text": "Which is the real answer."
+  },
+  {
+   "i": 76,
+   "speaker": "Dev",
+   "start": 391.855,
+   "end": 396.628,
+   "text": "Which is the real answer, but it's also the expensive answer. So in the meantime."
+  },
+  {
+   "i": 77,
+   "speaker": "Maya",
+   "start": 397.103,
+   "end": 400.588,
+   "text": "In the meantime, let me check. Fine. Okay, now testing."
+  },
+  {
+   "i": 78,
+   "speaker": "Dev",
+   "start": 400.896,
+   "end": 405.404,
+   "text": "Yeah. So how do you even test a voice agent, is the question people ask us most."
+  },
+  {
+   "i": 79,
+   "speaker": "Maya",
+   "start": 405.734,
+   "end": 409.748,
+   "text": "Right. And the honest answer is, a lot of it is still people listening to calls."
+  },
+  {
+   "i": 80,
+   "speaker": "Dev",
+   "start": 410.212,
+   "end": 412.906,
+   "text": "We have a whole afternoon every Friday where we just listen."
+  },
+  {
+   "i": 81,
+   "speaker": "Maya",
+   "start": 413.321,
+   "end": 413.983,
+   "text": "Call club."
+  },
+  {
+   "i": 82,
+   "speaker": "Dev",
+   "start": 414.811,
+   "end": 416.4,
+   "text": "Call club. With snacks."
+  },
+  {
+   "i": 83,
+   "speaker": "Maya",
+   "start": 416.926,
+   "end": 418.243,
+   "text": "Dev brings the weird chips."
+  },
+  {
+   "i": 84,
+   "speaker": "Dev",
+   "start": 418.407,
+   "end": 420.23,
+   "text": "They're not weird, they're imported."
+  },
+  {
+   "i": 85,
+   "speaker": "Maya",
+   "start": 420.383,
+   "end": 422.06,
+   "text": "They're seaweed flavored."
+  },
+  {
+   "i": 86,
+   "speaker": "Dev",
+   "start": 422.565,
+   "end": 425.451,
+   "text": "Which is a normal flavor in a lot of the world. Anyway."
+  },
+  {
+   "i": 87,
+   "speaker": "Maya",
+   "start": 425.845,
+   "end": 433.674,
+   "text": "Anyway. So, call club is, we pick like twenty calls at random, and a few from the bottom of the satisfaction scores, and we just listen and take notes."
+  },
+  {
+   "i": 88,
+   "speaker": "Dev",
+   "start": 434.412,
+   "end": 438.638,
+   "text": "And it's honestly the most useful hour of the week. You hear stuff no dashboard shows you."
+  },
+  {
+   "i": 89,
+   "speaker": "Maya",
+   "start": 438.974,
+   "end": 439.771,
+   "text": "Like the dog."
+  },
+  {
+   "i": 90,
+   "speaker": "Dev",
+   "start": 440.302,
+   "end": 441.347,
+   "text": "Like the dog, yeah."
+  },
+  {
+   "i": 91,
+   "speaker": "Maya",
+   "start": 442.181,
+   "end": 448.779,
+   "text": "But we also have the automated stuff. We have simulated callers, basically one model pretending to be a customer and calling the other one."
+  },
+  {
+   "i": 92,
+   "speaker": "Dev",
+   "start": 449.308,
+   "end": 452.852,
+   "text": "And those are useful but they're too polite. Real callers are not polite."
+  },
+  {
+   "i": 93,
+   "speaker": "Maya",
+   "start": 453.341,
+   "end": 456.451,
+   "text": "Real callers are eating a sandwich in a car on the highway."
+  },
+  {
+   "i": 94,
+   "speaker": "Dev",
+   "start": 457.307,
+   "end": 458.224,
+   "text": "With the window down."
+  },
+  {
+   "i": 95,
+   "speaker": "Maya",
+   "start": 459.081,
+   "end": 463.692,
+   "text": "Yeah. Okay so, what did we learn from the test thing, though? Like the big one?"
+  },
+  {
+   "i": 96,
+   "speaker": "Dev",
+   "start": 464.549,
+   "end": 472.307,
+   "text": "Oh, the big one is basically what we said about the second run. Once we switched to the other set, the numbers from before kind of lined up with that thing from the review."
+  },
+  {
+   "i": 97,
+   "speaker": "Maya",
+   "start": 472.548,
+   "end": 474.612,
+   "text": "Right, with the one that Sam flagged."
+  },
+  {
+   "i": 98,
+   "speaker": "Dev",
+   "start": 474.942,
+   "end": 478.096,
+   "text": "Yeah, the one Sam flagged. So that was good to confirm."
+  },
+  {
+   "i": 99,
+   "speaker": "Maya",
+   "start": 478.834,
+   "end": 479.931,
+   "text": "Okay. Cool."
+  },
+  {
+   "i": 100,
+   "speaker": "Dev",
+   "start": 480.618,
+   "end": 483.499,
+   "text": "Hmm. Oh, I wanted to say one thing about eval sets, actually."
+  },
+  {
+   "i": 101,
+   "speaker": "Maya",
+   "start": 484.311,
+   "end": 484.75,
+   "text": "Go."
+  },
+  {
+   "i": 102,
+   "speaker": "Dev",
+   "start": 485.614,
+   "end": 497.341,
+   "text": "Your eval set is a diary of your past mistakes, not a map of the future. Every test in there exists because something already broke. So when everything passes, all it tells you is that you're not making last year's mistakes."
+  },
+  {
+   "i": 103,
+   "speaker": "Dev",
+   "start": 497.937,
+   "end": 503.589,
+   "text": "It says nothing about the new ones. The dog bug was not in anybody's test set until the dog showed up."
+  },
+  {
+   "i": 104,
+   "speaker": "Maya",
+   "start": 504.063,
+   "end": 505.788,
+   "text": "That's good. That's going on a mug."
+  },
+  {
+   "i": 105,
+   "speaker": "Dev",
+   "start": 506.085,
+   "end": 507.523,
+   "text": "Ha, yeah, put it on a mug."
+  },
+  {
+   "i": 106,
+   "speaker": "Maya",
+   "start": 507.688,
+   "end": 512.834,
+   "text": "Okay. Uh, I see a question in the chat, someone's asking what speech service we use."
+  },
+  {
+   "i": 107,
+   "speaker": "Dev",
+   "start": 512.998,
+   "end": 516.312,
+   "text": "We're not going to say, sorry. We switch every few months anyway."
+  },
+  {
+   "i": 108,
+   "speaker": "Maya",
+   "start": 516.846,
+   "end": 521.659,
+   "text": "Yeah, it changes. Okay, product lessons. Do you want to do the cancellation story?"
+  },
+  {
+   "i": 109,
+   "speaker": "Dev",
+   "start": 522.4,
+   "end": 525.345,
+   "text": "Wait, before that, can I get water? I've been talking a lot."
+  },
+  {
+   "i": 110,
+   "speaker": "Maya",
+   "start": 525.694,
+   "end": 530.07,
+   "text": "Go, go. I'll read chat. Um, someone says hi from Lisbon. Hi Lisbon."
+  },
+  {
+   "i": 111,
+   "speaker": "Dev",
+   "start": 530.423,
+   "end": 532.482,
+   "text": "Okay, I'm back. Hi Lisbon."
+  },
+  {
+   "i": 112,
+   "speaker": "Maya",
+   "start": 533.316,
+   "end": 537.682,
+   "text": "Someone's also asking if we're hiring. I think the answer is sort of, check the website."
+  },
+  {
+   "i": 113,
+   "speaker": "Dev",
+   "start": 537.944,
+   "end": 540.131,
+   "text": "Sort of, yeah. Check the website."
+  },
+  {
+   "i": 114,
+   "speaker": "Maya",
+   "start": 540.806,
+   "end": 542.489,
+   "text": "Okay. Product lessons."
+  },
+  {
+   "i": 115,
+   "speaker": "Dev",
+   "start": 543.155,
+   "end": 545.977,
+   "text": "Yeah. So this one changed how I think about the whole thing."
+  },
+  {
+   "i": 116,
+   "speaker": "Maya",
+   "start": 546.831,
+   "end": 547.301,
+   "text": "Go for it."
+  },
+  {
+   "i": 117,
+   "speaker": "Dev",
+   "start": 547.514,
+   "end": 555.427,
+   "text": "We built a flow for cancelling a gym membership. And the agent's voice was, you know, the default. Bright, chipper, very customer service."
+  },
+  {
+   "i": 118,
+   "speaker": "Dev",
+   "start": 555.979,
+   "end": 566.66,
+   "text": "And we got this review, and I still remember it word for word. It said, I told it my husband died and that's why I was cancelling, and it said, oh no, I'm so sorry to hear that! in the same voice you'd use for a free smoothie."
+  },
+  {
+   "i": 119,
+   "speaker": "Maya",
+   "start": 567.225,
+   "end": 567.666,
+   "text": "Oof."
+  },
+  {
+   "i": 120,
+   "speaker": "Dev",
+   "start": 567.913,
+   "end": 571.098,
+   "text": "And the words were fine. The words were correct. It was the tone."
+  },
+  {
+   "i": 121,
+   "speaker": "Dev",
+   "start": 571.386,
+   "end": 581.104,
+   "text": "So now we pick tone per flow. Cancellations, billing problems, anything where someone might be upset, the voice is slower and lower. Nobody ever writes a ticket saying the agent was too calm."
+  },
+  {
+   "i": 122,
+   "speaker": "Maya",
+   "start": 581.405,
+   "end": 582.964,
+   "text": "Yeah. That one hurt to read."
+  },
+  {
+   "i": 123,
+   "speaker": "Dev",
+   "start": 583.684,
+   "end": 584.415,
+   "text": "It really did."
+  },
+  {
+   "i": 124,
+   "speaker": "Maya",
+   "start": 584.698,
+   "end": 590.858,
+   "text": "Um, okay. So, related to that, I have a number, a fun one, actually not fun, a painful one."
+  },
+  {
+   "i": 125,
+   "speaker": "Dev",
+   "start": 591.196,
+   "end": 592.597,
+   "text": "Is this the voicemail thing?"
+  },
+  {
+   "i": 126,
+   "speaker": "Maya",
+   "start": 593.16,
+   "end": 594.271,
+   "text": "It's the voicemail thing."
+  },
+  {
+   "i": 127,
+   "speaker": "Dev",
+   "start": 595.122,
+   "end": 597.152,
+   "text": "Oh, I love this one. Tell it."
+  },
+  {
+   "i": 128,
+   "speaker": "Maya",
+   "start": 597.626,
+   "end": 610.928,
+   "text": "So we had outbound calls for appointment reminders. And we didn't detect voicemail properly. So the agent would call, get the voicemail greeting, and treat the beep as the person saying something. And then it would wait, and say, sorry, I didn't catch that."
+  },
+  {
+   "i": 129,
+   "speaker": "Maya",
+   "start": 611.316,
+   "end": 618.394,
+   "text": "And the voicemail would just keep recording. One call lasted eleven minutes. The agent apologized to an empty voicemail box forty times."
+  },
+  {
+   "i": 130,
+   "speaker": "Dev",
+   "start": 619.281,
+   "end": 620.092,
+   "text": "Forty times!"
+  },
+  {
+   "i": 131,
+   "speaker": "Maya",
+   "start": 620.772,
+   "end": 632.511,
+   "text": "And we were paying per minute on every piece of the pipeline. That one week of bad voicemail handling cost us more than our whole office coffee budget for the year. Now there's a hard rule, if nobody has said a real word in thirty seconds, hang up."
+  },
+  {
+   "i": 132,
+   "speaker": "Dev",
+   "start": 632.922,
+   "end": 634.692,
+   "text": "The coffee budget is not small, either."
+  },
+  {
+   "i": 133,
+   "speaker": "Maya",
+   "start": 634.895,
+   "end": 636.936,
+   "text": "The coffee budget is very not small."
+  },
+  {
+   "i": 134,
+   "speaker": "Dev",
+   "start": 637.208,
+   "end": 641.936,
+   "text": "Okay. What's next. Uh, we have, let me look, we have about ten minutes left I think."
+  },
+  {
+   "i": 135,
+   "speaker": "Maya",
+   "start": 642.739,
+   "end": 646.126,
+   "text": "Let's do the reader question about, um, the one about multiple languages."
+  },
+  {
+   "i": 136,
+   "speaker": "Dev",
+   "start": 646.458,
+   "end": 650.429,
+   "text": "Oh right. So someone asked if we support switching languages mid call."
+  },
+  {
+   "i": 137,
+   "speaker": "Maya",
+   "start": 650.697,
+   "end": 654.642,
+   "text": "And the answer is kind of. It mostly works if they switch at the start of a sentence."
+  },
+  {
+   "i": 138,
+   "speaker": "Dev",
+   "start": 655.513,
+   "end": 660.127,
+   "text": "If they switch in the middle of a sentence it gets confused. Which, honestly, so do I."
+  },
+  {
+   "i": 139,
+   "speaker": "Maya",
+   "start": 660.46,
+   "end": 667.491,
+   "text": "Yeah, same. Okay, here's another number thing, quick. So twenty two percent of our calls in October came in on Tuesdays."
+  },
+  {
+   "i": 140,
+   "speaker": "Dev",
+   "start": 667.908,
+   "end": 669.017,
+   "text": "Huh. Okay."
+  },
+  {
+   "i": 141,
+   "speaker": "Maya",
+   "start": 669.523,
+   "end": 674.997,
+   "text": "And then eighteen percent on Wednesdays, and the rest kind of spread out. Mondays were nineteen, I think, or twenty."
+  },
+  {
+   "i": 142,
+   "speaker": "Dev",
+   "start": 675.526,
+   "end": 676.355,
+   "text": "So pretty even."
+  },
+  {
+   "i": 143,
+   "speaker": "Maya",
+   "start": 676.572,
+   "end": 679.212,
+   "text": "Pretty even, yeah. I don't know why I wrote that down."
+  },
+  {
+   "i": 144,
+   "speaker": "Dev",
+   "start": 679.379,
+   "end": 684.647,
+   "text": "Ha. Okay. Um, I think one more thing I wanted to mention is just, like, logging."
+  },
+  {
+   "i": 145,
+   "speaker": "Maya",
+   "start": 685.236,
+   "end": 685.918,
+   "text": "Logs, yeah."
+  },
+  {
+   "i": 146,
+   "speaker": "Dev",
+   "start": 686.561,
+   "end": 692.286,
+   "text": "Log everything with timestamps per stage. If you can't tell which box was slow on a specific call, you can't fix it."
+  },
+  {
+   "i": 147,
+   "speaker": "Maya",
+   "start": 692.728,
+   "end": 695.213,
+   "text": "Right. We spent weeks guessing before we did that."
+  },
+  {
+   "i": 148,
+   "speaker": "Maya",
+   "start": 695.515,
+   "end": 703.351,
+   "text": "We had one call where we were sure the model was slow, and it turned out the speech service was waiting on a font file. A font file. For audio."
+  },
+  {
+   "i": 149,
+   "speaker": "Dev",
+   "start": 703.534,
+   "end": 706.28,
+   "text": "Don't ask. We still don't fully understand that one."
+  },
+  {
+   "i": 150,
+   "speaker": "Dev",
+   "start": 706.75,
+   "end": 709.388,
+   "text": "Weeks. Okay, I think that's basically the episode."
+  },
+  {
+   "i": 151,
+   "speaker": "Maya",
+   "start": 709.642,
+   "end": 715.692,
+   "text": "Wait, actually, one quick thing. People keep asking about cost. Like, is it expensive to run these."
+  },
+  {
+   "i": 152,
+   "speaker": "Dev",
+   "start": 716.468,
+   "end": 721.971,
+   "text": "It depends a lot on how long your calls are. Short calls, it's fine. Long calls, it adds up."
+  },
+  {
+   "i": 153,
+   "speaker": "Maya",
+   "start": 722.559,
+   "end": 724.683,
+   "text": "And the voicemail thing taught us that the hard way."
+  },
+  {
+   "i": 154,
+   "speaker": "Dev",
+   "start": 725.353,
+   "end": 728.414,
+   "text": "Very hard way. Okay, now I think that's the episode."
+  },
+  {
+   "i": 155,
+   "speaker": "Maya",
+   "start": 728.664,
+   "end": 734.162,
+   "text": "Yeah. Thanks for hanging out, everybody. Next week we have a guest, we'll announce who on the newsletter."
+  },
+  {
+   "i": 156,
+   "speaker": "Dev",
+   "start": 734.939,
+   "end": 736.313,
+   "text": "Which comes out Thursday now."
+  },
+  {
+   "i": 157,
+   "speaker": "Maya",
+   "start": 736.933,
+   "end": 739.249,
+   "text": "Thursday. Okay, bye everyone."
+  },
+  {
+   "i": 158,
+   "speaker": "Dev",
+   "start": 739.401,
+   "end": 739.877,
+   "text": "Bye."
+  }
+ ],
+ "sentences": [
+  {
+   "line": 0,
+   "start": 0.6,
+   "end": 2.071,
+   "text": "Okay, I think we're live."
+  },
+  {
+   "line": 0,
+   "start": 2.254,
+   "end": 2.977,
+   "text": "Are we live?"
+  },
+  {
+   "line": 0,
+   "start": 3.366,
+   "end": 4.388,
+   "text": "The little light is on."
+  },
+  {
+   "line": 1,
+   "start": 4.94,
+   "end": 5.584,
+   "text": "We're live."
+  },
+  {
+   "line": 1,
+   "start": 5.739,
+   "end": 7.941,
+   "text": "Hi everybody, welcome back to Latency Budget."
+  },
+  {
+   "line": 1,
+   "start": 8.259,
+   "end": 8.85,
+   "text": "I'm Dev."
+  },
+  {
+   "line": 2,
+   "start": 9.381,
+   "end": 10.146,
+   "text": "And I'm Maya."
+  },
+  {
+   "line": 2,
+   "start": 10.29,
+   "end": 16.423,
+   "text": "Um, so today we're doing a sort of grab bag episode about building voice agents, stuff we've learned the hard way."
+  },
+  {
+   "line": 3,
+   "start": 16.625,
+   "end": 17.891,
+   "text": "Mostly the hard way."
+  },
+  {
+   "line": 3,
+   "start": 18.08,
+   "end": 18.626,
+   "text": "Yeah."
+  },
+  {
+   "line": 3,
+   "start": 19.025,
+   "end": 25.643,
+   "text": "Before we start, quick housekeeping, we moved the newsletter to Thursdays, so if you were looking for it on Monday, that's why."
+  },
+  {
+   "line": 4,
+   "start": 26.413,
+   "end": 26.947,
+   "text": "Right."
+  },
+  {
+   "line": 4,
+   "start": 27.125,
+   "end": 29.095,
+   "text": "And thank you to everyone who sent questions."
+  },
+  {
+   "line": 4,
+   "start": 29.394,
+   "end": 31.2,
+   "text": "We'll get to a few of those at the end, probably."
+  },
+  {
+   "line": 5,
+   "start": 31.821,
+   "end": 32.53,
+   "text": "Probably."
+  },
+  {
+   "line": 5,
+   "start": 32.778,
+   "end": 33.869,
+   "text": "We say that every week."
+  },
+  {
+   "line": 6,
+   "start": 34.317,
+   "end": 34.777,
+   "text": "We do."
+  },
+  {
+   "line": 6,
+   "start": 35.024,
+   "end": 39.258,
+   "text": "Okay, so, I want to start with latency because that's, like, the whole name of the show."
+  },
+  {
+   "line": 7,
+   "start": 40.052,
+   "end": 40.644,
+   "text": "Sure, yeah."
+  },
+  {
+   "line": 8,
+   "start": 40.882,
+   "end": 44.087,
+   "text": "So for people who are new, a voice agent is basically a pipeline."
+  },
+  {
+   "line": 8,
+   "start": 44.345,
+   "end": 49.328,
+   "text": "Speech comes in, you transcribe it, a model thinks about it, and then you turn the answer back into speech."
+  },
+  {
+   "line": 9,
+   "start": 49.614,
+   "end": 51.565,
+   "text": "And every one of those boxes adds time."
+  },
+  {
+   "line": 9,
+   "start": 51.739,
+   "end": 53.676,
+   "text": "And the user is just sitting there in silence."
+  },
+  {
+   "line": 10,
+   "start": 54.105,
+   "end": 54.579,
+   "text": "Yeah."
+  },
+  {
+   "line": 10,
+   "start": 54.931,
+   "end": 58.399,
+   "text": "And silence on a phone call feels way longer than silence in a chat window."
+  },
+  {
+   "line": 10,
+   "start": 58.544,
+   "end": 60.528,
+   "text": "Like, two seconds in a chat is nothing."
+  },
+  {
+   "line": 11,
+   "start": 60.723,
+   "end": 64.613,
+   "text": "Two seconds on a call and people start saying hello, hello, are you there."
+  },
+  {
+   "line": 12,
+   "start": 65.084,
+   "end": 65.903,
+   "text": "Exactly."
+  },
+  {
+   "line": 12,
+   "start": 66.089,
+   "end": 70.054,
+   "text": "Okay so, let me share my screen, I have the dashboard from last week."
+  },
+  {
+   "line": 12,
+   "start": 70.18,
+   "end": 70.934,
+   "text": "Can you see it?"
+  },
+  {
+   "line": 13,
+   "start": 71.424,
+   "end": 72.492,
+   "text": "I see your desktop."
+  },
+  {
+   "line": 13,
+   "start": 72.687,
+   "end": 74.112,
+   "text": "I see a lot of tabs."
+  },
+  {
+   "line": 14,
+   "start": 74.786,
+   "end": 75.826,
+   "text": "Ignore the tabs."
+  },
+  {
+   "line": 14,
+   "start": 76.06,
+   "end": 76.639,
+   "text": "Okay, here."
+  },
+  {
+   "line": 14,
+   "start": 77.012,
+   "end": 79.623,
+   "text": "This is response time per turn across all the calls."
+  },
+  {
+   "line": 15,
+   "start": 80.167,
+   "end": 80.822,
+   "text": "Okay."
+  },
+  {
+   "line": 16,
+   "start": 81.188,
+   "end": 83.948,
+   "text": "Here's the thing about our stack, just so people know what they're looking at."
+  },
+  {
+   "line": 16,
+   "start": 84.174,
+   "end": 92.147,
+   "text": "We've got the streaming transcription on one box, then the router service, then the model call, then the speech service, and there's a queue between the router and the model."
+  },
+  {
+   "line": 17,
+   "start": 92.611,
+   "end": 94.189,
+   "text": "And the queue is in the same region now."
+  },
+  {
+   "line": 18,
+   "start": 94.706,
+   "end": 97.315,
+   "text": "Same region as of version two point three."
+  },
+  {
+   "line": 18,
+   "start": 97.467,
+   "end": 101.31,
+   "text": "Before that it was cross region, and there were, I think, four hops total."
+  },
+  {
+   "line": 18,
+   "start": 101.502,
+   "end": 102.593,
+   "text": "Now it's three hops."
+  },
+  {
+   "line": 18,
+   "start": 102.991,
+   "end": 106.593,
+   "text": "And the config for that lives in the deploy file, the one with the yellow header."
+  },
+  {
+   "line": 19,
+   "start": 107.316,
+   "end": 108.45,
+   "text": "The yellow header file."
+  },
+  {
+   "line": 19,
+   "start": 108.588,
+   "end": 109.041,
+   "text": "Got it."
+  },
+  {
+   "line": 20,
+   "start": 109.426,
+   "end": 109.76,
+   "text": "Yeah."
+  },
+  {
+   "line": 20,
+   "start": 110.054,
+   "end": 110.971,
+   "text": "Um, so anyway."
+  },
+  {
+   "line": 21,
+   "start": 111.556,
+   "end": 113.852,
+   "text": "Can I jump in with the thing I've been saying for like a month?"
+  },
+  {
+   "line": 22,
+   "start": 114.711,
+   "end": 116.216,
+   "text": "Please, go ahead, you're going to anyway."
+  },
+  {
+   "line": 23,
+   "start": 116.412,
+   "end": 118.359,
+   "text": "Stop optimizing average latency."
+  },
+  {
+   "line": 23,
+   "start": 118.584,
+   "end": 120.248,
+   "text": "Nobody experiences the average."
+  },
+  {
+   "line": 23,
+   "start": 120.553,
+   "end": 125.313,
+   "text": "A user has one call, and if that call hits your slow tail, that's the product to them."
+  },
+  {
+   "line": 24,
+   "start": 125.911,
+   "end": 128.988,
+   "text": "Our average was eight hundred milliseconds and we were so proud."
+  },
+  {
+   "line": 24,
+   "start": 129.202,
+   "end": 131.552,
+   "text": "Our p ninety five was three point one seconds."
+  },
+  {
+   "line": 24,
+   "start": 131.865,
+   "end": 134.849,
+   "text": "One in twenty turns, the customer thought the line had died."
+  },
+  {
+   "line": 25,
+   "start": 135.288,
+   "end": 136.964,
+   "text": "And that's the one they tell their friends about."
+  },
+  {
+   "line": 26,
+   "start": 137.46,
+   "end": 139.271,
+   "text": "That's the only one they tell their friends about."
+  },
+  {
+   "line": 26,
+   "start": 139.531,
+   "end": 143.123,
+   "text": "Nobody calls their sister to say the robot answered in eight hundred milliseconds."
+  },
+  {
+   "line": 27,
+   "start": 143.317,
+   "end": 144.027,
+   "text": "Yeah, fair."
+  },
+  {
+   "line": 27,
+   "start": 144.329,
+   "end": 144.907,
+   "text": "Okay."
+  },
+  {
+   "line": 27,
+   "start": 145.279,
+   "end": 146.253,
+   "text": "So, the tail."
+  },
+  {
+   "line": 27,
+   "start": 146.536,
+   "end": 147.952,
+   "text": "Where was the tail coming from?"
+  },
+  {
+   "line": 28,
+   "start": 148.288,
+   "end": 150.656,
+   "text": "Mostly the model call, when the prompt got long."
+  },
+  {
+   "line": 28,
+   "start": 150.816,
+   "end": 153.559,
+   "text": "Long calls, long context, slower turns."
+  },
+  {
+   "line": 29,
+   "start": 153.769,
+   "end": 156.885,
+   "text": "How long are we talking, like how many turns before it gets slow?"
+  },
+  {
+   "line": 30,
+   "start": 157.698,
+   "end": 158.685,
+   "text": "It's not a clean line."
+  },
+  {
+   "line": 30,
+   "start": 158.823,
+   "end": 161.11,
+   "text": "Somewhere after twenty turns you start to feel it."
+  },
+  {
+   "line": 30,
+   "start": 161.495,
+   "end": 167.695,
+   "text": "But some calls are twenty turns of yes and no, and some are five turns of somebody reading their whole address and order history."
+  },
+  {
+   "line": 31,
+   "start": 168.054,
+   "end": 170.225,
+   "text": "Right, and the order history ones are the worst."
+  },
+  {
+   "line": 32,
+   "start": 171.038,
+   "end": 171.672,
+   "text": "They're the worst."
+  },
+  {
+   "line": 32,
+   "start": 171.929,
+   "end": 173.373,
+   "text": "Someone read us a receipt once."
+  },
+  {
+   "line": 32,
+   "start": 173.547,
+   "end": 174.441,
+   "text": "The whole receipt."
+  },
+  {
+   "line": 33,
+   "start": 174.723,
+   "end": 177.463,
+   "text": "Okay, and trimming, what does that actually mean for us?"
+  },
+  {
+   "line": 33,
+   "start": 177.848,
+   "end": 179.46,
+   "text": "Like, we summarize the old turns?"
+  },
+  {
+   "line": 34,
+   "start": 179.974,
+   "end": 180.554,
+   "text": "Kind of."
+  },
+  {
+   "line": 34,
+   "start": 180.836,
+   "end": 184.879,
+   "text": "We keep the last few turns word for word and squash the rest into a little summary."
+  },
+  {
+   "line": 34,
+   "start": 185.203,
+   "end": 186.19,
+   "text": "It's not perfect."
+  },
+  {
+   "line": 34,
+   "start": 186.556,
+   "end": 189.163,
+   "text": "Sometimes it forgets the person's name, which is bad."
+  },
+  {
+   "line": 35,
+   "start": 189.316,
+   "end": 190.8,
+   "text": "Yeah, forgetting the name is bad."
+  },
+  {
+   "line": 35,
+   "start": 191.0,
+   "end": 192.463,
+   "text": "People notice that immediately."
+  },
+  {
+   "line": 36,
+   "start": 192.911,
+   "end": 193.537,
+   "text": "Right, right."
+  },
+  {
+   "line": 36,
+   "start": 193.757,
+   "end": 194.765,
+   "text": "Which makes sense."
+  },
+  {
+   "line": 37,
+   "start": 195.302,
+   "end": 195.697,
+   "text": "Yeah."
+  },
+  {
+   "line": 37,
+   "start": 196.063,
+   "end": 197.468,
+   "text": "So we started trimming history."
+  },
+  {
+   "line": 37,
+   "start": 197.625,
+   "end": 198.426,
+   "text": "That helped some."
+  },
+  {
+   "line": 38,
+   "start": 198.616,
+   "end": 199.16,
+   "text": "Okay."
+  },
+  {
+   "line": 38,
+   "start": 199.494,
+   "end": 204.417,
+   "text": "Um, I want to talk about interruptions next, because I think that's where most of our bugs actually are."
+  },
+  {
+   "line": 39,
+   "start": 205.223,
+   "end": 205.85,
+   "text": "Barge in."
+  },
+  {
+   "line": 40,
+   "start": 206.299,
+   "end": 207.111,
+   "text": "Barge in, yeah."
+  },
+  {
+   "line": 40,
+   "start": 207.258,
+   "end": 211.654,
+   "text": "So when a person starts talking while the agent is talking, the agent has to stop."
+  },
+  {
+   "line": 40,
+   "start": 211.967,
+   "end": 212.764,
+   "text": "Sounds simple."
+  },
+  {
+   "line": 41,
+   "start": 212.961,
+   "end": 214.784,
+   "text": "And it has to stop fast, too."
+  },
+  {
+   "line": 41,
+   "start": 215.1,
+   "end": 219.673,
+   "text": "If it keeps talking for a full second after you start, it feels like it's ignoring you."
+  },
+  {
+   "line": 42,
+   "start": 219.945,
+   "end": 226.703,
+   "text": "Yeah, and then the person talks louder, and then they're annoyed, and now the transcript is a mess because two voices overlapped."
+  },
+  {
+   "line": 43,
+   "start": 226.853,
+   "end": 229.683,
+   "text": "And then you have to figure out what it already said before it stopped."
+  },
+  {
+   "line": 43,
+   "start": 230.069,
+   "end": 232.298,
+   "text": "Because the model thinks it said the whole sentence."
+  },
+  {
+   "line": 44,
+   "start": 232.721,
+   "end": 233.267,
+   "text": "Right."
+  },
+  {
+   "line": 44,
+   "start": 233.623,
+   "end": 234.7,
+   "text": "That's a whole other thing."
+  },
+  {
+   "line": 44,
+   "start": 234.961,
+   "end": 237.224,
+   "text": "We should do an episode just on that, honestly."
+  },
+  {
+   "line": 45,
+   "start": 237.835,
+   "end": 238.636,
+   "text": "Write it down."
+  },
+  {
+   "line": 46,
+   "start": 239.047,
+   "end": 240.078,
+   "text": "I'm writing it down."
+  },
+  {
+   "line": 46,
+   "start": 240.253,
+   "end": 240.858,
+   "text": "Okay."
+  },
+  {
+   "line": 47,
+   "start": 241.645,
+   "end": 242.597,
+   "text": "It's not simple."
+  },
+  {
+   "line": 48,
+   "start": 243.111,
+   "end": 243.83,
+   "text": "It's really not."
+  },
+  {
+   "line": 48,
+   "start": 243.992,
+   "end": 245.233,
+   "text": "Okay, so story time."
+  },
+  {
+   "line": 48,
+   "start": 245.501,
+   "end": 246.956,
+   "text": "This is my favorite bug of the year."
+  },
+  {
+   "line": 49,
+   "start": 247.363,
+   "end": 248.139,
+   "text": "Oh, the dog."
+  },
+  {
+   "line": 50,
+   "start": 248.41,
+   "end": 249.034,
+   "text": "The dog."
+  },
+  {
+   "line": 50,
+   "start": 249.296,
+   "end": 254.777,
+   "text": "So we had a customer, a woman calling to reschedule a plumber, and her dog was barking in the background."
+  },
+  {
+   "line": 50,
+   "start": 254.917,
+   "end": 259.213,
+   "text": "And every time the dog barked, our agent stopped mid sentence and said, sorry, go ahead."
+  },
+  {
+   "line": 50,
+   "start": 259.586,
+   "end": 260.916,
+   "text": "And the dog would bark again."
+  },
+  {
+   "line": 51,
+   "start": 261.351,
+   "end": 263.347,
+   "text": "And the agent would say, sorry, go ahead."
+  },
+  {
+   "line": 51,
+   "start": 263.609,
+   "end": 264.873,
+   "text": "It did this nine times."
+  },
+  {
+   "line": 51,
+   "start": 265.19,
+   "end": 268.854,
+   "text": "She finally just yelled, I am not the one talking, and hung up."
+  },
+  {
+   "line": 52,
+   "start": 269.024,
+   "end": 271.339,
+   "text": "The agent was being so polite to the dog."
+  },
+  {
+   "line": 53,
+   "start": 272.136,
+   "end": 275.046,
+   "text": "It was the most respectful conversation that dog has ever had."
+  },
+  {
+   "line": 54,
+   "start": 275.471,
+   "end": 277.638,
+   "text": "Okay but the actual fix there was interesting."
+  },
+  {
+   "line": 55,
+   "start": 278.187,
+   "end": 281.402,
+   "text": "Yeah, so we stopped treating any sound as an interruption."
+  },
+  {
+   "line": 55,
+   "start": 281.584,
+   "end": 285.341,
+   "text": "Now it has to be speech, and it has to last a certain amount of time."
+  },
+  {
+   "line": 56,
+   "start": 285.658,
+   "end": 287.388,
+   "text": "Which brings up the threshold stuff."
+  },
+  {
+   "line": 57,
+   "start": 288.177,
+   "end": 290.819,
+   "text": "So this is the part I actually want people to take away."
+  },
+  {
+   "line": 57,
+   "start": 291.007,
+   "end": 297.461,
+   "text": "We had the agent wait eight hundred milliseconds of silence before deciding the person was done talking, and users said it felt slow."
+  },
+  {
+   "line": 57,
+   "start": 297.585,
+   "end": 300.588,
+   "text": "So we dropped it to five hundred, and our hang ups went up, not down."
+  },
+  {
+   "line": 58,
+   "start": 301.293,
+   "end": 302.999,
+   "text": "Because it started cutting people off."
+  },
+  {
+   "line": 59,
+   "start": 303.416,
+   "end": 305.258,
+   "text": "People pause in the middle of a phone number."
+  },
+  {
+   "line": 59,
+   "start": 305.474,
+   "end": 307.998,
+   "text": "Five five five, pause, and the agent jumps in."
+  },
+  {
+   "line": 59,
+   "start": 308.193,
+   "end": 315.583,
+   "text": "We ended up at six fifty, plus a rule that if the last thing sounded like an unfinished number or a word like and or so, we wait longer."
+  },
+  {
+   "line": 59,
+   "start": 315.822,
+   "end": 319.293,
+   "text": "That cut hang ups by about thirty percent compared to either extreme."
+  },
+  {
+   "line": 60,
+   "start": 319.653,
+   "end": 321.811,
+   "text": "Thirty percent from one number and one rule."
+  },
+  {
+   "line": 61,
+   "start": 322.678,
+   "end": 324.826,
+   "text": "From one number and one rule."
+  },
+  {
+   "line": 62,
+   "start": 325.717,
+   "end": 326.159,
+   "text": "Yeah."
+  },
+  {
+   "line": 62,
+   "start": 326.384,
+   "end": 328.149,
+   "text": "Okay, um, what else is on the list."
+  },
+  {
+   "line": 62,
+   "start": 328.502,
+   "end": 329.648,
+   "text": "Let me pull up our doc."
+  },
+  {
+   "line": 63,
+   "start": 329.963,
+   "end": 334.174,
+   "text": "It's the one called episode forty one, not the one called episode forty one final."
+  },
+  {
+   "line": 64,
+   "start": 334.477,
+   "end": 335.238,
+   "text": "Of course."
+  },
+  {
+   "line": 64,
+   "start": 335.608,
+   "end": 337.953,
+   "text": "Okay, so the next thing is filler words."
+  },
+  {
+   "line": 65,
+   "start": 338.733,
+   "end": 339.083,
+   "text": "Oh no."
+  },
+  {
+   "line": 65,
+   "start": 339.252,
+   "end": 339.621,
+   "text": "Okay."
+  },
+  {
+   "line": 65,
+   "start": 339.852,
+   "end": 341.02,
+   "text": "We disagree on this."
+  },
+  {
+   "line": 66,
+   "start": 341.77,
+   "end": 342.339,
+   "text": "We do."
+  },
+  {
+   "line": 66,
+   "start": 342.506,
+   "end": 348.032,
+   "text": "So my position is that the agent should say little things like, um, let me check, or one second, while the model is thinking."
+  },
+  {
+   "line": 66,
+   "start": 348.338,
+   "end": 349.383,
+   "text": "It covers the gap."
+  },
+  {
+   "line": 67,
+   "start": 350.215,
+   "end": 351.73,
+   "text": "And my position is that's lying."
+  },
+  {
+   "line": 67,
+   "start": 352.123,
+   "end": 356.17,
+   "text": "You're making the machine pretend to have a human hesitation so people don't notice it's slow."
+  },
+  {
+   "line": 68,
+   "start": 356.679,
+   "end": 358.346,
+   "text": "It's not lying, it's manners!"
+  },
+  {
+   "line": 68,
+   "start": 358.523,
+   "end": 362.063,
+   "text": "If a human receptionist goes silent for two seconds you'd think they hung up too."
+  },
+  {
+   "line": 68,
+   "start": 362.397,
+   "end": 364.789,
+   "text": "Let me check is true, it is literally checking."
+  },
+  {
+   "line": 69,
+   "start": 365.188,
+   "end": 366.316,
+   "text": "Okay but you put um in there."
+  },
+  {
+   "line": 69,
+   "start": 366.52,
+   "end": 367.763,
+   "text": "It does not need to say um."
+  },
+  {
+   "line": 69,
+   "start": 367.886,
+   "end": 369.663,
+   "text": "Nobody needs a computer to say um."
+  },
+  {
+   "line": 69,
+   "start": 369.997,
+   "end": 371.04,
+   "text": "That's a costume, Dev."
+  },
+  {
+   "line": 70,
+   "start": 371.487,
+   "end": 372.717,
+   "text": "Fine, I'll give you the um."
+  },
+  {
+   "line": 70,
+   "start": 372.933,
+   "end": 374.082,
+   "text": "I'm keeping let me check."
+  },
+  {
+   "line": 71,
+   "start": 374.776,
+   "end": 375.391,
+   "text": "Okay."
+  },
+  {
+   "line": 71,
+   "start": 375.559,
+   "end": 376.919,
+   "text": "That's, yeah, I can live with that."
+  },
+  {
+   "line": 72,
+   "start": 377.182,
+   "end": 378.509,
+   "text": "Wow, we resolved something on air."
+  },
+  {
+   "line": 73,
+   "start": 378.769,
+   "end": 379.339,
+   "text": "First time."
+  },
+  {
+   "line": 73,
+   "start": 379.581,
+   "end": 380.276,
+   "text": "Okay, testing."
+  },
+  {
+   "line": 73,
+   "start": 380.461,
+   "end": 381.632,
+   "text": "Let's talk about testing."
+  },
+  {
+   "line": 74,
+   "start": 382.275,
+   "end": 385.683,
+   "text": "Wait, I want to say one more thing on the filler stuff, actually, sorry."
+  },
+  {
+   "line": 74,
+   "start": 385.918,
+   "end": 389.811,
+   "text": "The other option is you just make the model faster, and then you don't need any of it."
+  },
+  {
+   "line": 75,
+   "start": 390.059,
+   "end": 391.218,
+   "text": "Which is the real answer."
+  },
+  {
+   "line": 76,
+   "start": 391.855,
+   "end": 395.373,
+   "text": "Which is the real answer, but it's also the expensive answer."
+  },
+  {
+   "line": 76,
+   "start": 395.618,
+   "end": 396.628,
+   "text": "So in the meantime."
+  },
+  {
+   "line": 77,
+   "start": 397.103,
+   "end": 398.658,
+   "text": "In the meantime, let me check."
+  },
+  {
+   "line": 77,
+   "start": 398.895,
+   "end": 399.214,
+   "text": "Fine."
+  },
+  {
+   "line": 77,
+   "start": 399.498,
+   "end": 400.588,
+   "text": "Okay, now testing."
+  },
+  {
+   "line": 78,
+   "start": 400.896,
+   "end": 401.21,
+   "text": "Yeah."
+  },
+  {
+   "line": 78,
+   "start": 401.411,
+   "end": 405.404,
+   "text": "So how do you even test a voice agent, is the question people ask us most."
+  },
+  {
+   "line": 79,
+   "start": 405.734,
+   "end": 406.062,
+   "text": "Right."
+  },
+  {
+   "line": 79,
+   "start": 406.208,
+   "end": 409.748,
+   "text": "And the honest answer is, a lot of it is still people listening to calls."
+  },
+  {
+   "line": 80,
+   "start": 410.212,
+   "end": 412.906,
+   "text": "We have a whole afternoon every Friday where we just listen."
+  },
+  {
+   "line": 81,
+   "start": 413.321,
+   "end": 413.983,
+   "text": "Call club."
+  },
+  {
+   "line": 82,
+   "start": 414.811,
+   "end": 415.525,
+   "text": "Call club."
+  },
+  {
+   "line": 82,
+   "start": 415.668,
+   "end": 416.4,
+   "text": "With snacks."
+  },
+  {
+   "line": 83,
+   "start": 416.926,
+   "end": 418.243,
+   "text": "Dev brings the weird chips."
+  },
+  {
+   "line": 84,
+   "start": 418.407,
+   "end": 420.23,
+   "text": "They're not weird, they're imported."
+  },
+  {
+   "line": 85,
+   "start": 420.383,
+   "end": 422.06,
+   "text": "They're seaweed flavored."
+  },
+  {
+   "line": 86,
+   "start": 422.565,
+   "end": 424.744,
+   "text": "Which is a normal flavor in a lot of the world."
+  },
+  {
+   "line": 86,
+   "start": 424.894,
+   "end": 425.451,
+   "text": "Anyway."
+  },
+  {
+   "line": 87,
+   "start": 425.845,
+   "end": 426.522,
+   "text": "Anyway."
+  },
+  {
+   "line": 87,
+   "start": 426.787,
+   "end": 433.674,
+   "text": "So, call club is, we pick like twenty calls at random, and a few from the bottom of the satisfaction scores, and we just listen and take notes."
+  },
+  {
+   "line": 88,
+   "start": 434.412,
+   "end": 436.653,
+   "text": "And it's honestly the most useful hour of the week."
+  },
+  {
+   "line": 88,
+   "start": 436.874,
+   "end": 438.638,
+   "text": "You hear stuff no dashboard shows you."
+  },
+  {
+   "line": 89,
+   "start": 438.974,
+   "end": 439.771,
+   "text": "Like the dog."
+  },
+  {
+   "line": 90,
+   "start": 440.302,
+   "end": 441.347,
+   "text": "Like the dog, yeah."
+  },
+  {
+   "line": 91,
+   "start": 442.181,
+   "end": 443.898,
+   "text": "But we also have the automated stuff."
+  },
+  {
+   "line": 91,
+   "start": 444.244,
+   "end": 448.779,
+   "text": "We have simulated callers, basically one model pretending to be a customer and calling the other one."
+  },
+  {
+   "line": 92,
+   "start": 449.308,
+   "end": 451.116,
+   "text": "And those are useful but they're too polite."
+  },
+  {
+   "line": 92,
+   "start": 451.377,
+   "end": 452.852,
+   "text": "Real callers are not polite."
+  },
+  {
+   "line": 93,
+   "start": 453.341,
+   "end": 456.451,
+   "text": "Real callers are eating a sandwich in a car on the highway."
+  },
+  {
+   "line": 94,
+   "start": 457.307,
+   "end": 458.224,
+   "text": "With the window down."
+  },
+  {
+   "line": 95,
+   "start": 459.081,
+   "end": 459.382,
+   "text": "Yeah."
+  },
+  {
+   "line": 95,
+   "start": 459.701,
+   "end": 462.346,
+   "text": "Okay so, what did we learn from the test thing, though?"
+  },
+  {
+   "line": 95,
+   "start": 462.741,
+   "end": 463.692,
+   "text": "Like the big one?"
+  },
+  {
+   "line": 96,
+   "start": 464.549,
+   "end": 467.506,
+   "text": "Oh, the big one is basically what we said about the second run."
+  },
+  {
+   "line": 96,
+   "start": 467.644,
+   "end": 472.307,
+   "text": "Once we switched to the other set, the numbers from before kind of lined up with that thing from the review."
+  },
+  {
+   "line": 97,
+   "start": 472.548,
+   "end": 474.612,
+   "text": "Right, with the one that Sam flagged."
+  },
+  {
+   "line": 98,
+   "start": 474.942,
+   "end": 476.639,
+   "text": "Yeah, the one Sam flagged."
+  },
+  {
+   "line": 98,
+   "start": 476.764,
+   "end": 478.096,
+   "text": "So that was good to confirm."
+  },
+  {
+   "line": 99,
+   "start": 478.834,
+   "end": 479.389,
+   "text": "Okay."
+  },
+  {
+   "line": 99,
+   "start": 479.548,
+   "end": 479.931,
+   "text": "Cool."
+  },
+  {
+   "line": 100,
+   "start": 480.618,
+   "end": 481.001,
+   "text": "Hmm."
+  },
+  {
+   "line": 100,
+   "start": 481.23,
+   "end": 483.499,
+   "text": "Oh, I wanted to say one thing about eval sets, actually."
+  },
+  {
+   "line": 101,
+   "start": 484.311,
+   "end": 484.75,
+   "text": "Go."
+  },
+  {
+   "line": 102,
+   "start": 485.614,
+   "end": 489.627,
+   "text": "Your eval set is a diary of your past mistakes, not a map of the future."
+  },
+  {
+   "line": 102,
+   "start": 489.907,
+   "end": 492.381,
+   "text": "Every test in there exists because something already broke."
+  },
+  {
+   "line": 102,
+   "start": 492.709,
+   "end": 497.341,
+   "text": "So when everything passes, all it tells you is that you're not making last year's mistakes."
+  },
+  {
+   "line": 103,
+   "start": 497.937,
+   "end": 499.551,
+   "text": "It says nothing about the new ones."
+  },
+  {
+   "line": 103,
+   "start": 499.77,
+   "end": 503.589,
+   "text": "The dog bug was not in anybody's test set until the dog showed up."
+  },
+  {
+   "line": 104,
+   "start": 504.063,
+   "end": 504.582,
+   "text": "That's good."
+  },
+  {
+   "line": 104,
+   "start": 504.972,
+   "end": 505.788,
+   "text": "That's going on a mug."
+  },
+  {
+   "line": 105,
+   "start": 506.085,
+   "end": 507.523,
+   "text": "Ha, yeah, put it on a mug."
+  },
+  {
+   "line": 106,
+   "start": 507.688,
+   "end": 508.285,
+   "text": "Okay."
+  },
+  {
+   "line": 106,
+   "start": 508.405,
+   "end": 512.834,
+   "text": "Uh, I see a question in the chat, someone's asking what speech service we use."
+  },
+  {
+   "line": 107,
+   "start": 512.998,
+   "end": 514.31,
+   "text": "We're not going to say, sorry."
+  },
+  {
+   "line": 107,
+   "start": 514.664,
+   "end": 516.312,
+   "text": "We switch every few months anyway."
+  },
+  {
+   "line": 108,
+   "start": 516.846,
+   "end": 517.884,
+   "text": "Yeah, it changes."
+  },
+  {
+   "line": 108,
+   "start": 518.062,
+   "end": 519.3,
+   "text": "Okay, product lessons."
+  },
+  {
+   "line": 108,
+   "start": 519.665,
+   "end": 521.659,
+   "text": "Do you want to do the cancellation story?"
+  },
+  {
+   "line": 109,
+   "start": 522.4,
+   "end": 524.043,
+   "text": "Wait, before that, can I get water?"
+  },
+  {
+   "line": 109,
+   "start": 524.172,
+   "end": 525.345,
+   "text": "I've been talking a lot."
+  },
+  {
+   "line": 110,
+   "start": 525.694,
+   "end": 526.187,
+   "text": "Go, go."
+  },
+  {
+   "line": 110,
+   "start": 526.577,
+   "end": 527.267,
+   "text": "I'll read chat."
+  },
+  {
+   "line": 110,
+   "start": 527.599,
+   "end": 529.053,
+   "text": "Um, someone says hi from Lisbon."
+  },
+  {
+   "line": 110,
+   "start": 529.45,
+   "end": 530.07,
+   "text": "Hi Lisbon."
+  },
+  {
+   "line": 111,
+   "start": 530.423,
+   "end": 531.41,
+   "text": "Okay, I'm back."
+  },
+  {
+   "line": 111,
+   "start": 531.692,
+   "end": 532.482,
+   "text": "Hi Lisbon."
+  },
+  {
+   "line": 112,
+   "start": 533.316,
+   "end": 535.171,
+   "text": "Someone's also asking if we're hiring."
+  },
+  {
+   "line": 112,
+   "start": 535.341,
+   "end": 537.682,
+   "text": "I think the answer is sort of, check the website."
+  },
+  {
+   "line": 113,
+   "start": 537.944,
+   "end": 538.896,
+   "text": "Sort of, yeah."
+  },
+  {
+   "line": 113,
+   "start": 539.287,
+   "end": 540.131,
+   "text": "Check the website."
+  },
+  {
+   "line": 114,
+   "start": 540.806,
+   "end": 541.34,
+   "text": "Okay."
+  },
+  {
+   "line": 114,
+   "start": 541.584,
+   "end": 542.489,
+   "text": "Product lessons."
+  },
+  {
+   "line": 115,
+   "start": 543.155,
+   "end": 543.573,
+   "text": "Yeah."
+  },
+  {
+   "line": 115,
+   "start": 543.716,
+   "end": 545.977,
+   "text": "So this one changed how I think about the whole thing."
+  },
+  {
+   "line": 116,
+   "start": 546.831,
+   "end": 547.301,
+   "text": "Go for it."
+  },
+  {
+   "line": 117,
+   "start": 547.514,
+   "end": 549.717,
+   "text": "We built a flow for cancelling a gym membership."
+  },
+  {
+   "line": 117,
+   "start": 550.007,
+   "end": 552.486,
+   "text": "And the agent's voice was, you know, the default."
+  },
+  {
+   "line": 117,
+   "start": 552.745,
+   "end": 555.427,
+   "text": "Bright, chipper, very customer service."
+  },
+  {
+   "line": 118,
+   "start": 555.979,
+   "end": 558.726,
+   "text": "And we got this review, and I still remember it word for word."
+  },
+  {
+   "line": 118,
+   "start": 558.979,
+   "end": 566.66,
+   "text": "It said, I told it my husband died and that's why I was cancelling, and it said, oh no, I'm so sorry to hear that! in the same voice you'd use for a free smoothie."
+  },
+  {
+   "line": 119,
+   "start": 567.225,
+   "end": 567.666,
+   "text": "Oof."
+  },
+  {
+   "line": 120,
+   "start": 567.913,
+   "end": 569.028,
+   "text": "And the words were fine."
+  },
+  {
+   "line": 120,
+   "start": 569.191,
+   "end": 570.248,
+   "text": "The words were correct."
+  },
+  {
+   "line": 120,
+   "start": 570.402,
+   "end": 571.098,
+   "text": "It was the tone."
+  },
+  {
+   "line": 121,
+   "start": 571.386,
+   "end": 572.854,
+   "text": "So now we pick tone per flow."
+  },
+  {
+   "line": 121,
+   "start": 573.136,
+   "end": 578.361,
+   "text": "Cancellations, billing problems, anything where someone might be upset, the voice is slower and lower."
+  },
+  {
+   "line": 121,
+   "start": 578.608,
+   "end": 581.104,
+   "text": "Nobody ever writes a ticket saying the agent was too calm."
+  },
+  {
+   "line": 122,
+   "start": 581.405,
+   "end": 581.872,
+   "text": "Yeah."
+  },
+  {
+   "line": 122,
+   "start": 582.027,
+   "end": 582.964,
+   "text": "That one hurt to read."
+  },
+  {
+   "line": 123,
+   "start": 583.684,
+   "end": 584.415,
+   "text": "It really did."
+  },
+  {
+   "line": 124,
+   "start": 584.698,
+   "end": 585.591,
+   "text": "Um, okay."
+  },
+  {
+   "line": 124,
+   "start": 585.834,
+   "end": 590.858,
+   "text": "So, related to that, I have a number, a fun one, actually not fun, a painful one."
+  },
+  {
+   "line": 125,
+   "start": 591.196,
+   "end": 592.597,
+   "text": "Is this the voicemail thing?"
+  },
+  {
+   "line": 126,
+   "start": 593.16,
+   "end": 594.271,
+   "text": "It's the voicemail thing."
+  },
+  {
+   "line": 127,
+   "start": 595.122,
+   "end": 596.352,
+   "text": "Oh, I love this one."
+  },
+  {
+   "line": 127,
+   "start": 596.676,
+   "end": 597.152,
+   "text": "Tell it."
+  },
+  {
+   "line": 128,
+   "start": 597.626,
+   "end": 599.895,
+   "text": "So we had outbound calls for appointment reminders."
+  },
+  {
+   "line": 128,
+   "start": 600.216,
+   "end": 601.997,
+   "text": "And we didn't detect voicemail properly."
+  },
+  {
+   "line": 128,
+   "start": 602.249,
+   "end": 607.418,
+   "text": "So the agent would call, get the voicemail greeting, and treat the beep as the person saying something."
+  },
+  {
+   "line": 128,
+   "start": 607.649,
+   "end": 610.928,
+   "text": "And then it would wait, and say, sorry, I didn't catch that."
+  },
+  {
+   "line": 129,
+   "start": 611.316,
+   "end": 613.272,
+   "text": "And the voicemail would just keep recording."
+  },
+  {
+   "line": 129,
+   "start": 613.493,
+   "end": 615.122,
+   "text": "One call lasted eleven minutes."
+  },
+  {
+   "line": 129,
+   "start": 615.305,
+   "end": 618.394,
+   "text": "The agent apologized to an empty voicemail box forty times."
+  },
+  {
+   "line": 130,
+   "start": 619.281,
+   "end": 620.092,
+   "text": "Forty times!"
+  },
+  {
+   "line": 131,
+   "start": 620.772,
+   "end": 623.352,
+   "text": "And we were paying per minute on every piece of the pipeline."
+  },
+  {
+   "line": 131,
+   "start": 623.528,
+   "end": 628.364,
+   "text": "That one week of bad voicemail handling cost us more than our whole office coffee budget for the year."
+  },
+  {
+   "line": 131,
+   "start": 628.609,
+   "end": 632.511,
+   "text": "Now there's a hard rule, if nobody has said a real word in thirty seconds, hang up."
+  },
+  {
+   "line": 132,
+   "start": 632.922,
+   "end": 634.692,
+   "text": "The coffee budget is not small, either."
+  },
+  {
+   "line": 133,
+   "start": 634.895,
+   "end": 636.936,
+   "text": "The coffee budget is very not small."
+  },
+  {
+   "line": 134,
+   "start": 637.208,
+   "end": 637.86,
+   "text": "Okay."
+  },
+  {
+   "line": 134,
+   "start": 638.01,
+   "end": 638.753,
+   "text": "What's next."
+  },
+  {
+   "line": 134,
+   "start": 639.076,
+   "end": 641.936,
+   "text": "Uh, we have, let me look, we have about ten minutes left I think."
+  },
+  {
+   "line": 135,
+   "start": 642.739,
+   "end": 646.126,
+   "text": "Let's do the reader question about, um, the one about multiple languages."
+  },
+  {
+   "line": 136,
+   "start": 646.458,
+   "end": 647.046,
+   "text": "Oh right."
+  },
+  {
+   "line": 136,
+   "start": 647.364,
+   "end": 650.429,
+   "text": "So someone asked if we support switching languages mid call."
+  },
+  {
+   "line": 137,
+   "start": 650.697,
+   "end": 651.748,
+   "text": "And the answer is kind of."
+  },
+  {
+   "line": 137,
+   "start": 652.039,
+   "end": 654.642,
+   "text": "It mostly works if they switch at the start of a sentence."
+  },
+  {
+   "line": 138,
+   "start": 655.513,
+   "end": 658.318,
+   "text": "If they switch in the middle of a sentence it gets confused."
+  },
+  {
+   "line": 138,
+   "start": 658.444,
+   "end": 660.127,
+   "text": "Which, honestly, so do I."
+  },
+  {
+   "line": 139,
+   "start": 660.46,
+   "end": 661.308,
+   "text": "Yeah, same."
+  },
+  {
+   "line": 139,
+   "start": 661.53,
+   "end": 663.525,
+   "text": "Okay, here's another number thing, quick."
+  },
+  {
+   "line": 139,
+   "start": 663.766,
+   "end": 667.491,
+   "text": "So twenty two percent of our calls in October came in on Tuesdays."
+  },
+  {
+   "line": 140,
+   "start": 667.908,
+   "end": 668.326,
+   "text": "Huh."
+  },
+  {
+   "line": 140,
+   "start": 668.472,
+   "end": 669.017,
+   "text": "Okay."
+  },
+  {
+   "line": 141,
+   "start": 669.523,
+   "end": 672.598,
+   "text": "And then eighteen percent on Wednesdays, and the rest kind of spread out."
+  },
+  {
+   "line": 141,
+   "start": 672.989,
+   "end": 674.997,
+   "text": "Mondays were nineteen, I think, or twenty."
+  },
+  {
+   "line": 142,
+   "start": 675.526,
+   "end": 676.355,
+   "text": "So pretty even."
+  },
+  {
+   "line": 143,
+   "start": 676.572,
+   "end": 677.39,
+   "text": "Pretty even, yeah."
+  },
+  {
+   "line": 143,
+   "start": 677.722,
+   "end": 679.212,
+   "text": "I don't know why I wrote that down."
+  },
+  {
+   "line": 144,
+   "start": 679.379,
+   "end": 679.762,
+   "text": "Ha."
+  },
+  {
+   "line": 144,
+   "start": 680.023,
+   "end": 680.603,
+   "text": "Okay."
+  },
+  {
+   "line": 144,
+   "start": 680.921,
+   "end": 684.647,
+   "text": "Um, I think one more thing I wanted to mention is just, like, logging."
+  },
+  {
+   "line": 145,
+   "start": 685.236,
+   "end": 685.918,
+   "text": "Logs, yeah."
+  },
+  {
+   "line": 146,
+   "start": 686.561,
+   "end": 688.627,
+   "text": "Log everything with timestamps per stage."
+  },
+  {
+   "line": 146,
+   "start": 688.803,
+   "end": 692.286,
+   "text": "If you can't tell which box was slow on a specific call, you can't fix it."
+  },
+  {
+   "line": 147,
+   "start": 692.728,
+   "end": 693.062,
+   "text": "Right."
+  },
+  {
+   "line": 147,
+   "start": 693.246,
+   "end": 695.213,
+   "text": "We spent weeks guessing before we did that."
+  },
+  {
+   "line": 148,
+   "start": 695.515,
+   "end": 701.383,
+   "text": "We had one call where we were sure the model was slow, and it turned out the speech service was waiting on a font file."
+  },
+  {
+   "line": 148,
+   "start": 701.65,
+   "end": 702.385,
+   "text": "A font file."
+  },
+  {
+   "line": 148,
+   "start": 702.713,
+   "end": 703.351,
+   "text": "For audio."
+  },
+  {
+   "line": 149,
+   "start": 703.534,
+   "end": 704.219,
+   "text": "Don't ask."
+  },
+  {
+   "line": 149,
+   "start": 704.52,
+   "end": 706.28,
+   "text": "We still don't fully understand that one."
+  },
+  {
+   "line": 150,
+   "start": 706.75,
+   "end": 707.261,
+   "text": "Weeks."
+  },
+  {
+   "line": 150,
+   "start": 707.383,
+   "end": 709.388,
+   "text": "Okay, I think that's basically the episode."
+  },
+  {
+   "line": 151,
+   "start": 709.642,
+   "end": 711.235,
+   "text": "Wait, actually, one quick thing."
+  },
+  {
+   "line": 151,
+   "start": 711.527,
+   "end": 713.055,
+   "text": "People keep asking about cost."
+  },
+  {
+   "line": 151,
+   "start": 713.43,
+   "end": 715.692,
+   "text": "Like, is it expensive to run these."
+  },
+  {
+   "line": 152,
+   "start": 716.468,
+   "end": 718.512,
+   "text": "It depends a lot on how long your calls are."
+  },
+  {
+   "line": 152,
+   "start": 718.84,
+   "end": 720.256,
+   "text": "Short calls, it's fine."
+  },
+  {
+   "line": 152,
+   "start": 720.636,
+   "end": 721.971,
+   "text": "Long calls, it adds up."
+  },
+  {
+   "line": 153,
+   "start": 722.559,
+   "end": 724.683,
+   "text": "And the voicemail thing taught us that the hard way."
+  },
+  {
+   "line": 154,
+   "start": 725.353,
+   "end": 726.223,
+   "text": "Very hard way."
+  },
+  {
+   "line": 154,
+   "start": 726.618,
+   "end": 728.414,
+   "text": "Okay, now I think that's the episode."
+  },
+  {
+   "line": 155,
+   "start": 728.664,
+   "end": 728.964,
+   "text": "Yeah."
+  },
+  {
+   "line": 155,
+   "start": 729.147,
+   "end": 730.761,
+   "text": "Thanks for hanging out, everybody."
+  },
+  {
+   "line": 155,
+   "start": 730.964,
+   "end": 734.162,
+   "text": "Next week we have a guest, we'll announce who on the newsletter."
+  },
+  {
+   "line": 156,
+   "start": 734.939,
+   "end": 736.313,
+   "text": "Which comes out Thursday now."
+  },
+  {
+   "line": 157,
+   "start": 736.933,
+   "end": 737.556,
+   "text": "Thursday."
+  },
+  {
+   "line": 157,
+   "start": 737.829,
+   "end": 739.249,
+   "text": "Okay, bye everyone."
+  },
+  {
+   "line": 158,
+   "start": 739.401,
+   "end": 739.877,
+   "text": "Bye."
+  }
+ ],
+ "highlights": [
+  {
+   "start": 116.412,
+   "end": 143.123,
+   "first_line": 23,
+   "last_line": 26
+  },
+  {
+   "start": 248.41,
+   "end": 275.046,
+   "first_line": 50,
+   "last_line": 53
+  },
+  {
+   "start": 288.177,
+   "end": 321.811,
+   "first_line": 57,
+   "last_line": 60
+  },
+  {
+   "start": 341.77,
+   "end": 374.082,
+   "first_line": 66,
+   "last_line": 70
+  },
+  {
+   "start": 485.614,
+   "end": 505.788,
+   "first_line": 102,
+   "last_line": 104
+  },
+  {
+   "start": 547.514,
+   "end": 581.104,
+   "first_line": 117,
+   "last_line": 121
+  },
+  {
+   "start": 597.626,
+   "end": 632.511,
+   "first_line": 128,
+   "last_line": 131
+  }
+ ],
+ "decoys": [
+  {
+   "start": 81.188,
+   "end": 109.041,
+   "first_line": 16,
+   "last_line": 19
+  },
+  {
+   "start": 459.081,
+   "end": 478.096,
+   "first_line": 95,
+   "last_line": 98
+  },
+  {
+   "start": 660.46,
+   "end": 679.212,
+   "first_line": 139,
+   "last_line": 143
+  }
+ ]
+}

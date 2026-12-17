@@ -1,0 +1,1982 @@
+{
+ "source": "/tmp/b7_babble10/A/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 739.639,
+ "segments": [
+  {
+   "start": 0.166,
+   "end": 2.716,
+   "text": "Okay, I think we live. Are we live?",
+   "rms": 0.08565,
+   "rate": 3.137,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 2.766,
+   "end": 4.016,
+   "text": "A little light is on.",
+   "rms": 0.07999,
+   "rate": 4.0,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 4.066,
+   "end": 8.916,
+   "text": "Relent. Are everybody welcome back to Lacey budget? And death? And I'm my own.",
+   "rms": 0.08817,
+   "rate": 2.887,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 8.966,
+   "end": 14.066,
+   "text": "So today we're doing a sort of Rob Bag episode about building voice agents.",
+   "rms": 0.07821,
+   "rate": 2.745,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 14.116,
+   "end": 16.016,
+   "text": "Stuff we've learned the hard way.",
+   "rms": 0.07437,
+   "rate": 3.158,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 16.066,
+   "end": 17.416,
+   "text": "Mostly the hard way.",
+   "rms": 0.11794,
+   "rate": 2.963,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 17.466,
+   "end": 19.416,
+   "text": "Yeah. Before we start, quick housekeeping.",
+   "rms": 0.11072,
+   "rate": 3.077,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 19.466,
+   "end": 21.866,
+   "text": "We move the news later to Thursday.",
+   "rms": 0.12186,
+   "rate": 2.917,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 21.916,
+   "end": 25.266,
+   "text": "So if you were looking forward on Monday, that's wild.",
+   "rms": 0.11599,
+   "rate": 2.985,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 25.316,
+   "end": 29.516,
+   "text": "Right. Thank you to everyone who sent questions.",
+   "rms": 0.0783,
+   "rate": 1.905,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 29.566,
+   "end": 31.1,
+   "text": "We'll get to a few of those at the",
+   "rms": 0.07506,
+   "rate": 5.867,
+   "split_from": [
+    0.166,
+    31.1
+   ]
+  },
+  {
+   "start": 31.174,
+   "end": 41.624,
+   "text": "We do. Okay, so I want to start with latency because that's like it. The whole name of the show. Sure, yeah. So for people who are new, voice agent is basically a pipeline.",
+   "rms": 0.09226,
+   "rate": 3.254,
+   "split_from": [
+    31.174,
+    54.14
+   ]
+  },
+  {
+   "start": 41.674,
+   "end": 43.824,
+   "text": "Speech comes in, you transcribe it.",
+   "rms": 0.0759,
+   "rate": 2.791,
+   "split_from": [
+    31.174,
+    54.14
+   ]
+  },
+  {
+   "start": 43.874,
+   "end": 45.874,
+   "text": "The model thinks about it.",
+   "rms": 0.0757,
+   "rate": 2.5,
+   "split_from": [
+    31.174,
+    54.14
+   ]
+  },
+  {
+   "start": 45.924,
+   "end": 48.274,
+   "text": "And then you turn the answer back into speech.",
+   "rms": 0.08534,
+   "rate": 3.83,
+   "split_from": [
+    31.174,
+    54.14
+   ]
+  },
+  {
+   "start": 48.324,
+   "end": 51.174,
+   "text": "And every one of those boxes adds time.",
+   "rms": 0.11751,
+   "rate": 2.807,
+   "split_from": [
+    31.174,
+    54.14
+   ]
+  },
+  {
+   "start": 51.224,
+   "end": 54.14,
+   "text": "The user is just sitting there in silence.",
+   "rms": 0.16276,
+   "rate": 2.743,
+   "split_from": [
+    31.174,
+    54.14
+   ]
+  },
+  {
+   "start": 54.214,
+   "end": 61.514,
+   "text": "Yes, a silent son of phone call feels way longer than silence in the chat window. Light, two seconds and the chat is nothing.",
+   "rms": 0.09539,
+   "rate": 3.288,
+   "split_from": [
+    54.214,
+    75.26
+   ]
+  },
+  {
+   "start": 61.564,
+   "end": 62.814,
+   "text": "Two seconds on call.",
+   "rms": 0.09147,
+   "rate": 3.2,
+   "split_from": [
+    54.214,
+    75.26
+   ]
+  },
+  {
+   "start": 62.864,
+   "end": 65.964,
+   "text": "And people start saying hello or are you there?",
+   "rms": 0.07769,
+   "rate": 2.903,
+   "split_from": [
+    54.214,
+    75.26
+   ]
+  },
+  {
+   "start": 66.014,
+   "end": 70.014,
+   "text": "Exactly. Okay, so let me share my screen.",
+   "rms": 0.1071,
+   "rate": 2.0,
+   "split_from": [
+    54.214,
+    75.26
+   ]
+  },
+  {
+   "start": 70.064,
+   "end": 71.164,
+   "text": "I have the dashboard from last week.",
+   "rms": 0.07884,
+   "rate": 6.364,
+   "split_from": [
+    54.214,
+    75.26
+   ]
+  },
+  {
+   "start": 71.214,
+   "end": 73.414,
+   "text": "Can you see it?",
+   "rms": 0.13061,
+   "rate": 1.818,
+   "split_from": [
+    54.214,
+    75.26
+   ]
+  },
+  {
+   "start": 73.464,
+   "end": 75.26,
+   "text": "I see your desktop. I see a lot of tabs.",
+   "rms": 0.11997,
+   "rate": 5.568,
+   "split_from": [
+    54.214,
+    75.26
+   ]
+  },
+  {
+   "start": 75.334,
+   "end": 76.734,
+   "text": "Ignore the tabs.",
+   "rms": 0.09868,
+   "rate": 2.143,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 76.784,
+   "end": 81.084,
+   "text": "Okay, here. This is response time per turn across all the calls.",
+   "rms": 0.10325,
+   "rate": 2.791,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 81.134,
+   "end": 85.684,
+   "text": "Okay. Here's the thing about our stack. Just so people know what they're looking at.",
+   "rms": 0.11645,
+   "rate": 3.297,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 85.734,
+   "end": 97.784,
+   "text": "You've got the streaming transcription on one box, and the router service, then the model call, then the speech service, and there's a queue between the router and the model.",
+   "rms": 0.09971,
+   "rate": 2.49,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 97.834,
+   "end": 102.134,
+   "text": "And the queue is in the same region now.",
+   "rms": 0.07154,
+   "rate": 2.093,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 102.184,
+   "end": 103.284,
+   "text": "Same region as a version 2.3.",
+   "rms": 0.08681,
+   "rate": 5.455,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 103.334,
+   "end": 107.684,
+   "text": "Before that it was cross-region, and there were I think, four hops total.",
+   "rms": 0.08051,
+   "rate": 2.989,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 107.734,
+   "end": 109.284,
+   "text": "Now it's three hops.",
+   "rms": 0.11379,
+   "rate": 2.581,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 109.334,
+   "end": 111.836,
+   "text": "And the config for that list.",
+   "rms": 0.11672,
+   "rate": 2.398,
+   "split_from": [
+    75.334,
+    111.836
+   ]
+  },
+  {
+   "start": 111.91,
+   "end": 115.51,
+   "text": "Can I jump in with the thing I've been saying for like a month?",
+   "rms": 0.12201,
+   "rate": 3.889,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 115.56,
+   "end": 119.21,
+   "text": "Please go ahead if you're going to anyway.",
+   "rms": 0.12909,
+   "rate": 2.192,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 119.26,
+   "end": 121.16,
+   "text": "Stop optimizing average latency.",
+   "rms": 0.12432,
+   "rate": 2.105,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 121.21,
+   "end": 122.46,
+   "text": "No way experiences the average.",
+   "rms": 0.16568,
+   "rate": 4.0,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 122.51,
+   "end": 126.36,
+   "text": "The user has one call. The effect all hits your slow tail.",
+   "rms": 0.11444,
+   "rate": 3.117,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 126.41,
+   "end": 128.36,
+   "text": "That's the product didn't.",
+   "rms": 0.13369,
+   "rate": 2.051,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 128.41,
+   "end": 129.66,
+   "text": "Average was 800 milliseconds.",
+   "rms": 0.09778,
+   "rate": 3.2,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 129.71,
+   "end": 132.21,
+   "text": "And we were so proud. RP95 was 3.1 seconds.",
+   "rms": 0.13198,
+   "rate": 3.6,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 132.26,
+   "end": 133.66,
+   "text": "122. Custom let the line have died.",
+   "rms": 0.13667,
+   "rate": 5.0,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 133.71,
+   "end": 137.18,
+   "text": "And that's the one they tell their friends about.",
+   "rms": 0.09162,
+   "rate": 2.594,
+   "split_from": [
+    111.91,
+    137.18
+   ]
+  },
+  {
+   "start": 137.254,
+   "end": 150.254,
+   "text": "It's the only me telling friend that. Nobody calls their sister to say the word but answer to hate and dualism.",
+   "rms": 0.08933,
+   "rate": 1.615,
+   "split_from": [
+    137.254,
+    195.516
+   ]
+  },
+  {
+   "start": 150.304,
+   "end": 152.404,
+   "text": "Yes, there.",
+   "rms": 0.09792,
+   "rate": 0.952,
+   "split_from": [
+    137.254,
+    195.516
+   ]
+  },
+  {
+   "start": 152.454,
+   "end": 158.054,
+   "text": "Okay. So, the tale. Where was the tale coming from?",
+   "rms": 0.10489,
+   "rate": 1.786,
+   "split_from": [
+    137.254,
+    195.516
+   ]
+  },
+  {
+   "start": 158.104,
+   "end": 159.804,
+   "text": "Mostly the medical call.",
+   "rms": 0.13461,
+   "rate": 2.353,
+   "split_from": [
+    137.254,
+    195.516
+   ]
+  },
+  {
+   "start": 159.854,
+   "end": 170.954,
+   "text": "When the call got long, the call was long context, slow turn. How long are we talking?",
+   "rms": 0.12768,
+   "rate": 1.532,
+   "split_from": [
+    137.254,
+    195.516
+   ]
+  },
+  {
+   "start": 171.004,
+   "end": 175.504,
+   "text": "Like how many turns before it gets slow?",
+   "rms": 0.10835,
+   "rate": 1.778,
+   "split_from": [
+    137.254,
+    195.516
+   ]
+  },
+  {
+   "start": 175.554,
+   "end": 182.904,
+   "text": "It's not a clean line. From where after 20 turns you start to feel.",
+   "rms": 0.08476,
+   "rate": 1.905,
+   "split_from": [
+    137.254,
+    195.516
+   ]
+  },
+  {
+   "start": 182.954,
+   "end": 195.516,
+   "text": "It's some calls or 20 turns if you guys are known. And some are five turns if somebody reads any of them.",
+   "rms": 0.09418,
+   "rate": 1.751,
+   "split_from": [
+    137.254,
+    195.516
+   ]
+  },
+  {
+   "start": 195.59,
+   "end": 197.99,
+   "text": "Yeah, so we started drawing history.",
+   "rms": 0.13294,
+   "rate": 2.5,
+   "split_from": [
+    195.59,
+    219.196
+   ]
+  },
+  {
+   "start": 198.04,
+   "end": 202.04,
+   "text": "That helps them. Okay, I want to talk about Interruptions next.",
+   "rms": 0.10579,
+   "rate": 2.75,
+   "split_from": [
+    195.59,
+    219.196
+   ]
+  },
+  {
+   "start": 202.09,
+   "end": 205.89,
+   "text": "Because I think that's where most of our bugs actually are.",
+   "rms": 0.10215,
+   "rate": 2.895,
+   "split_from": [
+    195.59,
+    219.196
+   ]
+  },
+  {
+   "start": 205.94,
+   "end": 214.09,
+   "text": "Bargene. Bargene, so when a person starts talking while the agent is talking, the agent has to stop. Sounds simple. And it has to stop fast too.",
+   "rms": 0.09099,
+   "rate": 3.313,
+   "split_from": [
+    195.59,
+    219.196
+   ]
+  },
+  {
+   "start": 214.14,
+   "end": 219.196,
+   "text": "If it keeps talking for a full second after you start, it feels like it's ignoring you.",
+   "rms": 0.12046,
+   "rate": 3.362,
+   "split_from": [
+    195.59,
+    219.196
+   ]
+  },
+  {
+   "start": 219.27,
+   "end": 226.07,
+   "text": "Yeah, and then the person talks louder, and then they're in a way, and now the transcript is a mess because two voices overlap.",
+   "rms": 0.07124,
+   "rate": 3.529,
+   "split_from": [
+    219.27,
+    241.116
+   ]
+  },
+  {
+   "start": 226.12,
+   "end": 234.42,
+   "text": "And then you have to figure out what I already said before it's dark, because the mob of gangs said the whole sentence.",
+   "rms": 0.0827,
+   "rate": 2.771,
+   "split_from": [
+    219.27,
+    241.116
+   ]
+  },
+  {
+   "start": 234.47,
+   "end": 236.22,
+   "text": "Right, that's the whole other thing.",
+   "rms": 0.07488,
+   "rate": 3.429,
+   "split_from": [
+    219.27,
+    241.116
+   ]
+  },
+  {
+   "start": 236.27,
+   "end": 239.52,
+   "text": "We should do an episode just on that, honestly.",
+   "rms": 0.0996,
+   "rate": 2.769,
+   "split_from": [
+    219.27,
+    241.116
+   ]
+  },
+  {
+   "start": 239.57,
+   "end": 241.116,
+   "text": "Write it down. I'm writing it down. Okay.",
+   "rms": 0.07373,
+   "rate": 5.175,
+   "split_from": [
+    219.27,
+    241.116
+   ]
+  },
+  {
+   "start": 241.19,
+   "end": 242.29,
+   "text": "It's not simple.",
+   "rms": 0.11541,
+   "rate": 2.727,
+   "split_from": [
+    241.19,
+    263.58
+   ]
+  },
+  {
+   "start": 242.34,
+   "end": 243.94,
+   "text": "It's really not. Okay, so story time.",
+   "rms": 0.08696,
+   "rate": 4.375,
+   "split_from": [
+    241.19,
+    263.58
+   ]
+  },
+  {
+   "start": 243.99,
+   "end": 246.99,
+   "text": "This is my favorite bug of the year.",
+   "rms": 0.10175,
+   "rate": 2.667,
+   "split_from": [
+    241.19,
+    263.58
+   ]
+  },
+  {
+   "start": 247.04,
+   "end": 253.59,
+   "text": "Oh, the dog. The dog. So we had a customer, a woman calling to reschedule a plumber, and her dog was barking in the background.",
+   "rms": 0.10589,
+   "rate": 3.817,
+   "split_from": [
+    241.19,
+    263.58
+   ]
+  },
+  {
+   "start": 253.64,
+   "end": 259.44,
+   "text": "And every time the dog barked, our agent stopped mid-sentence and said, \"Sorry, go ahead.\"",
+   "rms": 0.10269,
+   "rate": 2.586,
+   "split_from": [
+    241.19,
+    263.58
+   ]
+  },
+  {
+   "start": 259.49,
+   "end": 261.04,
+   "text": "And the dog would bark again.",
+   "rms": 0.11266,
+   "rate": 3.871,
+   "split_from": [
+    241.19,
+    263.58
+   ]
+  },
+  {
+   "start": 261.09,
+   "end": 263.58,
+   "text": "And the agent would say, \"Sorry, go ahead.\"",
+   "rms": 0.13053,
+   "rate": 3.213,
+   "split_from": [
+    241.19,
+    263.58
+   ]
+  },
+  {
+   "start": 263.654,
+   "end": 265.104,
+   "text": "It did this nine times.",
+   "rms": 0.10922,
+   "rate": 3.448,
+   "split_from": [
+    263.654,
+    284.86
+   ]
+  },
+  {
+   "start": 265.154,
+   "end": 268.604,
+   "text": "She finally just yelled, \"I am not the one talking and hung up.\"",
+   "rms": 0.13102,
+   "rate": 3.768,
+   "split_from": [
+    263.654,
+    284.86
+   ]
+  },
+  {
+   "start": 268.654,
+   "end": 270.954,
+   "text": "The agent was being so polite to the dog.",
+   "rms": 0.11933,
+   "rate": 3.913,
+   "split_from": [
+    263.654,
+    284.86
+   ]
+  },
+  {
+   "start": 271.004,
+   "end": 274.754,
+   "text": "It was the most respectful conversation that dog has ever had.",
+   "rms": 0.11495,
+   "rate": 2.933,
+   "split_from": [
+    263.654,
+    284.86
+   ]
+  },
+  {
+   "start": 274.804,
+   "end": 278.254,
+   "text": "Okay, but the actual fix there was interesting.",
+   "rms": 0.08904,
+   "rate": 2.319,
+   "split_from": [
+    263.654,
+    284.86
+   ]
+  },
+  {
+   "start": 278.304,
+   "end": 280.704,
+   "text": "Yeah, so we stopped treating any sound as an interruption.",
+   "rms": 0.12078,
+   "rate": 4.167,
+   "split_from": [
+    263.654,
+    284.86
+   ]
+  },
+  {
+   "start": 280.754,
+   "end": 284.86,
+   "text": "Now it has to be speech, and it has to last a certain amount of time.",
+   "rms": 0.10402,
+   "rate": 3.897,
+   "split_from": [
+    263.654,
+    284.86
+   ]
+  },
+  {
+   "start": 284.934,
+   "end": 286.684,
+   "text": "which brings up the threshold slope.",
+   "rms": 0.10344,
+   "rate": 3.429,
+   "split_from": [
+    284.934,
+    321.34
+   ]
+  },
+  {
+   "start": 286.734,
+   "end": 297.284,
+   "text": "So this is the part I actually want people to take away. We had the agent wait 800 milliseconds of silence before deciding the person was done talking.",
+   "rms": 0.107,
+   "rate": 2.654,
+   "split_from": [
+    284.934,
+    321.34
+   ]
+  },
+  {
+   "start": 297.334,
+   "end": 300.384,
+   "text": "And users said it felt slow.",
+   "rms": 0.09887,
+   "rate": 1.967,
+   "split_from": [
+    284.934,
+    321.34
+   ]
+  },
+  {
+   "start": 300.434,
+   "end": 303.534,
+   "text": "So we dropped it to 500 and our hang-ups went up, not down.",
+   "rms": 0.13219,
+   "rate": 4.194,
+   "split_from": [
+    284.934,
+    321.34
+   ]
+  },
+  {
+   "start": 303.584,
+   "end": 305.884,
+   "text": "Because it started cutting people off.",
+   "rms": 0.10698,
+   "rate": 2.609,
+   "split_from": [
+    284.934,
+    321.34
+   ]
+  },
+  {
+   "start": 305.934,
+   "end": 310.134,
+   "text": "People pause in the middle of a phone number.",
+   "rms": 0.08728,
+   "rate": 2.143,
+   "split_from": [
+    284.934,
+    321.34
+   ]
+  },
+  {
+   "start": 310.184,
+   "end": 321.34,
+   "text": "High five, five pause. And the agent jumps in. He ended up at 650 plus a rule that if the last thing sounded like an unfinished number or word like and/or so, be weight long.",
+   "rms": 0.09406,
+   "rate": 3.137,
+   "split_from": [
+    284.934,
+    321.34
+   ]
+  },
+  {
+   "start": 321.414,
+   "end": 324.864,
+   "text": "From one number and one rule.",
+   "rms": 0.11951,
+   "rate": 1.739,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 324.914,
+   "end": 326.964,
+   "text": "Yeah, okay.",
+   "rms": 0.13162,
+   "rate": 0.976,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 327.014,
+   "end": 328.914,
+   "text": "What else is on the list?",
+   "rms": 0.1213,
+   "rate": 3.158,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 328.964,
+   "end": 332.164,
+   "text": "Let me pull up our doc.",
+   "rms": 0.09668,
+   "rate": 1.875,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 332.214,
+   "end": 337.114,
+   "text": "It's the one called episode 41.",
+   "rms": 0.08729,
+   "rate": 1.224,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 337.164,
+   "end": 340.714,
+   "text": "Not the one called episode 41 finally.",
+   "rms": 0.10112,
+   "rate": 1.972,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 340.764,
+   "end": 347.514,
+   "text": "Of course. Okay, so the next thing is so the word.",
+   "rms": 0.14756,
+   "rate": 1.63,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 347.564,
+   "end": 348.714,
+   "text": "Oh no.",
+   "rms": 0.10664,
+   "rate": 1.739,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 348.764,
+   "end": 351.114,
+   "text": "Okay. We disagree on this.",
+   "rms": 0.08658,
+   "rate": 2.128,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 351.164,
+   "end": 367.714,
+   "text": "We do. So my position is that the agent should say the word thing is like, um, let me check for one second, while the model is thinking.",
+   "rms": 0.11757,
+   "rate": 1.692,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 367.764,
+   "end": 369.864,
+   "text": "Covers the debt.",
+   "rms": 0.12479,
+   "rate": 1.429,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 369.914,
+   "end": 374.3,
+   "text": "And my position is that's lying.",
+   "rms": 0.16406,
+   "rate": 1.368,
+   "split_from": [
+    321.414,
+    374.3
+   ]
+  },
+  {
+   "start": 374.374,
+   "end": 376.374,
+   "text": "Okay, that's yes, I can live with that.",
+   "rms": 0.11726,
+   "rate": 4.0,
+   "split_from": [
+    374.374,
+    396.636
+   ]
+  },
+  {
+   "start": 376.424,
+   "end": 378.974,
+   "text": "Wow, we resolved something on here.",
+   "rms": 0.09516,
+   "rate": 2.353,
+   "split_from": [
+    374.374,
+    396.636
+   ]
+  },
+  {
+   "start": 379.024,
+   "end": 380.824,
+   "text": "First time, okay testing.",
+   "rms": 0.09152,
+   "rate": 2.222,
+   "split_from": [
+    374.374,
+    396.636
+   ]
+  },
+  {
+   "start": 380.874,
+   "end": 389.924,
+   "text": "Let's talk about testing. Wait, I want to say one more thing on the filler stuff. Actually, sorry. The other option is you just make the model faster, and then you don't need any of it.",
+   "rms": 0.15112,
+   "rate": 3.978,
+   "split_from": [
+    374.374,
+    396.636
+   ]
+  },
+  {
+   "start": 389.974,
+   "end": 391.874,
+   "text": "Which is the real answer.",
+   "rms": 0.08592,
+   "rate": 2.632,
+   "split_from": [
+    374.374,
+    396.636
+   ]
+  },
+  {
+   "start": 391.924,
+   "end": 393.324,
+   "text": "Which is the real answer.",
+   "rms": 0.15553,
+   "rate": 3.571,
+   "split_from": [
+    374.374,
+    396.636
+   ]
+  },
+  {
+   "start": 393.374,
+   "end": 395.224,
+   "text": "But it's also the expensive answer.",
+   "rms": 0.14517,
+   "rate": 3.243,
+   "split_from": [
+    374.374,
+    396.636
+   ]
+  },
+  {
+   "start": 395.274,
+   "end": 396.636,
+   "text": "So in the meantime...",
+   "rms": 0.19895,
+   "rate": 2.937,
+   "split_from": [
+    374.374,
+    396.636
+   ]
+  },
+  {
+   "start": 396.71,
+   "end": 399.06,
+   "text": "In the meantime, let me check.",
+   "rms": 0.11297,
+   "rate": 2.553,
+   "split_from": [
+    396.71,
+    419.1
+   ]
+  },
+  {
+   "start": 399.11,
+   "end": 400.61,
+   "text": "Fine. Again, now testing.",
+   "rms": 0.10113,
+   "rate": 2.667,
+   "split_from": [
+    396.71,
+    419.1
+   ]
+  },
+  {
+   "start": 400.66,
+   "end": 405.36,
+   "text": "Yeah, so how do you even test a voice agent? Is the question people ask this most?",
+   "rms": 0.14157,
+   "rate": 3.617,
+   "split_from": [
+    396.71,
+    419.1
+   ]
+  },
+  {
+   "start": 405.41,
+   "end": 410.36,
+   "text": "Right, and the honest answer is, a lot of it is still people listening to calls.",
+   "rms": 0.07639,
+   "rate": 3.232,
+   "split_from": [
+    396.71,
+    419.1
+   ]
+  },
+  {
+   "start": 410.41,
+   "end": 415.06,
+   "text": "We have a whole afternoon, every Friday, where we just listen.",
+   "rms": 0.11071,
+   "rate": 2.366,
+   "split_from": [
+    396.71,
+    419.1
+   ]
+  },
+  {
+   "start": 415.11,
+   "end": 416.66,
+   "text": "Call Club. Call Club. With snacks.",
+   "rms": 0.12352,
+   "rate": 3.871,
+   "split_from": [
+    396.71,
+    419.1
+   ]
+  },
+  {
+   "start": 416.71,
+   "end": 419.1,
+   "text": "If brings the weird chips.",
+   "rms": 0.09004,
+   "rate": 2.092,
+   "split_from": [
+    396.71,
+    419.1
+   ]
+  },
+  {
+   "start": 419.174,
+   "end": 422.224,
+   "text": "They're not very important.",
+   "rms": 0.11498,
+   "rate": 1.311,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 422.274,
+   "end": 423.874,
+   "text": "They're sea. We flavor them.",
+   "rms": 0.1167,
+   "rate": 3.125,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 423.924,
+   "end": 427.974,
+   "text": "Which is a normal flavor in a lot of the earth.",
+   "rms": 0.10274,
+   "rate": 2.716,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 428.024,
+   "end": 431.324,
+   "text": "Anyway, so call club is.",
+   "rms": 0.10391,
+   "rate": 1.515,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 431.374,
+   "end": 438.524,
+   "text": "We pick like 20 calls a random and a few from the bottom of the satisfaction scores.",
+   "rms": 0.10644,
+   "rate": 2.378,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 438.574,
+   "end": 442.524,
+   "text": "And we just listen and take notes.",
+   "rms": 0.11202,
+   "rate": 1.772,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 442.574,
+   "end": 451.424,
+   "text": "And it's honestly the most useful hour of the week. You hear stuff no bash, but sure is you.",
+   "rms": 0.10844,
+   "rate": 2.147,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 451.474,
+   "end": 457.374,
+   "text": "Like the dog. Like a dog, yeah. But we also have the automated stuff.",
+   "rms": 0.12808,
+   "rate": 2.373,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 457.424,
+   "end": 464.124,
+   "text": "We have simulated callers, basically one model pretending to be accustomed.",
+   "rms": 0.09631,
+   "rate": 1.642,
+   "split_from": [
+    419.174,
+    464.124
+   ]
+  },
+  {
+   "start": 464.198,
+   "end": 473.448,
+   "text": "Like the big one? Oh, the big one is basically what we said about the second one.",
+   "rms": 0.1159,
+   "rate": 1.838,
+   "split_from": [
+    464.198,
+    522.524
+   ]
+  },
+  {
+   "start": 473.498,
+   "end": 478.048,
+   "text": "Once we switched to the other side.",
+   "rms": 0.08003,
+   "rate": 1.538,
+   "split_from": [
+    464.198,
+    522.524
+   ]
+  },
+  {
+   "start": 478.098,
+   "end": 488.298,
+   "text": "The numbers from before kind of lined up with that thing from the view.",
+   "rms": 0.09313,
+   "rate": 1.373,
+   "split_from": [
+    464.198,
+    522.524
+   ]
+  },
+  {
+   "start": 488.348,
+   "end": 490.598,
+   "text": "Right, the one at Sam Flag.",
+   "rms": 0.06747,
+   "rate": 2.667,
+   "split_from": [
+    464.198,
+    522.524
+   ]
+  },
+  {
+   "start": 490.648,
+   "end": 498.448,
+   "text": "Yeah, but one Sam Flag, so that was good to confirm. Okay, cool.",
+   "rms": 0.10242,
+   "rate": 1.667,
+   "split_from": [
+    464.198,
+    522.524
+   ]
+  },
+  {
+   "start": 498.498,
+   "end": 522.524,
+   "text": "Um, oh, I wanted to say one thing about of all sets, actually. Go. Your fall set is a diary of your past mistakes, not a map, but a feature. Every test you have says something already broke.",
+   "rms": 0.11129,
+   "rate": 1.582,
+   "split_from": [
+    464.198,
+    522.524
+   ]
+  },
+  {
+   "start": 522.598,
+   "end": 526.848,
+   "text": "Wait before that, can I get water? I've been talking a lot.",
+   "rms": 0.14246,
+   "rate": 2.824,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 526.898,
+   "end": 528.048,
+   "text": "Go, go. I'll reach out.",
+   "rms": 0.07155,
+   "rate": 4.348,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 528.098,
+   "end": 530.048,
+   "text": "Someone says hi from Lisbon.",
+   "rms": 0.08209,
+   "rate": 2.564,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 530.098,
+   "end": 531.948,
+   "text": "Hi, Lisbon. Okay, I'm back.",
+   "rms": 0.10377,
+   "rate": 2.703,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 531.998,
+   "end": 533.748,
+   "text": "Hi, Lisbon.",
+   "rms": 0.09382,
+   "rate": 1.143,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 533.798,
+   "end": 535.848,
+   "text": "Someone's also asking if we're hiring.",
+   "rms": 0.103,
+   "rate": 2.927,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 535.898,
+   "end": 539.298,
+   "text": "I think the answer is sort of, check the website.",
+   "rms": 0.0954,
+   "rate": 2.941,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 539.348,
+   "end": 540.748,
+   "text": "Sort of, yeah.",
+   "rms": 0.07619,
+   "rate": 2.143,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 540.798,
+   "end": 543.132,
+   "text": "Check the website. Okay, product lessons.",
+   "rms": 0.07614,
+   "rate": 2.571,
+   "split_from": [
+    522.598,
+    543.132
+   ]
+  },
+  {
+   "start": 543.206,
+   "end": 545.856,
+   "text": "Yeah, did this one change how I think about the whole thing?",
+   "rms": 0.10679,
+   "rate": 4.528,
+   "split_from": [
+    543.206,
+    567.228
+   ]
+  },
+  {
+   "start": 545.906,
+   "end": 549.906,
+   "text": "Over it. We built a flow of the canceling of your membership.",
+   "rms": 0.10612,
+   "rate": 3.0,
+   "split_from": [
+    543.206,
+    567.228
+   ]
+  },
+  {
+   "start": 549.956,
+   "end": 555.406,
+   "text": "And the agents voice was you now, the default, right, shipper, very customer service.",
+   "rms": 0.12699,
+   "rate": 2.569,
+   "split_from": [
+    543.206,
+    567.228
+   ]
+  },
+  {
+   "start": 555.456,
+   "end": 559.056,
+   "text": "And we got this review, and I still remember all the things that you said.",
+   "rms": 0.08948,
+   "rate": 4.167,
+   "split_from": [
+    543.206,
+    567.228
+   ]
+  },
+  {
+   "start": 559.106,
+   "end": 567.228,
+   "text": "I told it my husband died, and that's why I was canceling and it said, oh no, I'm so sorry to hear that. And the same voice you do for free smoothie.",
+   "rms": 0.08952,
+   "rate": 3.94,
+   "split_from": [
+    543.206,
+    567.228
+   ]
+  },
+  {
+   "start": 567.302,
+   "end": 570.252,
+   "text": "The words were \"fought\".",
+   "rms": 0.11218,
+   "rate": 1.356,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 570.302,
+   "end": 572.152,
+   "text": "The words were \"correct\".",
+   "rms": 0.1049,
+   "rate": 2.162,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 572.202,
+   "end": 575.252,
+   "text": "The words were \"the tone\".",
+   "rms": 0.09669,
+   "rate": 1.639,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 575.302,
+   "end": 577.402,
+   "text": "The now-with-tone profile.",
+   "rms": 0.11358,
+   "rate": 1.429,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 577.452,
+   "end": 581.852,
+   "text": "Pissulations, billing progress.",
+   "rms": 0.09593,
+   "rate": 0.682,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 581.902,
+   "end": 586.152,
+   "text": "Anything where someone might be upset.",
+   "rms": 0.09046,
+   "rate": 1.412,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 586.202,
+   "end": 589.402,
+   "text": "The voice is slower and more.",
+   "rms": 0.09013,
+   "rate": 1.875,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 589.452,
+   "end": 596.302,
+   "text": "Nobody ever writes the ticket saying the age of these two crimes.",
+   "rms": 0.09621,
+   "rate": 1.752,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 596.352,
+   "end": 598.502,
+   "text": "Yes, the one heard to read.",
+   "rms": 0.12337,
+   "rate": 2.791,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 598.552,
+   "end": 602.002,
+   "text": "It really did. I'm okay.",
+   "rms": 0.10152,
+   "rate": 1.449,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 602.052,
+   "end": 609.902,
+   "text": "So, related to that, I have a number of fun ones actually not fun, painful.",
+   "rms": 0.10507,
+   "rate": 1.911,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 609.952,
+   "end": 611.952,
+   "text": "Is this the voicemail thing?",
+   "rms": 0.11499,
+   "rate": 2.5,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 612.002,
+   "end": 618.108,
+   "text": "It's the voicemail thing. Oh, I love this one. Tell it.",
+   "rms": 0.11162,
+   "rate": 1.802,
+   "split_from": [
+    567.302,
+    618.108
+   ]
+  },
+  {
+   "start": 618.182,
+   "end": 635.782,
+   "text": "40 times. And we were paying per minute on every piece of the pipeline, that one week of bad voicemail handling costs is more than our whole office coffee budget for the year. Now there is a hard rule if nobody has said a real word in 30 seconds, hang up. The coffee budget is not small. The coffee budget is very not small.",
+   "rms": 0.10847,
+   "rate": 3.636,
+   "split_from": [
+    618.182,
+    645.436
+   ]
+  },
+  {
+   "start": 635.832,
+   "end": 637.682,
+   "text": "Okay, what's next?",
+   "rms": 0.09693,
+   "rate": 1.622,
+   "split_from": [
+    618.182,
+    645.436
+   ]
+  },
+  {
+   "start": 637.732,
+   "end": 641.532,
+   "text": "Oh we have, let me look, we have about 10 minutes left this evening.",
+   "rms": 0.10484,
+   "rate": 3.684,
+   "split_from": [
+    618.182,
+    645.436
+   ]
+  },
+  {
+   "start": 641.582,
+   "end": 645.436,
+   "text": "Let's do the reader question about them, the one about multiple languages.",
+   "rms": 0.10592,
+   "rate": 3.114,
+   "split_from": [
+    618.182,
+    645.436
+   ]
+  },
+  {
+   "start": 645.51,
+   "end": 651.01,
+   "text": "And the answer is kind of.",
+   "rms": 0.10754,
+   "rate": 1.091,
+   "split_from": [
+    645.51,
+    691.068
+   ]
+  },
+  {
+   "start": 651.06,
+   "end": 663.01,
+   "text": "Mostly works if they switch at the start of the sentence.",
+   "rms": 0.09927,
+   "rate": 0.921,
+   "split_from": [
+    645.51,
+    691.068
+   ]
+  },
+  {
+   "start": 663.06,
+   "end": 664.96,
+   "text": "Yes, same.",
+   "rms": 0.09577,
+   "rate": 1.053,
+   "split_from": [
+    645.51,
+    691.068
+   ]
+  },
+  {
+   "start": 665.01,
+   "end": 672.86,
+   "text": "Okay, here's another number think quick.",
+   "rms": 0.08979,
+   "rate": 0.764,
+   "split_from": [
+    645.51,
+    691.068
+   ]
+  },
+  {
+   "start": 672.91,
+   "end": 679.01,
+   "text": "And then 18% on Wednesdays.",
+   "rms": 0.10004,
+   "rate": 0.82,
+   "split_from": [
+    645.51,
+    691.068
+   ]
+  },
+  {
+   "start": 679.06,
+   "end": 684.41,
+   "text": "And the rest kind of spread out.",
+   "rms": 0.11481,
+   "rate": 1.308,
+   "split_from": [
+    645.51,
+    691.068
+   ]
+  },
+  {
+   "start": 684.46,
+   "end": 691.068,
+   "text": "Mondays were 19 I think of 20.",
+   "rms": 0.11531,
+   "rate": 1.059,
+   "split_from": [
+    645.51,
+    691.068
+   ]
+  },
+  {
+   "start": 691.142,
+   "end": 695.042,
+   "text": "You can't fix it. Right. We spent weeks guessing before we did that.",
+   "rms": 0.10957,
+   "rate": 3.333,
+   "split_from": [
+    691.142,
+    713.052
+   ]
+  },
+  {
+   "start": 695.092,
+   "end": 701.792,
+   "text": "We had one call where we were sure the model was slow and it turned out the speech service was waiting on a font file.",
+   "rms": 0.12623,
+   "rate": 3.731,
+   "split_from": [
+    691.142,
+    713.052
+   ]
+  },
+  {
+   "start": 701.842,
+   "end": 703.392,
+   "text": "A font file.",
+   "rms": 0.13564,
+   "rate": 1.935,
+   "split_from": [
+    691.142,
+    713.052
+   ]
+  },
+  {
+   "start": 703.442,
+   "end": 706.542,
+   "text": "For audio. Don't ask. You still don't fully understand that one.",
+   "rms": 0.11803,
+   "rate": 3.548,
+   "split_from": [
+    691.142,
+    713.052
+   ]
+  },
+  {
+   "start": 706.592,
+   "end": 709.042,
+   "text": "Weeks. Okay. I think that's basically the episode.",
+   "rms": 0.11745,
+   "rate": 3.265,
+   "split_from": [
+    691.142,
+    713.052
+   ]
+  },
+  {
+   "start": 709.092,
+   "end": 710.992,
+   "text": "Wait, actually, one quick thing.",
+   "rms": 0.08023,
+   "rate": 2.632,
+   "split_from": [
+    691.142,
+    713.052
+   ]
+  },
+  {
+   "start": 711.042,
+   "end": 713.052,
+   "text": "People keep asking about cost.",
+   "rms": 0.10781,
+   "rate": 2.488,
+   "split_from": [
+    691.142,
+    713.052
+   ]
+  },
+  {
+   "start": 713.126,
+   "end": 715.476,
+   "text": "Mike, is it expensive to run these?",
+   "rms": 0.08823,
+   "rate": 2.979,
+   "split_from": [
+    713.126,
+    733.884
+   ]
+  },
+  {
+   "start": 715.526,
+   "end": 718.276,
+   "text": "It depends a lot on how long your calls are.",
+   "rms": 0.13051,
+   "rate": 3.636,
+   "split_from": [
+    713.126,
+    733.884
+   ]
+  },
+  {
+   "start": 718.326,
+   "end": 721.626,
+   "text": "Short calls, it's fine. One calls it adds up.",
+   "rms": 0.11824,
+   "rate": 2.727,
+   "split_from": [
+    713.126,
+    733.884
+   ]
+  },
+  {
+   "start": 721.676,
+   "end": 724.826,
+   "text": "And the voicemail thing taught us that the hard way.",
+   "rms": 0.08347,
+   "rate": 3.175,
+   "split_from": [
+    713.126,
+    733.884
+   ]
+  },
+  {
+   "start": 724.876,
+   "end": 725.976,
+   "text": "Very hard way.",
+   "rms": 0.13722,
+   "rate": 2.727,
+   "split_from": [
+    713.126,
+    733.884
+   ]
+  },
+  {
+   "start": 726.026,
+   "end": 727.976,
+   "text": "Okay, now I think that's the episode.",
+   "rms": 0.14461,
+   "rate": 3.59,
+   "split_from": [
+    713.126,
+    733.884
+   ]
+  },
+  {
+   "start": 728.026,
+   "end": 729.976,
+   "text": "Thanks for hanging out everybody.",
+   "rms": 0.06935,
+   "rate": 2.564,
+   "split_from": [
+    713.126,
+    733.884
+   ]
+  },
+  {
+   "start": 730.026,
+   "end": 733.884,
+   "text": "Next week we have a guest. We'll announce one newsletter.",
+   "rms": 0.06346,
+   "rate": 2.592,
+   "split_from": [
+    713.126,
+    733.884
+   ]
+  },
+  {
+   "start": 733.958,
+   "end": 735.808,
+   "text": "which comes out Thursday now.",
+   "rms": 0.10781,
+   "rate": 2.703,
+   "split_from": [
+    733.958,
+    739.648
+   ]
+  },
+  {
+   "start": 735.858,
+   "end": 739.648,
+   "text": "Thursday. Okay, bye to everyone. Bye.",
+   "rms": 0.09717,
+   "rate": 1.583,
+   "split_from": [
+    733.958,
+    739.648
+   ]
+  }
+ ],
+ "timings": {
+  "load": 0.35,
+  "vad": 8.49,
+  "asr": 231.75
+ },
+ "resegmented": true
+}

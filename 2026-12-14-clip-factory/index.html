@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight 2026-12-14: Clip Factory</title>
+<meta name="claude:search" content="An offline clip factory: a long audio stream is transcribed, every 15 to 60 second stretch is scored on transparent features, and the best non-overlapping stretches become short clips. The page shows the stream as a timeline with a score curve, plays each clip, explains why it was picked, and re-ranks live as you move weight sliders. Benchmark mode compares picks with planted highlights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0e1311);--card:light-dark(#fff,#161d1a);--ink:light-dark(#0f1e1a,#e8f3ee);--mute:light-dark(#53625d,#9fb2aa);--line:light-dark(#d8e0dc,#26302c);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--teal:#2bb59a;--tuned:light-dark(#00463c,#e6f5c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--deep);color:#fff;padding:28px 16px 20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font:700 clamp(30px,5vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 10px;color:#fff}
+header p{margin:0;color:var(--lime);max-width:70ch}
+.figs{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;border-top:1px solid #ffffff33;padding-top:14px}
+.figs div{font-size:14px;color:#d6efe4}.figs b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+select,button,input[type=number]{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+#tl{width:100%;height:150px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.legend{font-size:13px;color:var(--mute);margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px -1px 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px;margin:20px 0}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.clip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.clip h3{margin:0;font:600 17px/1.3 Inter,sans-serif;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.chip{font-size:13px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--line)}
+.chip.hit{background:var(--teal);color:#fff}.chip.decoy{background:var(--coral);color:#fff}
+.clip p{margin:8px 0;color:var(--ink);font-size:15px}
+.why{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:2px 8px;font-size:13px;color:var(--mute);align-items:center}
+.why span.b{height:8px;border-radius:4px;background:var(--teal)}.why span.n{background:var(--coral)}
+aside{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;align-self:start}
+aside h2,section h2{font:600 18px/1.2 "Inter Tight",sans-serif;margin:0 0 6px}
+aside label{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--deep)}
+.score{font:700 30px/1.1 "Inter Tight",sans-serif}
+.mute{color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{font-weight:600}
+.scroll{overflow-x:auto}
+section{margin:28px 0}
+footer{color:var(--mute);font-size:13px;padding:24px 0 40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 id="headline">Clip Factory</h1>
+<p id="lede">A long stream goes in. Every 15 to 60 second stretch is scored on features you can see and change, and the best stretches that don't overlap come out as clips.</p>
+<p id="stitle" style="margin:16px 0 0;color:#fff;font-weight:600"></p>
+<div class="figs" id="figs"></div>
+</div></header>
+<main class="wrap">
+<div class="bar">
+<label class="mute" for="stream">Stream</label><select id="stream"></select>
+<span class="seg" role="group" aria-label="Features"><button id="m-text" aria-pressed="true">Text only</button><button id="m-all" aria-pressed="false">Text + audio</button></span>
+<label class="mute" for="k">Clips</label><input id="k" type="number" min="1" max="20" value="7" style="width:5em">
+<button id="reset">Tuned weights</button><button id="ab" title="Tuned with the housekeeping penalty (screen share, chat, ad reads) set to 0: learned on streams A and B only">A+B only</button><button id="frozen">Frozen weights</button><button id="struct">Structure only</button>
+</div>
+<svg id="tl" role="img" aria-label="Stream timeline with score curve and clips"></svg>
+<p class="legend"><i style="background:var(--teal)"></i>score of the best stretch at each moment<i style="background:var(--coral)"></i>chosen clip<i style="background:#7a8b85"></i>planted highlight<i style="background:none;border:2px dashed var(--coral)"></i>decoy. Tap a clip to play it.</p>
+<div class="grid">
+<div id="clips"></div>
+<aside>
+<h2>Weights</h2>
+<p class="mute">Move a slider and the clips re-rank on the spot. Benchmark recall for these weights:</p>
+<div class="score" id="live">–</div>
+<div id="sliders"></div>
+</aside>
+</div>
+<section>
+<h2>Benchmark on four blind streams</h2>
+<p class="mute">Two sub-agents that never saw the scorer wrote the four scripts and marked 30 highlights and 14 decoys. Text-to-speech read them with random speed and loudness. A hit is a clip whose overlap with a highlight is at least 0.3 of their combined span (0.5 in the strict column). The tuned weights only learned a plus or minus sign per feature, from streams A and B; C and D were held out, so the last column is the honest one, except in the first row: its rule against ad reads (promo codes, sponsors) was added after a run on D picked one. Long speech segments are first split at sentence ends with estimated times. The table further down, "After the review", has the stricter numbers.</p>
+<div class="scroll"><table id="bench"></table></div>
+<p class="mute">A tougher test: learn the signs on three streams and score the fourth, for each stream in turn. Over all 30 highlights the tuned features found 13, the frozen ones 13, and length plus long unbroken speech alone, with no words at all, found 17. On these scripts, how long and how steadily someone talks predicts a highlight better than what they say.</p>
+<p class="mute">After an outside review (Dec 15, 3 AM) the word lists were cut back to generic phrases (six phrases that had come straight from streams A and B were removed) and "hook" words now need whole-word matches. The slider default still finds 22 of 30, and the leave-one-stream-out test now finds 15 of 30 against 17 for length and steady speech. For the slider default, measured with the 4 streams resampled, its lead over length and steady speech could be anywhere from 3 points worse to 40 points better, so this benchmark can't say that the words help.</p>
+<div class="scroll"><table>
+<tr><th>After the review</th><th>Hits of 30</th><th>Held out C and D</th><th>Decoys picked</th></tr>
+<tr><td>Words, signs learned on A and B only</td><td>20</td><td>9 of 16</td><td>4</td></tr>
+<tr><td>Slider default (ad-read rule found on D)</td><td>22</td><td>11 of 16</td><td>3</td></tr>
+<tr><td>Length and steady speech, no words</td><td>17</td><td>10 of 16</td><td>4</td></tr>
+<tr><td>Learn on three streams, score the fourth</td><td>15</td><td>9 of 16</td><td>6</td></tr>
+<tr><td>The real command on four fresh recordings of the scripts</td><td>20</td><td>11 of 16</td><td>4</td></tr>
+<tr><td>Same fresh recordings, length and steady speech only</td><td>16</td><td>10 of 16</td><td>7</td></tr>
+<tr><td>Same fresh recordings, signs learned on A and B only</td><td>19</td><td>10 of 16</td><td>5</td></tr>
+<tr><td>Same fresh recordings, learn on three streams, score the fourth</td><td>12</td><td>5 of 16</td><td>7</td></tr>
+</table></div>
+<p class="mute">On the fresh recordings the signs learned on A and B come out the same as before and find 19 of 30, one fewer than the slider default; the two differ only in the penalty on housekeeping talk (screen sharing, the chat, ad reads), and only on stream D. The "A+B only" button above shows those weights. Signs learned on three streams at a time drop from 15 to 12, below length and steady speech.</p>
+</section>
+<section>
+<h2>Background noise</h2>
+<p class="mute">The same scripts with steady hiss (pink noise) or background talk mixed in at 10 dB, tuned weights. In noise the speech detector hears almost no pauses, so long segments can't be split at sentence ends and clips get loose. Measuring each pause against the stream's own noise floor (noise-aware splits, switched on automatically when the noise floor is high) gets most of the hits back, at the cost of more clips that start or end mid-sentence.</p>
+<div class="scroll"><table id="noise"><tr><th>Condition</th><th>Word errors</th><th>Hits, plain splits</th><th>Hits, noise-aware</th><th>Mid-sentence edges (plain / noise-aware)</th></tr>
+<tr><td>Clean</td><td>6–8%</td><td><b>18 of 30</b></td><td>20 of 30</td><td>1 / 4</td></tr>
+<tr><td>Steady hiss, 10 dB</td><td>11–16%</td><td>11 of 30</td><td><b>16 of 30</b></td><td>7 / 13</td></tr>
+<tr><td>Background talk, 10 dB</td><td>21–50%</td><td>8 of 30</td><td><b>18 of 30</b></td><td>8 / 17</td></tr>
+</table></div>
+<p class="mute">Bold marks what the default automatic mode uses for that audio.</p>
+<p class="mute" id="noise-edges">Noise-aware splits were tuned on streams A and B; on held-out C and D they find 8, 8 and 7 of 16 highlights (plain splits 7, 3 and 3). A second render of all four streams agrees: with background talk, 8 of 30 plain and 17 of 30 noise-aware. Requiring each pause to stay quiet for 100 ms (now the default) halves the mid-sentence edges in noise (19 to 9) for one hit fewer.</p>
+</section>
+<section>
+<h2>How many clips to review</h2>
+<p class="mute">If you are willing to skim more clips than there are highlights, how many highlights do you catch? Clips per stream are shown as a multiple of its highlight count, with the slider-default weights. Highlights fill about 30% of each stream, so even random picks catch a lot once you review many.</p>
+<svg id="budget" role="img" aria-label="Highlights found against number of clips reviewed" style="width:100%;max-width:640px;height:240px;display:block"></svg>
+<p class="legend"><i style="background:var(--tuned)"></i>Tuned weights<i style="background:var(--teal)"></i>Length and long speech only<i style="background:var(--coral)"></i>Random (mean of 50)</p>
+<p class="mute" id="misses"></p>
+</section>
+<audio id="player" preload="none"></audio>
+<footer>Synthetic, sample streams made for this test: the people and shows in them are invented. Offline stack: Silero VAD, Whisper base.en (int8) through sherpa-onnx, ffmpeg. Built overnight on Dec 14, 2026.</footer>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
+const NAMES={hook:'Hook words',complete:'Complete thought',novelty:'Distinct words',density:'Low filler',specifics:'Specifics',turn:'Story turn',length:'Length near 35 s',housekeeping:'Housekeeping',invite:'Invited just before',reaction:'Reaction just after',vague:'Vague references',narrative:'Story words',sustained:'Sustained speech',loudness:'Loudness',rate:'Speaking rate'};
+let idx=null,D=null,W={},mode='text',chosen=[];
+const iou=(a,b)=>{const i=Math.max(0,Math.min(a[1],b[1])-Math.max(a[0],b[0]));const u=Math.max(a[1],b[1])-Math.min(a[0],b[0]);return u>0?i/u:0};
+function hits(clips,labels){const p=[];clips.forEach((c,ci)=>labels.forEach((l,li)=>p.push([iou([c.s,c.e],l),ci,li])));p.sort((a,b)=>b[0]-a[0]);const uc=new Set,ul=new Set,m={};for(const[v,ci,li]of p){if(v<.3)break;if(uc.has(ci)||ul.has(li))continue;uc.add(ci);ul.add(li);m[ci]=li}return m}
+function rank(){
+  const keys=D.keys,use=mode==='text'?D.text_features:keys;
+  const wins=D.windows.map(w=>{const f={};keys.forEach((k,n)=>f[k]=w[4+n]);let sc=0;for(const k of use)sc+=(W[k]||0)*f[k];return{i:w[0],j:w[1],s:w[2],e:w[3],f,sc}});
+  const K=Math.max(1,Math.min(20,+$('#k').value||7));const out=[];
+  for(const w of [...wins].sort((a,b)=>b.sc-a.sc)){if(out.every(c=>w.e+3<=c.s||w.s>=c.e+3)){out.push(w);if(out.length===K)break}}
+  chosen=out.sort((a,b)=>a.s-b.s);return wins}
+function draw(wins){
+  const svg=$('#tl'),Wd=svg.clientWidth||800,H=150,T=D.duration,x=t=>t/T*Wd;
+  const bins=Math.max(50,Math.floor(Wd/3)),curve=new Array(bins).fill(null);
+  let mn=Infinity,mx=-Infinity;for(const w of wins){mn=Math.min(mn,w.sc);mx=Math.max(mx,w.sc)}
+  for(const w of wins){const a=Math.floor(w.s/T*bins),b=Math.min(bins-1,Math.floor(w.e/T*bins));for(let q=a;q<=b;q++)if(curve[q]===null||w.sc>curve[q])curve[q]=w.sc}
+  const y=v=>H-26-(mx>mn?(v-mn)/(mx-mn):0)*(H-56);
+  let path='';curve.forEach((v,q)=>{if(v===null)return;path+=(path?'L':'M')+(q/bins*Wd).toFixed(1)+','+y(v).toFixed(1)});
+  let g='';
+  (D.labels||[]).forEach(l=>g+=`<rect x="${x(l[0])}" y="${H-22}" width="${Math.max(2,x(l[1])-x(l[0]))}" height="8" fill="#7a8b85" rx="2"/>`);
+  (D.decoys||[]).forEach(l=>g+=`<rect x="${x(l[0])}" y="${H-22}" width="${Math.max(2,x(l[1])-x(l[0]))}" height="8" fill="none" stroke="var(--coral)" stroke-dasharray="3 2"/>`);
+  chosen.forEach((c,n)=>g+=`<rect class="cb" data-n="${n}" x="${x(c.s)}" y="8" width="${Math.max(3,x(c.e)-x(c.s))}" height="${H-34}" fill="var(--coral)" opacity=".22" style="cursor:pointer"/><text x="${x(c.s)+3}" y="22" font-size="12" fill="var(--coral)" font-weight="600">${n+1}</text>`);
+  D.segments.forEach(s=>g+=`<rect x="${x(s[0])}" y="${H-10}" width="${Math.max(1,x(s[1])-x(s[0]))}" height="4" fill="var(--line)"/>`);
+  const ticks=[];for(let t=0;t<=T;t+=120)ticks.push(`<text x="${Math.min(x(t)+2,Wd-30)}" y="${H-28}" font-size="11" fill="var(--mute)">${fmt(t)}</text>`);
+  svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);
+  svg.innerHTML=g+`<path d="${path}" fill="none" stroke="var(--teal)" stroke-width="2"/>`+ticks.join('');
+  svg.querySelectorAll('.cb').forEach(r=>r.addEventListener('click',()=>play(+r.dataset.n)));
+}
+function render(){
+  const wins=rank();draw(wins);
+  const m=D.labels?hits(chosen,D.labels):{};const dm=D.decoys?hits(chosen,D.decoys):{};
+  const use=mode==='text'?D.text_features:D.keys;
+  $('#clips').innerHTML=chosen.map((c,n)=>{
+    const text=D.segments.slice(c.i,c.j+1).map(s=>s[2]).join(' ');
+    const parts=use.map(k=>[k,(W[k]||0)*c.f[k]]).filter(p=>Math.abs(p[1])>1e-4).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+    const top=Math.max(...parts.map(p=>Math.abs(p[1])),1e-6);
+    const tag=n in m?'<span class="chip hit">matches a planted highlight</span>':(n in dm?'<span class="chip decoy">lands on a decoy</span>':(D.labels?'<span class="chip">no highlight here</span>':''));
+    return `<article class="clip"><h3><button data-n="${n}" class="pl" aria-label="Play clip ${n+1}">▶ ${n+1}</button>${fmt(c.s)} to ${fmt(c.e)} <span class="mute">${Math.round(c.e-c.s)} s, score ${c.sc.toFixed(3)}</span>${tag}</h3><p>${esc(text)}</p><div class="why">${parts.slice(0,5).map(p=>`<span>${NAMES[p[0]]}</span><span class="b ${p[1]<0?'n':''}" style="width:${(Math.abs(p[1])/top*100).toFixed(0)}%"></span><span>${p[1]>=0?'+':''}${p[1].toFixed(2)}</span>`).join('')}</div></article>`}).join('');
+  document.querySelectorAll('.pl').forEach(b=>b.addEventListener('click',()=>play(+b.dataset.n)));
+  if(D.labels){const r=Object.keys(m).length;$('#live').textContent=`${r} of ${D.labels.length} highlights`+({A:' (tuning stream)',B:' (tuning stream)',C:' (held out)',D:' (held out; the ad-read rule was found here)'}[$('#stream').value]||'')}else $('#live').textContent='–';
+  $('#headline').textContent=`${chosen.length} clips from a ${Math.round(D.duration/60)}-minute stream`;
+  const t=D.timings||{};$('#stitle').textContent=D.title;
+  $('#figs').innerHTML=[['Speech segments',D.segments.length],['Stretches scored',D.windows.length],['Transcribed in',t.asr?Math.round(t.asr+t.vad)+' s':'–']].map(f=>`<div><b>${f[1]}</b>${f[0]}</div>`).join('');
+}
+function sliders(){
+  const use=mode==='text'?D.text_features:D.keys;
+  $('#sliders').innerHTML=use.map(k=>`<label for="w-${k}"><span>${NAMES[k]}</span><input type="range" id="w-${k}" min="-0.4" max="0.4" step="0.01" value="${W[k]}"><output id="o-${k}">${(+W[k]).toFixed(2)}</output></label>`).join('');
+  use.forEach(k=>$('#w-'+k).addEventListener('input',e=>{W[k]=+e.target.value;$('#o-'+k).textContent=W[k].toFixed(2);render()}));
+}
+const player=$('#player');let stopAt=0;
+player.addEventListener('timeupdate',()=>{if(stopAt&&player.currentTime>=stopAt){player.pause();stopAt=0}});
+function play(n){const c=chosen[n];if(!c)return;try{player.currentTime=c.s}catch(e){}stopAt=c.e;const p=player.play();if(p&&p.catch)p.catch(()=>{})}
+function setMode(m){mode=m;$('#m-text').setAttribute('aria-pressed',m==='text');$('#m-all').setAttribute('aria-pressed',m==='all');sliders();render()}
+async function load(id){
+  D=await (await fetch('data/'+id+'.json')).json();W={...D.weights};
+  player.src='audio/'+id+'.mp3';
+  if(D.labels)$('#k').value=D.labels.length;sliders();render()}
+function benchTable(){
+  const s=idx.summary;if(!s){$('#bench').innerHTML='<tr><td>Results pending.</td></tr>';return}
+  const f=idx.summary_frozen;
+  const pct=v=>Math.round(v*100)+'%';
+  const held=r=>{if(!r.per_stream)return'';let h=0,n=0;for(const id of['C','D']){const v=r.per_stream[id];if(!v)continue;const[a,b]=v.split('/').map(Number);h+=a;n+=b}return n?`${h} of ${n}`:''};
+  const row=(n,r)=>`<tr><td>${n}</td><td><b>${pct(r.recall)}</b></td><td>${pct(r.ci95[0])} to ${pct(r.ci95[1])}</td><td>${r.recall_iou50!=null?pct(r.recall_iou50):''}</td><td>${pct(r.precision)}</td><td>${r.decoy_hits}</td><td>${held(r)}</td></tr>`;
+  const rows=[];
+  if(idx.summary_v6)rows.push(['Tuned plus ad-read rule (slider default; rule found on D)',idx.summary_v6.factory_text]);
+  rows.push(['Factory, tuned weights',s.factory_text]);
+  if(idx.summary_edges)rows.push(['Tuned, plus clip-edge check',idx.summary_edges.factory_text]);
+  if(f)rows.push(['Factory, frozen weights',f.factory_text]);
+  if(s.structure_only)rows.push(['Length and long speech only, no words',s.structure_only]);
+  rows.push(['Hook words only',s.hook_only],['Loudness only',s.loudness_only]);
+  $('#bench').innerHTML='<tr><th>Method</th><th>Recall</th><th>95% range</th><th>Strict</th><th>Precision</th><th>Decoys hit</th><th>Held out (C, D)</th></tr>'+rows.map(([n,r])=>row(n,r)).join('')+`<tr><td>Random, length-matched (mean of 100)</td><td><b>${pct(s.random_100.recall_mean)}</b></td><td></td><td></td><td>${pct(s.random_100.precision_mean)}</td><td>${s.random_100.decoy_hits_mean.toFixed(1)}</td><td></td></tr>`}
+function budgetChart(){
+  const b=idx.budget,svg=$('#budget');if(!b){svg.parentElement.style.display='none';return}
+  const xs=Object.keys(b.curve).map(Number).sort((a,c)=>a-c),W0=Math.max(300,Math.round(svg.getBoundingClientRect().width)||640),H0=240,L=44,R=12,T=12,B=34;
+  svg.setAttribute('viewBox',`0 0 ${W0} ${H0}`);
+  const x=v=>L+(v-xs[0])/(xs[xs.length-1]-xs[0])*(W0-L-R),y=v=>T+(1-v)*(H0-T-B);
+  let g='';for(const t of[0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${W0-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${t*100}%</text>`;
+  for(const v of xs)g+=`<text x="${x(v)}" y="${H0-12}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}x</text>`;
+  const line=(key,col)=>{const pts=xs.map(v=>{const c=b.curve[String(v)]||b.curve[v.toFixed(1)];return[x(v),y(c[key]/c.labels),c[key],c.labels]});
+    return`<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col}"><title>${(+p[2]).toFixed(key==='random'?1:0)} of ${p[3]}</title></circle>`).join('')};
+  svg.innerHTML=g+line('random','var(--coral)')+line('structure','var(--teal)')+line('tuned','var(--tuned)');
+  const k=b.miss_kinds||{},n=Object.values(k).reduce((a,c)=>a+c,0);
+  if(n)$('#misses').textContent=`At one clip per highlight, the tuned weights miss ${n}. ${k.outranked===n?'Every miss is a ranking problem':'Most misses are ranking problems'}: a window that matches the highlight exists, but it scores below the last pick, usually because nobody reacts right after it or nobody invited it. ${k.edges?k.edges+' lost to clip edges. ':'None was lost to clip edges. '}`}
+$('#m-text').addEventListener('click',()=>setMode('text'));$('#m-all').addEventListener('click',()=>setMode('all'));
+$('#k').addEventListener('input',()=>D&&render());
+$('#reset').addEventListener('click',()=>{W={...D.weights};sliders();render()});
+$('#ab').addEventListener('click',()=>{W={...D.weights};if('housekeeping' in W)W.housekeeping=0;sliders();render()});
+$('#frozen').addEventListener('click',()=>{W={...(D.frozen_weights||D.weights)};sliders();render()});
+$('#struct').addEventListener('click',()=>{W={};D.keys.forEach(k=>W[k]=0);W.length=0.1;W.sustained=0.1;sliders();render()});
+$('#stream').addEventListener('change',e=>load(e.target.value));
+const ro=new ResizeObserver(()=>{if(D)draw(rank());if(idx)budgetChart()});ro.observe($('#budget'));ro.observe($('#tl'));
+(async()=>{idx=await (await fetch('data/index.json')).json();
+  $('#stream').innerHTML=idx.streams.map(s=>`<option value="${esc(s.id)}">${esc(s.id)}: ${esc(s.title)}</option>`).join('');
+  benchTable();budgetChart();await load(idx.streams[0].id)})().catch(e=>{$('#clips').textContent='Could not load data: '+e.message});
+}
+</script>
+</body>
+</html>
