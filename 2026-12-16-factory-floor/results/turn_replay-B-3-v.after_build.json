@@ -1,0 +1,1168 @@
+{
+ "task": "turn_replay",
+ "build": "turn_replay-B-3-v",
+ "passed": 110,
+ "total": 167,
+ "rate": 0.6587,
+ "by_clause": {
+  "B0": {
+   "passed": 0,
+   "total": 1
+  },
+  "B1": {
+   "passed": 3,
+   "total": 6
+  },
+  "B2": {
+   "passed": 0,
+   "total": 3
+  },
+  "B3": {
+   "passed": 1,
+   "total": 4
+  },
+  "B4": {
+   "passed": 0,
+   "total": 3
+  },
+  "B6": {
+   "passed": 0,
+   "total": 4
+  },
+  "C1": {
+   "passed": 12,
+   "total": 16
+  },
+  "E1": {
+   "passed": 1,
+   "total": 2
+  },
+  "G1": {
+   "passed": 2,
+   "total": 2
+  },
+  "G2": {
+   "passed": 6,
+   "total": 7
+  },
+  "G3": {
+   "passed": 7,
+   "total": 10
+  },
+  "G4": {
+   "passed": 0,
+   "total": 2
+  },
+  "G5": {
+   "passed": 0,
+   "total": 1
+  },
+  "O1": {
+   "passed": 1,
+   "total": 2
+  },
+  "O2": {
+   "passed": 0,
+   "total": 2
+  },
+  "O3": {
+   "passed": 0,
+   "total": 1
+  },
+  "O4": {
+   "passed": 3,
+   "total": 5
+  },
+  "O5": {
+   "passed": 0,
+   "total": 4
+  },
+  "O6": {
+   "passed": 1,
+   "total": 2
+  },
+  "O7": {
+   "passed": 0,
+   "total": 1
+  },
+  "P1": {
+   "passed": 2,
+   "total": 2
+  },
+  "P2": {
+   "passed": 7,
+   "total": 7
+  },
+  "P3": {
+   "passed": 18,
+   "total": 18
+  },
+  "P4": {
+   "passed": 13,
+   "total": 13
+  },
+  "P5": {
+   "passed": 3,
+   "total": 3
+  },
+  "P6": {
+   "passed": 2,
+   "total": 2
+  },
+  "P7": {
+   "passed": 2,
+   "total": 4
+  },
+  "R2": {
+   "passed": 4,
+   "total": 4
+  },
+  "R3": {
+   "passed": 3,
+   "total": 3
+  },
+  "R4": {
+   "passed": 4,
+   "total": 5
+  },
+  "R5": {
+   "passed": 1,
+   "total": 3
+  },
+  "R6": {
+   "passed": 3,
+   "total": 3
+  },
+  "T1": {
+   "passed": 3,
+   "total": 4
+  },
+  "T2": {
+   "passed": 0,
+   "total": 2
+  },
+  "U1": {
+   "passed": 1,
+   "total": 3
+  },
+  "U2": {
+   "passed": 2,
+   "total": 3
+  },
+  "W1": {
+   "passed": 5,
+   "total": 10
+  }
+ },
+ "tests": [
+  {
+   "test": "test_P1_blank_and_comment_lines_skipped_but_counted",
+   "clause": "P1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P1_trailing_newlines_ok",
+   "clause": "P1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_bad_json[not json]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_bad_json[[1, 2]]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_bad_json[42]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_bad_json[\"text\"]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_bad_json[null]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_bad_json[{'t': 1}]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_t_values[True]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_t_values[False]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_t_values[1.0]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_t_values[None]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_t_values[-0.5]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_t_values[t5]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_missing_t",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_nonfinite_t[NaN]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_nonfinite_t[Infinity]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_nonfinite_t[-Infinity]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_nonfinite_t[1e999]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_zero_and_int_t_ok",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_type[VAD]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_type[speech]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_type[]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_type[None]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_bad_type[3]",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_t_checked_before_type",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev0]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev1]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev2]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev3]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev4]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev5]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev6]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev7]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev8]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev9]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev10]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_bad_field[ev11]",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_extra_keys_ignored",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P5_out_of_order_skipped",
+   "clause": "P5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P5_equal_times_in_file_order",
+   "clause": "P5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P5_error_line_does_not_move_time",
+   "clause": "P5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P6_after_end",
+   "clause": "P6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P6_other_errors_win_after_end",
+   "clause": "P6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P7_after_end_before_out_of_order",
+   "clause": "P7",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P7_error_line_fires_no_timers",
+   "clause": "P7",
+   "passed": false,
+   "message": "AssertionError: assert [{'n': 1, 'te...d': 1.2, ...}] == []\n  \n  Left contains one more item: {'n': 1, 'text': 'What time is it?', 'reply_at': None, 'user_end': 1.2, ...}\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_P7_errors_sorted_by_line",
+   "clause": "P7",
+   "passed": false,
+   "message": "assert [1, 4] == [1, 3, 4]\n  \n  At index 1 diff: 4 != 3\n  Right contains one more item: 4\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_P7_error_tuples",
+   "clause": "P7",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_config_overrides_min_silence",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_config_overrides_kwargs",
+   "clause": "C1",
+   "passed": false,
+   "message": "AssertionError: assert [(1, 'book a table', 4.0)] == [(1, 'book a table', 1.25)]\n  \n  At index 0 diff: (1, 'book a table', 4.0) != (1, 'book a table', 1.25)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_C1_config_not_first",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_config_after_error_line_still_first",
+   "clause": "C1",
+   "passed": false,
+   "message": "AssertionError: assert [(1, 'bad_jso...'bad_config')] == [(1, 'bad_json')]\n  \n  Left contains one more item: (2, 'bad_config')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_C1_bad_config_values[kw0]",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_bad_config_values[kw1]",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_bad_config_values[kw2]",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_bad_config_values[kw3]",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_bad_config_values[kw4]",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_bad_config_values[kw5]",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_bad_config_no_partial_apply",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_second_config_rejected",
+   "clause": "C1",
+   "passed": false,
+   "message": "AssertionError: assert [(1, 'bad_con...'bad_config')] == [(2, 'bad_config')]\n  \n  At index 0 diff: (1, 'bad_config') != (2, 'bad_config')\n  Left contains one more item: (2, 'bad_config')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_C1_empty_config_ok",
+   "clause": "C1",
+   "passed": false,
+   "message": "AssertionError: assert [] == [(2, 'bad_config')]\n  \n  Right contains one more item: (2, 'bad_config')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_T1_timer_fires_at_due_inclusive",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T2_timer_after_last_event_never_fires",
+   "clause": "T2",
+   "passed": false,
+   "message": "AssertionError: assert [{'n': 1, 'te...d': 1.2, ...}] == []\n  \n  Left contains one more item: {'n': 1, 'text': 'What time is it?', 'reply_at': None, 'user_end': 1.2, ...}\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_T2_no_end_no_extrapolation",
+   "clause": "T2",
+   "passed": false,
+   "message": "AssertionError: assert ([{'n': 1, 'te...d': 1.2, ...}] == []\n  \n  Left contains one more item: {'n': 1, 'text': 'What time is it?', 'reply_at': None, 'user_end': 1.2, ...}\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_T1_reply_at_is_due_time_not_event_time",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B3_backchannel_final_does_not_block_timer_interrupt",
+   "clause": "B3",
+   "passed": false,
+   "message": "assert [(1.0, None)] == [(1.3, None)]\n  \n  At index 0 diff: (1.0, None) != (1.3, None)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B6_interrupt_after_reply_names_turn",
+   "clause": "B6",
+   "passed": false,
+   "message": "TypeError: type NoneType doesn't define __round__ method"
+  },
+  {
+   "test": "test_T1_firing_reply_recomputes_timers",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T1_timers_fire_before_event_is_handled",
+   "clause": "T1",
+   "passed": false,
+   "message": "AssertionError: assert [(1, 'What time is it?', 1.7)] == [(1, 'What ti... date?', 2.0)]\n  \n  Right contains one more item: (2, 'And the date?', 2.0)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[yeah okay-0]",
+   "clause": "W1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[uh-huh, right.-0]",
+   "clause": "W1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[Mm-hmm sure!-0]",
+   "clause": "W1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[OK. Yeah?-0]",
+   "clause": "W1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[wait stop-1]",
+   "clause": "W1",
+   "passed": false,
+   "message": "assert 0 == 1\n +  where 0 = len([])"
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[yeah wait stop-1]",
+   "clause": "W1",
+   "passed": false,
+   "message": "assert 0 == 1\n +  where 0 = len([])"
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[no, no-1]",
+   "clause": "W1",
+   "passed": false,
+   "message": "assert 0 == 1\n +  where 0 = len([])"
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[... ,,,-0]",
+   "clause": "W1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_W1_content_words_for_bargein[hold on-1]",
+   "clause": "W1",
+   "passed": false,
+   "message": "assert 0 == 1\n +  where 0 = len([])"
+  },
+  {
+   "test": "test_W1_partial_of_only_punctuation_has_no_words",
+   "clause": "W1",
+   "passed": false,
+   "message": "AssertionError: assert [{'n': 1, 'te...end': 1, ...}] == []\n  \n  Left contains one more item: {'n': 1, 'text': '?!', 'reply_at': 4.0, 'user_end': 1, ...}\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_U1_repeated_vad_off_does_not_move_vad_off",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_repeated_vad_on_keeps_first_on_time",
+   "clause": "U1",
+   "passed": false,
+   "message": "assert [(1.0, None)] == [(1.3, None)]\n  \n  At index 0 diff: (1.0, None) != (1.3, None)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_U1_initial_vad_off_is_zero",
+   "clause": "U1",
+   "passed": false,
+   "message": "AssertionError: assert [] == [(1, 'Hi.', 0.5)]\n  \n  Right contains one more item: (1, 'Hi.', 0.5)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_U2_join_and_strip_finals",
+   "clause": "U2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U2_final_clears_partial",
+   "clause": "U2",
+   "passed": false,
+   "message": "AssertionError: assert [{'n': 1, 'te...d': 1.0, ...}] == []\n  \n  Left contains one more item: {'n': 1, 'text': '', 'reply_at': 2.2, 'user_end': 1.0, ...}\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_U2_latest_partial_wins",
+   "clause": "U2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_punctuation_min_silence",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_no_punctuation_slow_silence",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_last_final_decides_silence",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_custom_params",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R3_partial_only_reply_at_max_wait",
+   "clause": "R3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R3_backchannel_partial_still_counts",
+   "clause": "R3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R3_custom_max_wait",
+   "clause": "R3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_late_final_fires_at_event_time",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_late_final_slow_silence_boundary",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_not_due_yet_waits",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_partial_only_then_late_final",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R5_vad_on_cancels_and_rearms",
+   "clause": "R5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R5_vad_on_at_due_time_reply_fires_first",
+   "clause": "R5",
+   "passed": false,
+   "message": "TypeError: type NoneType doesn't define __round__ method"
+  },
+  {
+   "test": "test_R6_buffer_cleared_after_reply",
+   "clause": "R6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R6_partial_cleared_after_reply",
+   "clause": "R6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R6_turn_dict_keys",
+   "clause": "R6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G2_first_audio_and_latency",
+   "clause": "G2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G2_no_audio_latency_none",
+   "clause": "G2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G2_audio_before_reply_not_counted",
+   "clause": "G2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B3_short_transcripts_during_playback_make_no_turn",
+   "clause": "B3",
+   "passed": false,
+   "message": "AssertionError: assert [{'n': 1, 'te...d': 0.2, ...}] == []\n  \n  Left contains one more item: {'n': 1, 'text': 'ok Hi.', 'reply_at': 0.7, 'user_end': 0.2, ...}\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_G2_audio_at_reply_time_counts",
+   "clause": "G2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G2_only_latest_turn_gets_audio",
+   "clause": "G2",
+   "passed": false,
+   "message": "AssertionError: assert 1 == 2\n +  where 1 = len([{'n': 1, 'text': 'What time is it?', 'reply_at': 1.7, 'user_end': 1.2, ...}])"
+  },
+  {
+   "test": "test_G2_late_final_latency_from_vad_off",
+   "clause": "G2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G2_repeated_audio_true_ignored",
+   "clause": "G2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G3_tools_sum",
+   "clause": "G3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G3_parallel_tools_both_counted",
+   "clause": "G3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G3_same_tool_twice",
+   "clause": "G3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G3_stray_tool_before_any_turn",
+   "clause": "G3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G3_stray_tool_after_first_audio",
+   "clause": "G3",
+   "passed": false,
+   "message": "AssertionError: assert [] == [(5, 'stray_tool')]\n  \n  Right contains one more item: (5, 'stray_tool')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_G3_bad_tool_double_start",
+   "clause": "G3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G3_bad_tool_end_not_open",
+   "clause": "G3",
+   "passed": false,
+   "message": "AssertionError: assert [(4, 'stray_tool')] == [(4, 'bad_tool')]\n  \n  At index 0 diff: (4, 'stray_tool') != (4, 'bad_tool')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_G3_tool_error_line_still_moves_time_and_fires",
+   "clause": "G3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G3_bad_tool_moves_time",
+   "clause": "G3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G3_tools_dropped_on_new_turn",
+   "clause": "G3",
+   "passed": false,
+   "message": "AssertionError: assert [] == [(6, 'bad_tool')]\n  \n  Right contains one more item: (6, 'bad_tool')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_G4_open_tool_closed_at_first_audio",
+   "clause": "G4",
+   "passed": false,
+   "message": "assert 0.7 == 0.5\n +  where 0.7 = R(0.7)"
+  },
+  {
+   "test": "test_G4_open_tool_at_end_adds_nothing",
+   "clause": "G4",
+   "passed": false,
+   "message": "assert 7.2 == 0.0"
+  },
+  {
+   "test": "test_G1_turn_numbers",
+   "clause": "G1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_G1_user_end_for_r2",
+   "clause": "G1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B1_interrupt_after_interrupt_min",
+   "clause": "B1",
+   "passed": false,
+   "message": "assert [(3, 1)] == [(3.3, 1)]\n  \n  At index 0 diff: (3, 1) != (3.3, 1)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B1_vad_off_cancels",
+   "clause": "B1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B1_playback_stop_cancels",
+   "clause": "B1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B1_not_yet_due_at_last_event",
+   "clause": "B1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B1_custom_interrupt_min",
+   "clause": "B1",
+   "passed": false,
+   "message": "assert [(3, 1)] == [(4.0, 1)]\n  \n  At index 0 diff: (3, 1) != (4.0, 1)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B1_playback_starting_while_vad_on",
+   "clause": "B1",
+   "passed": false,
+   "message": "assert [(1.0, None)] == [(1.3, None)]\n  \n  At index 0 diff: (1.0, None) != (1.3, None)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B2_two_content_words_interrupt_now",
+   "clause": "B2",
+   "passed": false,
+   "message": "assert [] == [(2.5, 1)]\n  \n  Right contains one more item: (2.5, 1)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B2_transcript_then_handled_normally",
+   "clause": "B2",
+   "passed": false,
+   "message": "assert [] == [(2.5, 1)]\n  \n  Right contains one more item: (2.5, 1)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_G5_new_turn_after_bargein_not_interrupted",
+   "clause": "G5",
+   "passed": false,
+   "message": "IndexError: list index out of range"
+  },
+  {
+   "test": "test_B2_timer_interrupt_first_if_earlier",
+   "clause": "B2",
+   "passed": false,
+   "message": "assert [(2.1, 1)] == [(2.4, 1)]\n  \n  At index 0 diff: (2.1, 1) != (2.4, 1)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B3_short_transcript_ignored",
+   "clause": "B3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B3_ignored_partial_does_not_replace_pending",
+   "clause": "B3",
+   "passed": false,
+   "message": "AssertionError: assert [(1, 'yeah', 4.0)] == [(1, 'um so', 4.0)]\n  \n  At index 0 diff: (1, 'yeah', 4.0) != (1, 'um so', 4.0)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B4_one_interrupt_per_playback",
+   "clause": "B4",
+   "passed": false,
+   "message": "assert [(2.7, 1)] == [(2.5, 1)]\n  \n  At index 0 diff: (2.7, 1) != (2.5, 1)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B4_after_interrupt_short_transcripts_count",
+   "clause": "B4",
+   "passed": false,
+   "message": "IndexError: list index out of range"
+  },
+  {
+   "test": "test_B4_new_playback_can_interrupt_again",
+   "clause": "B4",
+   "passed": false,
+   "message": "assert [(5, 1)] == [(2.5, 1), (5.3, None)]\n  \n  At index 0 diff: (5, 1) != (2.5, 1)\n  Right contains one more item: (5.3, None)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B0_repeated_audio_true_does_not_reset",
+   "clause": "B0",
+   "passed": false,
+   "message": "assert 0 == 1\n +  where 0 = len([])"
+  },
+  {
+   "test": "test_B6_interrupt_turn_none_for_unrelated_playback",
+   "clause": "B6",
+   "passed": false,
+   "message": "assert [] == [(0.5, None)]\n  \n  Right contains one more item: (0.5, None)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B6_interrupt_turn_marks_right_turn",
+   "clause": "B6",
+   "passed": false,
+   "message": "assert [(13, 2)] == [(13.3, 2)]\n  \n  At index 0 diff: (13, 2) != (13.3, 2)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B6_later_playback_in_same_turn_not_that_turn",
+   "clause": "B6",
+   "passed": false,
+   "message": "assert [(5, 1)] == [(5.3, None)]\n  \n  At index 0 diff: (5, 1) != (5.3, None)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_R5_vad_on_cancels_reply_then_interrupt",
+   "clause": "R5",
+   "passed": false,
+   "message": "assert [(1.7, None)] == [(2.0, None)]\n  \n  At index 0 diff: (1.7, None) != (2.0, None)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_E1_end_fires_due_timers",
+   "clause": "E1",
+   "passed": false,
+   "message": "AssertionError: assert ([{'n': 1, 'te...d': 1.2, ...}] == []\n  \n  Left contains one more item: {'n': 1, 'text': 'What time is it?', 'reply_at': None, 'user_end': 1.2, ...}\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_E1_end_none_without_end",
+   "clause": "E1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O1_result_keys_and_empty",
+   "clause": "O1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O1_interrupt_dict_keys",
+   "clause": "O1",
+   "passed": false,
+   "message": "AssertionError: assert [] == [{'at': 0.5, 'turn': None}]\n  \n  Right contains one more item: {'at': 0.5, 'turn': None}\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_O2_full_report",
+   "clause": "O2",
+   "passed": false,
+   "message": "AssertionError: assert 'TURN REPORT\\... 10: bad_json' == 'TURN REPORT\\...0: bad_json\\n'\n  \n    TURN REPORT\n  - turns: 2  interrupts: 0  errors: 1\n  ?                       ^\n  + turns: 2  interrupts: 1  errors: 1\n  ?                       ^\n     #  reply_at  latency  tools  int  text...\n  \n  ...Full"
+  },
+  {
+   "test": "test_O2_report_ends_with_newline",
+   "clause": "O2",
+   "passed": false,
+   "message": "AssertionError: assert False\n +  where False = <built-in method endswith of str object at 0x7f879ee64170>('\\n')\n +    where <built-in method endswith of str object at 0x7f879ee64170> = 'TURN REPORT\\nturns: 0  interrupts: 0  errors: 0\\n #  reply_at  latency  tools  int  text\\nlatency p50: -  p90: -  "
+  },
+  {
+   "test": "test_O3_counts_line",
+   "clause": "O3",
+   "passed": false,
+   "message": "AssertionError: assert 'turns: 0  in... 0  errors: 2' == 'turns: 0  in... 1  errors: 2'\n  \n  - turns: 0  interrupts: 1  errors: 2\n  ?                       ^\n  + turns: 0  interrupts: 0  errors: 2\n  ?                       ^"
+  },
+  {
+   "test": "test_O4_interrupted_yes_column",
+   "clause": "O4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O4_truncation_at_30",
+   "clause": "O4",
+   "passed": false,
+   "message": "AssertionError: assert False\n +  where False = <built-in method endswith of str object at 0x7f879eefa5b0>((('no   ' + ('a' * 27)) + '...'))\n +    where <built-in method endswith of str object at 0x7f879eefa5b0> = 'latency p50: -  p90: -  max: -'.endswith"
+  },
+  {
+   "test": "test_O4_wide_numbers",
+   "clause": "O4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O4_two_digit_turn_numbers",
+   "clause": "O4",
+   "passed": false,
+   "message": "IndexError: list index out of range"
+  },
+  {
+   "test": "test_O5_percentiles_nearest_rank",
+   "clause": "O5",
+   "passed": false,
+   "message": "AssertionError: assert ' 5    41.050....000  no   Q?' == 'latency p50:...0  max: 0.900'\n  \n  - latency p50: 0.500  p90: 0.900  max: 0.900\n  +  5    41.050    0.700  0.000  no   Q?"
+  },
+  {
+   "test": "test_O5_p90_with_ten",
+   "clause": "O5",
+   "passed": false,
+   "message": "AssertionError: assert '10    91.050....000  no   Q?' == 'latency p50:...0  max: 1.000'\n  \n  - latency p50: 0.500  p90: 0.900  max: 1.000\n  + 10    91.050    1.000  0.000  no   Q?"
+  },
+  {
+   "test": "test_O5_skips_none_latencies",
+   "clause": "O5",
+   "passed": false,
+   "message": "AssertionError: assert ' 1     1.700...t time is it?' == 'latency p50:...0  max: 1.000'\n  \n  - latency p50: 1.000  p90: 1.000  max: 1.000\n  +  1     1.700    1.000  0.000  no   What time is it?"
+  },
+  {
+   "test": "test_O5_no_latencies",
+   "clause": "O5",
+   "passed": false,
+   "message": "AssertionError: assert 'latency p50: -  p90: -  max: -\\n' in 'TURN REPORT\\nturns: 1  interrupts: 0  errors: 0\\n #  reply_at  latency  tools  int  text\\n 1     1.700        -  0.000  no   What time is it?\\nlatency p50: -  p90: -  max: -'\n +  where 'TURN REPORT\\nturns: 1  interrupts: 0  errors: 0\\n # "
+  },
+  {
+   "test": "test_O6_errors_none",
+   "clause": "O6",
+   "passed": false,
+   "message": "AssertionError: assert 'latency p50:...90: -  max: -' == 'errors: none'\n  \n  - errors: none\n  + latency p50: -  p90: -  max: -"
+  },
+  {
+   "test": "test_O6_multiple_errors_in_order",
+   "clause": "O6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O7_no_turns_report",
+   "clause": "O7",
+   "passed": false,
+   "message": "AssertionError: assert 'TURN REPORT\\...90: -  max: -' == 'TURN REPORT\\...rrors: none\\n'\n  \n  Skipping 106 identical leading characters in diff, use -v to show\n  - : -  max: -\n  ?            -\n  + : -  max: -\n  - errors: none"
+  },
+  {
+   "test": "test_O4_report_from_given_dict",
+   "clause": "O4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_late_partial_fires_at_due_time",
+   "clause": "R4",
+   "passed": false,
+   "message": "AssertionError: assert [(1, '', 4.0)] == [(1, 'um so', 4.0)]\n  \n  At index 0 diff: (1, '', 4.0) != (1, 'um so', 4.0)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_C1_config_after_tool_error_line_rejected",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_config_after_end_is_after_end",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_config_infinite_value",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_duplicate_keys_last_wins",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  }
+ ],
+ "loc": 323,
+ "leak": [],
+ "mode": "brief",
+ "pipeline": "B",
+ "rep": 3,
+ "calls": 3,
+ "minutes": 8.14
+}

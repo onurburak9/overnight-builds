@@ -1,0 +1,311 @@
+{
+ "task": "turn_fsm",
+ "build": "turn_fsm-B-1",
+ "passed": 34,
+ "total": 37,
+ "rate": 0.9189,
+ "by_clause": {
+  "A1": {
+   "passed": 4,
+   "total": 4
+  },
+  "A2": {
+   "passed": 2,
+   "total": 2
+  },
+  "B1": {
+   "passed": 3,
+   "total": 3
+  },
+  "B2": {
+   "passed": 2,
+   "total": 2
+  },
+  "B3": {
+   "passed": 2,
+   "total": 2
+  },
+  "B4": {
+   "passed": 2,
+   "total": 2
+  },
+  "B5": {
+   "passed": 1,
+   "total": 1
+  },
+  "E1": {
+   "passed": 1,
+   "total": 2
+  },
+  "E2": {
+   "passed": 2,
+   "total": 2
+  },
+  "R1": {
+   "passed": 2,
+   "total": 2
+  },
+  "R2": {
+   "passed": 3,
+   "total": 3
+  },
+  "R3": {
+   "passed": 3,
+   "total": 3
+  },
+  "R4": {
+   "passed": 2,
+   "total": 2
+  },
+  "R5": {
+   "passed": 1,
+   "total": 1
+  },
+  "R6": {
+   "passed": 1,
+   "total": 3
+  },
+  "W1": {
+   "passed": 1,
+   "total": 1
+  },
+  "W2": {
+   "passed": 1,
+   "total": 1
+  },
+  "other": {
+   "passed": 1,
+   "total": 1
+  }
+ },
+ "tests": [
+  {
+   "test": "test_R2_punctuated_reply_at_min_silence",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_unpunctuated_uses_slow_silence",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A2_inclusive_timer",
+   "clause": "A2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A1_at_is_due_time_not_call_time",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R1_join_finals",
+   "clause": "R1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_last_final_decides_silence",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_late_final_fires_at_t",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_late_final_not_yet_due",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R5_speech_resumes_cancels",
+   "clause": "R5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R3_partial_only_waits_max_wait",
+   "clause": "R3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R3_latest_partial_wins",
+   "clause": "R3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R1_final_clears_partial",
+   "clause": "R1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R3_partial_without_words_no_reply",
+   "clause": "R3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R6_cleared_after_reply",
+   "clause": "R6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R6_no_vad_events",
+   "clause": "R6",
+   "passed": false,
+   "message": "AssertionError: assert [] == [('reply', 'Hi there!', 2.0)]\n  \n  Right contains one more item: ('reply', 'Hi there!', 2.0)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_R6_no_vad_unpunctuated",
+   "clause": "R6",
+   "passed": false,
+   "message": "AssertionError: assert [] == [('reply', 'hi there', 1.2)]\n  \n  Right contains one more item: ('reply', 'hi there', 1.2)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_E1_time_backwards",
+   "clause": "E1",
+   "passed": false,
+   "message": "AssertionError: assert [] == [('reply', 'ok go.', 5.0)]\n  \n  Right contains one more item: ('reply', 'ok go.', 5.0)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_E1_equal_time_ok",
+   "clause": "E1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_E2_repeated_vad_ignored",
+   "clause": "E2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_E2_repeated_vad_on_keeps_start",
+   "clause": "E2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B1_vad_barge_in",
+   "clause": "B1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B1_short_blip_no_interrupt",
+   "clause": "B1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B1_playback_stop_cancels",
+   "clause": "B1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B5_vad_already_on_when_playback_starts",
+   "clause": "B5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B2_words_interrupt_immediately",
+   "clause": "B2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B2_transcript_then_counts_as_turn",
+   "clause": "B2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B3_backchannel_ignored",
+   "clause": "B3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B3_one_content_word_ignored",
+   "clause": "B3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_W2_backchannel_mixed_counts_content",
+   "clause": "W2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_W1_punctuation_only_not_words",
+   "clause": "W1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B4_after_interrupt_transcripts_normal",
+   "clause": "B4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B4_new_playback_can_interrupt_again",
+   "clause": "B4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A1_ignored_transcript_then_vad_interrupt",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A2_timer_fires_before_event_at_same_time",
+   "clause": "A2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A1_interrupt_before_reply_same_at",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A1_both_due_sorted",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_custom_params",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  }
+ ],
+ "loc": 142,
+ "leak": [],
+ "pipeline": "B",
+ "rep": 1,
+ "calls": 5,
+ "minutes": 9.07
+}

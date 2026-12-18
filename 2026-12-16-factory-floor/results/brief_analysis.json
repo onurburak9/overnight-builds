@@ -1,0 +1,723 @@
+{
+ "builds": [
+  "turn_replay-A-1-v",
+  "turn_replay-A-2-v",
+  "turn_replay-A-3-v",
+  "turn_replay-B-1-v",
+  "turn_replay-B-2-v",
+  "turn_replay-B-3-v",
+  "turn_replay-C-1-v",
+  "turn_replay-C-2-v",
+  "turn_replay-C-3-v",
+  "turn_replay-C-4-v",
+  "turn_replay-C-5-v",
+  "turn_replay-C-6-v",
+  "turn_replay-C-7-v",
+  "turn_replay-C-8-v",
+  "turn_replay-C-9-v",
+  "turn_replay-D-6-v",
+  "turn_replay-D-7-v",
+  "turn_replay-D-8-v",
+  "turn_replay-D-9-v"
+ ],
+ "never": [
+  "test_B2_transcript_then_handled_normally",
+  "test_B3_ignored_partial_does_not_replace_pending",
+  "test_B3_short_transcripts_during_playback_make_no_turn",
+  "test_B4_after_interrupt_short_transcripts_count",
+  "test_B4_new_playback_can_interrupt_again",
+  "test_B6_later_playback_in_same_turn_not_that_turn",
+  "test_C1_empty_config_ok",
+  "test_C1_second_config_rejected",
+  "test_G3_bad_tool_end_not_open",
+  "test_G3_stray_tool_after_first_audio",
+  "test_G3_tools_dropped_on_new_turn",
+  "test_G4_open_tool_closed_at_first_audio",
+  "test_O2_full_report",
+  "test_O4_truncation_at_30",
+  "test_O7_no_turns_report",
+  "test_P7_error_line_fires_no_timers",
+  "test_T1_timers_fire_before_event_is_handled",
+  "test_T2_no_end_no_extrapolation",
+  "test_T2_timer_after_last_event_never_fires",
+  "test_U1_initial_vad_off_is_zero",
+  "test_W1_partial_of_only_punctuation_has_no_words"
+ ],
+ "all_pass": 82,
+ "counts": {
+  "test_P1_blank_and_comment_lines_skipped_but_counted": [
+   "P1",
+   19
+  ],
+  "test_P1_trailing_newlines_ok": [
+   "P1",
+   19
+  ],
+  "test_P2_bad_json[not json]": [
+   "P2",
+   19
+  ],
+  "test_P2_bad_json[[1, 2]]": [
+   "P2",
+   19
+  ],
+  "test_P2_bad_json[42]": [
+   "P2",
+   19
+  ],
+  "test_P2_bad_json[\"text\"]": [
+   "P2",
+   19
+  ],
+  "test_P2_bad_json[null]": [
+   "P2",
+   19
+  ],
+  "test_P2_bad_json[{'t': 1}]": [
+   "P2",
+   19
+  ],
+  "test_P3_bad_t_values[True]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_t_values[False]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_t_values[1.0]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_t_values[None]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_t_values[-0.5]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_t_values[t5]": [
+   "P3",
+   19
+  ],
+  "test_P3_missing_t": [
+   "P3",
+   19
+  ],
+  "test_P3_nonfinite_t[NaN]": [
+   "P3",
+   19
+  ],
+  "test_P3_nonfinite_t[Infinity]": [
+   "P3",
+   19
+  ],
+  "test_P3_nonfinite_t[-Infinity]": [
+   "P3",
+   19
+  ],
+  "test_P3_nonfinite_t[1e999]": [
+   "P3",
+   19
+  ],
+  "test_P3_zero_and_int_t_ok": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_type[VAD]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_type[speech]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_type[]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_type[None]": [
+   "P3",
+   19
+  ],
+  "test_P3_bad_type[3]": [
+   "P3",
+   19
+  ],
+  "test_P3_t_checked_before_type": [
+   "P3",
+   19
+  ],
+  "test_P4_bad_field[ev0]": [
+   "P4",
+   19
+  ],
+  "test_P4_bad_field[ev1]": [
+   "P4",
+   19
+  ],
+  "test_P4_bad_field[ev2]": [
+   "P4",
+   19
+  ],
+  "test_P4_bad_field[ev3]": [
+   "P4",
+   19
+  ],
+  "test_P4_bad_field[ev4]": [
+   "P4",
+   19
+  ],
+  "test_P4_bad_field[ev5]": [
+   "P4",
+   19
+  ],
+  "test_P4_bad_field[ev6]": [
+   "P4",
+   19
+  ],
+  "test_P4_bad_field[ev7]": [
+   "P4",
+   19
+  ],
+  "test_P4_bad_field[ev8]": [
+   "P4",
+   12
+  ],
+  "test_P4_bad_field[ev9]": [
+   "P4",
+   7
+  ],
+  "test_P4_bad_field[ev10]": [
+   "P4",
+   14
+  ],
+  "test_P4_bad_field[ev11]": [
+   "P4",
+   14
+  ],
+  "test_P4_extra_keys_ignored": [
+   "P4",
+   19
+  ],
+  "test_P5_out_of_order_skipped": [
+   "P5",
+   19
+  ],
+  "test_P5_equal_times_in_file_order": [
+   "P5",
+   19
+  ],
+  "test_P5_error_line_does_not_move_time": [
+   "P5",
+   19
+  ],
+  "test_P6_after_end": [
+   "P6",
+   19
+  ],
+  "test_P6_other_errors_win_after_end": [
+   "P6",
+   3
+  ],
+  "test_P7_after_end_before_out_of_order": [
+   "P7",
+   19
+  ],
+  "test_P7_error_line_fires_no_timers": [
+   "P7",
+   0
+  ],
+  "test_P7_errors_sorted_by_line": [
+   "P7",
+   6
+  ],
+  "test_P7_error_tuples": [
+   "P7",
+   19
+  ],
+  "test_C1_config_overrides_min_silence": [
+   "C1",
+   19
+  ],
+  "test_C1_config_overrides_kwargs": [
+   "C1",
+   12
+  ],
+  "test_C1_config_not_first": [
+   "C1",
+   7
+  ],
+  "test_C1_config_after_error_line_still_first": [
+   "C1",
+   12
+  ],
+  "test_C1_bad_config_values[kw0]": [
+   "C1",
+   16
+  ],
+  "test_C1_bad_config_values[kw1]": [
+   "C1",
+   19
+  ],
+  "test_C1_bad_config_values[kw2]": [
+   "C1",
+   19
+  ],
+  "test_C1_bad_config_values[kw3]": [
+   "C1",
+   19
+  ],
+  "test_C1_bad_config_values[kw4]": [
+   "C1",
+   16
+  ],
+  "test_C1_bad_config_values[kw5]": [
+   "C1",
+   15
+  ],
+  "test_C1_bad_config_no_partial_apply": [
+   "C1",
+   17
+  ],
+  "test_C1_second_config_rejected": [
+   "C1",
+   0
+  ],
+  "test_C1_empty_config_ok": [
+   "C1",
+   0
+  ],
+  "test_T1_timer_fires_at_due_inclusive": [
+   "T1",
+   19
+  ],
+  "test_T2_timer_after_last_event_never_fires": [
+   "T2",
+   0
+  ],
+  "test_T2_no_end_no_extrapolation": [
+   "T2",
+   0
+  ],
+  "test_T1_reply_at_is_due_time_not_event_time": [
+   "T1",
+   19
+  ],
+  "test_B3_backchannel_final_does_not_block_timer_interrupt": [
+   "B3",
+   13
+  ],
+  "test_B6_interrupt_after_reply_names_turn": [
+   "B6",
+   7
+  ],
+  "test_T1_firing_reply_recomputes_timers": [
+   "T1",
+   19
+  ],
+  "test_T1_timers_fire_before_event_is_handled": [
+   "T1",
+   0
+  ],
+  "test_W1_content_words_for_bargein[yeah okay-0]": [
+   "W1",
+   19
+  ],
+  "test_W1_content_words_for_bargein[uh-huh, right.-0]": [
+   "W1",
+   18
+  ],
+  "test_W1_content_words_for_bargein[Mm-hmm sure!-0]": [
+   "W1",
+   17
+  ],
+  "test_W1_content_words_for_bargein[OK. Yeah?-0]": [
+   "W1",
+   19
+  ],
+  "test_W1_content_words_for_bargein[wait stop-1]": [
+   "W1",
+   3
+  ],
+  "test_W1_content_words_for_bargein[yeah wait stop-1]": [
+   "W1",
+   3
+  ],
+  "test_W1_content_words_for_bargein[no, no-1]": [
+   "W1",
+   3
+  ],
+  "test_W1_content_words_for_bargein[... ,,,-0]": [
+   "W1",
+   19
+  ],
+  "test_W1_content_words_for_bargein[hold on-1]": [
+   "W1",
+   3
+  ],
+  "test_W1_partial_of_only_punctuation_has_no_words": [
+   "W1",
+   0
+  ],
+  "test_U1_repeated_vad_off_does_not_move_vad_off": [
+   "U1",
+   19
+  ],
+  "test_U1_repeated_vad_on_keeps_first_on_time": [
+   "U1",
+   13
+  ],
+  "test_U1_initial_vad_off_is_zero": [
+   "U1",
+   0
+  ],
+  "test_U2_join_and_strip_finals": [
+   "U2",
+   18
+  ],
+  "test_U2_final_clears_partial": [
+   "U2",
+   3
+  ],
+  "test_U2_latest_partial_wins": [
+   "U2",
+   18
+  ],
+  "test_R2_punctuation_min_silence": [
+   "R2",
+   19
+  ],
+  "test_R2_no_punctuation_slow_silence": [
+   "R2",
+   19
+  ],
+  "test_R2_last_final_decides_silence": [
+   "R2",
+   19
+  ],
+  "test_R2_custom_params": [
+   "R2",
+   19
+  ],
+  "test_R3_partial_only_reply_at_max_wait": [
+   "R3",
+   18
+  ],
+  "test_R3_backchannel_partial_still_counts": [
+   "R3",
+   19
+  ],
+  "test_R3_custom_max_wait": [
+   "R3",
+   18
+  ],
+  "test_R4_late_final_fires_at_event_time": [
+   "R4",
+   17
+  ],
+  "test_R4_late_final_slow_silence_boundary": [
+   "R4",
+   19
+  ],
+  "test_R4_not_due_yet_waits": [
+   "R4",
+   19
+  ],
+  "test_R4_partial_only_then_late_final": [
+   "R4",
+   17
+  ],
+  "test_R5_vad_on_cancels_and_rearms": [
+   "R5",
+   19
+  ],
+  "test_R5_vad_on_at_due_time_reply_fires_first": [
+   "R5",
+   8
+  ],
+  "test_R6_buffer_cleared_after_reply": [
+   "R6",
+   19
+  ],
+  "test_R6_partial_cleared_after_reply": [
+   "R6",
+   10
+  ],
+  "test_R6_turn_dict_keys": [
+   "R6",
+   19
+  ],
+  "test_G2_first_audio_and_latency": [
+   "G2",
+   19
+  ],
+  "test_G2_no_audio_latency_none": [
+   "G2",
+   19
+  ],
+  "test_G2_audio_before_reply_not_counted": [
+   "G2",
+   14
+  ],
+  "test_B3_short_transcripts_during_playback_make_no_turn": [
+   "B3",
+   0
+  ],
+  "test_G2_audio_at_reply_time_counts": [
+   "G2",
+   19
+  ],
+  "test_G2_only_latest_turn_gets_audio": [
+   "G2",
+   1
+  ],
+  "test_G2_late_final_latency_from_vad_off": [
+   "G2",
+   19
+  ],
+  "test_G2_repeated_audio_true_ignored": [
+   "G2",
+   19
+  ],
+  "test_G3_tools_sum": [
+   "G3",
+   19
+  ],
+  "test_G3_parallel_tools_both_counted": [
+   "G3",
+   18
+  ],
+  "test_G3_same_tool_twice": [
+   "G3",
+   19
+  ],
+  "test_G3_stray_tool_before_any_turn": [
+   "G3",
+   11
+  ],
+  "test_G3_stray_tool_after_first_audio": [
+   "G3",
+   0
+  ],
+  "test_G3_bad_tool_double_start": [
+   "G3",
+   15
+  ],
+  "test_G3_bad_tool_end_not_open": [
+   "G3",
+   0
+  ],
+  "test_G3_tool_error_line_still_moves_time_and_fires": [
+   "G3",
+   19
+  ],
+  "test_G3_bad_tool_moves_time": [
+   "G3",
+   13
+  ],
+  "test_G3_tools_dropped_on_new_turn": [
+   "G3",
+   0
+  ],
+  "test_G4_open_tool_closed_at_first_audio": [
+   "G4",
+   0
+  ],
+  "test_G4_open_tool_at_end_adds_nothing": [
+   "G4",
+   5
+  ],
+  "test_G1_turn_numbers": [
+   "G1",
+   19
+  ],
+  "test_G1_user_end_for_r2": [
+   "G1",
+   19
+  ],
+  "test_B1_interrupt_after_interrupt_min": [
+   "B1",
+   13
+  ],
+  "test_B1_vad_off_cancels": [
+   "B1",
+   19
+  ],
+  "test_B1_playback_stop_cancels": [
+   "B1",
+   19
+  ],
+  "test_B1_not_yet_due_at_last_event": [
+   "B1",
+   18
+  ],
+  "test_B1_custom_interrupt_min": [
+   "B1",
+   14
+  ],
+  "test_B1_playback_starting_while_vad_on": [
+   "B1",
+   10
+  ],
+  "test_B2_two_content_words_interrupt_now": [
+   "B2",
+   2
+  ],
+  "test_B2_transcript_then_handled_normally": [
+   "B2",
+   0
+  ],
+  "test_G5_new_turn_after_bargein_not_interrupted": [
+   "G5",
+   1
+  ],
+  "test_B2_timer_interrupt_first_if_earlier": [
+   "B2",
+   14
+  ],
+  "test_B3_short_transcript_ignored": [
+   "B3",
+   13
+  ],
+  "test_B3_ignored_partial_does_not_replace_pending": [
+   "B3",
+   0
+  ],
+  "test_B4_one_interrupt_per_playback": [
+   "B4",
+   2
+  ],
+  "test_B4_after_interrupt_short_transcripts_count": [
+   "B4",
+   0
+  ],
+  "test_B4_new_playback_can_interrupt_again": [
+   "B4",
+   0
+  ],
+  "test_B0_repeated_audio_true_does_not_reset": [
+   "B0",
+   2
+  ],
+  "test_B6_interrupt_turn_none_for_unrelated_playback": [
+   "B6",
+   3
+  ],
+  "test_B6_interrupt_turn_marks_right_turn": [
+   "B6",
+   7
+  ],
+  "test_B6_later_playback_in_same_turn_not_that_turn": [
+   "B6",
+   0
+  ],
+  "test_R5_vad_on_cancels_reply_then_interrupt": [
+   "R5",
+   4
+  ],
+  "test_E1_end_fires_due_timers": [
+   "E1",
+   2
+  ],
+  "test_E1_end_none_without_end": [
+   "E1",
+   19
+  ],
+  "test_O1_result_keys_and_empty": [
+   "O1",
+   19
+  ],
+  "test_O1_interrupt_dict_keys": [
+   "O1",
+   3
+  ],
+  "test_O2_full_report": [
+   "O2",
+   0
+  ],
+  "test_O2_report_ends_with_newline": [
+   "O2",
+   2
+  ],
+  "test_O3_counts_line": [
+   "O3",
+   1
+  ],
+  "test_O4_interrupted_yes_column": [
+   "O4",
+   18
+  ],
+  "test_O4_truncation_at_30": [
+   "O4",
+   0
+  ],
+  "test_O4_wide_numbers": [
+   "O4",
+   19
+  ],
+  "test_O4_two_digit_turn_numbers": [
+   "O4",
+   2
+  ],
+  "test_O5_percentiles_nearest_rank": [
+   "O5",
+   2
+  ],
+  "test_O5_p90_with_ten": [
+   "O5",
+   2
+  ],
+  "test_O5_skips_none_latencies": [
+   "O5",
+   2
+  ],
+  "test_O5_no_latencies": [
+   "O5",
+   4
+  ],
+  "test_O6_errors_none": [
+   "O6",
+   1
+  ],
+  "test_O6_multiple_errors_in_order": [
+   "O6",
+   19
+  ],
+  "test_O7_no_turns_report": [
+   "O7",
+   0
+  ],
+  "test_O4_report_from_given_dict": [
+   "O4",
+   19
+  ],
+  "test_R4_late_partial_fires_at_due_time": [
+   "R4",
+   3
+  ],
+  "test_C1_config_after_tool_error_line_rejected": [
+   "C1",
+   5
+  ],
+  "test_C1_config_after_end_is_after_end": [
+   "C1",
+   19
+  ],
+  "test_C1_config_infinite_value": [
+   "C1",
+   19
+  ],
+  "test_P2_duplicate_keys_last_wins": [
+   "P2",
+   19
+  ]
+ },
+ "never_final_but_some_first_pass": [
+  "test_E1_end_fires_due_timers",
+  "test_P7_error_line_fires_no_timers",
+  "test_T2_no_end_no_extrapolation",
+  "test_T2_timer_after_last_event_never_fires"
+ ]
+}

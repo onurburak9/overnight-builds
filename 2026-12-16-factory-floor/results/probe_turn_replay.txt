@@ -1,0 +1,5 @@
+Ambiguity/robustness probe, turn_replay (rung L), 00:37 Dec 17. Not scored (hidden suite frozen).
+huge int t (10**400, finite, spec says replay never raises): ref RAISES OverflowError, A-1 RAISES, A-2 ok, B-1 ok (fixer added after reviewer found it)
+non-string item in lines (spec: lines are strings, out of scope): ref/A-1/A-2 raise AttributeError, B-1 -> bad_json
+newline inside turn text: all write the row across 2 lines (spec silent)
+empty partial replaces pending partial: all agree (no reply)

@@ -1,0 +1,37 @@
+[
+ {
+  "probe": "timeout to unknown team with bad clock",
+  "reference": "bad_clock",
+  "courtside_game-A-1": "bad_call",
+  "courtside_game-A-2": "bad_call",
+  "courtside_game-B-1": "bad_call"
+ },
+ {
+  "probe": "clock with trailing newline",
+  "reference": "ok 2pm",
+  "courtside_game-A-1": "ok 2pm",
+  "courtside_game-A-2": "ok 2pm",
+  "courtside_game-B-1": "bad_clock"
+ },
+ {
+  "probe": "clock with spaces",
+  "reference": "ok 2pm",
+  "courtside_game-A-1": "ok 2pm",
+  "courtside_game-A-2": "bad_clock",
+  "courtside_game-B-1": "bad_clock"
+ },
+ {
+  "probe": "player named Sub scores",
+  "reference": "bad_call",
+  "courtside_game-A-1": "ok 2pm",
+  "courtside_game-A-2": "ok 2pm",
+  "courtside_game-B-1": "ok 2pm"
+ },
+ {
+  "probe": "undo with nothing to undo, bad clock",
+  "reference": "bad_clock",
+  "courtside_game-A-1": "bad_clock",
+  "courtside_game-A-2": "bad_clock",
+  "courtside_game-B-1": "bad_clock"
+ }
+]

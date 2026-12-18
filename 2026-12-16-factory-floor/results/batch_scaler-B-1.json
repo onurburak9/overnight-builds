@@ -1,0 +1,367 @@
+{
+ "task": "batch_scaler",
+ "build": "batch_scaler-B-1",
+ "passed": 47,
+ "total": 47,
+ "rate": 1.0,
+ "by_clause": {
+  "A1": {
+   "passed": 2,
+   "total": 2
+  },
+  "A2": {
+   "passed": 2,
+   "total": 2
+  },
+  "A3": {
+   "passed": 5,
+   "total": 5
+  },
+  "A4": {
+   "passed": 2,
+   "total": 2
+  },
+  "A5": {
+   "passed": 1,
+   "total": 1
+  },
+  "O1": {
+   "passed": 1,
+   "total": 1
+  },
+  "R1": {
+   "passed": 2,
+   "total": 2
+  },
+  "R2": {
+   "passed": 2,
+   "total": 2
+  },
+  "R3": {
+   "passed": 2,
+   "total": 2
+  },
+  "R4": {
+   "passed": 3,
+   "total": 3
+  },
+  "R5": {
+   "passed": 1,
+   "total": 1
+  },
+  "S1": {
+   "passed": 2,
+   "total": 2
+  },
+  "S2": {
+   "passed": 1,
+   "total": 1
+  },
+  "S3": {
+   "passed": 4,
+   "total": 4
+  },
+  "U4": {
+   "passed": 1,
+   "total": 1
+  },
+  "V1": {
+   "passed": 8,
+   "total": 8
+  },
+  "other": {
+   "passed": 8,
+   "total": 8
+  }
+ },
+ "tests": [
+  {
+   "test": "test_S1_factor_and_target",
+   "clause": "S1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S1_custom_bottle_and_waste",
+   "clause": "S1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S2_order_kept_and_scaled",
+   "clause": "S2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R3_kg_and_l_display",
+   "clause": "R3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R3_threshold_uses_unrounded",
+   "clause": "R3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_small_amounts_one_decimal",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R1_half_up_one_decimal",
+   "clause": "R1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R1_half_up_whole",
+   "clause": "R1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_boundary_ten",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R5_types",
+   "clause": "R5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_each_ceiling",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_each_exact_whole_not_bumped",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R4_each_zero",
+   "clause": "R4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U_conversions[kg-0.5-expect0]",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U_conversions[oz-4-expect1]",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U_conversions[tsp-2-expect2]",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U_conversions[tbsp-3-expect3]",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U_conversions[cup-1-expect4]",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U_conversions[l-0.25-expect5]",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U_conversions[ML-30-expect6]",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U_conversions[Tbsp-1-expect7]",
+   "clause": "other",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U4_unknown_unit",
+   "clause": "U4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_batches_split",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_per_batch_from_unrounded",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_per_batch_rounding_independent",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_exact_pot_one_batch",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A2_acid_ratio",
+   "clause": "A2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A1_each_g_and_default",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A1_ratio_ignores_scale",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A4_low_acid_warning",
+   "clause": "A4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A4_enough_acid_no_warning",
+   "clause": "A4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_ph[3.4-expect0]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_ph[4.2-expect1]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_ph[4.21-expect2]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_ph[4.6-expect3]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_ph[4.61-expect4]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A5_sorted_warnings",
+   "clause": "A5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A2_no_acid",
+   "clause": "A2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_bad_args[kwargs0]",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_bad_args[kwargs1]",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_bad_args[kwargs2]",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_bad_args[kwargs3]",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_bad_args[kwargs4]",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_bad_args[kwargs5]",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_bad_args[kwargs6]",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_bad_recipe",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O1_keys",
+   "clause": "O1",
+   "passed": true,
+   "message": ""
+  }
+ ],
+ "loc": 115,
+ "leak": [],
+ "pipeline": "B",
+ "rep": 1,
+ "calls": 5,
+ "minutes": 9.07
+}
