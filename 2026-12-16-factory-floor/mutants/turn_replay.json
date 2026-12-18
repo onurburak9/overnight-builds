@@ -1,0 +1,62 @@
+[
+ {
+  "id": "M1_end_check_after_order",
+  "old": "        if ended:\n",
+  "new": "        if ended and not (last_t is not None and t < last_t):\n"
+ },
+ {
+  "id": "M2_bool_t_ok",
+  "old": "isinstance(v, (int, float)) and not isinstance(v, bool) and ",
+  "new": "isinstance(v, (int, float)) and "
+ },
+ {
+  "id": "M3_config_first_line_not_first_event",
+  "old": "            if accepted or not",
+  "new": "            if errors or accepted or not"
+ },
+ {
+  "id": "M4_tools_not_dropped_on_new_turn",
+  "old": "        self.open_tools = {}\n        self.finals, self.partial = [], None",
+  "new": "        self.finals, self.partial = [], None"
+ },
+ {
+  "id": "M5_open_tool_not_closed_at_audio",
+  "old": "                            tr[\"tool_time\"] += t - st",
+  "new": "                            pass"
+ },
+ {
+  "id": "M6_play_turn_sticky",
+  "old": "                    self.play_turn = None\n",
+  "new": ""
+ },
+ {
+  "id": "M7_truncate_at_30",
+  "old": "len(tr[\"text\"]) <= 30",
+  "new": "len(tr[\"text\"]) < 30"
+ },
+ {
+  "id": "M8_percentile_floor",
+  "old": "lats[math.ceil(k / 100 * len(lats)) - 1]",
+  "new": "lats[min(int(k / 100 * len(lats)), len(lats) - 1)]"
+ },
+ {
+  "id": "M9_no_without_space",
+  "old": "else \"no \"",
+  "new": "else \"no\""
+ },
+ {
+  "id": "M10_r4_at_due",
+  "old": "                    self.do_reply(t)",
+  "new": "                    self.do_reply(due)"
+ },
+ {
+  "id": "M11_empty_final_added",
+  "old": "                if s:\n                    self.finals.append(s)",
+  "new": "                if True:\n                    self.finals.append(s)"
+ },
+ {
+  "id": "M12_one_content_word_interrupts",
+  "old": "if len(content_words(text)) >= 2:",
+  "new": "if len(content_words(text)) >= 1:"
+ }
+]

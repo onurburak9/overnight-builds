@@ -1,0 +1,691 @@
+{
+ "note": "Per agent call duration (s) and sub-agent tokens as reported by the Agent tool. Stages in the same row ran in parallel across the three tasks, so meta.json wall times are per round, not per task. D-6-v and D-7-v reuse the solo stage of C-6-v and C-7-v (copied after solo), so their solo seconds are the same call. D-10-v and D-11-v likewise reuse C-10-v / C-11-v solo (3:17 run). D-12-v and D-13-v likewise reuse C-12-v / C-13-v solo; D-14-v and D-15-v reuse C-14-v / C-15-v solo.",
+ "turn_fsm-A-1": {
+  "solo": [
+   84.2,
+   111310
+  ]
+ },
+ "courtside_box-A-1": {
+  "solo": [
+   57.7,
+   108333
+  ]
+ },
+ "batch_scaler-A-1": {
+  "solo": [
+   53.9,
+   107656
+  ]
+ },
+ "turn_fsm-B-1": {
+  "plan": [
+   160.2,
+   120400
+  ],
+  "tests": [
+   127.5,
+   127223
+  ],
+  "build": [
+   22.3,
+   121441
+  ],
+  "review": [
+   85.2,
+   112387
+  ],
+  "fix": [
+   44.4,
+   124835
+  ]
+ },
+ "courtside_box-B-1": {
+  "plan": [
+   96.4,
+   113077
+  ],
+  "tests": [
+   76.7,
+   119532
+  ],
+  "build": [
+   27.5,
+   120333
+  ],
+  "review": [
+   60.7,
+   110826
+  ],
+  "fix": [
+   35.8,
+   117717
+  ]
+ },
+ "batch_scaler-B-1": {
+  "plan": [
+   137.3,
+   122408
+  ],
+  "tests": [
+   131.1,
+   127630
+  ],
+  "build": [
+   27.2,
+   124518
+  ],
+  "review": [
+   60.4,
+   110336
+  ],
+  "fix": [
+   37.0,
+   120905
+  ]
+ },
+ "courtside_game-A-1:solo": {
+  "build": "courtside_game-A-1",
+  "stage": "solo",
+  "seconds": 84.8,
+  "tokens": 114049
+ },
+ "courtside_game-A-2:solo": {
+  "build": "courtside_game-A-2",
+  "stage": "solo",
+  "seconds": 87.3,
+  "tokens": 114299
+ },
+ "courtside_game-B-1:plan": {
+  "build": "courtside_game-B-1",
+  "stage": "plan",
+  "seconds": 199.5,
+  "tokens": 126412
+ },
+ "courtside_game-B-1:tests": {
+  "build": "courtside_game-B-1",
+  "stage": "tests",
+  "seconds": 142.7,
+  "tokens": 134220
+ },
+ "courtside_game-B-1:build": {
+  "build": "courtside_game-B-1",
+  "stage": "build",
+  "seconds": 45.3,
+  "tokens": 135380
+ },
+ "courtside_game-B-1:review": {
+  "build": "courtside_game-B-1",
+  "stage": "review",
+  "seconds": 89.8,
+  "tokens": 118659
+ },
+ "courtside_game-B-1:fix": {
+  "build": "courtside_game-B-1",
+  "stage": "fix",
+  "seconds": 36.4,
+  "tokens": 117241
+ },
+ "turn_fsm-C-1:solo": {
+  "build": "turn_fsm-C-1",
+  "stage": "solo",
+  "seconds": 60.8,
+  "tokens": 108416
+ },
+ "turn_fsm-C-1:review": {
+  "build": "turn_fsm-C-1",
+  "stage": "review",
+  "seconds": 71.5,
+  "tokens": 110793
+ },
+ "turn_fsm-C-1:fix": {
+  "build": "turn_fsm-C-1",
+  "stage": "fix",
+  "seconds": 54.8,
+  "tokens": 113112
+ },
+ "turn_replay-A-1": {
+  "solo": [
+   100.8,
+   115948
+  ]
+ },
+ "turn_replay-A-2": {
+  "solo": [
+   91.9,
+   114869
+  ]
+ },
+ "turn_replay-B-1": {
+  "plan": [
+   313.9,
+   140216
+  ],
+  "tests": [
+   138.2,
+   136304
+  ],
+  "build": [
+   45.2,
+   138923
+  ],
+  "review": [
+   100.6,
+   119663
+  ],
+  "fix": [
+   56.5,
+   120205
+  ]
+ },
+ "turn_replay-A-1-bf": {
+  "solo": [
+   62.1,
+   115384
+  ]
+ },
+ "turn_replay-A-2-bf": {
+  "solo": [
+   57.5,
+   113956
+  ]
+ },
+ "turn_replay-C-1-bf": {
+  "solo": [
+   56.6,
+   114330
+  ],
+  "review": [
+   106.6,
+   119407
+  ],
+  "fix": [
+   74.4,
+   120718
+  ]
+ },
+ "turn_replay-C-2-bf": {
+  "solo": [
+   54.7,
+   113460
+  ],
+  "review": [
+   144.1,
+   123668
+  ],
+  "fix": [
+   117.2,
+   126537
+  ]
+ },
+ "turn_fsm-B-2": {
+  "plan": [
+   195.3,
+   124263
+  ],
+  "tests": [
+   99.4,
+   125019
+  ],
+  "build": [
+   40.2,
+   126413
+  ],
+  "review": [
+   63.8,
+   110369
+  ],
+  "fix": [
+   45.4,
+   119498
+  ]
+ },
+ "turn_fsm-C-2": {
+  "solo": [
+   73.9,
+   109666
+  ],
+  "review": [
+   84.6,
+   112537
+  ],
+  "fix": [
+   52.7,
+   114759
+  ]
+ },
+ "turn_replay-A-1-v": {
+  "solo": [
+   130.4,
+   116017
+  ]
+ },
+ "turn_replay-A-2-v": {
+  "solo": [
+   124.3,
+   115555
+  ]
+ },
+ "turn_replay-B-1-v": {
+  "plan": [
+   274.9,
+   131112
+  ],
+  "tests": [
+   117.1,
+   127351
+  ],
+  "build": [
+   81.8,
+   132110
+  ],
+  "review": [
+   90.5,
+   117287
+  ],
+  "fix": [
+   43.3,
+   116674
+  ]
+ },
+ "turn_replay-B-2-v": {
+  "plan": [
+   284.1,
+   132641
+  ],
+  "tests": [
+   128.0,
+   129650
+  ],
+  "build": [
+   63.5,
+   132087
+  ],
+  "review": [
+   118.6,
+   119371
+  ],
+  "fix": [
+   79.3,
+   130958
+  ]
+ },
+ "turn_replay-C-1-v": {
+  "solo": [
+   130.7,
+   115567
+  ],
+  "review": [
+   88.4,
+   115851
+  ],
+  "fix": [
+   121.3,
+   123817
+  ]
+ },
+ "turn_replay-A-3-v": {
+  "solo": [
+   139.2,
+   116631
+  ]
+ },
+ "turn_replay-C-2-v": {
+  "solo": [
+   99.7,
+   112361
+  ],
+  "review": [
+   110.3,
+   120197
+  ],
+  "fix": [
+   121.0,
+   126327
+  ]
+ },
+ "turn_replay-B-3-v": {
+  "plan": [
+   226.7,
+   125773
+  ],
+  "tests": [
+   119.9,
+   127509
+  ],
+  "build": [
+   64.7,
+   130631
+  ],
+  "review": [
+   100.6,
+   117652
+  ],
+  "fix": [
+   91.0,
+   129947
+  ]
+ },
+ "turn_replay-C-3-v": {
+  "solo": [
+   123.0,
+   114855
+  ],
+  "review": [
+   104.4,
+   119383
+  ],
+  "fix": [
+   109.1,
+   124200
+  ]
+ },
+ "turn_replay-C-4-v": {
+  "solo": [
+   132.2,
+   115419
+  ],
+  "review": [
+   103.1,
+   119002
+  ],
+  "fix": [
+   106.7,
+   124660
+  ]
+ },
+ "turn_replay-C-5-v": {
+  "solo": [
+   139.4,
+   117060
+  ],
+  "review": [
+   104.6,
+   118861
+  ],
+  "fix": [
+   95.5,
+   124192
+  ]
+ },
+ "turn_replay-C-6-v": {
+  "solo": [
+   128.8,
+   115768
+  ],
+  "review": [
+   105.5,
+   119549
+  ],
+  "fix": [
+   83.3,
+   121221
+  ]
+ },
+ "turn_replay-C-7-v": {
+  "solo": [
+   128.2,
+   115220
+  ],
+  "review": [
+   98.8,
+   117660
+  ],
+  "fix": [
+   111.0,
+   124211
+  ]
+ },
+ "turn_replay-D-6-v": {
+  "solo": [
+   128.8,
+   115768
+  ],
+  "review": [
+   82.5,
+   115818
+  ],
+  "fix": [
+   22.1,
+   108233
+  ]
+ },
+ "turn_replay-D-7-v": {
+  "solo": [
+   128.2,
+   115220
+  ],
+  "review": [
+   79.8,
+   114091
+  ],
+  "fix": [
+   57.3,
+   116930
+  ]
+ },
+ "turn_replay-C-8-v": {
+  "solo": [
+   123.6,
+   115069
+  ],
+  "review": [
+   133.3,
+   121740
+  ],
+  "fix": [
+   103.2,
+   125226
+  ]
+ },
+ "turn_replay-C-9-v": {
+  "solo": [
+   135.8,
+   116812
+  ],
+  "review": [
+   127.7,
+   122068
+  ],
+  "fix": [
+   198.1,
+   138072
+  ]
+ },
+ "turn_replay-D-8-v": {
+  "solo": [
+   123.6,
+   115069
+  ],
+  "review": [
+   85.8,
+   115864
+  ],
+  "fix": [
+   24.4,
+   113931
+  ]
+ },
+ "turn_replay-D-9-v": {
+  "solo": [
+   135.8,
+   116812
+  ],
+  "review": [
+   90.1,
+   117794
+  ],
+  "fix": [
+   51.1,
+   117873
+  ]
+ },
+ "turn_replay-C-10-v": {
+  "solo": [
+   140.3,
+   116976
+  ],
+  "review": [
+   98.3,
+   117567
+  ],
+  "fix": [
+   190.4,
+   133375
+  ]
+ },
+ "turn_replay-C-11-v": {
+  "solo": [
+   121.5,
+   114507
+  ],
+  "review": [
+   116.1,
+   120685
+  ],
+  "fix": [
+   192.8,
+   134524
+  ]
+ },
+ "turn_replay-D-10-v": {
+  "solo": [
+   140.3,
+   116976
+  ],
+  "review": [
+   88.4,
+   116534
+  ],
+  "fix": [
+   67.7,
+   118893
+  ]
+ },
+ "turn_replay-D-11-v": {
+  "solo": [
+   121.5,
+   114507
+  ],
+  "review": [
+   88.4,
+   117060
+  ],
+  "fix": [
+   59.6,
+   118631
+  ]
+ },
+ "turn_replay-C-12-v": {
+  "solo": [
+   143.4,
+   117252
+  ],
+  "review": [
+   98.8,
+   117562
+  ],
+  "fix": [
+   111.6,
+   123974
+  ]
+ },
+ "turn_replay-D-12-v": {
+  "solo": [
+   143.4,
+   117252
+  ],
+  "review": [
+   89.5,
+   115837
+  ],
+  "fix": [
+   48.5,
+   115903
+  ]
+ },
+ "turn_replay-C-13-v": {
+  "solo": [
+   112.6,
+   113760
+  ],
+  "review": [
+   126.1,
+   121420
+  ],
+  "fix": [
+   120.6,
+   128261
+  ]
+ },
+ "turn_replay-D-13-v": {
+  "solo": [
+   112.6,
+   113760
+  ],
+  "review": [
+   76.0,
+   114322
+  ],
+  "fix": [
+   81.7,
+   119641
+  ]
+ },
+ "turn_replay-C-14-v": {
+  "solo": [
+   157.5,
+   118265
+  ],
+  "review": [
+   106.1,
+   118997
+  ],
+  "fix": [
+   113.3,
+   126742
+  ]
+ },
+ "turn_replay-D-14-v": {
+  "solo": [
+   157.5,
+   118265
+  ],
+  "review": [
+   116.3,
+   118943
+  ],
+  "fix": [
+   28.4,
+   107484
+  ]
+ },
+ "turn_replay-C-15-v": {
+  "solo": [
+   133.9,
+   116110
+  ],
+  "review": [
+   123.5,
+   120529
+  ],
+  "fix": [
+   112.9,
+   125533
+  ]
+ },
+ "turn_replay-D-15-v": {
+  "solo": [
+   133.9,
+   116110
+  ],
+  "review": [
+   81.2,
+   116200
+  ],
+  "fix": [
+   31.9,
+   114849
+  ]
+ }
+}

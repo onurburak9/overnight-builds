@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight 2026-12-16: Factory Floor</title>
+<meta name="claude:search" content="A results page for a small experiment comparing one coding agent with a multi-stage agent pipeline on the same written specs, scored by hidden test suites. Bars show test pass rate, agent time and robustness under fuzzing for each build. Like a benchmark datasheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ecf8);--mut:light-dark(#4a5170,#9aa3c0);--zone:light-dark(#eef2ff,#141a2e);--co:#1240e0;--acc:light-dark(#c1121f,#ff5a66);--line:light-dark(#d6dcf0,#26304d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--co);color:#fff;padding:28px 16px 24px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font:600 clamp(28px,4.4vw,46px)/1.06 "Space Grotesk",Inter,sans-serif;margin:0 0 10px;max-width:24ch}
+header p{margin:0;max-width:70ch;opacity:.92}
+h2{font:600 24px/1.15 "Space Grotesk",Inter,sans-serif;margin:36px 0 10px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:20px}
+.k{background:var(--zone);color:var(--ink);padding:14px 16px}
+.k b{display:block;font:600 34px/1.1 "Space Grotesk",Inter,sans-serif}
+.k span{color:var(--mut);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row .n{font-size:14px;overflow-wrap:anywhere}.row .v{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:16px;background:var(--zone)}.bar i{display:block;height:100%;background:var(--co)}
+.bar i.bad{background:var(--acc)}
+.tag{display:inline-block;font-size:12px;padding:0 6px;margin-left:6px;background:var(--zone);color:var(--mut)}
+.note{color:var(--mut);font-size:14px;margin:6px 0 0}
+section{padding-bottom:8px}
+ul{padding-left:20px}li{margin:6px 0}
+footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
+#rv .row{grid-template-columns:minmax(0,190px) minmax(0,1fr) 150px}
+@media(max-width:600px){#rv .row{grid-template-columns:minmax(0,1fr) 150px}.row{grid-template-columns:minmax(0,1fr) 80px}.row .bar{grid-column:1/-1;order:3}}
+.hm{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
+.hm table{border-collapse:separate;border-spacing:2px;font-size:12px}
+.hm th{font-weight:600;color:var(--mut);white-space:nowrap}
+.hm thead th{padding:0 0 4px;writing-mode:vertical-rl;transform:rotate(180deg);height:34px;font-variant-numeric:tabular-nums}
+.hm tbody th{text-align:left;padding-right:8px;color:var(--ink)}.hm tbody th span{color:var(--mut);font-weight:400}
+.hm td{width:18px;height:18px;min-width:18px;background:color-mix(in srgb,var(--co) var(--p),var(--zone))}
+.hm td.z{background:var(--zone);background-image:radial-gradient(circle,var(--acc) 3px,transparent 3.5px)}
+</style></head><body>
+<header><div class="w">
+<h1>With a precise spec, one agent was enough. From a vague brief, runs of the same pipeline differed more than the pipelines did, and an extra review step mostly moved the score down</h1>
+<p>Same model, same written spec, four ways to build: Solo (one agent), Factory (planner, test writer, builder, reviewer, fixer), Solo + review, and Solo + a review held to the spec's own words. Scored by hidden suites the builders never saw. Rung V builds got only a 300-word brief and were scored against the full spec's 167 tests, so a lower score there means further from the spec author's unstated choices, not broken code. Small numbers (1 to 18 runs per cell): read as hints.</p>
+<div class="kp" id="kp"></div>
+</div></header>
+<main class="w">
+<section><h2>Hidden suite pass rate per build</h2>
+<div class="tabs" id="tabs"></div>
+<div id="score"></div>
+<p class="note">Pipeline D = Solo + grounded review (rung V only). Rungs: S = three 500 to 700-word specs, M = ~1,400 words, L = ~1,800 words (167 tests), X = the L task as brownfield (fix a module with 6 planted bugs), V = the L task from a 300-word product brief instead of the spec, scored by the same 167 hidden tests. A = Solo, B = Factory, C = Solo + review + fix. Leak audit, one fixed rule for all 46 builds (leak_audit.py): no build shares more than 1 long line with its hidden suite beyond strings the spec itself gives, and none more than a quarter of its test names (at most 9 of 36; names follow a test_&lt;rule&gt;_ convention). Builders ran on the same machine; the hidden suites were moved out of their reach during every stage, not locked by permissions.</p></section>
+<section><h2>What each build cost in agent time</h2><div id="cost"></div>
+<p class="note">Sum of agent-call durations as reported per call. Each call also used about 105-140k tokens, mostly fixed overhead.</p></section>
+<section><h2>Robustness: fuzzed logs that made replay crash</h2><div id="fuzz"></div>
+<p class="note">2,000 random logs (seed 7). The spec says replay never raises; no hidden test covers ints too big for a float, and every crash is that one case. With those removed, all builds and the reference raise on 0 of 2,000, and all builds print the same report as the reference except C-2-bf, whose fixer switched to exact fraction time maths: it differs on 22 of 2,000 logs, all at extreme times (around 1e308), including one interrupt count. Only 3 reviewed builds were fuzzed, all from the precise spec.</p></section>
+<section><h2>From the brief: score against agent time</h2><svg viewBox="0 0 640 300" width="100%" style="max-width:640px;display:block" role="img" aria-label="Scatter of agent seconds against hidden tests passed for the 31 final brief builds"><line x1="46" x2="626" y1="229.5" y2="229.5" stroke="var(--line)"/><text x="40" y="233.5" text-anchor="end" font-size="11" fill="var(--mut)">100</text><line x1="46" x2="626" y1="199.0" y2="199.0" stroke="var(--line)"/><text x="40" y="203.0" text-anchor="end" font-size="11" fill="var(--mut)">105</text><line x1="46" x2="626" y1="168.5" y2="168.5" stroke="var(--line)"/><text x="40" y="172.5" text-anchor="end" font-size="11" fill="var(--mut)">110</text><line x1="46" x2="626" y1="138.0" y2="138.0" stroke="var(--line)"/><text x="40" y="142.0" text-anchor="end" font-size="11" fill="var(--mut)">115</text><line x1="46" x2="626" y1="107.5" y2="107.5" stroke="var(--line)"/><text x="40" y="111.5" text-anchor="end" font-size="11" fill="var(--mut)">120</text><line x1="46" x2="626" y1="77.0" y2="77.0" stroke="var(--line)"/><text x="40" y="81.0" text-anchor="end" font-size="11" fill="var(--mut)">125</text><line x1="46" x2="626" y1="46.5" y2="46.5" stroke="var(--line)"/><text x="40" y="50.5" text-anchor="end" font-size="11" fill="var(--mut)">130</text><line x1="46" x2="626" y1="16.0" y2="16.0" stroke="var(--line)"/><text x="40" y="20.0" text-anchor="end" font-size="11" fill="var(--mut)">135</text><text x="46.0" y="276" text-anchor="middle" font-size="11" fill="var(--mut)">0</text><text x="128.9" y="276" text-anchor="middle" font-size="11" fill="var(--mut)">100</text><text x="211.7" y="276" text-anchor="middle" font-size="11" fill="var(--mut)">200</text><text x="294.6" y="276" text-anchor="middle" font-size="11" fill="var(--mut)">300</text><text x="377.4" y="276" text-anchor="middle" font-size="11" fill="var(--mut)">400</text><text x="460.3" y="276" text-anchor="middle" font-size="11" fill="var(--mut)">500</text><text x="543.1" y="276" text-anchor="middle" font-size="11" fill="var(--mut)">600</text><text x="626.0" y="276" text-anchor="middle" font-size="11" fill="var(--mut)">700</text><text x="336.0" y="294" text-anchor="middle" font-size="11" fill="var(--mut)">agent seconds per build</text><text x="12" y="138.0" transform="rotate(-90 12 138.0)" text-anchor="middle" font-size="11" fill="var(--mut)">tests passed of 167</text><a href="builds_saved/turn_replay-A-1-v/turn_replay.py"><circle cx="154.0" cy="192.9" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>A-1-v: 106/167, 130 s</title></circle></a><a href="builds_saved/turn_replay-A-2-v/turn_replay.py"><circle cx="149.0" cy="156.3" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>A-2-v: 112/167, 124 s</title></circle></a><a href="builds_saved/turn_replay-A-3-v/turn_replay.py"><circle cx="161.3" cy="199.0" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>A-3-v: 105/167, 139 s</title></circle></a><line x1="143.0" x2="167.3" y1="182.7" y2="182.7" stroke="var(--acc)" stroke-width="2"/><text x="154.8" y="146.3" text-anchor="middle" font-size="11" fill="var(--ink)">Solo (3), mean 108</text><a href="builds_saved/turn_replay-B-1-v/turn_replay.py"><circle cx="549.4" cy="131.9" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>B-1-v: 116/167, 608 s</title></circle></a><a href="builds_saved/turn_replay-B-2-v/turn_replay.py"><circle cx="604.0" cy="138.0" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>B-2-v: 115/167, 674 s</title></circle></a><a href="builds_saved/turn_replay-B-3-v/turn_replay.py"><circle cx="545.5" cy="180.7" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>B-3-v: 108/167, 603 s</title></circle></a><line x1="539.5" x2="610.0" y1="150.2" y2="150.2" stroke="var(--acc)" stroke-width="2"/><text x="566.3" y="121.9" text-anchor="middle" font-size="11" fill="var(--ink)">Factory (3), mean 113</text><a href="builds_saved/turn_replay-C-1-v/turn_replay.py"><circle cx="328.0" cy="52.6" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-1-v: 129/167, 340 s</title></circle></a><a href="builds_saved/turn_replay-C-2-v/turn_replay.py"><circle cx="320.3" cy="131.9" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-2-v: 116/167, 331 s</title></circle></a><a href="builds_saved/turn_replay-C-3-v/turn_replay.py"><circle cx="324.8" cy="174.6" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-3-v: 109/167, 336 s</title></circle></a><a href="builds_saved/turn_replay-C-4-v/turn_replay.py"><circle cx="329.4" cy="107.5" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-4-v: 120/167, 342 s</title></circle></a><a href="builds_saved/turn_replay-C-5-v/turn_replay.py"><circle cx="327.3" cy="131.9" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-5-v: 116/167, 340 s</title></circle></a><a href="builds_saved/turn_replay-C-6-v/turn_replay.py"><circle cx="309.2" cy="101.4" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-6-v: 121/167, 318 s</title></circle></a><a href="builds_saved/turn_replay-C-7-v/turn_replay.py"><circle cx="326.1" cy="211.2" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-7-v: 103/167, 338 s</title></circle></a><a href="builds_saved/turn_replay-C-8-v/turn_replay.py"><circle cx="344.4" cy="192.9" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-8-v: 106/167, 360 s</title></circle></a><a href="builds_saved/turn_replay-C-9-v/turn_replay.py"><circle cx="428.5" cy="131.9" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-9-v: 116/167, 462 s</title></circle></a><a href="builds_saved/turn_replay-C-10-v/turn_replay.py"><circle cx="401.5" cy="156.3" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-10-v: 112/167, 429 s</title></circle></a><a href="builds_saved/turn_replay-C-11-v/turn_replay.py"><circle cx="402.6" cy="138.0" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-11-v: 115/167, 430 s</title></circle></a><a href="builds_saved/turn_replay-C-12-v/turn_replay.py"><circle cx="339.1" cy="162.4" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-12-v: 111/167, 354 s</title></circle></a><a href="builds_saved/turn_replay-C-13-v/turn_replay.py"><circle cx="343.7" cy="223.4" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-13-v: 101/167, 359 s</title></circle></a><a href="builds_saved/turn_replay-C-14-v/turn_replay.py"><circle cx="358.3" cy="162.4" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-14-v: 111/167, 377 s</title></circle></a><a href="builds_saved/turn_replay-C-15-v/turn_replay.py"><circle cx="352.8" cy="113.6" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>C-15-v: 119/167, 370 s</title></circle></a><line x1="303.2" x2="434.5" y1="146.1" y2="146.1" stroke="var(--acc)" stroke-width="2"/><text x="349.1" y="42.6" text-anchor="middle" font-size="11" fill="var(--ink)">Solo + review (15), mean 114</text><a href="builds_saved/turn_replay-D-6-v/turn_replay.py"><circle cx="239.4" cy="95.3" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-6-v: 122/167, 233 s</title></circle></a><a href="builds_saved/turn_replay-D-7-v/turn_replay.py"><circle cx="265.8" cy="223.4" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-7-v: 101/167, 265 s</title></circle></a><a href="builds_saved/turn_replay-D-8-v/turn_replay.py"><circle cx="239.7" cy="192.9" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-8-v: 106/167, 234 s</title></circle></a><a href="builds_saved/turn_replay-D-9-v/turn_replay.py"><circle cx="275.5" cy="131.9" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-9-v: 116/167, 277 s</title></circle></a><a href="builds_saved/turn_replay-D-10-v/turn_replay.py"><circle cx="291.6" cy="162.4" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-10-v: 111/167, 296 s</title></circle></a><a href="builds_saved/turn_replay-D-11-v/turn_replay.py"><circle cx="269.3" cy="119.7" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-11-v: 118/167, 270 s</title></circle></a><a href="builds_saved/turn_replay-D-12-v/turn_replay.py"><circle cx="279.2" cy="156.3" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-12-v: 112/167, 281 s</title></circle></a><a href="builds_saved/turn_replay-D-13-v/turn_replay.py"><circle cx="270.0" cy="199.0" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-13-v: 105/167, 270 s</title></circle></a><a href="builds_saved/turn_replay-D-14-v/turn_replay.py"><circle cx="296.4" cy="168.5" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-14-v: 110/167, 302 s</title></circle></a><a href="builds_saved/turn_replay-D-15-v/turn_replay.py"><circle cx="250.7" cy="89.2" r="5" style="fill:light-dark(#1240e0,#7d9bff);fill-opacity:.55;stroke:light-dark(#1240e0,#7d9bff)"><title>D-15-v: 123/167, 247 s</title></circle></a><line x1="233.4" x2="302.4" y1="153.9" y2="153.9" stroke="var(--acc)" stroke-width="2"/><text x="267.8" y="79.2" text-anchor="middle" font-size="11" fill="var(--ink)">Grounded review (10), mean 112</text></svg><p class="note">Each dot is one final build from the 300-word brief; the red line is that pipeline's mean. Click a dot, or a build name in the heatmap, to open its code. Solo + review and grounded review include the Solo pass they started from. More agent time did not buy more tests. The three Solo-only builds sit low (mean 108), but the 18 Solo first passes, counting the ones that the review pipelines started from, averaged 113 in about 2 minutes. The spread inside Solo + review (101 to 129) and grounded review (101 to 123) is four to five times the largest gap between two means (about 6 tests).</p></section>
+<section><h2>From the brief: what the review steps changed</h2><div id="rv"></div>
+<p class="note">Hidden tests passed before the review step (after the Solo pass or the Factory builder) and after the fixer (the bar), for every reviewed build from the brief. Green: tests gained. Red: tests lost. D-6 to D-9 start from the same Solo code as C-6 to C-9: the reviewer had to quote the brief sentence each finding breaks and list everything else as an open question, and the fixer could only fix quoted contradictions.</p></section>
+<section><h2>Which spec rules each brief build got</h2>
+<p class="note" style="margin-top:0">All 31 final builds from the 300-word brief (rows) against the spec rules where at least one build failed a hidden test (columns; the other rules were passed by every build). Darker = more of that rule's tests passed; a red dot = none passed. Hover or tap a cell for the count. Letters: P parsing, C config, T timers, W words, U/R user turns and replies, G turn fields and tools, B barge-in, E end of log, O report text.</p>
+<div class="hm" role="img" aria-label="Heatmap of hidden-test pass fraction per spec rule for each of 31 builds from the brief"><table><thead><tr><th></th>
+<th scope="col">P4</th>
+<th scope="col">P6</th>
+<th scope="col">P7</th>
+<th scope="col">C1</th>
+<th scope="col">T1</th>
+<th scope="col">T2</th>
+<th scope="col">W1</th>
+<th scope="col">U1</th>
+<th scope="col">U2</th>
+<th scope="col">R3</th>
+<th scope="col">R4</th>
+<th scope="col">R5</th>
+<th scope="col">R6</th>
+<th scope="col">G2</th>
+<th scope="col">G3</th>
+<th scope="col">G4</th>
+<th scope="col">G5</th>
+<th scope="col">B0</th>
+<th scope="col">B1</th>
+<th scope="col">B2</th>
+<th scope="col">B3</th>
+<th scope="col">B4</th>
+<th scope="col">B6</th>
+<th scope="col">E1</th>
+<th scope="col">O1</th>
+<th scope="col">O2</th>
+<th scope="col">O3</th>
+<th scope="col">O4</th>
+<th scope="col">O5</th>
+<th scope="col">O6</th>
+<th scope="col">O7</th>
+</tr></thead><tbody>
+<tr><th scope="row"><a href="builds_saved/turn_replay-A-1-v/turn_replay.py" title="Open this build's code">A-1</a> <span>Solo</span></th>
+<td style="--p:69%" title="A-1 P4: 9 of 13"></td>
+<td style="--p:50%" title="A-1 P6: 1 of 2"></td>
+<td style="--p:50%" title="A-1 P7: 2 of 4"></td>
+<td style="--p:69%" title="A-1 C1: 11 of 16"></td>
+<td style="--p:75%" title="A-1 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="A-1 T2: 0 of 2"></td>
+<td style="--p:50%" title="A-1 W1: 5 of 10"></td>
+<td style="--p:67%" title="A-1 U1: 2 of 3"></td>
+<td style="--p:67%" title="A-1 U2: 2 of 3"></td>
+<td style="--p:100%" title="A-1 R3: 3 of 3"></td>
+<td style="--p:80%" title="A-1 R4: 4 of 5"></td>
+<td style="--p:33%" title="A-1 R5: 1 of 3"></td>
+<td style="--p:67%" title="A-1 R6: 2 of 3"></td>
+<td style="--p:86%" title="A-1 G2: 6 of 7"></td>
+<td style="--p:50%" title="A-1 G3: 5 of 10"></td>
+<td class="z" style="--p:0%" title="A-1 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="A-1 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="A-1 B0: 0 of 1"></td>
+<td style="--p:83%" title="A-1 B1: 5 of 6"></td>
+<td style="--p:33%" title="A-1 B2: 1 of 3"></td>
+<td style="--p:50%" title="A-1 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="A-1 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="A-1 B6: 0 of 4"></td>
+<td style="--p:50%" title="A-1 E1: 1 of 2"></td>
+<td style="--p:50%" title="A-1 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="A-1 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="A-1 O3: 0 of 1"></td>
+<td style="--p:60%" title="A-1 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="A-1 O5: 0 of 4"></td>
+<td style="--p:50%" title="A-1 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="A-1 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-A-2-v/turn_replay.py" title="Open this build's code">A-2</a> <span>Solo</span></th>
+<td style="--p:69%" title="A-2 P4: 9 of 13"></td>
+<td style="--p:50%" title="A-2 P6: 1 of 2"></td>
+<td style="--p:75%" title="A-2 P7: 3 of 4"></td>
+<td style="--p:75%" title="A-2 C1: 12 of 16"></td>
+<td style="--p:75%" title="A-2 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="A-2 T2: 0 of 2"></td>
+<td style="--p:50%" title="A-2 W1: 5 of 10"></td>
+<td style="--p:67%" title="A-2 U1: 2 of 3"></td>
+<td style="--p:67%" title="A-2 U2: 2 of 3"></td>
+<td style="--p:100%" title="A-2 R3: 3 of 3"></td>
+<td style="--p:80%" title="A-2 R4: 4 of 5"></td>
+<td style="--p:67%" title="A-2 R5: 2 of 3"></td>
+<td style="--p:67%" title="A-2 R6: 2 of 3"></td>
+<td style="--p:86%" title="A-2 G2: 6 of 7"></td>
+<td style="--p:60%" title="A-2 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="A-2 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="A-2 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="A-2 B0: 0 of 1"></td>
+<td style="--p:83%" title="A-2 B1: 5 of 6"></td>
+<td style="--p:33%" title="A-2 B2: 1 of 3"></td>
+<td style="--p:50%" title="A-2 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="A-2 B4: 0 of 3"></td>
+<td style="--p:50%" title="A-2 B6: 2 of 4"></td>
+<td style="--p:50%" title="A-2 E1: 1 of 2"></td>
+<td style="--p:50%" title="A-2 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="A-2 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="A-2 O3: 0 of 1"></td>
+<td style="--p:60%" title="A-2 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="A-2 O5: 0 of 4"></td>
+<td style="--p:50%" title="A-2 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="A-2 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-A-3-v/turn_replay.py" title="Open this build's code">A-3</a> <span>Solo</span></th>
+<td style="--p:92%" title="A-3 P4: 12 of 13"></td>
+<td style="--p:50%" title="A-3 P6: 1 of 2"></td>
+<td style="--p:50%" title="A-3 P7: 2 of 4"></td>
+<td style="--p:75%" title="A-3 C1: 12 of 16"></td>
+<td style="--p:75%" title="A-3 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="A-3 T2: 0 of 2"></td>
+<td style="--p:50%" title="A-3 W1: 5 of 10"></td>
+<td style="--p:67%" title="A-3 U1: 2 of 3"></td>
+<td class="z" style="--p:0%" title="A-3 U2: 0 of 3"></td>
+<td style="--p:67%" title="A-3 R3: 2 of 3"></td>
+<td style="--p:40%" title="A-3 R4: 2 of 5"></td>
+<td style="--p:33%" title="A-3 R5: 1 of 3"></td>
+<td style="--p:67%" title="A-3 R6: 2 of 3"></td>
+<td style="--p:86%" title="A-3 G2: 6 of 7"></td>
+<td style="--p:60%" title="A-3 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="A-3 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="A-3 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="A-3 B0: 0 of 1"></td>
+<td style="--p:83%" title="A-3 B1: 5 of 6"></td>
+<td style="--p:33%" title="A-3 B2: 1 of 3"></td>
+<td style="--p:50%" title="A-3 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="A-3 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="A-3 B6: 0 of 4"></td>
+<td style="--p:50%" title="A-3 E1: 1 of 2"></td>
+<td style="--p:50%" title="A-3 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="A-3 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="A-3 O3: 0 of 1"></td>
+<td style="--p:40%" title="A-3 O4: 2 of 5"></td>
+<td class="z" style="--p:0%" title="A-3 O5: 0 of 4"></td>
+<td style="--p:50%" title="A-3 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="A-3 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-B-1-v/turn_replay.py" title="Open this build's code">B-1</a> <span>Factory</span></th>
+<td style="--p:100%" title="B-1 P4: 13 of 13"></td>
+<td style="--p:50%" title="B-1 P6: 1 of 2"></td>
+<td style="--p:75%" title="B-1 P7: 3 of 4"></td>
+<td style="--p:75%" title="B-1 C1: 12 of 16"></td>
+<td style="--p:75%" title="B-1 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="B-1 T2: 0 of 2"></td>
+<td style="--p:50%" title="B-1 W1: 5 of 10"></td>
+<td style="--p:67%" title="B-1 U1: 2 of 3"></td>
+<td style="--p:67%" title="B-1 U2: 2 of 3"></td>
+<td style="--p:100%" title="B-1 R3: 3 of 3"></td>
+<td style="--p:80%" title="B-1 R4: 4 of 5"></td>
+<td style="--p:33%" title="B-1 R5: 1 of 3"></td>
+<td style="--p:67%" title="B-1 R6: 2 of 3"></td>
+<td style="--p:86%" title="B-1 G2: 6 of 7"></td>
+<td style="--p:60%" title="B-1 G3: 6 of 10"></td>
+<td style="--p:50%" title="B-1 G4: 1 of 2"></td>
+<td class="z" style="--p:0%" title="B-1 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="B-1 B0: 0 of 1"></td>
+<td style="--p:83%" title="B-1 B1: 5 of 6"></td>
+<td style="--p:33%" title="B-1 B2: 1 of 3"></td>
+<td style="--p:50%" title="B-1 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="B-1 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="B-1 B6: 0 of 4"></td>
+<td style="--p:50%" title="B-1 E1: 1 of 2"></td>
+<td style="--p:50%" title="B-1 O1: 1 of 2"></td>
+<td style="--p:50%" title="B-1 O2: 1 of 2"></td>
+<td class="z" style="--p:0%" title="B-1 O3: 0 of 1"></td>
+<td style="--p:60%" title="B-1 O4: 3 of 5"></td>
+<td style="--p:25%" title="B-1 O5: 1 of 4"></td>
+<td style="--p:50%" title="B-1 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="B-1 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-B-2-v/turn_replay.py" title="Open this build's code">B-2</a> <span>Factory</span></th>
+<td style="--p:92%" title="B-2 P4: 12 of 13"></td>
+<td style="--p:50%" title="B-2 P6: 1 of 2"></td>
+<td style="--p:75%" title="B-2 P7: 3 of 4"></td>
+<td style="--p:75%" title="B-2 C1: 12 of 16"></td>
+<td style="--p:75%" title="B-2 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="B-2 T2: 0 of 2"></td>
+<td style="--p:50%" title="B-2 W1: 5 of 10"></td>
+<td style="--p:67%" title="B-2 U1: 2 of 3"></td>
+<td style="--p:67%" title="B-2 U2: 2 of 3"></td>
+<td style="--p:100%" title="B-2 R3: 3 of 3"></td>
+<td style="--p:80%" title="B-2 R4: 4 of 5"></td>
+<td style="--p:33%" title="B-2 R5: 1 of 3"></td>
+<td style="--p:67%" title="B-2 R6: 2 of 3"></td>
+<td style="--p:86%" title="B-2 G2: 6 of 7"></td>
+<td style="--p:60%" title="B-2 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="B-2 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="B-2 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="B-2 B0: 0 of 1"></td>
+<td style="--p:100%" title="B-2 B1: 6 of 6"></td>
+<td style="--p:33%" title="B-2 B2: 1 of 3"></td>
+<td style="--p:50%" title="B-2 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="B-2 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="B-2 B6: 0 of 4"></td>
+<td style="--p:50%" title="B-2 E1: 1 of 2"></td>
+<td style="--p:50%" title="B-2 O1: 1 of 2"></td>
+<td style="--p:50%" title="B-2 O2: 1 of 2"></td>
+<td class="z" style="--p:0%" title="B-2 O3: 0 of 1"></td>
+<td style="--p:60%" title="B-2 O4: 3 of 5"></td>
+<td style="--p:25%" title="B-2 O5: 1 of 4"></td>
+<td style="--p:50%" title="B-2 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="B-2 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-B-3-v/turn_replay.py" title="Open this build's code">B-3</a> <span>Factory</span></th>
+<td style="--p:85%" title="B-3 P4: 11 of 13"></td>
+<td style="--p:100%" title="B-3 P6: 2 of 2"></td>
+<td style="--p:50%" title="B-3 P7: 2 of 4"></td>
+<td style="--p:75%" title="B-3 C1: 12 of 16"></td>
+<td style="--p:75%" title="B-3 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="B-3 T2: 0 of 2"></td>
+<td style="--p:50%" title="B-3 W1: 5 of 10"></td>
+<td style="--p:33%" title="B-3 U1: 1 of 3"></td>
+<td style="--p:67%" title="B-3 U2: 2 of 3"></td>
+<td style="--p:100%" title="B-3 R3: 3 of 3"></td>
+<td style="--p:80%" title="B-3 R4: 4 of 5"></td>
+<td style="--p:33%" title="B-3 R5: 1 of 3"></td>
+<td style="--p:100%" title="B-3 R6: 3 of 3"></td>
+<td style="--p:86%" title="B-3 G2: 6 of 7"></td>
+<td style="--p:70%" title="B-3 G3: 7 of 10"></td>
+<td class="z" style="--p:0%" title="B-3 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="B-3 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="B-3 B0: 0 of 1"></td>
+<td style="--p:50%" title="B-3 B1: 3 of 6"></td>
+<td class="z" style="--p:0%" title="B-3 B2: 0 of 3"></td>
+<td style="--p:25%" title="B-3 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="B-3 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="B-3 B6: 0 of 4"></td>
+<td style="--p:50%" title="B-3 E1: 1 of 2"></td>
+<td style="--p:50%" title="B-3 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="B-3 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="B-3 O3: 0 of 1"></td>
+<td style="--p:60%" title="B-3 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="B-3 O5: 0 of 4"></td>
+<td style="--p:50%" title="B-3 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="B-3 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-1-v/turn_replay.py" title="Open this build's code">C-1</a> <span>Solo+review</span></th>
+<td style="--p:100%" title="C-1 P4: 13 of 13"></td>
+<td style="--p:100%" title="C-1 P6: 2 of 2"></td>
+<td style="--p:50%" title="C-1 P7: 2 of 4"></td>
+<td style="--p:75%" title="C-1 C1: 12 of 16"></td>
+<td style="--p:75%" title="C-1 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-1 T2: 0 of 2"></td>
+<td style="--p:90%" title="C-1 W1: 9 of 10"></td>
+<td style="--p:67%" title="C-1 U1: 2 of 3"></td>
+<td style="--p:100%" title="C-1 U2: 3 of 3"></td>
+<td style="--p:100%" title="C-1 R3: 3 of 3"></td>
+<td style="--p:80%" title="C-1 R4: 4 of 5"></td>
+<td style="--p:100%" title="C-1 R5: 3 of 3"></td>
+<td style="--p:100%" title="C-1 R6: 3 of 3"></td>
+<td style="--p:71%" title="C-1 G2: 5 of 7"></td>
+<td style="--p:60%" title="C-1 G3: 6 of 10"></td>
+<td style="--p:50%" title="C-1 G4: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-1 G5: 0 of 1"></td>
+<td style="--p:100%" title="C-1 B0: 1 of 1"></td>
+<td style="--p:100%" title="C-1 B1: 6 of 6"></td>
+<td style="--p:67%" title="C-1 B2: 2 of 3"></td>
+<td style="--p:25%" title="C-1 B3: 1 of 4"></td>
+<td style="--p:33%" title="C-1 B4: 1 of 3"></td>
+<td style="--p:75%" title="C-1 B6: 3 of 4"></td>
+<td style="--p:50%" title="C-1 E1: 1 of 2"></td>
+<td style="--p:100%" title="C-1 O1: 2 of 2"></td>
+<td class="z" style="--p:0%" title="C-1 O2: 0 of 2"></td>
+<td style="--p:100%" title="C-1 O3: 1 of 1"></td>
+<td style="--p:60%" title="C-1 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="C-1 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-1 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-1 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-2-v/turn_replay.py" title="Open this build's code">C-2</a> <span>Solo+review</span></th>
+<td style="--p:85%" title="C-2 P4: 11 of 13"></td>
+<td style="--p:50%" title="C-2 P6: 1 of 2"></td>
+<td style="--p:50%" title="C-2 P7: 2 of 4"></td>
+<td style="--p:75%" title="C-2 C1: 12 of 16"></td>
+<td style="--p:75%" title="C-2 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-2 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-2 W1: 5 of 10"></td>
+<td style="--p:67%" title="C-2 U1: 2 of 3"></td>
+<td style="--p:67%" title="C-2 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-2 R3: 3 of 3"></td>
+<td style="--p:100%" title="C-2 R4: 5 of 5"></td>
+<td style="--p:33%" title="C-2 R5: 1 of 3"></td>
+<td style="--p:100%" title="C-2 R6: 3 of 3"></td>
+<td style="--p:86%" title="C-2 G2: 6 of 7"></td>
+<td style="--p:70%" title="C-2 G3: 7 of 10"></td>
+<td class="z" style="--p:0%" title="C-2 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-2 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-2 B0: 0 of 1"></td>
+<td style="--p:83%" title="C-2 B1: 5 of 6"></td>
+<td style="--p:33%" title="C-2 B2: 1 of 3"></td>
+<td style="--p:25%" title="C-2 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="C-2 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-2 B6: 0 of 4"></td>
+<td style="--p:50%" title="C-2 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-2 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-2 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-2 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-2 O4: 3 of 5"></td>
+<td style="--p:100%" title="C-2 O5: 4 of 4"></td>
+<td style="--p:50%" title="C-2 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-2 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-3-v/turn_replay.py" title="Open this build's code">C-3</a> <span>Solo+review</span></th>
+<td style="--p:100%" title="C-3 P4: 13 of 13"></td>
+<td style="--p:100%" title="C-3 P6: 2 of 2"></td>
+<td style="--p:50%" title="C-3 P7: 2 of 4"></td>
+<td style="--p:62%" title="C-3 C1: 10 of 16"></td>
+<td style="--p:75%" title="C-3 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-3 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-3 W1: 5 of 10"></td>
+<td style="--p:33%" title="C-3 U1: 1 of 3"></td>
+<td style="--p:67%" title="C-3 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-3 R3: 3 of 3"></td>
+<td style="--p:100%" title="C-3 R4: 5 of 5"></td>
+<td style="--p:33%" title="C-3 R5: 1 of 3"></td>
+<td style="--p:67%" title="C-3 R6: 2 of 3"></td>
+<td style="--p:71%" title="C-3 G2: 5 of 7"></td>
+<td style="--p:70%" title="C-3 G3: 7 of 10"></td>
+<td class="z" style="--p:0%" title="C-3 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-3 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-3 B0: 0 of 1"></td>
+<td style="--p:83%" title="C-3 B1: 5 of 6"></td>
+<td style="--p:33%" title="C-3 B2: 1 of 3"></td>
+<td class="z" style="--p:0%" title="C-3 B3: 0 of 4"></td>
+<td class="z" style="--p:0%" title="C-3 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-3 B6: 0 of 4"></td>
+<td style="--p:50%" title="C-3 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-3 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-3 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-3 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-3 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="C-3 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-3 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-3 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-4-v/turn_replay.py" title="Open this build's code">C-4</a> <span>Solo+review</span></th>
+<td style="--p:92%" title="C-4 P4: 12 of 13"></td>
+<td style="--p:50%" title="C-4 P6: 1 of 2"></td>
+<td style="--p:75%" title="C-4 P7: 3 of 4"></td>
+<td style="--p:50%" title="C-4 C1: 8 of 16"></td>
+<td style="--p:75%" title="C-4 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-4 T2: 0 of 2"></td>
+<td style="--p:80%" title="C-4 W1: 8 of 10"></td>
+<td style="--p:67%" title="C-4 U1: 2 of 3"></td>
+<td style="--p:67%" title="C-4 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-4 R3: 3 of 3"></td>
+<td style="--p:80%" title="C-4 R4: 4 of 5"></td>
+<td style="--p:33%" title="C-4 R5: 1 of 3"></td>
+<td style="--p:100%" title="C-4 R6: 3 of 3"></td>
+<td style="--p:86%" title="C-4 G2: 6 of 7"></td>
+<td style="--p:70%" title="C-4 G3: 7 of 10"></td>
+<td class="z" style="--p:0%" title="C-4 G4: 0 of 2"></td>
+<td style="--p:100%" title="C-4 G5: 1 of 1"></td>
+<td style="--p:100%" title="C-4 B0: 1 of 1"></td>
+<td style="--p:100%" title="C-4 B1: 6 of 6"></td>
+<td style="--p:67%" title="C-4 B2: 2 of 3"></td>
+<td style="--p:25%" title="C-4 B3: 1 of 4"></td>
+<td style="--p:33%" title="C-4 B4: 1 of 3"></td>
+<td style="--p:25%" title="C-4 B6: 1 of 4"></td>
+<td style="--p:50%" title="C-4 E1: 1 of 2"></td>
+<td style="--p:100%" title="C-4 O1: 2 of 2"></td>
+<td class="z" style="--p:0%" title="C-4 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-4 O3: 0 of 1"></td>
+<td style="--p:80%" title="C-4 O4: 4 of 5"></td>
+<td class="z" style="--p:0%" title="C-4 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-4 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-4 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-5-v/turn_replay.py" title="Open this build's code">C-5</a> <span>Solo+review</span></th>
+<td style="--p:69%" title="C-5 P4: 9 of 13"></td>
+<td style="--p:50%" title="C-5 P6: 1 of 2"></td>
+<td style="--p:50%" title="C-5 P7: 2 of 4"></td>
+<td style="--p:69%" title="C-5 C1: 11 of 16"></td>
+<td style="--p:75%" title="C-5 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-5 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-5 W1: 5 of 10"></td>
+<td style="--p:67%" title="C-5 U1: 2 of 3"></td>
+<td style="--p:67%" title="C-5 U2: 2 of 3"></td>
+<td style="--p:67%" title="C-5 R3: 2 of 3"></td>
+<td style="--p:80%" title="C-5 R4: 4 of 5"></td>
+<td style="--p:100%" title="C-5 R5: 3 of 3"></td>
+<td style="--p:67%" title="C-5 R6: 2 of 3"></td>
+<td style="--p:71%" title="C-5 G2: 5 of 7"></td>
+<td style="--p:60%" title="C-5 G3: 6 of 10"></td>
+<td style="--p:50%" title="C-5 G4: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-5 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-5 B0: 0 of 1"></td>
+<td style="--p:100%" title="C-5 B1: 6 of 6"></td>
+<td style="--p:33%" title="C-5 B2: 1 of 3"></td>
+<td style="--p:50%" title="C-5 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="C-5 B4: 0 of 3"></td>
+<td style="--p:50%" title="C-5 B6: 2 of 4"></td>
+<td style="--p:50%" title="C-5 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-5 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-5 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-5 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-5 O4: 3 of 5"></td>
+<td style="--p:100%" title="C-5 O5: 4 of 4"></td>
+<td style="--p:100%" title="C-5 O6: 2 of 2"></td>
+<td class="z" style="--p:0%" title="C-5 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-6-v/turn_replay.py" title="Open this build's code">C-6</a> <span>Solo+review</span></th>
+<td style="--p:100%" title="C-6 P4: 13 of 13"></td>
+<td style="--p:50%" title="C-6 P6: 1 of 2"></td>
+<td style="--p:75%" title="C-6 P7: 3 of 4"></td>
+<td style="--p:75%" title="C-6 C1: 12 of 16"></td>
+<td style="--p:75%" title="C-6 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-6 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-6 W1: 5 of 10"></td>
+<td style="--p:67%" title="C-6 U1: 2 of 3"></td>
+<td style="--p:67%" title="C-6 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-6 R3: 3 of 3"></td>
+<td style="--p:80%" title="C-6 R4: 4 of 5"></td>
+<td style="--p:100%" title="C-6 R5: 3 of 3"></td>
+<td style="--p:67%" title="C-6 R6: 2 of 3"></td>
+<td style="--p:86%" title="C-6 G2: 6 of 7"></td>
+<td style="--p:70%" title="C-6 G3: 7 of 10"></td>
+<td style="--p:50%" title="C-6 G4: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-6 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-6 B0: 0 of 1"></td>
+<td style="--p:100%" title="C-6 B1: 6 of 6"></td>
+<td style="--p:33%" title="C-6 B2: 1 of 3"></td>
+<td style="--p:50%" title="C-6 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="C-6 B4: 0 of 3"></td>
+<td style="--p:50%" title="C-6 B6: 2 of 4"></td>
+<td style="--p:100%" title="C-6 E1: 2 of 2"></td>
+<td style="--p:50%" title="C-6 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-6 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-6 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-6 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="C-6 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-6 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-6 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-7-v/turn_replay.py" title="Open this build's code">C-7</a> <span>Solo+review</span></th>
+<td style="--p:69%" title="C-7 P4: 9 of 13"></td>
+<td style="--p:50%" title="C-7 P6: 1 of 2"></td>
+<td style="--p:50%" title="C-7 P7: 2 of 4"></td>
+<td style="--p:75%" title="C-7 C1: 12 of 16"></td>
+<td style="--p:75%" title="C-7 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-7 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-7 W1: 5 of 10"></td>
+<td style="--p:33%" title="C-7 U1: 1 of 3"></td>
+<td style="--p:67%" title="C-7 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-7 R3: 3 of 3"></td>
+<td style="--p:80%" title="C-7 R4: 4 of 5"></td>
+<td style="--p:67%" title="C-7 R5: 2 of 3"></td>
+<td style="--p:100%" title="C-7 R6: 3 of 3"></td>
+<td style="--p:86%" title="C-7 G2: 6 of 7"></td>
+<td style="--p:40%" title="C-7 G3: 4 of 10"></td>
+<td class="z" style="--p:0%" title="C-7 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-7 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-7 B0: 0 of 1"></td>
+<td style="--p:50%" title="C-7 B1: 3 of 6"></td>
+<td class="z" style="--p:0%" title="C-7 B2: 0 of 3"></td>
+<td style="--p:25%" title="C-7 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="C-7 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-7 B6: 0 of 4"></td>
+<td style="--p:50%" title="C-7 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-7 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-7 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-7 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-7 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="C-7 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-7 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-7 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-8-v/turn_replay.py" title="Open this build's code">C-8</a> <span>Solo+review</span></th>
+<td style="--p:100%" title="C-8 P4: 13 of 13"></td>
+<td style="--p:50%" title="C-8 P6: 1 of 2"></td>
+<td style="--p:50%" title="C-8 P7: 2 of 4"></td>
+<td style="--p:62%" title="C-8 C1: 10 of 16"></td>
+<td style="--p:75%" title="C-8 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-8 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-8 W1: 5 of 10"></td>
+<td style="--p:33%" title="C-8 U1: 1 of 3"></td>
+<td style="--p:67%" title="C-8 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-8 R3: 3 of 3"></td>
+<td style="--p:100%" title="C-8 R4: 5 of 5"></td>
+<td style="--p:33%" title="C-8 R5: 1 of 3"></td>
+<td style="--p:100%" title="C-8 R6: 3 of 3"></td>
+<td style="--p:86%" title="C-8 G2: 6 of 7"></td>
+<td style="--p:60%" title="C-8 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="C-8 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-8 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-8 B0: 0 of 1"></td>
+<td style="--p:50%" title="C-8 B1: 3 of 6"></td>
+<td class="z" style="--p:0%" title="C-8 B2: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-8 B3: 0 of 4"></td>
+<td class="z" style="--p:0%" title="C-8 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-8 B6: 0 of 4"></td>
+<td style="--p:50%" title="C-8 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-8 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-8 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-8 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-8 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="C-8 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-8 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-8 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-9-v/turn_replay.py" title="Open this build's code">C-9</a> <span>Solo+review</span></th>
+<td style="--p:92%" title="C-9 P4: 12 of 13"></td>
+<td style="--p:50%" title="C-9 P6: 1 of 2"></td>
+<td style="--p:50%" title="C-9 P7: 2 of 4"></td>
+<td style="--p:62%" title="C-9 C1: 10 of 16"></td>
+<td style="--p:75%" title="C-9 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-9 T2: 0 of 2"></td>
+<td style="--p:70%" title="C-9 W1: 7 of 10"></td>
+<td style="--p:67%" title="C-9 U1: 2 of 3"></td>
+<td style="--p:100%" title="C-9 U2: 3 of 3"></td>
+<td style="--p:100%" title="C-9 R3: 3 of 3"></td>
+<td style="--p:80%" title="C-9 R4: 4 of 5"></td>
+<td style="--p:33%" title="C-9 R5: 1 of 3"></td>
+<td style="--p:100%" title="C-9 R6: 3 of 3"></td>
+<td style="--p:71%" title="C-9 G2: 5 of 7"></td>
+<td style="--p:50%" title="C-9 G3: 5 of 10"></td>
+<td class="z" style="--p:0%" title="C-9 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-9 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-9 B0: 0 of 1"></td>
+<td style="--p:100%" title="C-9 B1: 6 of 6"></td>
+<td style="--p:33%" title="C-9 B2: 1 of 3"></td>
+<td style="--p:25%" title="C-9 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="C-9 B4: 0 of 3"></td>
+<td style="--p:75%" title="C-9 B6: 3 of 4"></td>
+<td style="--p:50%" title="C-9 E1: 1 of 2"></td>
+<td style="--p:100%" title="C-9 O1: 2 of 2"></td>
+<td class="z" style="--p:0%" title="C-9 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-9 O3: 0 of 1"></td>
+<td style="--p:80%" title="C-9 O4: 4 of 5"></td>
+<td class="z" style="--p:0%" title="C-9 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-9 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-9 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-10-v/turn_replay.py" title="Open this build's code">C-10</a> <span>Solo+review</span></th>
+<td style="--p:85%" title="C-10 P4: 11 of 13"></td>
+<td style="--p:50%" title="C-10 P6: 1 of 2"></td>
+<td style="--p:75%" title="C-10 P7: 3 of 4"></td>
+<td style="--p:62%" title="C-10 C1: 10 of 16"></td>
+<td style="--p:75%" title="C-10 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-10 T2: 0 of 2"></td>
+<td style="--p:80%" title="C-10 W1: 8 of 10"></td>
+<td style="--p:33%" title="C-10 U1: 1 of 3"></td>
+<td style="--p:67%" title="C-10 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-10 R3: 3 of 3"></td>
+<td style="--p:100%" title="C-10 R4: 5 of 5"></td>
+<td style="--p:67%" title="C-10 R5: 2 of 3"></td>
+<td style="--p:67%" title="C-10 R6: 2 of 3"></td>
+<td style="--p:86%" title="C-10 G2: 6 of 7"></td>
+<td style="--p:70%" title="C-10 G3: 7 of 10"></td>
+<td class="z" style="--p:0%" title="C-10 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-10 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-10 B0: 0 of 1"></td>
+<td style="--p:33%" title="C-10 B1: 2 of 6"></td>
+<td class="z" style="--p:0%" title="C-10 B2: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-10 B3: 0 of 4"></td>
+<td class="z" style="--p:0%" title="C-10 B4: 0 of 3"></td>
+<td style="--p:25%" title="C-10 B6: 1 of 4"></td>
+<td style="--p:100%" title="C-10 E1: 2 of 2"></td>
+<td style="--p:100%" title="C-10 O1: 2 of 2"></td>
+<td class="z" style="--p:0%" title="C-10 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-10 O3: 0 of 1"></td>
+<td style="--p:80%" title="C-10 O4: 4 of 5"></td>
+<td class="z" style="--p:0%" title="C-10 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-10 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-10 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-11-v/turn_replay.py" title="Open this build's code">C-11</a> <span>Solo+review</span></th>
+<td style="--p:100%" title="C-11 P4: 13 of 13"></td>
+<td style="--p:100%" title="C-11 P6: 2 of 2"></td>
+<td style="--p:50%" title="C-11 P7: 2 of 4"></td>
+<td style="--p:62%" title="C-11 C1: 10 of 16"></td>
+<td style="--p:75%" title="C-11 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-11 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-11 W1: 5 of 10"></td>
+<td style="--p:67%" title="C-11 U1: 2 of 3"></td>
+<td style="--p:100%" title="C-11 U2: 3 of 3"></td>
+<td style="--p:67%" title="C-11 R3: 2 of 3"></td>
+<td style="--p:80%" title="C-11 R4: 4 of 5"></td>
+<td style="--p:100%" title="C-11 R5: 3 of 3"></td>
+<td style="--p:67%" title="C-11 R6: 2 of 3"></td>
+<td style="--p:71%" title="C-11 G2: 5 of 7"></td>
+<td style="--p:60%" title="C-11 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="C-11 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-11 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-11 B0: 0 of 1"></td>
+<td style="--p:83%" title="C-11 B1: 5 of 6"></td>
+<td style="--p:33%" title="C-11 B2: 1 of 3"></td>
+<td style="--p:50%" title="C-11 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="C-11 B4: 0 of 3"></td>
+<td style="--p:50%" title="C-11 B6: 2 of 4"></td>
+<td style="--p:100%" title="C-11 E1: 2 of 2"></td>
+<td style="--p:50%" title="C-11 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-11 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-11 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-11 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="C-11 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-11 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-11 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-12-v/turn_replay.py" title="Open this build's code">C-12</a> <span>Solo+review</span></th>
+<td style="--p:69%" title="C-12 P4: 9 of 13"></td>
+<td style="--p:100%" title="C-12 P6: 2 of 2"></td>
+<td style="--p:75%" title="C-12 P7: 3 of 4"></td>
+<td style="--p:75%" title="C-12 C1: 12 of 16"></td>
+<td style="--p:75%" title="C-12 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-12 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-12 W1: 5 of 10"></td>
+<td style="--p:67%" title="C-12 U1: 2 of 3"></td>
+<td style="--p:67%" title="C-12 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-12 R3: 3 of 3"></td>
+<td style="--p:80%" title="C-12 R4: 4 of 5"></td>
+<td style="--p:33%" title="C-12 R5: 1 of 3"></td>
+<td style="--p:100%" title="C-12 R6: 3 of 3"></td>
+<td style="--p:71%" title="C-12 G2: 5 of 7"></td>
+<td style="--p:70%" title="C-12 G3: 7 of 10"></td>
+<td class="z" style="--p:0%" title="C-12 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-12 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-12 B0: 0 of 1"></td>
+<td style="--p:100%" title="C-12 B1: 6 of 6"></td>
+<td style="--p:33%" title="C-12 B2: 1 of 3"></td>
+<td style="--p:25%" title="C-12 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="C-12 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-12 B6: 0 of 4"></td>
+<td style="--p:50%" title="C-12 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-12 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-12 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-12 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-12 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="C-12 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-12 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-12 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-13-v/turn_replay.py" title="Open this build's code">C-13</a> <span>Solo+review</span></th>
+<td style="--p:69%" title="C-13 P4: 9 of 13"></td>
+<td style="--p:50%" title="C-13 P6: 1 of 2"></td>
+<td style="--p:50%" title="C-13 P7: 2 of 4"></td>
+<td style="--p:62%" title="C-13 C1: 10 of 16"></td>
+<td style="--p:75%" title="C-13 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-13 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-13 W1: 5 of 10"></td>
+<td style="--p:33%" title="C-13 U1: 1 of 3"></td>
+<td style="--p:67%" title="C-13 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-13 R3: 3 of 3"></td>
+<td style="--p:80%" title="C-13 R4: 4 of 5"></td>
+<td style="--p:33%" title="C-13 R5: 1 of 3"></td>
+<td style="--p:67%" title="C-13 R6: 2 of 3"></td>
+<td style="--p:86%" title="C-13 G2: 6 of 7"></td>
+<td style="--p:50%" title="C-13 G3: 5 of 10"></td>
+<td class="z" style="--p:0%" title="C-13 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-13 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-13 B0: 0 of 1"></td>
+<td style="--p:50%" title="C-13 B1: 3 of 6"></td>
+<td class="z" style="--p:0%" title="C-13 B2: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-13 B3: 0 of 4"></td>
+<td class="z" style="--p:0%" title="C-13 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-13 B6: 0 of 4"></td>
+<td style="--p:50%" title="C-13 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-13 O1: 1 of 2"></td>
+<td style="--p:50%" title="C-13 O2: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-13 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-13 O4: 3 of 5"></td>
+<td style="--p:25%" title="C-13 O5: 1 of 4"></td>
+<td style="--p:50%" title="C-13 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-13 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-14-v/turn_replay.py" title="Open this build's code">C-14</a> <span>Solo+review</span></th>
+<td style="--p:92%" title="C-14 P4: 12 of 13"></td>
+<td style="--p:100%" title="C-14 P6: 2 of 2"></td>
+<td style="--p:50%" title="C-14 P7: 2 of 4"></td>
+<td style="--p:62%" title="C-14 C1: 10 of 16"></td>
+<td style="--p:75%" title="C-14 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-14 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-14 W1: 5 of 10"></td>
+<td style="--p:67%" title="C-14 U1: 2 of 3"></td>
+<td style="--p:67%" title="C-14 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-14 R3: 3 of 3"></td>
+<td style="--p:100%" title="C-14 R4: 5 of 5"></td>
+<td style="--p:33%" title="C-14 R5: 1 of 3"></td>
+<td style="--p:100%" title="C-14 R6: 3 of 3"></td>
+<td style="--p:86%" title="C-14 G2: 6 of 7"></td>
+<td style="--p:50%" title="C-14 G3: 5 of 10"></td>
+<td class="z" style="--p:0%" title="C-14 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-14 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="C-14 B0: 0 of 1"></td>
+<td style="--p:100%" title="C-14 B1: 6 of 6"></td>
+<td style="--p:33%" title="C-14 B2: 1 of 3"></td>
+<td style="--p:25%" title="C-14 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="C-14 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="C-14 B6: 0 of 4"></td>
+<td style="--p:50%" title="C-14 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-14 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-14 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-14 O3: 0 of 1"></td>
+<td style="--p:60%" title="C-14 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="C-14 O5: 0 of 4"></td>
+<td style="--p:50%" title="C-14 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-14 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-C-15-v/turn_replay.py" title="Open this build's code">C-15</a> <span>Solo+review</span></th>
+<td style="--p:69%" title="C-15 P4: 9 of 13"></td>
+<td style="--p:100%" title="C-15 P6: 2 of 2"></td>
+<td style="--p:75%" title="C-15 P7: 3 of 4"></td>
+<td style="--p:69%" title="C-15 C1: 11 of 16"></td>
+<td style="--p:75%" title="C-15 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="C-15 T2: 0 of 2"></td>
+<td style="--p:50%" title="C-15 W1: 5 of 10"></td>
+<td style="--p:67%" title="C-15 U1: 2 of 3"></td>
+<td style="--p:67%" title="C-15 U2: 2 of 3"></td>
+<td style="--p:100%" title="C-15 R3: 3 of 3"></td>
+<td style="--p:80%" title="C-15 R4: 4 of 5"></td>
+<td style="--p:67%" title="C-15 R5: 2 of 3"></td>
+<td style="--p:67%" title="C-15 R6: 2 of 3"></td>
+<td style="--p:100%" title="C-15 G2: 7 of 7"></td>
+<td style="--p:60%" title="C-15 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="C-15 G4: 0 of 2"></td>
+<td style="--p:100%" title="C-15 G5: 1 of 1"></td>
+<td class="z" style="--p:0%" title="C-15 B0: 0 of 1"></td>
+<td style="--p:100%" title="C-15 B1: 6 of 6"></td>
+<td style="--p:33%" title="C-15 B2: 1 of 3"></td>
+<td style="--p:25%" title="C-15 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="C-15 B4: 0 of 3"></td>
+<td style="--p:50%" title="C-15 B6: 2 of 4"></td>
+<td style="--p:50%" title="C-15 E1: 1 of 2"></td>
+<td style="--p:50%" title="C-15 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-15 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="C-15 O3: 0 of 1"></td>
+<td style="--p:80%" title="C-15 O4: 4 of 5"></td>
+<td style="--p:100%" title="C-15 O5: 4 of 4"></td>
+<td style="--p:50%" title="C-15 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="C-15 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-6-v/turn_replay.py" title="Open this build's code">D-6</a> <span>Solo+grounded</span></th>
+<td style="--p:100%" title="D-6 P4: 13 of 13"></td>
+<td style="--p:50%" title="D-6 P6: 1 of 2"></td>
+<td style="--p:75%" title="D-6 P7: 3 of 4"></td>
+<td style="--p:75%" title="D-6 C1: 12 of 16"></td>
+<td style="--p:75%" title="D-6 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-6 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-6 W1: 5 of 10"></td>
+<td style="--p:67%" title="D-6 U1: 2 of 3"></td>
+<td style="--p:67%" title="D-6 U2: 2 of 3"></td>
+<td style="--p:100%" title="D-6 R3: 3 of 3"></td>
+<td style="--p:80%" title="D-6 R4: 4 of 5"></td>
+<td style="--p:100%" title="D-6 R5: 3 of 3"></td>
+<td style="--p:100%" title="D-6 R6: 3 of 3"></td>
+<td style="--p:86%" title="D-6 G2: 6 of 7"></td>
+<td style="--p:70%" title="D-6 G3: 7 of 10"></td>
+<td style="--p:50%" title="D-6 G4: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-6 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="D-6 B0: 0 of 1"></td>
+<td style="--p:100%" title="D-6 B1: 6 of 6"></td>
+<td style="--p:33%" title="D-6 B2: 1 of 3"></td>
+<td style="--p:50%" title="D-6 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="D-6 B4: 0 of 3"></td>
+<td style="--p:50%" title="D-6 B6: 2 of 4"></td>
+<td style="--p:100%" title="D-6 E1: 2 of 2"></td>
+<td style="--p:50%" title="D-6 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-6 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-6 O3: 0 of 1"></td>
+<td style="--p:60%" title="D-6 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="D-6 O5: 0 of 4"></td>
+<td style="--p:50%" title="D-6 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-6 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-7-v/turn_replay.py" title="Open this build's code">D-7</a> <span>Solo+grounded</span></th>
+<td style="--p:69%" title="D-7 P4: 9 of 13"></td>
+<td style="--p:50%" title="D-7 P6: 1 of 2"></td>
+<td style="--p:50%" title="D-7 P7: 2 of 4"></td>
+<td style="--p:75%" title="D-7 C1: 12 of 16"></td>
+<td style="--p:75%" title="D-7 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-7 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-7 W1: 5 of 10"></td>
+<td style="--p:33%" title="D-7 U1: 1 of 3"></td>
+<td style="--p:67%" title="D-7 U2: 2 of 3"></td>
+<td style="--p:100%" title="D-7 R3: 3 of 3"></td>
+<td style="--p:40%" title="D-7 R4: 2 of 5"></td>
+<td style="--p:67%" title="D-7 R5: 2 of 3"></td>
+<td style="--p:100%" title="D-7 R6: 3 of 3"></td>
+<td style="--p:86%" title="D-7 G2: 6 of 7"></td>
+<td style="--p:40%" title="D-7 G3: 4 of 10"></td>
+<td class="z" style="--p:0%" title="D-7 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-7 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="D-7 B0: 0 of 1"></td>
+<td style="--p:50%" title="D-7 B1: 3 of 6"></td>
+<td class="z" style="--p:0%" title="D-7 B2: 0 of 3"></td>
+<td style="--p:25%" title="D-7 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="D-7 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="D-7 B6: 0 of 4"></td>
+<td style="--p:50%" title="D-7 E1: 1 of 2"></td>
+<td style="--p:50%" title="D-7 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-7 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-7 O3: 0 of 1"></td>
+<td style="--p:60%" title="D-7 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="D-7 O5: 0 of 4"></td>
+<td style="--p:50%" title="D-7 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-7 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-8-v/turn_replay.py" title="Open this build's code">D-8</a> <span>Solo+grounded</span></th>
+<td style="--p:100%" title="D-8 P4: 13 of 13"></td>
+<td style="--p:50%" title="D-8 P6: 1 of 2"></td>
+<td style="--p:50%" title="D-8 P7: 2 of 4"></td>
+<td style="--p:62%" title="D-8 C1: 10 of 16"></td>
+<td style="--p:75%" title="D-8 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-8 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-8 W1: 5 of 10"></td>
+<td style="--p:33%" title="D-8 U1: 1 of 3"></td>
+<td style="--p:67%" title="D-8 U2: 2 of 3"></td>
+<td style="--p:100%" title="D-8 R3: 3 of 3"></td>
+<td style="--p:80%" title="D-8 R4: 4 of 5"></td>
+<td style="--p:33%" title="D-8 R5: 1 of 3"></td>
+<td style="--p:100%" title="D-8 R6: 3 of 3"></td>
+<td style="--p:86%" title="D-8 G2: 6 of 7"></td>
+<td style="--p:60%" title="D-8 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="D-8 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-8 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="D-8 B0: 0 of 1"></td>
+<td style="--p:50%" title="D-8 B1: 3 of 6"></td>
+<td class="z" style="--p:0%" title="D-8 B2: 0 of 3"></td>
+<td style="--p:25%" title="D-8 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="D-8 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="D-8 B6: 0 of 4"></td>
+<td style="--p:50%" title="D-8 E1: 1 of 2"></td>
+<td style="--p:50%" title="D-8 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-8 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-8 O3: 0 of 1"></td>
+<td style="--p:60%" title="D-8 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="D-8 O5: 0 of 4"></td>
+<td style="--p:50%" title="D-8 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-8 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-9-v/turn_replay.py" title="Open this build's code">D-9</a> <span>Solo+grounded</span></th>
+<td style="--p:92%" title="D-9 P4: 12 of 13"></td>
+<td style="--p:50%" title="D-9 P6: 1 of 2"></td>
+<td style="--p:50%" title="D-9 P7: 2 of 4"></td>
+<td style="--p:75%" title="D-9 C1: 12 of 16"></td>
+<td style="--p:75%" title="D-9 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-9 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-9 W1: 5 of 10"></td>
+<td style="--p:67%" title="D-9 U1: 2 of 3"></td>
+<td style="--p:100%" title="D-9 U2: 3 of 3"></td>
+<td style="--p:100%" title="D-9 R3: 3 of 3"></td>
+<td style="--p:80%" title="D-9 R4: 4 of 5"></td>
+<td style="--p:67%" title="D-9 R5: 2 of 3"></td>
+<td style="--p:67%" title="D-9 R6: 2 of 3"></td>
+<td style="--p:86%" title="D-9 G2: 6 of 7"></td>
+<td style="--p:60%" title="D-9 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="D-9 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-9 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="D-9 B0: 0 of 1"></td>
+<td style="--p:100%" title="D-9 B1: 6 of 6"></td>
+<td style="--p:33%" title="D-9 B2: 1 of 3"></td>
+<td style="--p:50%" title="D-9 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="D-9 B4: 0 of 3"></td>
+<td style="--p:50%" title="D-9 B6: 2 of 4"></td>
+<td style="--p:50%" title="D-9 E1: 1 of 2"></td>
+<td style="--p:50%" title="D-9 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-9 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-9 O3: 0 of 1"></td>
+<td style="--p:60%" title="D-9 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="D-9 O5: 0 of 4"></td>
+<td style="--p:50%" title="D-9 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-9 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-10-v/turn_replay.py" title="Open this build's code">D-10</a> <span>Solo+grounded</span></th>
+<td style="--p:100%" title="D-10 P4: 13 of 13"></td>
+<td style="--p:50%" title="D-10 P6: 1 of 2"></td>
+<td style="--p:75%" title="D-10 P7: 3 of 4"></td>
+<td style="--p:62%" title="D-10 C1: 10 of 16"></td>
+<td style="--p:75%" title="D-10 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-10 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-10 W1: 5 of 10"></td>
+<td style="--p:33%" title="D-10 U1: 1 of 3"></td>
+<td style="--p:67%" title="D-10 U2: 2 of 3"></td>
+<td style="--p:100%" title="D-10 R3: 3 of 3"></td>
+<td style="--p:100%" title="D-10 R4: 5 of 5"></td>
+<td style="--p:67%" title="D-10 R5: 2 of 3"></td>
+<td style="--p:67%" title="D-10 R6: 2 of 3"></td>
+<td style="--p:100%" title="D-10 G2: 7 of 7"></td>
+<td style="--p:70%" title="D-10 G3: 7 of 10"></td>
+<td class="z" style="--p:0%" title="D-10 G4: 0 of 2"></td>
+<td style="--p:100%" title="D-10 G5: 1 of 1"></td>
+<td class="z" style="--p:0%" title="D-10 B0: 0 of 1"></td>
+<td style="--p:33%" title="D-10 B1: 2 of 6"></td>
+<td class="z" style="--p:0%" title="D-10 B2: 0 of 3"></td>
+<td class="z" style="--p:0%" title="D-10 B3: 0 of 4"></td>
+<td class="z" style="--p:0%" title="D-10 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="D-10 B6: 0 of 4"></td>
+<td style="--p:100%" title="D-10 E1: 2 of 2"></td>
+<td style="--p:50%" title="D-10 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-10 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-10 O3: 0 of 1"></td>
+<td style="--p:80%" title="D-10 O4: 4 of 5"></td>
+<td class="z" style="--p:0%" title="D-10 O5: 0 of 4"></td>
+<td style="--p:50%" title="D-10 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-10 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-11-v/turn_replay.py" title="Open this build's code">D-11</a> <span>Solo+grounded</span></th>
+<td style="--p:100%" title="D-11 P4: 13 of 13"></td>
+<td style="--p:100%" title="D-11 P6: 2 of 2"></td>
+<td style="--p:50%" title="D-11 P7: 2 of 4"></td>
+<td style="--p:69%" title="D-11 C1: 11 of 16"></td>
+<td style="--p:75%" title="D-11 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-11 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-11 W1: 5 of 10"></td>
+<td style="--p:67%" title="D-11 U1: 2 of 3"></td>
+<td style="--p:100%" title="D-11 U2: 3 of 3"></td>
+<td style="--p:67%" title="D-11 R3: 2 of 3"></td>
+<td style="--p:80%" title="D-11 R4: 4 of 5"></td>
+<td style="--p:100%" title="D-11 R5: 3 of 3"></td>
+<td style="--p:100%" title="D-11 R6: 3 of 3"></td>
+<td style="--p:86%" title="D-11 G2: 6 of 7"></td>
+<td style="--p:60%" title="D-11 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="D-11 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-11 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="D-11 B0: 0 of 1"></td>
+<td style="--p:83%" title="D-11 B1: 5 of 6"></td>
+<td style="--p:33%" title="D-11 B2: 1 of 3"></td>
+<td style="--p:50%" title="D-11 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="D-11 B4: 0 of 3"></td>
+<td style="--p:50%" title="D-11 B6: 2 of 4"></td>
+<td style="--p:100%" title="D-11 E1: 2 of 2"></td>
+<td style="--p:50%" title="D-11 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-11 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-11 O3: 0 of 1"></td>
+<td style="--p:60%" title="D-11 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="D-11 O5: 0 of 4"></td>
+<td style="--p:50%" title="D-11 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-11 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-12-v/turn_replay.py" title="Open this build's code">D-12</a> <span>Solo+grounded</span></th>
+<td style="--p:69%" title="D-12 P4: 9 of 13"></td>
+<td style="--p:100%" title="D-12 P6: 2 of 2"></td>
+<td style="--p:75%" title="D-12 P7: 3 of 4"></td>
+<td style="--p:75%" title="D-12 C1: 12 of 16"></td>
+<td style="--p:75%" title="D-12 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-12 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-12 W1: 5 of 10"></td>
+<td style="--p:67%" title="D-12 U1: 2 of 3"></td>
+<td style="--p:67%" title="D-12 U2: 2 of 3"></td>
+<td style="--p:100%" title="D-12 R3: 3 of 3"></td>
+<td style="--p:80%" title="D-12 R4: 4 of 5"></td>
+<td style="--p:33%" title="D-12 R5: 1 of 3"></td>
+<td style="--p:100%" title="D-12 R6: 3 of 3"></td>
+<td style="--p:71%" title="D-12 G2: 5 of 7"></td>
+<td style="--p:70%" title="D-12 G3: 7 of 10"></td>
+<td class="z" style="--p:0%" title="D-12 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-12 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="D-12 B0: 0 of 1"></td>
+<td style="--p:100%" title="D-12 B1: 6 of 6"></td>
+<td style="--p:33%" title="D-12 B2: 1 of 3"></td>
+<td style="--p:50%" title="D-12 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="D-12 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="D-12 B6: 0 of 4"></td>
+<td style="--p:50%" title="D-12 E1: 1 of 2"></td>
+<td style="--p:50%" title="D-12 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-12 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-12 O3: 0 of 1"></td>
+<td style="--p:60%" title="D-12 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="D-12 O5: 0 of 4"></td>
+<td style="--p:50%" title="D-12 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-12 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-13-v/turn_replay.py" title="Open this build's code">D-13</a> <span>Solo+grounded</span></th>
+<td style="--p:69%" title="D-13 P4: 9 of 13"></td>
+<td style="--p:50%" title="D-13 P6: 1 of 2"></td>
+<td style="--p:50%" title="D-13 P7: 2 of 4"></td>
+<td style="--p:75%" title="D-13 C1: 12 of 16"></td>
+<td style="--p:75%" title="D-13 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-13 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-13 W1: 5 of 10"></td>
+<td style="--p:33%" title="D-13 U1: 1 of 3"></td>
+<td style="--p:67%" title="D-13 U2: 2 of 3"></td>
+<td style="--p:100%" title="D-13 R3: 3 of 3"></td>
+<td style="--p:80%" title="D-13 R4: 4 of 5"></td>
+<td style="--p:33%" title="D-13 R5: 1 of 3"></td>
+<td style="--p:100%" title="D-13 R6: 3 of 3"></td>
+<td style="--p:86%" title="D-13 G2: 6 of 7"></td>
+<td style="--p:60%" title="D-13 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="D-13 G4: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-13 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="D-13 B0: 0 of 1"></td>
+<td style="--p:50%" title="D-13 B1: 3 of 6"></td>
+<td class="z" style="--p:0%" title="D-13 B2: 0 of 3"></td>
+<td class="z" style="--p:0%" title="D-13 B3: 0 of 4"></td>
+<td class="z" style="--p:0%" title="D-13 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="D-13 B6: 0 of 4"></td>
+<td style="--p:50%" title="D-13 E1: 1 of 2"></td>
+<td style="--p:50%" title="D-13 O1: 1 of 2"></td>
+<td style="--p:50%" title="D-13 O2: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-13 O3: 0 of 1"></td>
+<td style="--p:60%" title="D-13 O4: 3 of 5"></td>
+<td style="--p:25%" title="D-13 O5: 1 of 4"></td>
+<td style="--p:50%" title="D-13 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-13 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-14-v/turn_replay.py" title="Open this build's code">D-14</a> <span>Solo+grounded</span></th>
+<td style="--p:92%" title="D-14 P4: 12 of 13"></td>
+<td style="--p:100%" title="D-14 P6: 2 of 2"></td>
+<td style="--p:50%" title="D-14 P7: 2 of 4"></td>
+<td style="--p:56%" title="D-14 C1: 9 of 16"></td>
+<td style="--p:75%" title="D-14 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-14 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-14 W1: 5 of 10"></td>
+<td style="--p:67%" title="D-14 U1: 2 of 3"></td>
+<td style="--p:67%" title="D-14 U2: 2 of 3"></td>
+<td style="--p:100%" title="D-14 R3: 3 of 3"></td>
+<td style="--p:80%" title="D-14 R4: 4 of 5"></td>
+<td style="--p:33%" title="D-14 R5: 1 of 3"></td>
+<td style="--p:100%" title="D-14 R6: 3 of 3"></td>
+<td style="--p:86%" title="D-14 G2: 6 of 7"></td>
+<td style="--p:50%" title="D-14 G3: 5 of 10"></td>
+<td style="--p:50%" title="D-14 G4: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-14 G5: 0 of 1"></td>
+<td class="z" style="--p:0%" title="D-14 B0: 0 of 1"></td>
+<td style="--p:83%" title="D-14 B1: 5 of 6"></td>
+<td style="--p:33%" title="D-14 B2: 1 of 3"></td>
+<td style="--p:50%" title="D-14 B3: 2 of 4"></td>
+<td class="z" style="--p:0%" title="D-14 B4: 0 of 3"></td>
+<td class="z" style="--p:0%" title="D-14 B6: 0 of 4"></td>
+<td style="--p:50%" title="D-14 E1: 1 of 2"></td>
+<td style="--p:50%" title="D-14 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-14 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-14 O3: 0 of 1"></td>
+<td style="--p:60%" title="D-14 O4: 3 of 5"></td>
+<td class="z" style="--p:0%" title="D-14 O5: 0 of 4"></td>
+<td style="--p:50%" title="D-14 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-14 O7: 0 of 1"></td>
+</tr>
+<tr><th scope="row"><a href="builds_saved/turn_replay-D-15-v/turn_replay.py" title="Open this build's code">D-15</a> <span>Solo+grounded</span></th>
+<td style="--p:100%" title="D-15 P4: 13 of 13"></td>
+<td style="--p:100%" title="D-15 P6: 2 of 2"></td>
+<td style="--p:75%" title="D-15 P7: 3 of 4"></td>
+<td style="--p:69%" title="D-15 C1: 11 of 16"></td>
+<td style="--p:75%" title="D-15 T1: 3 of 4"></td>
+<td class="z" style="--p:0%" title="D-15 T2: 0 of 2"></td>
+<td style="--p:50%" title="D-15 W1: 5 of 10"></td>
+<td style="--p:67%" title="D-15 U1: 2 of 3"></td>
+<td style="--p:67%" title="D-15 U2: 2 of 3"></td>
+<td style="--p:100%" title="D-15 R3: 3 of 3"></td>
+<td style="--p:80%" title="D-15 R4: 4 of 5"></td>
+<td style="--p:67%" title="D-15 R5: 2 of 3"></td>
+<td style="--p:100%" title="D-15 R6: 3 of 3"></td>
+<td style="--p:100%" title="D-15 G2: 7 of 7"></td>
+<td style="--p:60%" title="D-15 G3: 6 of 10"></td>
+<td class="z" style="--p:0%" title="D-15 G4: 0 of 2"></td>
+<td style="--p:100%" title="D-15 G5: 1 of 1"></td>
+<td class="z" style="--p:0%" title="D-15 B0: 0 of 1"></td>
+<td style="--p:83%" title="D-15 B1: 5 of 6"></td>
+<td style="--p:33%" title="D-15 B2: 1 of 3"></td>
+<td style="--p:25%" title="D-15 B3: 1 of 4"></td>
+<td class="z" style="--p:0%" title="D-15 B4: 0 of 3"></td>
+<td style="--p:50%" title="D-15 B6: 2 of 4"></td>
+<td style="--p:50%" title="D-15 E1: 1 of 2"></td>
+<td style="--p:50%" title="D-15 O1: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-15 O2: 0 of 2"></td>
+<td class="z" style="--p:0%" title="D-15 O3: 0 of 1"></td>
+<td style="--p:80%" title="D-15 O4: 4 of 5"></td>
+<td style="--p:100%" title="D-15 O5: 4 of 4"></td>
+<td style="--p:50%" title="D-15 O6: 1 of 2"></td>
+<td class="z" style="--p:0%" title="D-15 O7: 0 of 1"></td>
+</tr>
+</tbody></table></div></section>
+<section><h2>Rules no brief build guessed</h2>
+<p class="note" style="margin-top:0">Of the 167 hidden tests, 21 were failed by all 31 final brief builds and 81 were passed by all of them (rescored at 3:17; every score matched; the 6 builds added at 4:17 changed neither list). One Solo first pass (C-11) did get the first rule below, short transcripts during playback, and both reviews of that pass then broke it. These are the rules a short brief has to state, because no pipeline kept them:</p>
+<ul>
+<li><b>Barge-in details (6 tests):</b> short transcripts while the agent is talking make no turn; a new playback can be interrupted again; a later playback in the same turn is not that turn's.</li>
+<li><b>Timers and the end of the log (4):</b> nothing fires after the last event; due timers fire before the next event is handled; a bad line fires none. One Solo pass (C-5) had three of these right before its fixer removed them.</li>
+<li><b>Tools (4):</b> a tool end with no open tool, a stray tool after audio starts, tools dropped on a new turn, an open tool closed at first audio.</li>
+<li><b>Report format (3):</b> the full sample report text, cutting text at 30 characters, the report with no turns.</li>
+<li><b>Config (2):</b> an empty config is fine; a second config is rejected.</li>
+<li><b>Other (2):</b> VAD counts as off at time 0; a partial of only punctuation has no words.</li>
+</ul></section>
+<section><h2>What the night found</h2><ul>
+<li>Precise specs up to ~1,800 words and 167 tests sit inside one agent's reach: Solo scored 100% on all 5 greenfield tasks, in about 1 to 2 minutes each.</li>
+<li>The Factory line cost 5 calls and 5 to 7 times the agent time of Solo on the same task (matched by task), for the same score. Factory ran once per precise-spec task (twice on turn_fsm).</li>
+<li>On precise specs, the only score losses were on turn_fsm: 3 of its 4 multi-step runs ended at 34/37 instead of 37. The spec never says what counts as "VAD went off" before the first VAD event. The Solo first passes assumed time 0.0 (37/37 in the two that were snapshotted). In B-1 and C-2 a reviewer flagged the gap and the fixer switched readings after review; in B-2 the Factory test writer picked the other reading before review, the builder followed, and the fixer kept it. C-1's fixer kept the Solo reading. On an unclear clause, review swapped one guess for another and the scorer happened to agree with the first.</li>
+<li>Where review may earn its cost: robustness the suite does not measure. The 3 reviewed builds that were fuzzed (all from the precise spec) survived all 2,000 logs; Solo builds crashed on 0 to 27% of them, as did my own reference. All crashes were one case: ints too big for a float.</li>
+<li>Brownfield was easy too: all 4 agents found all 6 planted bugs in about a minute.</li>
+<li>The vague brief (rung V) scored 60 to 77% of the 167 hidden tests over 31 builds. Eighteen Solo first passes from 100 to 124 (mean 113, about 2 minutes each). Factory: 116, 115, 108 (mean 113, 10 to 11 minutes). Solo + review + fix: 129, 116, 109, 120, 116, 121, 103, 106, 116, 112, 115, 111, 101, 111, 119 (mean 113.5, about 6 to 7 minutes). The spread inside Solo (24 tests) is far larger than the gaps between pipelines. Three to fifteen runs per cell: a hint, not a result.</li>
+<li>From the brief, the usual review steps changed 18 runs by +8, -1, -2, -4, -4, -1, +3, 0, 0, +1, -4, +1, -2, +1, -3 (Solo + review) and 0, -1, -2 (Factory): 49 tests gained and 59 lost in all. That is 10 down, 5 up and 3 level; a sign test gives p of about 0.30, so this is a lean, not a result. Even the runs that ended level churned: one swapped 3 tests for 3 others, one 8 for 8. Without a spec to check against, a reviewer argues for a different guess and the fixer usually takes it. The same argument kept coming back: seven fixers (one of them grounded) started counting agent audio that plays before the reply decision, and each lost the same test.</li>
+<li>A grounded review changed little in all 10 runs (a variant designed after seeing the usual review's results; each pair shares one Solo pass). It lost 2 tests in all (D-11, D-12) and gained 7. Each finding had to quote the brief sentence it breaks; the rest went under open questions and stayed untouched. On the same Solo code, the usual review went 122 to 121, 100 to 103, 106 to 106 (+3 -3), 116 to 116 (+8 -8), 111 to 112 (+6 -5), 119 to 115, 110 to 111 (+3 -2) and 103 to 101 (+1 -3; its fixer made bad settings fall back to defaults instead of rejecting the call), 110 to 111 (+5 -4) and 122 to 119 (+1 -4); the grounded one went 122 to 122, 100 to 101, 106 to 106, 116 to 116, 111 to 111, 119 to 118, 110 to 112 (+3 -1), 103 to 105 (+2 -0), 110 to 110 (one finding, fixed, no test changed) and 122 to 123 (+1 -0). It still fixed the crash on huge ints, and its fixer took 22 to 82 seconds instead of 83 to 198 and changed far fewer lines. So it mostly "touched little", and it also gained almost nothing: on a vague brief, review held to the brief keeps a good first pass from getting worse but cannot make it guess better.</li>
+<li>Worse than a wrong guess: C-5's Solo pass passed four end-of-log timer tests (an end event fires due timers, nothing fires after the last event x2, a bad line fires none), and its fixer, after a review, broke all four. Three of them no other build passed. The end-event rule was right in four Solo passes (C-1, C-4, C-5, C-6), and three of their fixers (C-1, C-4, C-5) broke it.</li>
+<li>Input checking (P4, 13 bad-field cases) split runs, not pipelines: Solo first passes 9, 9, 9, 9, 12, 12, 12, 13, 13, 13, 13 and 13; Factory builders 13, 12 and 13 before review, 13, 12 and 11 after. Report details split the same way: two Factory runs (B-1, B-2) passed one of the two trailing-newline tests (O2) and one of four percentile tests (O5), while two Solo passes (C-2, C-5) passed all four percentile tests.</li>
+<li>Nobody can reach 100% from a brief, by design: the hidden suite checks rules the brief never states (which error wins, interrupt rules, "errors: none"). All but one of the brief builds dropped the "errors:" line when there were none. The score measures how close each pipeline's guesses land to the full spec.</li>
+<li>The fixer pattern held on rung V. A Factory fixer decided a rejected tool line should not move the clock (the full spec says it should): 116 to 115. Four fixers in different pipelines (C-2, B-3, C-10 and C-15), following separate reviews, each turned a tool event with an empty name or an unknown phase from bad_field into bad_tool, and each lost the same 2 tests (C-15 lost 2 more of the same kind). Fixers' notes say review fixed real crash paths (ints too big for a float, bad settings) in several runs; no rung V build was fuzzed, so this rests on their notes.</li>
+</ul></section>
+<footer>Private preview. Data from results/results.json, results/fuzz_turn_replay.json and the night's progress notes in this artifact.</footer>
+</main>
+<script>
+{
+const D=[{"b": "batch_scaler-A-1", "rung": "S", "p": "A", "pass": 47, "tot": 47, "calls": 1, "sec": 53.9, "tok": 107656, "fuzz": null, "fail": {}}, {"b": "batch_scaler-B-1", "rung": "S", "p": "B", "pass": 47, "tot": 47, "calls": 5, "sec": 393.0, "tok": 605797, "fuzz": null, "fail": {}}, {"b": "courtside_box-A-1", "rung": "S", "p": "A", "pass": 51, "tot": 51, "calls": 1, "sec": 57.7, "tok": 108333, "fuzz": null, "fail": {}}, {"b": "courtside_box-B-1", "rung": "S", "p": "B", "pass": 51, "tot": 51, "calls": 5, "sec": 297.1, "tok": 581485, "fuzz": null, "fail": {}}, {"b": "courtside_game-A-1", "rung": "M", "p": "A", "pass": 87, "tot": 87, "calls": 1, "sec": 84.8, "tok": 114049, "fuzz": null, "fail": {}}, {"b": "courtside_game-A-2", "rung": "M", "p": "A", "pass": 87, "tot": 87, "calls": 1, "sec": 87.3, "tok": 114299, "fuzz": null, "fail": {}}, {"b": "courtside_game-B-1", "rung": "M", "p": "B", "pass": 87, "tot": 87, "calls": 5, "sec": 513.7, "tok": 631912, "fuzz": null, "fail": {}}, {"b": "turn_fsm-A-1", "rung": "S", "p": "A", "pass": 37, "tot": 37, "calls": 1, "sec": 84.2, "tok": 111310, "fuzz": null, "fail": {}}, {"b": "turn_fsm-B-1", "rung": "S", "p": "B", "pass": 34, "tot": 37, "calls": 5, "sec": 439.6, "tok": 606286, "fuzz": null, "fail": {"E1": "1/2", "R6": "1/3"}}, {"b": "turn_fsm-B-2", "rung": "S", "p": "B", "pass": 34, "tot": 37, "calls": 5, "sec": 444.1, "tok": 605562, "fuzz": null, "fail": {"E1": "1/2", "R6": "1/3"}}, {"b": "turn_fsm-C-1", "rung": "S", "p": "C", "pass": 37, "tot": 37, "calls": 3, "sec": 187.1, "tok": 332321, "fuzz": null, "fail": {}}, {"b": "turn_fsm-C-2", "rung": "S", "p": "C", "pass": 34, "tot": 37, "calls": 3, "sec": 211.2, "tok": 336962, "fuzz": null, "fail": {"E1": "1/2", "R6": "1/3"}}, {"b": "turn_replay-A-1-bf", "rung": "X", "p": "A", "pass": 167, "tot": 167, "calls": 1, "sec": 62.1, "tok": 115384, "fuzz": "34/2000", "fail": {}}, {"b": "turn_replay-A-1", "rung": "L", "p": "A", "pass": 167, "tot": 167, "calls": 1, "sec": 100.8, "tok": 115948, "fuzz": "542/2000", "fail": {}}, {"b": "turn_replay-A-2-bf", "rung": "X", "p": "A", "pass": 167, "tot": 167, "calls": 1, "sec": 57.5, "tok": 113956, "fuzz": "0/2000", "fail": {}}, {"b": "turn_replay-A-2", "rung": "L", "p": "A", "pass": 167, "tot": 167, "calls": 1, "sec": 91.9, "tok": 114869, "fuzz": "34/2000", "fail": {}}, {"b": "turn_replay-B-1", "rung": "L", "p": "B", "pass": 167, "tot": 167, "calls": 5, "sec": 654.4, "tok": 655311, "fuzz": "0/2000", "fail": {}}, {"b": "turn_replay-C-1-bf", "rung": "X", "p": "C", "pass": 167, "tot": 167, "calls": 3, "sec": 237.6, "tok": 354455, "fuzz": "0/2000", "fail": {}}, {"b": "turn_replay-C-2-bf", "rung": "X", "p": "C", "pass": 167, "tot": 167, "calls": 3, "sec": 316.0, "tok": 363665, "fuzz": "0/2000", "fail": {}}, {"b": "turn_replay-A-1-v", "rung": "V", "p": "A", "pass": 106, "tot": 167, "calls": 1, "sec": 130.4, "tok": 116017, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "0/4", "C1": "11/16", "E1": "1/2", "G2": "6/7", "G3": "5/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P6": "1/2", "P7": "2/4", "R4": "4/5", "R5": "1/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-A-2-v", "rung": "V", "p": "A", "pass": 112, "tot": 167, "calls": 1, "sec": 124.3, "tok": 115555, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "2/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P6": "1/2", "P7": "3/4", "R4": "4/5", "R5": "2/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-A-3-v", "rung": "V", "p": "A", "pass": 105, "tot": 167, "calls": 1, "sec": 139.2, "tok": 116631, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "2/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "12/13", "P6": "1/2", "P7": "2/4", "R3": "2/3", "R4": "2/5", "R5": "1/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "0/3", "W1": "5/10"}}, {"b": "turn_replay-B-1-v", "rung": "V", "p": "B", "pass": 116, "tot": 167, "calls": 5, "sec": 607.6, "tok": 624534, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "6/10", "G4": "1/2", "G5": "0/1", "O1": "1/2", "O2": "1/2", "O3": "0/1", "O4": "3/5", "O5": "1/4", "O6": "1/2", "O7": "0/1", "P6": "1/2", "P7": "3/4", "R4": "4/5", "R5": "1/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-B-2-v", "rung": "V", "p": "B", "pass": 115, "tot": 167, "calls": 5, "sec": 673.5, "tok": 644707, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "1/2", "O3": "0/1", "O4": "3/5", "O5": "1/4", "O6": "1/2", "O7": "0/1", "P4": "12/13", "P6": "1/2", "P7": "3/4", "R4": "4/5", "R5": "1/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-1-v", "rung": "V", "p": "C", "pass": 129, "tot": 167, "calls": 3, "sec": 340.4, "tok": 355235, "fuzz": null, "fail": {"B2": "2/3", "B3": "1/4", "B4": "1/3", "B6": "3/4", "C1": "12/16", "E1": "1/2", "G2": "5/7", "G3": "6/10", "G4": "1/2", "G5": "0/1", "O2": "0/2", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P7": "2/4", "R4": "4/5", "T1": "3/4", "T2": "0/2", "U1": "2/3", "W1": "9/10"}}, {"b": "turn_replay-C-2-v", "rung": "V", "p": "C", "pass": 116, "tot": 167, "calls": 3, "sec": 331.0, "tok": 358885, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "1/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "7/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O6": "1/2", "O7": "0/1", "P4": "11/13", "P6": "1/2", "P7": "2/4", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-B-3-v", "rung": "V", "p": "B", "pass": 108, "tot": 167, "calls": 5, "sec": 602.9, "tok": 631512, "fuzz": null, "fail": {"B0": "0/1", "B1": "3/6", "B2": "0/3", "B3": "1/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "7/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "11/13", "P7": "2/4", "R4": "4/5", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-3-v", "rung": "V", "p": "C", "pass": 109, "tot": 167, "calls": 3, "sec": 336.5, "tok": 358438, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "0/4", "B4": "0/3", "B6": "0/4", "C1": "10/16", "E1": "1/2", "G2": "5/7", "G3": "7/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P7": "2/4", "R5": "1/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-4-v", "rung": "V", "p": "C", "pass": 120, "tot": 167, "calls": 3, "sec": 342.0, "tok": 359081, "fuzz": null, "fail": {"B2": "2/3", "B3": "1/4", "B4": "1/3", "B6": "1/4", "C1": "8/16", "E1": "1/2", "G2": "6/7", "G3": "7/10", "G4": "0/2", "O2": "0/2", "O3": "0/1", "O4": "4/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "12/13", "P6": "1/2", "P7": "3/4", "R4": "4/5", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "8/10"}}, {"b": "turn_replay-C-5-v", "rung": "V", "p": "C", "pass": 116, "tot": 167, "calls": 3, "sec": 339.5, "tok": 360113, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "2/4", "C1": "11/16", "E1": "1/2", "G2": "5/7", "G3": "6/10", "G4": "1/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O7": "0/1", "P4": "9/13", "P6": "1/2", "P7": "2/4", "R3": "2/3", "R4": "4/5", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-6-v", "rung": "V", "p": "C", "pass": 121, "tot": 167, "calls": 3, "sec": 317.6, "tok": 356538, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "2/4", "C1": "12/16", "G2": "6/7", "G3": "7/10", "G4": "1/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P6": "1/2", "P7": "3/4", "R4": "4/5", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-7-v", "rung": "V", "p": "C", "pass": 103, "tot": 167, "calls": 3, "sec": 338.0, "tok": 357091, "fuzz": null, "fail": {"B0": "0/1", "B1": "3/6", "B2": "0/3", "B3": "1/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "4/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P6": "1/2", "P7": "2/4", "R4": "4/5", "R5": "2/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-6-v", "rung": "V", "p": "D", "pass": 122, "tot": 167, "calls": 3, "sec": 233.4, "tok": 339819, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "2/4", "C1": "12/16", "G2": "6/7", "G3": "7/10", "G4": "1/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P6": "1/2", "P7": "3/4", "R4": "4/5", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-7-v", "rung": "V", "p": "D", "pass": 101, "tot": 167, "calls": 3, "sec": 265.3, "tok": 346241, "fuzz": null, "fail": {"B0": "0/1", "B1": "3/6", "B2": "0/3", "B3": "1/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "4/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P6": "1/2", "P7": "2/4", "R4": "2/5", "R5": "2/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-8-v", "rung": "V", "p": "C", "pass": 106, "tot": 167, "calls": 3, "sec": 360.1, "tok": 362035, "fuzz": null, "fail": {"B0": "0/1", "B1": "3/6", "B2": "0/3", "B3": "0/4", "B4": "0/3", "B6": "0/4", "C1": "10/16", "E1": "1/2", "G2": "6/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P6": "1/2", "P7": "2/4", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-9-v", "rung": "V", "p": "C", "pass": 116, "tot": 167, "calls": 3, "sec": 461.6, "tok": 376952, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "1/4", "B4": "0/3", "B6": "3/4", "C1": "10/16", "E1": "1/2", "G2": "5/7", "G3": "5/10", "G4": "0/2", "G5": "0/1", "O2": "0/2", "O3": "0/1", "O4": "4/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "12/13", "P6": "1/2", "P7": "2/4", "R4": "4/5", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "W1": "7/10"}}, {"b": "turn_replay-D-8-v", "rung": "V", "p": "D", "pass": 106, "tot": 167, "calls": 3, "sec": 233.8, "tok": 344864, "fuzz": null, "fail": {"B0": "0/1", "B1": "3/6", "B2": "0/3", "B3": "1/4", "B4": "0/3", "B6": "0/4", "C1": "10/16", "E1": "1/2", "G2": "6/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P6": "1/2", "P7": "2/4", "R4": "4/5", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-9-v", "rung": "V", "p": "D", "pass": 116, "tot": 167, "calls": 3, "sec": 277.0, "tok": 352479, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "2/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "12/13", "P6": "1/2", "P7": "2/4", "R4": "4/5", "R5": "2/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-10-v", "rung": "V", "p": "C", "pass": 112, "tot": 167, "calls": 3, "sec": 429.0, "tok": 367918, "fuzz": null, "fail": {"B0": "0/1", "B1": "2/6", "B2": "0/3", "B3": "0/4", "B4": "0/3", "B6": "1/4", "C1": "10/16", "G2": "6/7", "G3": "7/10", "G4": "0/2", "G5": "0/1", "O2": "0/2", "O3": "0/1", "O4": "4/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "11/13", "P6": "1/2", "P7": "3/4", "R5": "2/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "8/10"}}, {"b": "turn_replay-C-11-v", "rung": "V", "p": "C", "pass": 115, "tot": 167, "calls": 3, "sec": 430.4, "tok": 369716, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "2/4", "C1": "10/16", "G2": "5/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P7": "2/4", "R3": "2/3", "R4": "4/5", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-10-v", "rung": "V", "p": "D", "pass": 111, "tot": 167, "calls": 3, "sec": 296.4, "tok": 352403, "fuzz": null, "fail": {"B0": "0/1", "B1": "2/6", "B2": "0/3", "B3": "0/4", "B4": "0/3", "B6": "0/4", "C1": "10/16", "G3": "7/10", "G4": "0/2", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "4/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P6": "1/2", "P7": "3/4", "R5": "2/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-11-v", "rung": "V", "p": "D", "pass": 118, "tot": 167, "calls": 3, "sec": 269.5, "tok": 350198, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "2/4", "C1": "11/16", "G2": "6/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P7": "2/4", "R3": "2/3", "R4": "4/5", "T1": "3/4", "T2": "0/2", "U1": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-12-v", "rung": "V", "p": "C", "pass": 111, "tot": 167, "calls": 3, "sec": 353.8, "tok": 358788, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "1/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "5/7", "G3": "7/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P7": "3/4", "R4": "4/5", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-12-v", "rung": "V", "p": "D", "pass": 112, "tot": 167, "calls": 3, "sec": 281.4, "tok": 348992, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "5/7", "G3": "7/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P7": "3/4", "R4": "4/5", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-13-v", "rung": "V", "p": "C", "pass": 101, "tot": 167, "calls": 3, "sec": 359.3, "tok": 363441, "fuzz": null, "fail": {"B0": "0/1", "B1": "3/6", "B2": "0/3", "B3": "0/4", "B4": "0/3", "B6": "0/4", "C1": "10/16", "E1": "1/2", "G2": "6/7", "G3": "5/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "1/2", "O3": "0/1", "O4": "3/5", "O5": "1/4", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P6": "1/2", "P7": "2/4", "R4": "4/5", "R5": "1/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-13-v", "rung": "V", "p": "D", "pass": 105, "tot": 167, "calls": 3, "sec": 270.3, "tok": 347723, "fuzz": null, "fail": {"B0": "0/1", "B1": "3/6", "B2": "0/3", "B3": "0/4", "B4": "0/3", "B6": "0/4", "C1": "12/16", "E1": "1/2", "G2": "6/7", "G3": "6/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "1/2", "O3": "0/1", "O4": "3/5", "O5": "1/4", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P6": "1/2", "P7": "2/4", "R4": "4/5", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "1/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-14-v", "rung": "V", "p": "C", "pass": 111, "tot": 167, "calls": 3, "sec": 376.9, "tok": 364004, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "1/4", "B4": "0/3", "B6": "0/4", "C1": "10/16", "E1": "1/2", "G2": "6/7", "G3": "5/10", "G4": "0/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "12/13", "P7": "2/4", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-14-v", "rung": "V", "p": "D", "pass": 110, "tot": 167, "calls": 3, "sec": 302.2, "tok": 344692, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "2/4", "B4": "0/3", "B6": "0/4", "C1": "9/16", "E1": "1/2", "G2": "6/7", "G3": "5/10", "G4": "1/2", "G5": "0/1", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "3/5", "O5": "0/4", "O6": "1/2", "O7": "0/1", "P4": "12/13", "P7": "2/4", "R4": "4/5", "R5": "1/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-C-15-v", "rung": "V", "p": "C", "pass": 119, "tot": 167, "calls": 3, "sec": 370.3, "tok": 362172, "fuzz": null, "fail": {"B0": "0/1", "B2": "1/3", "B3": "1/4", "B4": "0/3", "B6": "2/4", "C1": "11/16", "E1": "1/2", "G3": "6/10", "G4": "0/2", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "4/5", "O6": "1/2", "O7": "0/1", "P4": "9/13", "P7": "3/4", "R4": "4/5", "R5": "2/3", "R6": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}, {"b": "turn_replay-D-15-v", "rung": "V", "p": "D", "pass": 123, "tot": 167, "calls": 3, "sec": 247.0, "tok": 347159, "fuzz": null, "fail": {"B0": "0/1", "B1": "5/6", "B2": "1/3", "B3": "1/4", "B4": "0/3", "B6": "2/4", "C1": "11/16", "E1": "1/2", "G3": "6/10", "G4": "0/2", "O1": "1/2", "O2": "0/2", "O3": "0/1", "O4": "4/5", "O6": "1/2", "O7": "0/1", "P7": "3/4", "R4": "4/5", "R5": "2/3", "T1": "3/4", "T2": "0/2", "U1": "2/3", "U2": "2/3", "W1": "5/10"}}];
+const rungs=["all","S","M","L","X","V"];
+let cur="all";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const name=r=>esc(r.b)+'<span class="tag">'+esc(r.rung)+' · '+esc(r.p)+'</span>';
+const kp=document.getElementById("kp");
+const P=D.filter(r=>r.rung!=="V"),solo=P.filter(r=>r.p==="A"),full=P.filter(r=>r.pass===r.tot);
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sA=avg(solo.map(r=>r.sec)),sB=avg(P.filter(r=>r.p==="B").map(r=>r.sec));
+kp.innerHTML=[[full.length+" of "+P.length,"precise-spec builds at 100%"],[solo.length+" of "+solo.length,"Solo builds at 100% on precise specs"],["5-7x","Factory agent time vs Solo, matched by task"],["0 of 3","fuzzed reviewed builds that crashed"]].map(([b,s])=>'<div class="k"><b>'+b+'</b><span>'+s+'</span></div>').join("");
+function draw(){
+ const rs=D.filter(r=>cur==="all"||r.rung===cur);
+ document.getElementById("score").innerHTML=rs.map(r=>{const pc=100*r.pass/r.tot;return '<div class="row"><div class="n">'+name(r)+'</div><div class="bar"><i class="'+(pc<100?"bad":"")+'" style="width:'+pc+'%"></i></div><div class="v">'+r.pass+'/'+r.tot+'</div></div>'}).join("");
+ const mx=Math.max(...D.map(r=>r.sec||0));
+ document.getElementById("cost").innerHTML=rs.map(r=>'<div class="row"><div class="n">'+name(r)+'</div><div class="bar"><i style="width:'+(100*(r.sec||0)/mx)+'%"></i></div><div class="v">'+(r.sec?Math.round(r.sec)+" s · "+r.calls:"-")+'</div></div>').join("");
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===cur));
+}
+document.getElementById("tabs").innerHTML=rungs.map(r=>'<button data-r="'+r+'">'+(r==="all"?"All rungs":"Rung "+r)+'</button>').join("");
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.r;draw()}});
+const fz=[{b:"reference (mine)",rung:"L",p:"-",f:"543/2000"}].concat(D.filter(r=>r.fuzz).map(r=>({b:r.b,rung:r.rung,p:r.p,f:r.fuzz})));
+document.getElementById("fuzz").innerHTML=fz.map(r=>{const [a,n]=r.f.split("/").map(Number);return '<div class="row"><div class="n">'+name(r)+'</div><div class="bar"><i class="bad" style="width:'+(100*a/n)+'%"></i></div><div class="v">'+a+' of '+n+'</div></div>'}).join("");
+const RV=[["C-1 (Solo+review)", 121, 129, 11, 3], ["C-2 (Solo+review)", 117, 116, 2, 3], ["C-3 (Solo+review)", 111, 109, 1, 3], ["C-4 (Solo+review)", 124, 120, 2, 6], ["C-5 (Solo+review)", 120, 116, 1, 5], ["C-6 (Solo+review)", 122, 121, 2, 3], ["C-7 (Solo+review)", 100, 103, 3, 0], ["C-8 (Solo+review)", 106, 106, 3, 3], ["C-9 (Solo+review)", 116, 116, 8, 8], ["C-10 (Solo+review)", 111, 112, 6, 5], ["C-11 (Solo+review)", 119, 115, 0, 4], ["D-6 (Solo+grounded review)", 122, 122, 0, 0], ["D-7 (Solo+grounded review)", 100, 101, 1, 0], ["D-8 (Solo+grounded review)", 106, 106, 0, 0], ["D-9 (Solo+grounded review)", 116, 116, 0, 0], ["D-10 (Solo+grounded review)", 111, 111, 0, 0], ["D-11 (Solo+grounded review)", 119, 118, 0, 1], ["C-12 (Solo+review)", 110, 111, 3, 2], ["D-12 (Solo+grounded review)", 110, 112, 3, 1], ["C-13 (Solo+review)", 103, 101, 1, 3], ["D-13 (Solo+grounded review)", 103, 105, 2, 0], ["C-14 (Solo+review)", 110, 111, 5, 4], ["D-14 (Solo+grounded review)", 110, 110, 0, 0], ["C-15 (Solo+review)", 122, 119, 1, 4], ["D-15 (Solo+grounded review)", 122, 123, 1, 0], ["B-1 (Factory)", 116, 116, 0, 0], ["B-2 (Factory)", 116, 115, 0, 1], ["B-3 (Factory)", 110, 108, 0, 2]];
+document.getElementById("rv").innerHTML=RV.map(([n,a,b,g,l])=>'<div class="row"><div class="n">'+esc(n)+'</div><div class="bar"><i style="width:'+(100*b/167)+'%"></i></div><div class="v">'+a+' → '+b+' <span style="color:#2e7d32">+'+g+'</span> <span style="color:#c62828">−'+l+'</span></div></div>').join("");
+draw();
+}
+</script></body></html>

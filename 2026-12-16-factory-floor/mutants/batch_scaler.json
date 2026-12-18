@@ -1,0 +1,9 @@
+[
+ {"id": "M1_bankers_round", "old": "    q = Decimal(1).scaleb(-places)\n    return float(Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP))", "new": "    return float(round(x, places))"},
+ {"id": "M2_per_batch_from_rounded", "old": "        q, u = show(amt * factor / batches, unit)", "new": "        q, u = show(round(amt * factor) / batches, unit)"},
+ {"id": "M3_each_rounds_nearest", "old": "        q = math.ceil(amount) if amount > 0 else 0", "new": "        q = round(amount)"},
+ {"id": "M4_ph_inclusive", "old": "        elif ph > 4.2:", "new": "        elif ph >= 4.2:"},
+ {"id": "M5_tsp_us", "old": "\"tsp\": 5,", "new": "\"tsp\": 4.93,"},
+ {"id": "M6_bool_bottles_ok", "old": "if isinstance(bottles, bool) or not isinstance(bottles, int) or bottles < 1:", "new": "if not isinstance(bottles, int) or bottles < 1:"},
+ {"id": "M7_each_default_10", "old": "ing.get(\"each_g\", 15)", "new": "ing.get(\"each_g\", 10)"}
+]

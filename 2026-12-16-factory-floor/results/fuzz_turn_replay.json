@@ -1,0 +1,55 @@
+{
+ "reference": {
+  "logs": 2000,
+  "raised": 543,
+  "kinds": {
+   "OverflowError in is_num": 543
+  }
+ },
+ "turn_replay-A-1-bf": {
+  "logs": 2000,
+  "raised": 34,
+  "kinds": {
+   "OverflowError in report": 21,
+   "OverflowError in int_due": 10,
+   "OverflowError in handle": 2,
+   "OverflowError in reply_due": 1
+  }
+ },
+ "turn_replay-A-1": {
+  "logs": 2000,
+  "raised": 542,
+  "kinds": {
+   "OverflowError in _is_finite_number": 542
+  }
+ },
+ "turn_replay-A-2-bf": {
+  "logs": 2000,
+  "raised": 0,
+  "kinds": {}
+ },
+ "turn_replay-A-2": {
+  "logs": 2000,
+  "raised": 34,
+  "kinds": {
+   "OverflowError in report": 23,
+   "OverflowError in _interrupt_due": 10,
+   "OverflowError in _reply_due": 1
+  }
+ },
+ "turn_replay-B-1": {
+  "logs": 2000,
+  "raised": 0,
+  "kinds": {}
+ },
+ "turn_replay-C-1-bf": {
+  "logs": 2000,
+  "raised": 0,
+  "kinds": {}
+ },
+ "turn_replay-C-2-bf": {
+  "logs": 2000,
+  "raised": 0,
+  "kinds": {}
+ }
+}

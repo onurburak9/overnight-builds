@@ -1,0 +1,403 @@
+{
+ "task": "courtside_box",
+ "build": "courtside_box-A-1",
+ "passed": 51,
+ "total": 51,
+ "rate": 1.0,
+ "by_clause": {
+  "C1": {
+   "passed": 1,
+   "total": 1
+  },
+  "C2": {
+   "passed": 1,
+   "total": 1
+  },
+  "C3": {
+   "passed": 1,
+   "total": 1
+  },
+  "C4": {
+   "passed": 1,
+   "total": 1
+  },
+  "C5": {
+   "passed": 8,
+   "total": 8
+  },
+  "C6": {
+   "passed": 1,
+   "total": 1
+  },
+  "C7": {
+   "passed": 1,
+   "total": 1
+  },
+  "C8": {
+   "passed": 5,
+   "total": 5
+  },
+  "C9": {
+   "passed": 2,
+   "total": 2
+  },
+  "N1": {
+   "passed": 4,
+   "total": 4
+  },
+  "P1": {
+   "passed": 1,
+   "total": 1
+  },
+  "P2": {
+   "passed": 1,
+   "total": 1
+  },
+  "P3": {
+   "passed": 3,
+   "total": 3
+  },
+  "P4": {
+   "passed": 4,
+   "total": 4
+  },
+  "Q1": {
+   "passed": 2,
+   "total": 2
+  },
+  "Q2": {
+   "passed": 1,
+   "total": 1
+  },
+  "R1": {
+   "passed": 1,
+   "total": 1
+  },
+  "R2": {
+   "passed": 1,
+   "total": 1
+  },
+  "V1": {
+   "passed": 1,
+   "total": 1
+  },
+  "V2": {
+   "passed": 11,
+   "total": 11
+  }
+ },
+ "tests": [
+  {
+   "test": "test_C1_two_word_and_digit",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C2_three",
+   "clause": "C2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C3_misses",
+   "clause": "C3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C4_free_throws",
+   "clause": "C4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C5_counting_stats[board-reb]",
+   "clause": "C5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C5_counting_stats[rebound-reb]",
+   "clause": "C5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C5_counting_stats[assist-ast]",
+   "clause": "C5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C5_counting_stats[dime-ast]",
+   "clause": "C5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C5_counting_stats[steal-stl]",
+   "clause": "C5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C5_counting_stats[block-blk]",
+   "clause": "C5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C5_counting_stats[turnover-tov]",
+   "clause": "C5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C5_counting_stats[to-tov]",
+   "clause": "C5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C6_foul_both_orders",
+   "clause": "C6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C7_and_one",
+   "clause": "C7",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C8_undo_reverses_last",
+   "clause": "C8",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C8_undo_repeatable_to_start",
+   "clause": "C8",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C8_undo_skips_rejected_calls",
+   "clause": "C8",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C8_undo_and_one_fully",
+   "clause": "C8",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C8_undo_nothing_at_start",
+   "clause": "C8",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C9_sub_swaps",
+   "clause": "C9",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C9_undo_sub",
+   "clause": "C9",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_N1_prefix",
+   "clause": "N1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_N1_exact_beats_prefix",
+   "clause": "N1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_N1_ambiguous",
+   "clause": "N1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_N1_one_letter_prefix_rejected",
+   "clause": "N1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_unknown_player",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[   ]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[Kai]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[Kai four]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[Kai miss]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[two Kai]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[sub Bea Kai]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[Kai two three]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[undo now]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_case_and_spaces",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P1_first_five_on_court",
+   "clause": "P1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_bench_player_rejected",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_sub_cross_team",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_sub_in_already_on",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_sub_out_on_bench",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_fifth_foul_fouls_out",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_fouled_out_cannot_sub_back",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_undo_fifth_foul_restores",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_fouled_out_spot_can_be_filled",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_Q1_player_keys",
+   "clause": "Q1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_Q1_player_unknown_raises",
+   "clause": "Q1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_Q2_team_score",
+   "clause": "Q2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_roster_spelling",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_rejected_changes_nothing",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R1_small_roster_all_on",
+   "clause": "R1",
+   "passed": true,
+   "message": ""
+  }
+ ],
+ "loc": 154,
+ "leak": [],
+ "pipeline": "A",
+ "rep": 1,
+ "calls": 1,
+ "minutes": 1.12
+}

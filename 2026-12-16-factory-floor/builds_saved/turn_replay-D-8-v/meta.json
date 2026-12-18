@@ -1,0 +1,21 @@
+{
+ "task": "turn_replay",
+ "pipeline": "D",
+ "rep": 8,
+ "stages": {
+  "solo": {
+   "start": 1797504581.9526086,
+   "end": 1797504729.8476255
+  },
+  "review": {
+   "start": 1797504734.3698375,
+   "end": 1797504883.6933596
+  },
+  "fix": {
+   "start": 1797504883.7134712,
+   "end": 1797505102.402047
+  }
+ },
+ "mode": "brief",
+ "note": "copy of turn_replay-C-8-v after its solo stage"
+}

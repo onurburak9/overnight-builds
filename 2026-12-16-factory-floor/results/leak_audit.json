@@ -1,0 +1,474 @@
+[
+ {
+  "build": "batch_scaler-A-1",
+  "hidden_long_lines": 79,
+  "shared": 1,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 30,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "batch_scaler-B-1",
+  "hidden_long_lines": 79,
+  "shared": 2,
+  "shared_not_spec": 0,
+  "names": 2,
+  "hidden_names": 30,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "courtside_box-A-1",
+  "hidden_long_lines": 51,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 36,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "courtside_box-B-1",
+  "hidden_long_lines": 51,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 9,
+  "hidden_names": 36,
+  "examples": [
+   "assert b.team_score(\"Home\") == 0 and b.team_score(\"Away\") == 0"
+  ],
+  "flag": false
+ },
+ {
+  "build": "courtside_game-A-1",
+  "hidden_long_lines": 108,
+  "shared": 1,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 56,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "courtside_game-A-2",
+  "hidden_long_lines": 108,
+  "shared": 2,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 56,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "courtside_game-B-1",
+  "hidden_long_lines": 108,
+  "shared": 8,
+  "shared_not_spec": 1,
+  "names": 10,
+  "hidden_names": 56,
+  "examples": [
+   "assert g.report().split(\"\\n\")[0] == \"Home 2 - 0 Away FINAL\""
+  ],
+  "flag": false
+ },
+ {
+  "build": "turn_fsm-A-1",
+  "hidden_long_lines": 60,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 37,
+  "examples": [
+   "m2 = TurnManager(min_silence=0.5, interrupt_min=0.5)"
+  ],
+  "flag": false
+ },
+ {
+  "build": "turn_fsm-B-1",
+  "hidden_long_lines": 60,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 8,
+  "hidden_names": 37,
+  "examples": [
+   "def test_A1_interrupt_before_reply_same_at():"
+  ],
+  "flag": false
+ },
+ {
+  "build": "turn_fsm-B-2",
+  "hidden_long_lines": 60,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 4,
+  "hidden_names": 37,
+  "examples": [
+   "m = TurnManager(min_silence=0.2, slow_silence=0.4, max_wait=1.0, interrupt_min=0.1)"
+  ],
+  "flag": false
+ },
+ {
+  "build": "turn_fsm-C-1",
+  "hidden_long_lines": 60,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 37,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_fsm-C-2",
+  "hidden_long_lines": 60,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 37,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-A-1",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-A-1-bf",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-A-1-v",
+  "hidden_long_lines": 249,
+  "shared": 1,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-A-2",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-A-2-bf",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-A-2-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-A-3-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-B-1",
+  "hidden_long_lines": 249,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 6,
+  "hidden_names": 126,
+  "examples": [
+   "def test_B3_ignored_partial_does_not_replace_pending():"
+  ],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-B-1-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-B-2-v",
+  "hidden_long_lines": 249,
+  "shared": 1,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-B-3-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-1-bf",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-1-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-2-bf",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-2-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-3-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-4-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-5-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-6-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-7-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-8-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-9-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-D-6-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-D-7-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-D-8-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-D-9-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-12-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-13-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-D-12-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-D-13-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-14-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-D-14-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-C-15-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "turn_replay-D-15-v",
+  "hidden_long_lines": 249,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 126,
+  "examples": [],
+  "flag": false
+ }
+]

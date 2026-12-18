@@ -1,0 +1,8 @@
+[
+ {"id": "M1_exclusive_timer", "old": "if x is not None and x <= t]", "new": "if x is not None and x < t]"},
+ {"id": "M2_no_slow_silence", "old": "silence = self.min_silence if last.endswith((\".\", \"?\", \"!\")) else self.slow_silence", "new": "silence = self.min_silence"},
+ {"id": "M3_backchannel_counts", "old": "return [w for w in words(text) if w not in BACKCHANNEL]", "new": "return words(text)"},
+ {"id": "M4_interrupt_from_vad_on_only", "old": "return max(self.vad_on_t, self.play_start) + self.interrupt_min", "new": "return self.vad_on_t + self.interrupt_min"},
+ {"id": "M5_at_is_call_time", "old": "                acts.append((\"reply\", self._text(), at))\n                self.finals, self.partial = [], None\n\n    def _text", "new": "                acts.append((\"reply\", self._text(), t))\n                self.finals, self.partial = [], None\n\n    def _text"},
+ {"id": "M6_no_partial_fallback", "old": "        if self.partial and words(self.partial):\n            return self.vad_off_t + self.max_wait\n", "new": ""}
+]
