@@ -1,0 +1,205 @@
+[
+ {
+  "n": 1,
+  "start": 73.392,
+  "end": 108.869,
+  "score": 0.38723,
+  "f": {
+   "hook": 0.0714,
+   "complete": 1.0,
+   "novelty": 0.6704,
+   "density": 0.5709,
+   "specifics": 0.341,
+   "turn": 0.0,
+   "length": 0.9809,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 0.0,
+   "vague": 0.2125,
+   "narrative": 0.0,
+   "sustained": 0.934,
+   "loudness": 0.0839,
+   "rate": 0.8571
+  },
+  "text": "I see your desktop. I see a lot of tabs. Ignore the tabs. Okay here. This is response time per turn across all the calls. Okay. Here's the thing about our stack, just so people know what they're looking at. We've got the streaming transcription on one box, then the router service, then the model call, then the speech service, and there's a queue between the router and the model. And the queue is in the same region now. Same region as a version 2.3, before that it was cross region, and there were, I think, for HOP's total. No, it's three hops. And the config for that lives in the deploy file, one with the yellow header.",
+  "files": {
+   "wav": "clip01.wav",
+   "srt": "clip01.srt",
+   "mp3": "clip01.mp3"
+  }
+ },
+ {
+  "n": 2,
+  "start": 116.144,
+  "end": 147.517,
+  "score": 0.47256,
+  "f": {
+   "hook": 0.1429,
+   "complete": 1.0,
+   "novelty": 0.193,
+   "density": 0.8503,
+   "specifics": 0.8723,
+   "turn": 0.0,
+   "length": 0.8549,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 1.0,
+   "vague": 0.0,
+   "narrative": 0.2794,
+   "sustained": 0.6909,
+   "loudness": 0.7045,
+   "rate": 0.0385
+  },
+  "text": "Please, go ahead, you're going anyway. Stop optimizing average latency. Nobody experiences the average. The user has one call. and if that call hits your so tail, that's the product to them. Our average was 800 milliseconds and we were so proud. Our P95 was 3.1 seconds. 1 in 20 turns. The customer thought the line had died. And that's the one they tell their friends about. That's the only one they tell their friends about. Nobody calls their sister to see the robot answered in 800 milliseconds.",
+  "files": {
+   "wav": "clip02.wav",
+   "srt": "clip02.srt",
+   "mp3": "clip02.mp3"
+  }
+ },
+ {
+  "n": 3,
+  "start": 183.304,
+  "end": 232.306,
+  "score": 0.40566,
+  "f": {
+   "hook": 0.0,
+   "complete": 1.0,
+   "novelty": 0.854,
+   "density": 0.4918,
+   "specifics": 0.0741,
+   "turn": 0.3333,
+   "length": 0.4399,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 0.0,
+   "vague": 0.109,
+   "narrative": 0.611,
+   "sustained": 0.7689,
+   "loudness": 0.1445,
+   "rate": 0.5137
+  },
+  "text": "Kind of. We keep the last few turns word for word and squash the rest into a little summary. It's not perfect. Sometimes it forgets the person's name, which is bad. Yeah, forgetting the name is bad. People notice that immediately. Right, right. Which makes sense. Yeah, so we started trimming history. That helped some. Okay. Um, I want to talk about interruptions next. because they think that's where most of our buds actually are. Arjun Barge in ya, so when a person starts talking while the agent is talking, the agent has to stop. Sounds simple. And it has to stop fast too. If it keeps talking for a full second after you start, it feels like it's ignoring you. Yeah, and then the person talks louder, and then they're annoyed. And now the transcript is a mess because two voices overlap. And then you have to figure out what it already said before it's stopped.",
+  "files": {
+   "wav": "clip03.wav",
+   "srt": "clip03.srt",
+   "mp3": "clip03.mp3"
+  }
+ },
+ {
+  "n": 4,
+  "start": 289.064,
+  "end": 322.035,
+  "score": 0.52271,
+  "f": {
+   "hook": 0.0,
+   "complete": 0.5,
+   "novelty": 0.8262,
+   "density": 0.8396,
+   "specifics": 0.4968,
+   "turn": 0.3333,
+   "length": 0.9188,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 0.0,
+   "vague": 0.0,
+   "narrative": 0.8512,
+   "sustained": 0.7913,
+   "loudness": 0.3463,
+   "rate": 0.6619
+  },
+  "text": "So this is the park I actually want people to take away. We had the agent wait 800 milliseconds of silence before deciding the person was done talking. And users said it felt slow. So we dropped it to 500 and our hang ups went up, not down. because it started cutting people off. He will pause in the middle of a phone number. 555, pause, and the agent jumps in. We ended up at 650, plus a rule that if the last thing sounded like an unfinished number, or a word like and/or so, we wait longer. The cut hangouts by about 30% compared to either extreme.",
+  "files": {
+   "wav": "clip04.wav",
+   "srt": "clip04.srt",
+   "mp3": "clip04.mp3"
+  }
+ },
+ {
+  "n": 5,
+  "start": 411.499,
+  "end": 441.312,
+  "score": 0.39615,
+  "f": {
+   "hook": 0.0,
+   "complete": 0.5,
+   "novelty": 0.8856,
+   "density": 0.556,
+   "specifics": 0.5249,
+   "turn": 0.0,
+   "length": 0.7925,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 0.0,
+   "vague": 0.0,
+   "narrative": 0.0,
+   "sustained": 0.7274,
+   "loudness": 0.3316,
+   "rate": 0.0381
+  },
+  "text": "Right, and the honest answer is... A lot of it is still people listening to calls. We have a whole afternoon every Friday, where we just listen. Call Club. whole club with snaps They're not weird, they're important. They're sea, we'd flavored. which is a normal flavor in a lot of the world. Anyway. Anyway, so call clib is, we pick like 20 calls at random, and a few from the bottom of the satisfaction scores, and we just listen and take notes.",
+  "files": {
+   "wav": "clip05.wav",
+   "srt": "clip05.srt",
+   "mp3": "clip05.mp3"
+  }
+ },
+ {
+  "n": 6,
+  "start": 492.312,
+  "end": 510.011,
+  "score": 0.52158,
+  "f": {
+   "hook": 0.0,
+   "complete": 1.0,
+   "novelty": 0.9535,
+   "density": 0.985,
+   "specifics": 0.0,
+   "turn": 0.3333,
+   "length": 0.308,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 1.0,
+   "vague": 0.0,
+   "narrative": 0.0,
+   "sustained": 0.9693,
+   "loudness": 0.2689,
+   "rate": 0.9877
+  },
+  "text": "Your goal set is a diary of your past mistakes, not a map of the future. Every test in there exists because something already broke. So when everything passes, all it tells you is that you're not making last year's mistakes. It says nothing about the new ones. The dog bug was not in anybody's test set until the dog showed up.",
+  "files": {
+   "wav": "clip06.wav",
+   "srt": "clip06.srt",
+   "mp3": "clip06.mp3"
+  }
+ },
+ {
+  "n": 7,
+  "start": 553.04,
+  "end": 589.875,
+  "score": 0.46286,
+  "f": {
+   "hook": 0.0714,
+   "complete": 1.0,
+   "novelty": 0.9624,
+   "density": 0.8525,
+   "specifics": 0.0217,
+   "turn": 0.0,
+   "length": 0.9266,
+   "housekeeping": 0,
+   "invite": 0.0,
+   "reaction": 1.0,
+   "vague": 0.0,
+   "narrative": 0.0,
+   "sustained": 0.9585,
+   "loudness": 0.3422,
+   "rate": 0.467
+  },
+  "text": "We built a flow for canceling a gym membership, and the agent's voice was you know the default. Bright, Chipper, very customer service. And we got this review, and I still remember a word for word. I said I told it my husband died and that's why I was canceling. And it said, oh no, I'm so sorry to hear that, and the same voice you'd use for a freeze movie. And the words were fine, the words were correct, it was the tone. So now we picked tone per flow, cancellations feeling problems, anything where someone might be upset. The voice is slower and lower. Nobody ever writes a ticket saying the agent was too calm.",
+  "files": {
+   "wav": "clip07.wav",
+   "srt": "clip07.srt",
+   "mp3": "clip07.mp3"
+  }
+ }
+]

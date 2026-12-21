@@ -1,0 +1,234 @@
+[
+ {
+  "n": 1,
+  "start": 63.257,
+  "end": 99.535,
+  "score": 0.45848,
+  "f": {
+   "hook": 0.037,
+   "complete": 1.0,
+   "novelty": 0.1067,
+   "density": 0.987,
+   "specifics": 0.8397,
+   "turn": 0.5,
+   "length": 0.9489,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 1.0,
+   "vague": 0.0,
+   "narrative": 0.0,
+   "sustained": 0.5792,
+   "loudness": 0.1811,
+   "rate": 0.0158
+  },
+  "text": "Here's the agenda, and it's a big one. Number one, the background. Number two, the migration. Number three, the problems. Number four, the fix. And number five, lessons learned. And I promise you, by number five, you're going to be blown away. Seriously, it's the most important slide in the whole deck. Do I have everyone's attention? Amazing. Actually, I just realized number five is mostly a list of links. So maybe adjust your expectations a little. Let's move on. Okay, background. When I joined, every background task went through a rabbit and cue cluster. Fending notifications, generating invoices, recomputing routes when a driver called and sick all of it.",
+  "files": {
+   "wav": "clip01.wav",
+   "srt": "clip01.srt",
+   "mp3": "clip01.mp3"
+  }
+ },
+ {
+  "n": 2,
+  "start": 117.488,
+  "end": 152.248,
+  "score": 0.35596,
+  "f": {
+   "hook": 0.0741,
+   "complete": 1.0,
+   "novelty": 0.9931,
+   "density": 0.494,
+   "specifics": 0.1997,
+   "turn": 0.0,
+   "length": 0.9904,
+   "housekeeping": 0,
+   "invite": 0.0,
+   "reaction": 0.0,
+   "vague": 0.0,
+   "narrative": 0.9676,
+   "sustained": 0.1886,
+   "loudness": 0.6656,
+   "rate": 0.6454
+  },
+  "text": "The first real incident, I handled there was on a Friday night. The driver had somehow gotten our founder's personal cell number, and he called him directly. His pace statement hadn't gone out, and neither had anyone else's in his region. The job that generates them had been published to the broker. The broker had acknowledged it. and then it was simply never consumed. No air, nothing in the logs. just wasn't there anymore. What I remember most is the founder forwarding me the voicemail. The driver wasn't angry, he was really polite. He said he rent due on Monday and he just wanted to know whether he should be worried. That voicemail is the reason this talk exists.",
+  "files": {
+   "wav": "clip02.wav",
+   "srt": "clip02.srt",
+   "mp3": "clip02.mp3"
+  }
+ },
+ {
+  "n": 3,
+  "start": 238.504,
+  "end": 272.968,
+  "score": 0.38973,
+  "f": {
+   "hook": 0.0,
+   "complete": 1.0,
+   "novelty": 0.8466,
+   "density": 0.4254,
+   "specifics": 0.0,
+   "turn": 0.0,
+   "length": 0.9786,
+   "housekeeping": 0,
+   "invite": 0.0,
+   "reaction": 1.0,
+   "vague": 0.0,
+   "narrative": 0.0,
+   "sustained": 0.6467,
+   "loudness": 0.024,
+   "rate": 0.8927
+  },
+  "text": "When you enqueue a job inside the same transaction that changes the data, they succeed together or they fail together. You can't have an invoice roll with no job to send it and you can't have a job pointing at an inverse that got rolled back. you is a promise to do something later. If the promise lies somewhere else, you spend the rest of your life reconciling promises against reality. If it lives in the same place as the data, there is nothing to reconcile. That was the whole argument, and I still believe it. Okay, I can see someone in the front row already making a face, and yes, we will get to the bad parts. There are definitely bad parts. with first benchmarks.",
+  "files": {
+   "wav": "clip03.wav",
+   "srt": "clip03.srt",
+   "mp3": "clip03.mp3"
+  }
+ },
+ {
+  "n": 4,
+  "start": 339.107,
+  "end": 374.28,
+  "score": 0.38685,
+  "f": {
+   "hook": 0.0,
+   "complete": 1.0,
+   "novelty": 0.4287,
+   "density": 0.8832,
+   "specifics": 0.6399,
+   "turn": 1.0,
+   "length": 0.9931,
+   "housekeeping": 0,
+   "invite": 0.0,
+   "reaction": 0.0,
+   "vague": 0.0,
+   "narrative": 0.6234,
+   "sustained": 0.9401,
+   "loudness": 0.3464,
+   "rate": 0.7274
+  },
+  "text": "Every time a job got picked up, updated, finished and deleted, Postgres left behind an old version of that row, and Auto Vacuum couldn't keep up with how fast we were churning. So we had a table that was, logically, the size of a sticky note, and physically, the size of a small country. And every query that touched it was waiting through all of that. Fixed there was a mix of things. We tuned AutoVacuum much more aggressively for that one table. We stopped deleting finished jobs and started moving them into a partitioned history table, and now we drop old partitions instead of deleting rows. If you take one practical thing away to night, partition anything that's a pen and then delete.",
+  "files": {
+   "wav": "clip04.wav",
+   "srt": "clip04.srt",
+   "mp3": "clip04.mp3"
+  }
+ },
+ {
+  "n": 5,
+  "start": 411.531,
+  "end": 441.56,
+  "score": 0.3612,
+  "f": {
+   "hook": 0.0,
+   "complete": 1.0,
+   "novelty": 0.8598,
+   "density": 0.8313,
+   "specifics": 0.0758,
+   "turn": 0.0,
+   "length": 0.8012,
+   "housekeeping": 0,
+   "invite": 0.0,
+   "reaction": 0.0,
+   "vague": 0.0,
+   "narrative": 0.2818,
+   "sustained": 0.8379,
+   "loudness": 0.0019,
+   "rate": 0.1003
+  },
+  "text": "Hope met retry immediately forever. It wasn't documented, except for a comment in the code that said, \"Please do not use this\". Much later, a new engineer setting up a sync with a partner's API read the code, which made them the only person who ever had. They saw the option at picked hope. because it sounded optimistic that afternoon the partners APA went down. We sent them more requests in a few hours than in the entire previous year. We removed hope that evening and I think about it every time someone says a joke is harmless.",
+  "files": {
+   "wav": "clip05.wav",
+   "srt": "clip05.srt",
+   "mp3": "clip05.mp3"
+  }
+ },
+ {
+  "n": 6,
+  "start": 482.301,
+  "end": 521.32,
+  "score": 0.35308,
+  "f": {
+   "hook": 0.0,
+   "complete": 1.0,
+   "novelty": 0.3977,
+   "density": 0.6858,
+   "specifics": 0.3805,
+   "turn": 0.0,
+   "length": 0.8392,
+   "housekeeping": 0,
+   "invite": 0.0,
+   "reaction": 1.0,
+   "vague": 0.4226,
+   "narrative": 0.1771,
+   "sustained": 0.8536,
+   "loudness": 0.3994,
+   "rate": 0.8303
+  },
+  "text": "It isn't. Some work is a letter, it has to arrive exactly once, and it's fine if it takes a minute, and voices pay statements password or sets. Other work is more like someone shouting a location across a room. If you miss one, the next one is coming in a moment anyway. You don't want a durable, carefully tracked record of every shout. You want it fast, and you want the old ones thrown away. Our mistake wasn't picking posters, and it wasn't picking rabbit and cue before that. Our mistake was making the decision once, for everything. and then defending it. So now location updates go through a streaming system. and the job's table handles the letters. 2 systems which is what we started with, except now each one is doing the thing it's actually good at.",
+  "files": {
+   "wav": "clip06.wav",
+   "srt": "clip06.srt",
+   "mp3": "clip06.mp3"
+  }
+ },
+ {
+  "n": 7,
+  "start": 604.72,
+  "end": 635.361,
+  "score": 0.46949,
+  "f": {
+   "hook": 0.2593,
+   "complete": 0.5,
+   "novelty": 0.4444,
+   "density": 0.3327,
+   "specifics": 0.3586,
+   "turn": 0.0,
+   "length": 0.8256,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 1.0,
+   "vague": 0.0,
+   "narrative": 0.7805,
+   "sustained": 0.571,
+   "loudness": 0.588,
+   "rate": 0.8555
+  },
+  "text": "Honestly, I tried the normal way first. I made a deck. I had diagrams. I had a cost estimate. It went nowhere. Everybody nodded and nothing happened. So I printed out a month of the pager history for the broker. Every alert, every time stamp, every person who got woken up. It was a pretty thick stack of paper and I put it on RVP's desk and didn't see anything. She read the whole thing, then she walked over and asked me which of those had woken me up personally and I said, \"All of the ones at night.\" And she said, \"Okay, do it. The deck never came up again.\"",
+  "files": {
+   "wav": "clip07.wav",
+   "srt": "clip07.srt",
+   "mp3": "clip07.mp3"
+  }
+ },
+ {
+  "n": 8,
+  "start": 710.576,
+  "end": 727.801,
+  "score": 0.35099,
+  "f": {
+   "hook": 0.037,
+   "complete": 1.0,
+   "novelty": 0.5208,
+   "density": 0.8601,
+   "specifics": 0.0,
+   "turn": 0.0,
+   "length": 0.289,
+   "housekeeping": 0,
+   "invite": 1.0,
+   "reaction": 0.0,
+   "vague": 0.0,
+   "narrative": 0.0,
+   "sustained": 0.877,
+   "loudness": 0.5174,
+   "rate": 0.1495
+  },
+  "text": "I rate the part that deletes things first. Every system I've built that stores data eventually needs to forget data. And forgetting is always the part we bolt on at the end, under pressure, after the disk fills up. The history table, partitions, the retention policy, all of that should have been in the very first design.",
+  "files": {
+   "wav": "clip08.wav",
+   "srt": "clip08.srt",
+   "mp3": "clip08.mp3"
+  }
+ }
+]

@@ -1,0 +1,11 @@
+Ablation (diagnostic only, weights NOT changed from it): unit weights minus one feature; recall@K IoU>=0.3
+all      AB 0.79  CD 0.56
+-hook      AB 0.79  CD 0.56
+-novelty   AB 0.86  CD 0.38
+-density   AB 0.79  CD 0.62
+-length    AB 0.79  CD 0.56
+-invite    AB 0.71  CD 0.62
+-reaction  AB 0.79  CD 0.56
+-vague     AB 0.79  CD 0.56
+-narrative AB 0.71  CD 0.56
+-sustained AB 0.71  CD 0.50

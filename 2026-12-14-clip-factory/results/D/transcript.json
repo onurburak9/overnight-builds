@@ -1,0 +1,585 @@
+{
+ "source": "/tmp/bench/D/stream.wav",
+ "duration": 712.496,
+ "segments": [
+  {
+   "start": 0.582,
+   "end": 1.706,
+   "text": "Okay, are we lazy?",
+   "rms": 0.0944,
+   "rate": 3.559
+  },
+  {
+   "start": 1.926,
+   "end": 2.826,
+   "text": "I think we're live",
+   "rms": 0.07953,
+   "rate": 4.444
+  },
+  {
+   "start": 3.206,
+   "end": 4.458,
+   "text": "The little red dot is on.",
+   "rms": 0.08389,
+   "rate": 4.792
+  },
+  {
+   "start": 4.87,
+   "end": 6.57,
+   "text": "Hello, hello, welcome in, everybody.",
+   "rms": 0.10126,
+   "rate": 2.941
+  },
+  {
+   "start": 7.078,
+   "end": 7.594,
+   "text": "Hello",
+   "rms": 0.11388,
+   "rate": 1.938
+  },
+  {
+   "start": 7.782,
+   "end": 8.874,
+   "text": "Give us a second.",
+   "rms": 0.09217,
+   "rate": 3.663
+  },
+  {
+   "start": 9.19,
+   "end": 13.578,
+   "text": "my audio is doing that thing where it sounds like I'm recording from inside a bathroom.",
+   "rms": 0.10064,
+   "rate": 3.646
+  },
+  {
+   "start": 13.99,
+   "end": 20.938,
+   "text": "You always sound like you're in a bathroom. That's just your voice. Wow, 10 seconds in. Okay. Chat, can you hear me?",
+   "rms": 0.09976,
+   "rate": 3.166
+  },
+  {
+   "start": 21.062,
+   "end": 22.314,
+   "text": "Am I a going?",
+   "rms": 0.15874,
+   "rate": 3.195
+  },
+  {
+   "start": 22.662,
+   "end": 43.388,
+   "text": "\"Chats says you're fine. Somebody says you sound like a podcast which I think is a compliment, but I'm honestly not sure.\" \"I'll take it. So welcome to the watch along if you're new. We watch the match together. We talk over it. We raid chat, but we cannot show you the actual match for legal reasons, so you need to have it on yourself.\" \"Please do not ask us for a link.\"",
+   "rms": 0.08484,
+   "rate": 3.522
+  },
+  {
+   "start": 43.462,
+   "end": 48.01,
+   "text": "Every week someone asks for a link. We do not have a link, we barely have a stream.",
+   "rms": 0.10376,
+   "rate": 3.958
+  },
+  {
+   "start": 48.454,
+   "end": 63.658,
+   "text": "Tonight is Harborview Rovers against Stockley Town, Cupther Brown, Rovers at home, Kukoff in about 4 minutes. And I'm going to say it up front, I think Rovers win this comfortably. Stockley have been awful away from home all season. You say this every week and every week you're wrong.",
+   "rms": 0.08899,
+   "rate": 3.289
+  },
+  {
+   "start": 63.782,
+   "end": 78.57,
+   "text": "I was right once. Once. In March, and it was a friendly. Okay, before kickoff, a quick word from tonight's sponsor. Are you ready for the best deal you've ever seen? Seriously, this is insane, 30% off your first order with our code.",
+   "rms": 0.11812,
+   "rate": 2.908
+  },
+  {
+   "start": 78.95,
+   "end": 89.706,
+   "text": "the biggest discount they've ever done. Huge. Massive. Absolutely incredible value. It's the number one meal kit in the country apparently, and you give free delivery on your first three boxes.",
+   "rms": 0.09926,
+   "rate": 2.882
+  },
+  {
+   "start": 90.246,
+   "end": 97.642,
+   "text": "code is in the description link is pinned in chat okay that's the ad we're legally done thank you meal kit people",
+   "rms": 0.12213,
+   "rate": 2.975
+  },
+  {
+   "start": 97.926,
+   "end": 117.98,
+   "text": "Teams are coming out now. Rovers in the blue, stockly, in that sort of mustard yellow. That kid is a crime. I'm sorry, I'm sure the people of Stockly are lovely. But that is the color of a hospital waiting room. Gary from Stockly is in the chat, and he says, and I quote, \"Leave our kid alone.\" Gary, we will not. Good go. Here we go. Rovers get us started.",
+   "rms": 0.0911,
+   "rate": 3.54
+  },
+  {
+   "start": 118.502,
+   "end": 126.026,
+   "text": "Okay early pressure from Rovers. They're pushing both full backs really high. Which is brave, given who's playing center back for them tonight.",
+   "rms": 0.10253,
+   "rate": 3.057
+  },
+  {
+   "start": 126.246,
+   "end": 127.498,
+   "text": "Don't start.",
+   "rms": 0.07702,
+   "rate": 1.597
+  },
+  {
+   "start": 127.75,
+   "end": 139.37,
+   "text": "I'm just saying. He's a lovely man. He's just not fast. He runs like he's carrying shopping. Jess asking what we're eating tonight. I have tea and some crackers because I'm a responsible adult with a job in the morning.",
+   "rms": 0.11867,
+   "rate": 3.442
+  },
+  {
+   "start": 139.846,
+   "end": 142.698,
+   "text": "and I have if you can see this, a jar of pickled onions",
+   "rms": 0.11983,
+   "rate": 4.558
+  },
+  {
+   "start": 142.886,
+   "end": 163.836,
+   "text": "No, put that away. You cannot eat pickled onions on stream people can hear you. That's the point. It's an experience. Listen to that crunch. That's the sound of quality. Chat is split. Half of them are saying that's disgusting. And the other half are saying they've also got a jar open right now. I didn't know this was a community. There are more of us than you think. We find each other.",
+   "rms": 0.07621,
+   "rate": 3.484
+  },
+  {
+   "start": 164.166,
+   "end": 172.554,
+   "text": "We don't talk about it at parties, but we know. Someone just said they're starting a pickled Indian support group in the chat. If you did this, this is your legacy now.",
+   "rms": 0.10559,
+   "rate": 3.815
+  },
+  {
+   "start": 173.062,
+   "end": 180.266,
+   "text": "You nearly. Rover's striker gets on the end of a cross, just over the bar. That was a good ball in. The finish was not.",
+   "rms": 0.11689,
+   "rate": 3.47
+  },
+  {
+   "start": 180.614,
+   "end": 197.578,
+   "text": "Chat says if Dev could finish like he eats onions, he'd be in the national team. Okay, that one's actually good. Who said that? You should name Ms. Mudlark. Mudlark, thank you. I'm DP Hurt, please never leave. Wait, wait, wait. What just happened? Did you see that? Oh my God.",
+   "rms": 0.09141,
+   "rate": 3.006
+  },
+  {
+   "start": 197.702,
+   "end": 202.122,
+   "text": "What was it? Was that a red card? That was insane. What was that?",
+   "rms": 0.11401,
+   "rate": 3.167
+  },
+  {
+   "start": 202.438,
+   "end": 217.258,
+   "text": "I don't know. My feet just froze right as he went in, and now it's jumped forward, and everyone's standing around. I have no idea what happened. Mine froze too. Kat did anything happen. Jat says nothing happened. Somebody tied their boop. Great amazing huge moment.",
+   "rms": 0.11139,
+   "rate": 3.104
+  },
+  {
+   "start": 217.734,
+   "end": 221.77,
+   "text": "40 minutes God still nailed, you know. It's been fairly even if I'm honest.",
+   "rms": 0.10915,
+   "rate": 3.469
+  },
+  {
+   "start": 221.958,
+   "end": 244.092,
+   "text": "Rivers have had most of the ball, but they keep going sideways. Every attack ends with someone passing it back to the center back, who then looks around like he's lost his keys. Jett is asking where I got my scarf. It was my sister's since she doesn't know I have it. Please don't tell her. Somebody asks what time it is where we are. It's late. It's always late when we do this. Stockly look a lot more organized than I expected.",
+   "rms": 0.09541,
+   "rate": 3.75
+  },
+  {
+   "start": 244.262,
+   "end": 266.268,
+   "text": "They're sitting in two neat little lines and just waiting. You know, this ground always makes me think of my granddad. He brought me here every other Saturday when I was little, and he had one rule. We left before the final whistle every time, to beat the traffic. So for most of my childhood, I never saw Lake Gold. I'd hear them, we'd be walking to the car, there'd be this enormous war behind us.",
+   "rms": 0.11246,
+   "rate": 3.454
+  },
+  {
+   "start": 266.406,
+   "end": 270.218,
+   "text": "And he just say, sounds like a good one. That's so bleak.",
+   "rms": 0.10141,
+   "rate": 3.148
+  },
+  {
+   "start": 270.374,
+   "end": 278.794,
+   "text": "years later my man told me he never cared about the traffic he just couldn't handle the nerves at the end so now every time there's a late goal i sort of hear it the way he did",
+   "rms": 0.10234,
+   "rate": 4.513
+  },
+  {
+   "start": 279.014,
+   "end": 296.682,
+   "text": "Okay, you cannot do that to me in the first half. I'm going to cry into my crackers. Sorry, sorry. Back to the mustard man. Oh no. Oh no. No, no, no. Doc, the score. Oh, that's a howler from the key break goes straight through his hands. No, one. Gary in the chat is going to be unbearable now.",
+   "rms": 0.11521,
+   "rate": 3.396
+  },
+  {
+   "start": 297.222,
+   "end": 299.818,
+   "text": "Gary has typed the word, yes, 14 times.",
+   "rms": 0.11642,
+   "rate": 3.082
+  },
+  {
+   "start": 300.134,
+   "end": 301.066,
+   "text": "in capitals",
+   "rms": 0.08292,
+   "rate": 2.146
+  },
+  {
+   "start": 301.286,
+   "end": 322.14,
+   "text": "Actually watch the replay though, everyone's going to blame the keeper and sure he should hold it. But look at where the center back is when the ball's played, he's drifted over to cover a full back who isn't even there anymore. So the striker has all the time in the world to pick his spot and the keeper has to guess early. When a keeper fumbles one like that, it's usually because he's been left alone for the whole move.",
+   "rms": 0.08706,
+   "rate": 3.884
+  },
+  {
+   "start": 322.214,
+   "end": 337.29,
+   "text": "The real mistake happened a few passes earlier, and nobody's going to talk about it. That's fair. That's really fair. I was about to roast the keeper and now I feel bad. Chat, keep the questions coming. We love reading them. Even the rude ones. Especially the rude ones.",
+   "rms": 0.12066,
+   "rate": 3.25
+  },
+  {
+   "start": 337.862,
+   "end": 344.746,
+   "text": "Here's a good one. Someone called Fernan Paper says. First time ever watching football. Why does everyone fall over so much?",
+   "rms": 0.10367,
+   "rate": 3.051
+  },
+  {
+   "start": 344.934,
+   "end": 346.058,
+   "text": "Okay so",
+   "rms": 0.10925,
+   "rate": 1.779
+  },
+  {
+   "start": 346.214,
+   "end": 365.674,
+   "text": "Imagine you're at work, and someone bumps into you, and if you fall over dramatically enough, your boss gives you a free shot at the other team's goal. You fall over too, you fall over constantly, you fall over in the lift. It's not cheating, it's incentives, it's economics. They've just explained the entire sport with the workplace metaphor.",
+   "rms": 0.09342,
+   "rate": 3.032
+  },
+  {
+   "start": 365.83,
+   "end": 371.082,
+   "text": "been waiting years for someone to ask me that, for and thank you, you've given my life meaning.",
+   "rms": 0.15777,
+   "rate": 3.427
+  },
+  {
+   "start": 371.206,
+   "end": 383.594,
+   "text": "Rest given a foul there for basically nothing. The sock we led just sort of leaned on him. He's been pretty strict tonight. I don't mind it honestly. It keeps things moving. Corner to rovers. Comes to nothing. Clear to the near post.",
+   "rms": 0.11226,
+   "rate": 3.471
+  },
+  {
+   "start": 383.814,
+   "end": 389.642,
+   "text": "They've had about nine of those. I stopped getting excited about corners. A corner to me is now just a short break.",
+   "rms": 0.14918,
+   "rate": 3.775
+  },
+  {
+   "start": 389.958,
+   "end": 394.378,
+   "text": "and that's half-time no one to stockly, I'm going to quietly not mention my prediction.",
+   "rms": 0.10782,
+   "rate": 3.394
+  },
+  {
+   "start": 394.918,
+   "end": 406.922,
+   "text": "I'll mention it, don't worry, I'll mention it for you. Let's look at the half-time stats because they're wild. Rovers have 68% possession 68. 11 shots to stock waste 2, 7 corners, unbelievable numbers.",
+   "rms": 0.12958,
+   "rate": 2.832
+  },
+  {
+   "start": 407.398,
+   "end": 424.01,
+   "text": "Crazy. Expected goals, 1.40.3 past accuracy 80, 9%. The most dominant half you'll ever see in their losing. Absolutely mental. Anyway, let me just scroll and see what else is on here. Fals, six each offsides, one each.",
+   "rms": 0.12479,
+   "rate": 2.288
+  },
+  {
+   "start": 424.134,
+   "end": 425.642,
+   "text": "Okay, that's all the steps.",
+   "rms": 0.17047,
+   "rate": 3.316
+  },
+  {
+   "start": 426.342,
+   "end": 433.642,
+   "text": "While we're waiting a few housekeeping things, we're doing these over Tuesday for the rest of the season. Same time the list ifs cat gets sick again.",
+   "rms": 0.11964,
+   "rate": 3.699
+  },
+  {
+   "start": 433.862,
+   "end": 437.29,
+   "text": "That was one time, and she was very ill. She ate a hair tie.",
+   "rms": 0.10335,
+   "rate": 4.084
+  },
+  {
+   "start": 437.798,
+   "end": 452.842,
+   "text": "She ate a hair tie, and she's fine now, and we don't need to talk about it on stream. Also, the mods have asked me to remind everyone that we don't do betting talk and chat. We're not that kind of stream. We're a pickled onion stream now, apparently. Chat is demanding you tell the own goal story.",
+   "rms": 0.12995,
+   "rate": 3.855
+  },
+  {
+   "start": 453.062,
+   "end": 453.962,
+   "text": "Oh come on.",
+   "rms": 0.16758,
+   "rate": 3.333
+  },
+  {
+   "start": 454.118,
+   "end": 454.826,
+   "text": "Fine.",
+   "rms": 0.12537,
+   "rate": 1.412
+  },
+  {
+   "start": 454.95,
+   "end": 456.874,
+   "text": "so I played Sunday leave for a while.",
+   "rms": 0.17775,
+   "rate": 4.158
+  },
+  {
+   "start": 457.19,
+   "end": 475.594,
+   "text": "And in my debut for a new team, the ball comes across the box and I go to clear it. And I clear it beautifully, perfectly, right into the top corner of our own net. And my teammates, who I'd known for maybe a week, all ran over and celebrated with me. Full celebration, Pylon, somebody did an E-slide, the other team had no idea what was going on.",
+   "rms": 0.14743,
+   "rate": 3.749
+  },
+  {
+   "start": 475.75,
+   "end": 498.012,
+   "text": "And from that day on, my nickname on that team was Keeper's Nightmare. They put it on a trophy at the end of the season. It's the only trophy I own. It's the best trophy, honestly. Anyone can get a winner's medal. Nobody else is that. Oh. I want to read this one properly. Someone called Quietlynith says, \"I watched every one of these from a hospital bed last spring, and it was the only part of the week that felt normal.\"",
+   "rms": 0.10495,
+   "rate": 3.683
+  },
+  {
+   "start": 498.086,
+   "end": 500.81,
+   "text": "I'm home now, just wanted you both to know.",
+   "rms": 0.10106,
+   "rate": 3.304
+  },
+  {
+   "start": 501.222,
+   "end": 521.628,
+   "text": "Wow. Okay, thank you, really. We genuinely just sit here and talk nonsense, and it's easy to forget there are actual people on the other end of it. Lynette, I'm so glad you're home. You're welcome here every week, nonsense included. That's made my night more than anything the Rovers were going to do. Second half is starting. Rovers have made a change, their number nine is off. Good.",
+   "rms": 0.10629,
+   "rate": 3.381
+  },
+  {
+   "start": 521.702,
+   "end": 526.986,
+   "text": "He was having an awful night. He touched the ball about four times and two of those were with his face.",
+   "rms": 0.06952,
+   "rate": 3.974
+  },
+  {
+   "start": 527.206,
+   "end": 543.978,
+   "text": "Hang on, my stream deck has decided to play the Airhorn sound by itself. Sorry everyone that wasn't me. That was the machine. The machine wants us to have fun. Stockly have dropped even deeper. He basically parked a bus at coach in a small ferry in front of the goal. Free kick to Rovers, just outside the box.",
+   "rms": 0.0915,
+   "rate": 3.518
+  },
+  {
+   "start": 544.134,
+   "end": 547.274,
+   "text": "over the wall and just wide, closer though.",
+   "rms": 0.11753,
+   "rate": 2.548
+  },
+  {
+   "start": 547.462,
+   "end": 551.85,
+   "text": "That's their best chance of the half so far. The keeper was watching it all the way.",
+   "rms": 0.10985,
+   "rate": 3.874
+  },
+  {
+   "start": 552.326,
+   "end": 558.538,
+   "text": "Chat wants to know if we've ever been to a match together, we have once and it rains so hard that Jez's phone stopped working.",
+   "rms": 0.13429,
+   "rate": 4.024
+  },
+  {
+   "start": 558.758,
+   "end": 561.514,
+   "text": "It was a lovely day apart from that, we had chips.",
+   "rms": 0.09517,
+   "rate": 3.991
+  },
+  {
+   "start": 561.67,
+   "end": 563.146,
+   "text": "Chips were also wet.",
+   "rms": 0.09496,
+   "rate": 2.71
+  },
+  {
+   "start": 563.302,
+   "end": 565.098,
+   "text": "Grover's looking a bit brighter now.",
+   "rms": 0.1292,
+   "rate": 3.341
+  },
+  {
+   "start": 565.286,
+   "end": 568.458,
+   "text": "The new light up front is actually running at people.",
+   "rms": 0.11338,
+   "rate": 3.153
+  },
+  {
+   "start": 568.87,
+   "end": 573.546,
+   "text": "and the sitterback has finally stopped wandering. Somebody had a word at half time.",
+   "rms": 0.08209,
+   "rate": 2.994
+  },
+  {
+   "start": 573.702,
+   "end": 577.93,
+   "text": "Chats says the onions are giving me powers, I can either confirm nor deny that.",
+   "rms": 0.14456,
+   "rate": 3.548
+  },
+  {
+   "start": 578.246,
+   "end": 599.676,
+   "text": "penalty. That's a penalty. He's clipped his ankle. The rest pointing to the spot. This is it. This is the moment. Who's taking it? Substitute. He's been on the pitch for about 10 minutes. Okay, okay. Deep breath. I can't watch. I'm doing the grand at thing. I'm looking at the ceiling. He runs up and oh, he's skied it. That's gone into the car park. That's gone further than your grand.",
+   "rms": 0.0911,
+   "rate": 3.36
+  },
+  {
+   "start": 599.91,
+   "end": 606.154,
+   "text": "a used to walk. No, don't tell me. It didn't go in, did it? I could hear it not go in.",
+   "rms": 0.09541,
+   "rate": 3.363
+  },
+  {
+   "start": 606.278,
+   "end": 612.522,
+   "text": "Gary in the chat has posted a laughing face, just one, somehow it's worse than the 14 yeses.",
+   "rms": 0.06731,
+   "rate": 2.883
+  },
+  {
+   "start": 612.998,
+   "end": 633.052,
+   "text": "Gary, I respect the restraint. I hate it, but I respect it. Not long left in normal time now. Rovers have thrown pretty much everyone forward. Stockley have made a sub to waste a bit of time. The player coming off is walking like he's in a museum. Tat says he's being paid by the minute. Honestly, fair play to him. Rovers keep pushing. Stockley are just booting it anywhere now.",
+   "rms": 0.09992,
+   "rate": 3.54
+  },
+  {
+   "start": 633.35,
+   "end": 637.354,
+   "text": "Clearance goes out for a throw. Over's corner. Probably the last chance.",
+   "rms": 0.09225,
+   "rate": 2.997
+  },
+  {
+   "start": 637.67,
+   "end": 640.682,
+   "text": "The keeper is coming up. The keeper is coming all the way up.",
+   "rms": 0.1335,
+   "rate": 4.316
+  },
+  {
+   "start": 640.87,
+   "end": 649.93,
+   "text": "This is the bit you're grand. It would have left four. Bali in, flicked on, and it's the keeper. The goalkeeper has scored. The same keeper who dropped the first one.",
+   "rms": 0.09582,
+   "rate": 3.422
+  },
+  {
+   "start": 650.31,
+   "end": 664.586,
+   "text": "I'm standing up, I'm standing up. He's redeemed himself. 1-1. Get in. That's exactly what I was saying. It wasn't his fault. The universe agrees with me. Granddad, if you can hear this, that's what you missed. That's a good one.",
+   "rms": 0.13977,
+   "rate": 2.872
+  },
+  {
+   "start": 664.966,
+   "end": 670.634,
+   "text": "And that's full time, 1-1. So it's a replay back at Stockwee in 10 days. I need to lie down.",
+   "rms": 0.09125,
+   "rate": 3.529
+  },
+  {
+   "start": 670.758,
+   "end": 674.506,
+   "text": "My heart rate is not okay. Have eaten half a jar of onions out of stress.",
+   "rms": 0.10745,
+   "rate": 4.269
+  },
+  {
+   "start": 675.014,
+   "end": 681.898,
+   "text": "K so before we go, X week is going to be the biggest stream we have ever done. Free matches back to back huge giveaway.",
+   "rms": 0.11416,
+   "rate": 3.632
+  },
+  {
+   "start": 682.054,
+   "end": 683.658,
+   "text": "You do not want to miss it.",
+   "rms": 0.12459,
+   "rate": 4.364
+  },
+  {
+   "start": 683.814,
+   "end": 692.042,
+   "text": "The most epic night of the season, honestly. Special guests, the prizes, the works, it's going to be insane. Sit your reminders right now.",
+   "rms": 0.05548,
+   "rate": 2.917
+  },
+  {
+   "start": 692.326,
+   "end": 706.41,
+   "text": "Actually, we hadn't confirmed any guests yet, and I think the giveaway is the same mug from last time. But it will be fun. Thank you all for hanging out. Thank you to the mods, and thank you to Gary, who I assume is now running laps around his living room.",
+   "rms": 0.08865,
+   "rate": 3.621
+  },
+  {
+   "start": 706.662,
+   "end": 712.202,
+   "text": "Thanks everyone, bring some water, put the onions back in the fridge. See you next Tuesday.",
+   "rms": 0.08653,
+   "rate": 2.888
+  }
+ ],
+ "timings": {
+  "load": 0.45,
+  "vad": 4.44,
+  "asr": 87.29
+ }
+}

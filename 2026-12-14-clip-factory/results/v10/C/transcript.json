@@ -1,0 +1,670 @@
+{
+ "source": "/tmp/b10/C/stream.wav",
+ "merge_gap": 0.0,
+ "duration": 764.229,
+ "segments": [
+  {
+   "start": 0.582,
+   "end": 2.186,
+   "text": "Okay, is the sun.",
+   "rms": 0.071,
+   "rate": 2.494
+  },
+  {
+   "start": 2.342,
+   "end": 3.306,
+   "text": "Can the back hear me",
+   "rms": 0.08748,
+   "rate": 5.187
+  },
+  {
+   "start": 3.75,
+   "end": 5.706,
+   "text": "Somebody give me a thumbs up. Great. Thank you",
+   "rms": 0.07429,
+   "rate": 4.601
+  },
+  {
+   "start": 6.182,
+   "end": 9.322,
+   "text": "Before I start, the organizers asked me to say a couple of things.",
+   "rms": 0.06425,
+   "rate": 4.14
+  },
+  {
+   "start": 9.638,
+   "end": 32.38,
+   "text": "The wife I password is on the whiteboard by the door. Pizza is in the kitchen, but please wait until after the talks, because last month it was gone before the second speaker. Also, they're recording this, so if you ask a question at the end, you will be on the internet forever. Just so you know what you're signing up for. Alright, hi, I'm Priya. I work on the platform team at a company called Larkspur. We make routing software for regional delivery fleets.",
+   "rms": 0.07187,
+   "rate": 3.738
+  },
+  {
+   "start": 32.454,
+   "end": 34.922,
+   "text": "So the answer box tracks the kind of thing.",
+   "rms": 0.05823,
+   "rate": 3.647
+  },
+  {
+   "start": 35.206,
+   "end": 42.218,
+   "text": "I've been there about four years, which in startup time is roughly a geological era, I've seen three logos and two office moves.",
+   "rms": 0.08932,
+   "rate": 3.28
+  },
+  {
+   "start": 42.598,
+   "end": 44.97,
+   "text": "Tonight I'm going to talk about background jobs.",
+   "rms": 0.07039,
+   "rate": 3.373
+  },
+  {
+   "start": 45.222,
+   "end": 61.674,
+   "text": "Specifically the time we ripped out our message broker and moved all our job processing into posters and then the time of how to year later when we move some of it back out. So this is not a talk that tells you Postgres is the answer to everything. This is more of a talk about how we were wrong in two different directions.",
+   "rms": 0.08614,
+   "rate": 3.89
+  },
+  {
+   "start": 62.182,
+   "end": 85.948,
+   "text": "Here's the thing, okay? Here's the agenda, and it's a big one. Number one, the background. Number two, the migration. Number three, the problems. Number four, the fix. And number five, lessons learned. And I promise you, by number five, you're going to be blown away. Seriously, it's the most important slide in the whole deck. Do I have everyone's attention? Amazing. Actually, I just realized number five is mostly a list of links.",
+   "rms": 0.06903,
+   "rate": 3.114
+  },
+  {
+   "start": 86.182,
+   "end": 88.33,
+   "text": "So maybe adjust your expectations a little.",
+   "rms": 0.10083,
+   "rate": 3.259
+  },
+  {
+   "start": 88.454,
+   "end": 89.354,
+   "text": "Let's move on.",
+   "rms": 0.11743,
+   "rate": 3.333
+  },
+  {
+   "start": 89.51,
+   "end": 111.1,
+   "text": "Okay, background. When I joined, every background task went through a rabbit and cue cluster. Fending notifications, generating invoices, recomputing routes when a driver called and sick all of it. And to be fair to rabbit and cue, it mostly were. The problem was that it was a separate system that exactly two people understood, and one of them left about six months after I joined. So now one person understood it.",
+   "rms": 0.07631,
+   "rate": 3.335
+  },
+  {
+   "start": 111.238,
+   "end": 117.29,
+   "text": "and that person was on paternity leave, and that person's name was not Priya which became relevant very quickly.",
+   "rms": 0.08923,
+   "rate": 3.139
+  },
+  {
+   "start": 117.638,
+   "end": 133.418,
+   "text": "The first real incident, I handled there was on a Friday night. The driver had somehow gotten our founder's personal cell number, and he called him directly. His pace statement hadn't gone out, and neither had anyone else's in his region. The job that generates them had been published to the broker. The broker had acknowledged it.",
+   "rms": 0.0941,
+   "rate": 3.612
+  },
+  {
+   "start": 133.574,
+   "end": 137.194,
+   "text": "and then it was simply never consumed. No air, nothing in the logs.",
+   "rms": 0.12598,
+   "rate": 3.591
+  },
+  {
+   "start": 137.67,
+   "end": 139.146,
+   "text": "just wasn't there anymore.",
+   "rms": 0.12528,
+   "rate": 2.71
+  },
+  {
+   "start": 139.43,
+   "end": 152.17,
+   "text": "What I remember most is the founder forwarding me the voicemail. The driver wasn't angry, he was really polite. He said he rent due on Monday and he just wanted to know whether he should be worried. That voicemail is the reason this talk exists.",
+   "rms": 0.09024,
+   "rate": 3.532
+  },
+  {
+   "start": 152.326,
+   "end": 172.764,
+   "text": "We got the statements out that night, by the way. We ran the job by hand from my laptop, which is its own kind of horror story, but everybody got paid. Afterwards, we did a post, Mortem, and the root cause was boring, as they usually are. Consumer had crashed in a way that left a channel open, and messages got stuck on it. Fixable, the bigger lesson was that we couldn't see what was happening at all.",
+   "rms": 0.07497,
+   "rate": 3.816
+  },
+  {
+   "start": 172.838,
+   "end": 183.274,
+   "text": "We had jobs in one system and the data. They were about in another system. And there was no way to ask a simple question like, \"Show me every invoice that was supposed to be generated today and wasn't.\"",
+   "rms": 0.067,
+   "rate": 3.737
+  },
+  {
+   "start": 183.462,
+   "end": 189.162,
+   "text": "So someone on the team and I'm not going to say it was me, but it was me suggested we just put the jobs in the database.",
+   "rms": 0.08448,
+   "rate": 4.737
+  },
+  {
+   "start": 189.478,
+   "end": 201.898,
+   "text": "Now, if you've been around the while, you've heard people say never use your database as a cube, and for a long time that was good advice. Pulling a table with lots of workers used to mean they'd all fight over the same rows and sit there waiting on each other's locks.",
+   "rms": 0.10346,
+   "rate": 4.187
+  },
+  {
+   "start": 202.47,
+   "end": 206.378,
+   "text": "posters added skip lock to while back, which lets a worker grab a row lock it.",
+   "rms": 0.09345,
+   "rate": 4.094
+  },
+  {
+   "start": 206.63,
+   "end": 211.818,
+   "text": "and have every other worker just skip over instead of waiting. That one feature changes the map a lot.",
+   "rms": 0.086,
+   "rate": 3.662
+  },
+  {
+   "start": 212.134,
+   "end": 230.154,
+   "text": "So the core of our design was very simple. A jobs table with a status column, a payload column, a run a column, and an attempts counter. Workers select the next available row for update skip lock to the work and mark it done. There's also a heartbeat, so if a worker dies halfway through a job, another one can pick it up.",
+   "rms": 0.10231,
+   "rate": 3.496
+  },
+  {
+   "start": 230.47,
+   "end": 238.41,
+   "text": "But honestly, the first version was about 200 lines of code. And I will admit, I was a little smug about it. Part that actually sold me was this.",
+   "rms": 0.10026,
+   "rate": 3.652
+  },
+  {
+   "start": 238.598,
+   "end": 250.73,
+   "text": "When you enqueue a job inside the same transaction that changes the data, they succeed together or they fail together. You can't have an invoice roll with no job to send it and you can't have a job pointing at an inverse that got rolled back.",
+   "rms": 0.07672,
+   "rate": 3.792
+  },
+  {
+   "start": 250.982,
+   "end": 269.386,
+   "text": "you is a promise to do something later. If the promise lies somewhere else, you spend the rest of your life reconciling promises against reality. If it lives in the same place as the data, there is nothing to reconcile. That was the whole argument, and I still believe it. Okay, I can see someone in the front row already making a face, and yes, we will get to the bad parts.",
+   "rms": 0.06451,
+   "rate": 3.912
+  },
+  {
+   "start": 269.542,
+   "end": 271.242,
+   "text": "There are definitely bad parts.",
+   "rms": 0.05344,
+   "rate": 2.941
+  },
+  {
+   "start": 271.366,
+   "end": 272.874,
+   "text": "with first benchmarks.",
+   "rms": 0.05428,
+   "rate": 1.989
+  },
+  {
+   "start": 273.062,
+   "end": 278.89,
+   "text": "Look at this chart, this is incredible. We went from about 2000 jobs a second to over 40,000 jobs a second.",
+   "rms": 0.07187,
+   "rate": 3.603
+  },
+  {
+   "start": 279.078,
+   "end": 280.874,
+   "text": "20 times faster than scene right?",
+   "rms": 0.07261,
+   "rate": 3.341
+  },
+  {
+   "start": 280.998,
+   "end": 286.506,
+   "text": "and you see the blue line here, versus the orange line here, and then this little spike right at the end.",
+   "rms": 0.09974,
+   "rate": 3.813
+  },
+  {
+   "start": 286.854,
+   "end": 289.002,
+   "text": "That's where we turned on the second worker pool.",
+   "rms": 0.09668,
+   "rate": 4.19
+  },
+  {
+   "start": 289.126,
+   "end": 289.674,
+   "text": "huge",
+   "rms": 0.16221,
+   "rate": 1.825
+  },
+  {
+   "start": 289.99,
+   "end": 291.658,
+   "text": "absolutely massive improvement.",
+   "rms": 0.10895,
+   "rate": 1.799
+  },
+  {
+   "start": 292.102,
+   "end": 311.69,
+   "text": "Now in fairness this was on my laptop with empty payloads and no other traffic, so it tells you almost nothing about production. But it made a great slide for the planning meeting. So we migrated. It took about three months, mostly because we did a job type by job type with both systems running side by side and a little dashboard comparing what each one did.",
+   "rms": 0.08742,
+   "rate": 3.42
+  },
+  {
+   "start": 311.942,
+   "end": 323.594,
+   "text": "And that part went fine, genuinely fine. I don't have a funny story about the migration itself which I think is the nicest thing you can say about a migration. Problems started around month 5 and they started very quietly.",
+   "rms": 0.07678,
+   "rate": 3.433
+  },
+  {
+   "start": 323.782,
+   "end": 347.9,
+   "text": "One morning a database engineer messaged me and said, \"Hey, why is your job's table 80 gigabytes?\" And I said, \"That's impossible. There are like four rows in, and I went and checked, and there were in fact four rows in it. Four live rows and several hundred million dead ones. Every time a job got picked up, updated, finished and deleted, Postgres left behind an old version of that row, and Auto Vacuum couldn't keep up with how fast we were churning.",
+   "rms": 0.07314,
+   "rate": 3.441
+  },
+  {
+   "start": 348.23,
+   "end": 369.66,
+   "text": "So we had a table that was, logically, the size of a sticky note, and physically, the size of a small country. And every query that touched it was waiting through all of that. Fixed there was a mix of things. We tuned AutoVacuum much more aggressively for that one table. We stopped deleting finished jobs and started moving them into a partitioned history table, and now we drop old partitions instead of deleting rows.",
+   "rms": 0.08693,
+   "rate": 3.5
+  },
+  {
+   "start": 369.958,
+   "end": 374.154,
+   "text": "If you take one practical thing away to night, partition anything that's a pen and then delete.",
+   "rms": 0.0901,
+   "rate": 4.051
+  },
+  {
+   "start": 374.406,
+   "end": 376.33,
+   "text": "Dropping a partition is basically free.",
+   "rms": 0.09164,
+   "rate": 3.119
+  },
+  {
+   "start": 376.582,
+   "end": 378.986,
+   "text": "deleting 100 million roses weekend.",
+   "rms": 0.12171,
+   "rate": 2.08
+  },
+  {
+   "start": 379.238,
+   "end": 381.706,
+   "text": "Quick Tandon why I find my place in the slides.",
+   "rms": 0.11035,
+   "rate": 4.052
+  },
+  {
+   "start": 381.83,
+   "end": 386.474,
+   "text": "Our office has a coffee machine that's connected to the network for some reason. It has an IP address.",
+   "rms": 0.10779,
+   "rate": 4.091
+  },
+  {
+   "start": 386.758,
+   "end": 388.746,
+   "text": "It shows up in our Asset Inventory.",
+   "rms": 0.10029,
+   "rate": 3.521
+  },
+  {
+   "start": 389.062,
+   "end": 400.778,
+   "text": "Every quarter security asks who owns it and every quarter. Nobody does. It's the most reliable piece of infrastructure we have. It has never once been down. I don't know what it's running and I'm afraid to find out. Okay, back to jobs.",
+   "rms": 0.08799,
+   "rate": 3.67
+  },
+  {
+   "start": 400.998,
+   "end": 402.698,
+   "text": "when we design the jobs table.",
+   "rms": 0.10366,
+   "rate": 3.529
+  },
+  {
+   "start": 402.982,
+   "end": 405.194,
+   "text": "Each job type got a retry strategy.",
+   "rms": 0.08824,
+   "rate": 3.165
+  },
+  {
+   "start": 405.414,
+   "end": 407.018,
+   "text": "A calf fixed away.",
+   "rms": 0.10847,
+   "rate": 2.494
+  },
+  {
+   "start": 407.206,
+   "end": 427.772,
+   "text": "or no retry. And as a joke, one of the engineers added an option called \"hope\". Hope met retry immediately forever. It wasn't documented, except for a comment in the code that said, \"Please do not use this\". Much later, a new engineer setting up a sync with a partner's API read the code, which made them the only person who ever had. They saw the option at picked hope.",
+   "rms": 0.06721,
+   "rate": 3.404
+  },
+  {
+   "start": 427.846,
+   "end": 441.45,
+   "text": "because it sounded optimistic that afternoon the partners APA went down. We sent them more requests in a few hours than in the entire previous year. We removed hope that evening and I think about it every time someone says a joke is harmless.",
+   "rms": 0.06278,
+   "rate": 3.234
+  },
+  {
+   "start": 441.67,
+   "end": 443.53,
+   "text": "Okay, so after all the",
+   "rms": 0.13921,
+   "rate": 2.688
+  },
+  {
+   "start": 443.718,
+   "end": 451.978,
+   "text": "We had a system that worked pretty well. Jobs were transactional, we could query them, we could see everything. Then the product team launched Live Tracking.",
+   "rms": 0.09587,
+   "rate": 3.148
+  },
+  {
+   "start": 452.102,
+   "end": 456.202,
+   "text": "The tracking means \"everybody\" sends its location every few seconds.",
+   "rms": 0.06257,
+   "rate": 2.439
+  },
+  {
+   "start": 456.486,
+   "end": 476.764,
+   "text": "and lots of different things want to react to that. The map, the arrival estimates. The customer notifications, the analytics pipeline. And we tried to put that through the jobs table too, because by then the jobs table was our hammer and everything looked like a nail. And it fell over, not dramatically. It just got slower and slower until the arrival estimates were arriving after the vans did.",
+   "rms": 0.06868,
+   "rate": 3.403
+  },
+  {
+   "start": 477.126,
+   "end": 489.066,
+   "text": "when I eventually understood as if we'd been treating all background work as one kind of thing. It isn't. Some work is a letter, it has to arrive exactly once, and it's fine if it takes a minute, and voices pay statements password or sets.",
+   "rms": 0.0812,
+   "rate": 3.769
+  },
+  {
+   "start": 489.35,
+   "end": 509.404,
+   "text": "Other work is more like someone shouting a location across a room. If you miss one, the next one is coming in a moment anyway. You don't want a durable, carefully tracked record of every shout. You want it fast, and you want the old ones thrown away. Our mistake wasn't picking posters, and it wasn't picking rabbit and cue before that. Our mistake was making the decision once, for everything.",
+   "rms": 0.07704,
+   "rate": 3.54
+  },
+  {
+   "start": 509.478,
+   "end": 513.61,
+   "text": "and then defending it. So now location updates go through a streaming system.",
+   "rms": 0.10459,
+   "rate": 3.146
+  },
+  {
+   "start": 513.926,
+   "end": 516.042,
+   "text": "and the job's table handles the letters.",
+   "rms": 0.11806,
+   "rate": 3.308
+  },
+  {
+   "start": 516.23,
+   "end": 517.098,
+   "text": "2 systems",
+   "rms": 0.10269,
+   "rate": 2.304
+  },
+  {
+   "start": 517.286,
+   "end": 521.194,
+   "text": "which is what we started with, except now each one is doing the thing it's actually good at.",
+   "rms": 0.10313,
+   "rate": 4.606
+  },
+  {
+   "start": 521.446,
+   "end": 523.178,
+   "text": "So what's the biggest lesson from all this?",
+   "rms": 0.09183,
+   "rate": 4.619
+  },
+  {
+   "start": 523.494,
+   "end": 524.266,
+   "text": "What's the secret",
+   "rms": 0.09468,
+   "rate": 3.886
+  },
+  {
+   "start": 524.518,
+   "end": 542.57,
+   "text": "Honestly, the secret is monitoring. The number one most important thing you can do. The absolute best investment you will ever make is monitoring everything. Seriously, I cannot stress this enough. Dashboards, alerts, metrics, it's a total game changer. If you're not monitoring, what are you even doing? Monitoring.",
+   "rms": 0.09904,
+   "rate": 2.714
+  },
+  {
+   "start": 542.79,
+   "end": 544.298,
+   "text": "monitoring",
+   "rms": 0.11867,
+   "rate": 0.663
+  },
+  {
+   "start": 544.486,
+   "end": 550.762,
+   "text": "Okay, and this is the link slide I warned you about. There's a write up on our engineering blog with the actual table schemas.",
+   "rms": 0.08221,
+   "rate": 3.824
+  },
+  {
+   "start": 550.95,
+   "end": 554.378,
+   "text": "and a couple of mailing list threads that helped us a lot with vacuum tuning.",
+   "rms": 0.07503,
+   "rate": 4.376
+  },
+  {
+   "start": 554.662,
+   "end": 557.002,
+   "text": "I'll post the slides in the meetup channel tonight.",
+   "rms": 0.10107,
+   "rate": 3.846
+  },
+  {
+   "start": 557.158,
+   "end": 563.306,
+   "text": "And, the obligatory bit, we are hiring mostly back in a couple of data roles so come find me by the pizza.",
+   "rms": 0.10468,
+   "rate": 3.578
+  },
+  {
+   "start": 563.814,
+   "end": 565.258,
+   "text": "if that's interesting to you.",
+   "rms": 0.07604,
+   "rate": 3.463
+  },
+  {
+   "start": 565.446,
+   "end": 568.842,
+   "text": "That's it for me, thank you. I think we have about 10 minutes for questions.",
+   "rms": 0.07209,
+   "rate": 4.417
+  },
+  {
+   "start": 569.19,
+   "end": 575.05,
+   "text": "There's a mic going around, so please wait for it. Otherwise, the recording just hears me saying great question to silence.",
+   "rms": 0.07681,
+   "rate": 3.584
+  },
+  {
+   "start": 575.814,
+   "end": 579.306,
+   "text": "Hi thanks great talk. Did you look at advisory locks at all?",
+   "rms": 0.15438,
+   "rate": 3.436
+  },
+  {
+   "start": 579.462,
+   "end": 582.89,
+   "text": "instead of skip locked. I've seen a few libraries go that way.",
+   "rms": 0.14791,
+   "rate": 3.501
+  },
+  {
+   "start": 583.174,
+   "end": 596.138,
+   "text": "We did look at them. They worked, but they're tied to the database session, and with our connection pooler that got confusing very fast. Skip-locked was just easier for us to reason about, though I wouldn't say advisory locks are wrong. Got it. Thanks.",
+   "rms": 0.09379,
+   "rate": 3.394
+  },
+  {
+   "start": 596.294,
+   "end": 603.978,
+   "text": "Hi, I'm Lena. I'm curious about the politics side. Moving your whole job system is a big ass, so how did you get leadership to agree to it?",
+   "rms": 0.08592,
+   "rate": 3.644
+  },
+  {
+   "start": 604.87,
+   "end": 624.956,
+   "text": "Honestly, I tried the normal way first. I made a deck. I had diagrams. I had a cost estimate. It went nowhere. Everybody nodded and nothing happened. So I printed out a month of the pager history for the broker. Every alert, every time stamp, every person who got woken up. It was a pretty thick stack of paper and I put it on RVP's desk and didn't see anything.",
+   "rms": 0.10223,
+   "rate": 3.485
+  },
+  {
+   "start": 625.286,
+   "end": 637.034,
+   "text": "She read the whole thing, then she walked over and asked me which of those had woken me up personally and I said, \"All of the ones at night.\" And she said, \"Okay, do it. The deck never came up again.\" \"That's great. I'm stealing that.\"",
+   "rms": 0.08091,
+   "rate": 3.916
+  },
+  {
+   "start": 637.606,
+   "end": 639.274,
+   "text": "These two paper works.",
+   "rms": 0.10762,
+   "rate": 2.398
+  },
+  {
+   "start": 639.398,
+   "end": 641.546,
+   "text": "Nobody can close a tab on paper.",
+   "rms": 0.11576,
+   "rate": 3.259
+  },
+  {
+   "start": 641.926,
+   "end": 650.634,
+   "text": "Hey Marcus, so this is less of a question than more of a comment. We had a similar setup at my last job, except we were on my SQL.",
+   "rms": 0.11157,
+   "rate": 3.33
+  },
+  {
+   "start": 650.79,
+   "end": 671.292,
+   "text": "And we did something kind of like your history table, but with a nightly cron job. And then later we moved to, I think it was a different approach. I'd have to check. Anyway, it was similar. So I guess my question is, did you consider Maya Scowell? We didn't mostly because we were already on posters for everything else and adding a second database just for the queue would have defeated the point.",
+   "rms": 0.10284,
+   "rate": 3.609
+  },
+  {
+   "start": 671.622,
+   "end": 674.762,
+   "text": "But it sounds like you went through something similar, which is reassuring.",
+   "rms": 0.07811,
+   "rate": 3.822
+  },
+  {
+   "start": 674.95,
+   "end": 683.946,
+   "text": "Yeah, yeah, totally. Can I sneak in another one? What's the craziest out-as-you've ever had? Like the absolute wildest worst thing that ever went down top three.",
+   "rms": 0.1516,
+   "rate": 3.001
+  },
+  {
+   "start": 684.454,
+   "end": 704.508,
+   "text": "Oh wow okay. Number one, there was one that was really, really bad. Unbelievable. I can't actually talk about it because it involved a customer and our lawyers would be extremely out-set with me. Number two and number three are honestly also under that umbrella. So sorry, the answer is I have great stories and you'll have to buy me a drink and sign something. Next question.",
+   "rms": 0.10093,
+   "rate": 3.341
+  },
+  {
+   "start": 704.742,
+   "end": 706.506,
+   "text": "One more for me if that's okay.",
+   "rms": 0.15819,
+   "rate": 3.968
+  },
+  {
+   "start": 706.694,
+   "end": 708.586,
+   "text": "If you are starting from scratch tomorrow.",
+   "rms": 0.1604,
+   "rate": 3.7
+  },
+  {
+   "start": 708.838,
+   "end": 710.154,
+   "text": "What would you do differently?",
+   "rms": 0.14829,
+   "rate": 3.799
+  },
+  {
+   "start": 710.726,
+   "end": 730.972,
+   "text": "I rate the part that deletes things first. Every system I've built that stores data eventually needs to forget data. And forgetting is always the part we bolt on at the end, under pressure, after the disk fills up. The history table, partitions, the retention policy, all of that should have been in the very first design. If you know how your data dies, you know a lot about how it should live.",
+   "rms": 0.09424,
+   "rate": 3.606
+  },
+  {
+   "start": 731.142,
+   "end": 732.426,
+   "text": "Let's start there.",
+   "rms": 0.08302,
+   "rate": 2.336
+  },
+  {
+   "start": 732.678,
+   "end": 754.94,
+   "text": "Sorry, one last one. Do you still have the rabbetum? Hugh cluster running? Technically, yes, it's still running. We moved everything off it, and as far as we know, nothing uses it. But it still gets traffic, and nobody knows from where. So why not just turn it off? Someone did suggest we unplug it and see who complains. And to be fair, that's exactly how we discovered our last few internal customers.",
+   "rms": 0.10833,
+   "rate": 3.279
+  },
+  {
+   "start": 755.142,
+   "end": 762.186,
+   "text": "One of them was a coffee machine. Okay, I think that's time. Thank you all, really. Go get pizza before the next speaker starts.",
+   "rms": 0.06815,
+   "rate": 3.407
+  },
+  {
+   "start": 762.502,
+   "end": 763.69,
+   "text": "Thanks, Priya.",
+   "rms": 0.1304,
+   "rate": 1.684
+  }
+ ],
+ "timings": {
+  "load": 1.4,
+  "vad": 6.13,
+  "asr": 340.9
+ }
+}

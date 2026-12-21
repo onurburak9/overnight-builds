@@ -1,0 +1,56 @@
+{
+ "per": {
+  "A": {
+   "hits": "4/7",
+   "iou50": 4,
+   "sentence_cuts": 0,
+   "line_cuts": 2,
+   "decoys": 1,
+   "log_tail": [
+    "clip06   492.3-  510.0s score 0.522  Your goal set is a diary of your past mistakes, not a map of the futur",
+    "clip07   553.0-  589.9s score 0.463  We built a flow for canceling a gym membership, and the agent's voice ",
+    "timings {'load': 0.41, 'vad': 6.76, 'asr': 303.8, 'score': 90.45, 'render': 6.35, 'total': 97.75}"
+   ]
+  },
+  "B": {
+   "hits": "5/7",
+   "iou50": 4,
+   "sentence_cuts": 0,
+   "line_cuts": 2,
+   "decoys": 1,
+   "log_tail": [
+    "clip06   641.6-  668.5s score 0.438  He's got the headband, he's calling plays, he's waiting people off. An",
+    "clip07   682.5-  710.9s score 0.562  Yeah, this is actually a safety thing, so when I made the ghost pepper",
+    "timings {'load': 1.16, 'vad': 8.79, 'asr': 296.77, 'score': 96.91, 'render': 1.89, 'total': 100.15}"
+   ]
+  },
+  "C": {
+   "hits": "7/8",
+   "iou50": 6,
+   "sentence_cuts": 0,
+   "line_cuts": 8,
+   "decoys": 1,
+   "log_tail": [
+    "clip07   604.7-  635.4s score 0.469  Honestly, I tried the normal way first. I made a deck. I had diagrams.",
+    "clip08   710.6-  727.8s score 0.351  I rate the part that deletes things first. Every system I've built tha",
+    "timings {'load': 1.4, 'vad': 6.13, 'asr': 340.9, 'score': 36.63, 'render': 2.66, 'total': 388.27}"
+   ]
+  },
+  "D": {
+   "hits": "4/8",
+   "iou50": 4,
+   "sentence_cuts": 0,
+   "line_cuts": 5,
+   "decoys": 1,
+   "log_tail": [
+    "clip07   454.2-  502.0s score 0.420  Oh come on. fine I played Sunday League for a while, and it might give",
+    "clip08   553.7-  591.0s score 0.353  Kat wants to know if we've ever been to a match together, we have once",
+    "timings {'load': 0.57, 'vad': 5.7, 'asr': 315.19, 'score': 20.68, 'render': 2.07, 'total': 344.84}"
+   ]
+  }
+ },
+ "total": "20/30",
+ "sentence_cuts": 0,
+ "line_cuts": 17,
+ "decoys": 4
+}

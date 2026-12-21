@@ -1,0 +1,921 @@
+{
+ "source": "/tmp/bench/B/stream.wav",
+ "duration": 760.98,
+ "segments": [
+  {
+   "start": 0.646,
+   "end": 1.45,
+   "text": "Alright we're up",
+   "rms": 0.10072,
+   "rate": 3.731
+  },
+  {
+   "start": 1.702,
+   "end": 2.282,
+   "text": "H.F",
+   "rms": 0.08206,
+   "rate": 1.724
+  },
+  {
+   "start": 2.438,
+   "end": 3.786,
+   "text": "Welcome to Sunday Hangs",
+   "rms": 0.07653,
+   "rate": 2.967
+  },
+  {
+   "start": 4.326,
+   "end": 4.97,
+   "text": "And Jordan",
+   "rms": 0.08571,
+   "rate": 3.106
+  },
+  {
+   "start": 5.19,
+   "end": 6.73,
+   "text": "I've got Priy and Marcus with me",
+   "rms": 0.08024,
+   "rate": 4.545
+  },
+  {
+   "start": 7.302,
+   "end": 8.234,
+   "text": "Hi everybody.",
+   "rms": 0.09408,
+   "rate": 2.146
+  },
+  {
+   "start": 8.71,
+   "end": 13.386,
+   "text": "What's up? My camera's doing the thing again, hold on. It's fine, you look like a painting.",
+   "rms": 0.08759,
+   "rate": 3.636
+  },
+  {
+   "start": 13.51,
+   "end": 14.73,
+   "text": "at blurry painting.",
+   "rms": 0.09544,
+   "rate": 2.459
+  },
+  {
+   "start": 15.334,
+   "end": 19.082,
+   "text": "Okay is that better? Unplug it and plugged it back in.",
+   "rms": 0.10729,
+   "rate": 2.935
+  },
+  {
+   "start": 19.654,
+   "end": 24.106,
+   "text": "Yeah, now we can see you. And your laundry. Ignore the laundry.",
+   "rms": 0.11635,
+   "rate": 2.695
+  },
+  {
+   "start": 24.518,
+   "end": 45.308,
+   "text": "How was everybody's week before we start? Priya, you had the thing with the car? Oh, the car's fine. It was just a flat. I sat at the tire place for two hours watching a cooking show with no sound. What were they cooking? I genuinely don't know. Something with a lot of butter. That's every cooking show. My week was fine. Work, Jim, work. I did finally fix my sink.",
+   "rms": 0.10746,
+   "rate": 3.415
+  },
+  {
+   "start": 45.83,
+   "end": 46.89,
+   "text": "yourself",
+   "rms": 0.10463,
+   "rate": 0.943
+  },
+  {
+   "start": 47.206,
+   "end": 53.162,
+   "text": "with a video, took 3 hours and 1 trip to the hardware store. But it doesn't drip anymore.",
+   "rms": 0.14167,
+   "rate": 3.022
+  },
+  {
+   "start": 53.606,
+   "end": 75.58,
+   "text": "I'm proud of you, man. Okay, so the plan today is basketball for a bit, and then pre-abroad hot sauce, which I'm a little scared of. You should be a little scared. Here's the thing before we start. Quick schedule stuff. We're moving the stream to seven next week instead of six, and the week after that we might skip because Marcus has a wedding. It's my cousin's wedding. It's on a Sunday witch who does that.",
+   "rms": 0.0897,
+   "rate": 3.504
+  },
+  {
+   "start": 76.102,
+   "end": 82.73,
+   "text": "and the code for the shirts is still the same, it's the show name and the number 26, all caps, that works until the end of the month.",
+   "rms": 0.10837,
+   "rate": 4.225
+  },
+  {
+   "start": 83.174,
+   "end": 83.978,
+   "text": "cut it.",
+   "rms": 0.10035,
+   "rate": 2.488
+  },
+  {
+   "start": 84.486,
+   "end": 87.818,
+   "text": "Also thank you to everyone who came in from the clip last week.",
+   "rms": 0.09813,
+   "rate": 3.902
+  },
+  {
+   "start": 88.038,
+   "end": 91.658,
+   "text": "There's a bunch of new names in chat, welcome. Hi new people.",
+   "rms": 0.1271,
+   "rate": 3.315
+  },
+  {
+   "start": 92.134,
+   "end": 94.922,
+   "text": "Welcome, we're not usually this organized.",
+   "rms": 0.13399,
+   "rate": 2.152
+  },
+  {
+   "start": 95.174,
+   "end": 109.578,
+   "text": "Whenever this organized. Ok. Sobaskible. Marcus, how was the run on Thursday? Wait, is this the Thursday at the rec center or the outdoor one? Outdoor. The rec center's been closed for the floor thing. Still, that's been like two months.",
+   "rms": 0.08103,
+   "rate": 2.846
+  },
+  {
+   "start": 110.15,
+   "end": 115.082,
+   "text": "they keep saying next week. It's always next week. Ok sorry, go ahead.",
+   "rms": 0.12884,
+   "rate": 2.636
+  },
+  {
+   "start": 115.686,
+   "end": 118.602,
+   "text": "Thursday was good, Thursday was weird, actually.",
+   "rms": 0.11419,
+   "rate": 2.401
+  },
+  {
+   "start": 118.726,
+   "end": 121.13,
+   "text": "You know Glenn, Glenn with an e-brace.",
+   "rms": 0.13159,
+   "rate": 2.912
+  },
+  {
+   "start": 121.478,
+   "end": 122.794,
+   "text": "blend with the knee brace",
+   "rms": 0.12474,
+   "rate": 3.799
+  },
+  {
+   "start": 123.174,
+   "end": 130.218,
+   "text": "K so you know how Glenn calls every single foul. You breathe on him foul. You look at him foul. Tasi Gwen.",
+   "rms": 0.10208,
+   "rate": 3.123
+  },
+  {
+   "start": 130.47,
+   "end": 132.01,
+   "text": "Also Thursday were all fit up.",
+   "rms": 0.11508,
+   "rate": 3.896
+  },
+  {
+   "start": 132.326,
+   "end": 139.626,
+   "text": "And this new guy finally goes man, who do you think you are, a ref? And Glenn just goes yet and pulls out his phone and shows us.",
+   "rms": 0.11148,
+   "rate": 3.836
+  },
+  {
+   "start": 139.91,
+   "end": 142.986,
+   "text": "He's a certified high school referee, 12 years.",
+   "rms": 0.10893,
+   "rate": 2.601
+  },
+  {
+   "start": 143.142,
+   "end": 144.426,
+   "text": "He does run weekends.",
+   "rms": 0.0891,
+   "rate": 3.115
+  },
+  {
+   "start": 144.646,
+   "end": 147.626,
+   "text": "We've been arguing calls with a professional the whole time.",
+   "rms": 0.08942,
+   "rate": 3.356
+  },
+  {
+   "start": 147.846,
+   "end": 153.994,
+   "text": "No way, and the worst part is he was right unlike every call. We just didn't want him to be.",
+   "rms": 0.12724,
+   "rate": 3.253
+  },
+  {
+   "start": 154.502,
+   "end": 165.674,
+   "text": "That is amazing, okay so is Glenn still calling everything? Oh more than ever, he has the authority now. Honestly, I kind of respect it. Yeah, I mean, at least he knows the rules.",
+   "rms": 0.10304,
+   "rate": 3.043
+  },
+  {
+   "start": 165.798,
+   "end": 175.178,
+   "text": "Half the guys at our corkthink traveling is a feeling. Traveling is a feeling. If it feels like traveling, it's traveling. That's not how it works.",
+   "rms": 0.06522,
+   "rate": 2.772
+  },
+  {
+   "start": 175.302,
+   "end": 182.09,
+   "text": "That's how it works in our court. Okay, I'm house to me, by the way. Glens, I mean, not yours.",
+   "rms": 0.09357,
+   "rate": 2.946
+  },
+  {
+   "start": 182.278,
+   "end": 187.274,
+   "text": "Glenn's knee is a mystery. He's had the brace for four years. Nobody's ever asked.",
+   "rms": 0.08231,
+   "rate": 3.002
+  },
+  {
+   "start": 187.59,
+   "end": 206.666,
+   "text": "He's been validated. Yeah, and so I wanted to bring up the scoring thing, because we argued about this in the group chat. Oh, here we go. So at our court, we play games to 11 by ones and twos. And Marcus wants 21. 21 is real basketball. 11 is a snack. You blink and it's over and you didn't even get warm.",
+   "rms": 0.11241,
+   "rate": 3.303
+  },
+  {
+   "start": 207.11,
+   "end": 216.426,
+   "text": "That's the point though. Eleven needs more games, which means more people get on the court. You played a 21. There's 10 guys sitting on the side for 40 minutes getting cold and angry.",
+   "rms": 0.14541,
+   "rate": 3.65
+  },
+  {
+   "start": 216.646,
+   "end": 222.826,
+   "text": "But the games mean nothing. A team can get lucky for 11 points. 21. The better team wins.",
+   "rms": 0.09945,
+   "rate": 2.913
+  },
+  {
+   "start": 223.174,
+   "end": 232.042,
+   "text": "Take up Marcus. Nobody is getting drafted. The better team is whoever showed up with legs a day. Okay, that's, I mean, that's not wrong, but I'm still right.",
+   "rms": 0.12219,
+   "rate": 3.27
+  },
+  {
+   "start": 232.678,
+   "end": 234.282,
+   "text": "I think we solved nothing.",
+   "rms": 0.11472,
+   "rate": 3.117
+  },
+  {
+   "start": 234.598,
+   "end": 241.866,
+   "text": "As usual. Ok chat is going crazy. Someone says play to 15. Compromise. 15 is for cowards.",
+   "rms": 0.08898,
+   "rate": 2.339
+  },
+  {
+   "start": 242.79,
+   "end": 244.362,
+   "text": "who is 15 for cowards.",
+   "rms": 0.14558,
+   "rate": 3.181
+  },
+  {
+   "start": 244.646,
+   "end": 246.122,
+   "text": "It's literally in the middle.",
+   "rms": 0.13512,
+   "rate": 3.388
+  },
+  {
+   "start": 246.662,
+   "end": 257.706,
+   "text": "That's what makes it cowardly. Pick a side. Okay, I'm real talk though our court's been packed lately. Like Saturday there were four teams waiting. It's weather. Everybody comes out when it's nice.",
+   "rms": 0.10084,
+   "rate": 2.988
+  },
+  {
+   "start": 258.374,
+   "end": 261.93,
+   "text": "and then November hits and he's just the six of us and Glenn.",
+   "rms": 0.14734,
+   "rate": 3.656
+  },
+  {
+   "start": 262.374,
+   "end": 263.946,
+   "text": "and Glenn's whistle.",
+   "rms": 0.11498,
+   "rate": 1.908
+  },
+  {
+   "start": 264.198,
+   "end": 276.266,
+   "text": "Does he have a whistle now? I'm saying it's only a matter of time. Okay um, let me rid some chaff. Hold on, let me get it up on the screen. While you do that I'm getting a drink. Anybody want anything?",
+   "rms": 0.1359,
+   "rate": 3.48
+  },
+  {
+   "start": 276.646,
+   "end": 278.154,
+   "text": "You're at your house, Marcus.",
+   "rms": 0.14093,
+   "rate": 3.316
+  },
+  {
+   "start": 278.374,
+   "end": 279.338,
+   "text": "We're at our houses",
+   "rms": 0.13525,
+   "rate": 4.149
+  },
+  {
+   "start": 279.462,
+   "end": 282.026,
+   "text": "Right, I forgot how the internet works.",
+   "rms": 0.07957,
+   "rate": 2.73
+  },
+  {
+   "start": 282.342,
+   "end": 287.178,
+   "text": "Ok, it's loading. My laptop is so slow. I think it's from like 2019.",
+   "rms": 0.10611,
+   "rate": 2.895
+  },
+  {
+   "start": 287.494,
+   "end": 290.186,
+   "text": "You need a new laptop. I need a lot of things.",
+   "rms": 0.14599,
+   "rate": 4.086
+  },
+  {
+   "start": 290.566,
+   "end": 299.498,
+   "text": "Is it up? It's up. Ok, so, big question from chat. Toastman asks, \"Did you ever settle the thing with the green shorts guy?\" Oh, the green shorts.",
+   "rms": 0.10364,
+   "rate": 3.135
+  },
+  {
+   "start": 299.718,
+   "end": 306.026,
+   "text": "Yeah, so he talked about that. Basically it's the same as last time he said he'd come back on the Tuesday after the thing.",
+   "rms": 0.11766,
+   "rate": 3.805
+  },
+  {
+   "start": 306.182,
+   "end": 307.562,
+   "text": "right after the thing at the park",
+   "rms": 0.08375,
+   "rate": 5.072
+  },
+  {
+   "start": 308.102,
+   "end": 311.114,
+   "text": "Yeah so we'll see. It's kind of on hold.",
+   "rms": 0.1148,
+   "rate": 2.988
+  },
+  {
+   "start": 311.27,
+   "end": 314.602,
+   "text": "Ok toast man, it's on whole. Next one.",
+   "rms": 0.10312,
+   "rate": 2.401
+  },
+  {
+   "start": 314.982,
+   "end": 319.05,
+   "text": "Can I talk about hot sauce now? I've been holding these jars this whole time.",
+   "rms": 0.1236,
+   "rate": 3.687
+  },
+  {
+   "start": 319.27,
+   "end": 333.994,
+   "text": "Now go go. Show the jars. Okay, so this one is a hat and arrow and mango and this one is a red holopane deal with garlic. Both fermented for about three weeks. Okay, can you explain the fermented part because I don't know what that means. Like is it rotten?",
+   "rms": 0.10608,
+   "rate": 3.464
+  },
+  {
+   "start": 334.118,
+   "end": 338.09,
+   "text": "It's not rotten. It's controlled rotten. That's not comforting.",
+   "rms": 0.07905,
+   "rate": 2.266
+  },
+  {
+   "start": 338.214,
+   "end": 347.85,
+   "text": "Ok so the actual rule that matters is salt. You weigh your peppers and your water together and you add 2 to 3% of that weight in salt. So a kilo of peppers and water.",
+   "rms": 0.11723,
+   "rate": 3.632
+  },
+  {
+   "start": 347.974,
+   "end": 362.858,
+   "text": "20 to 30 grams of salt. My first batch I thought. I'll go light 1% healthier. Within a week there was fuzzy white mold all over the top and I had to throw out the whole jar. Salt is the thing that lets the good bacteria win. So you need a scale.",
+   "rms": 0.11294,
+   "rate": 3.494
+  },
+  {
+   "start": 363.334,
+   "end": 368.266,
+   "text": "You need a scale, don't eyeball salt, eyeballing salt is how you grow a science project.",
+   "rms": 0.14979,
+   "rate": 3.244
+  },
+  {
+   "start": 368.614,
+   "end": 371.466,
+   "text": "\"Okay,\" noted. \"I'm so how long do you leave it?\"",
+   "rms": 0.09452,
+   "rate": 3.506
+  },
+  {
+   "start": 371.686,
+   "end": 375.082,
+   "text": "And where do you even get a scale, like a kitchen scale?",
+   "rms": 0.15233,
+   "rate": 3.534
+  },
+  {
+   "start": 375.718,
+   "end": 379.882,
+   "text": "Yeah, the normal kitchen scale, they're cheap, I use mine for coffee too.",
+   "rms": 0.13885,
+   "rate": 3.122
+  },
+  {
+   "start": 380.454,
+   "end": 382.954,
+   "text": "Freeways her coffee, of course she does.",
+   "rms": 0.10019,
+   "rate": 2.8
+  },
+  {
+   "start": 383.494,
+   "end": 391.562,
+   "text": "It makes a difference. Depends. Two weeks, three weeks. You taste it. And where do you keep it while it's going? Like the fridge?",
+   "rms": 0.09297,
+   "rate": 2.975
+  },
+  {
+   "start": 391.814,
+   "end": 396.65,
+   "text": "No room temperature. Somewhere dark and not too hot. A cabinet is good.",
+   "rms": 0.12625,
+   "rate": 2.688
+  },
+  {
+   "start": 396.806,
+   "end": 398.986,
+   "text": "A cabinet, not a closet.",
+   "rms": 0.07312,
+   "rate": 2.294
+  },
+  {
+   "start": 399.398,
+   "end": 400.778,
+   "text": "or get to the closet.",
+   "rms": 0.07323,
+   "rate": 3.623
+  },
+  {
+   "start": 401.158,
+   "end": 402.858,
+   "text": "but we're getting to the closet.",
+   "rms": 0.07041,
+   "rate": 3.529
+  },
+  {
+   "start": 403.238,
+   "end": 423.9,
+   "text": "You taste the controlled rot. Yes, Marcus. Okay, I have to ask. Tell them about the closet. Oh no. Okay. So, you're supposed to let the gas out of the jar every day. Be called it burping. And I went away for a long weekend. And I did not burp the door. And I'd put it in my bedroom closet because it was dark. And my roommate is home. Two in the morning.",
+   "rms": 0.11496,
+   "rate": 3.533
+  },
+  {
+   "start": 424.166,
+   "end": 434.218,
+   "text": "and she hears this huge bang. She thinks someone shot through the wall. She calls me crying. And when I get home, the lady is stuck in my ceiling, and every shirt I own is orange.",
+   "rms": 0.13111,
+   "rate": 3.581
+  },
+  {
+   "start": 434.63,
+   "end": 435.786,
+   "text": "in the ceiling.",
+   "rms": 0.18684,
+   "rate": 2.595
+  },
+  {
+   "start": 435.974,
+   "end": 440.906,
+   "text": "It's still there. I didn't patch it. It's like a trophy now. That's incredible.",
+   "rms": 0.08747,
+   "rate": 2.839
+  },
+  {
+   "start": 441.126,
+   "end": 446.378,
+   "text": "Okay, I'm buying an airlock for you for your birthday. I have hair looks now, I learned.",
+   "rms": 0.10875,
+   "rate": 3.237
+  },
+  {
+   "start": 446.662,
+   "end": 448.234,
+   "text": "What's an airlock for chat?",
+   "rms": 0.09234,
+   "rate": 3.181
+  },
+  {
+   "start": 448.614,
+   "end": 455.626,
+   "text": "It's a little plastic lid thing that lets gas out but doesn't let air in. They're cheap, you can get a pack of them for not much.",
+   "rms": 0.08983,
+   "rate": 3.851
+  },
+  {
+   "start": 456.07,
+   "end": 459.626,
+   "text": "Wish I'd known about them before your shirts did. Yeah, me too.",
+   "rms": 0.13358,
+   "rate": 3.375
+  },
+  {
+   "start": 460.262,
+   "end": 464.874,
+   "text": "Okay, so, are we tasting? Are we doing it? Wait, which one first?",
+   "rms": 0.0777,
+   "rate": 2.819
+  },
+  {
+   "start": 465.094,
+   "end": 468.33,
+   "text": "I want the mild one first, neither of them is mild.",
+   "rms": 0.12896,
+   "rate": 3.399
+  },
+  {
+   "start": 468.518,
+   "end": 476.554,
+   "text": "But the manga won his friend Leer at the start. At the start. I don't like that you said at the start. Jett is saying do it, do it, do it.",
+   "rms": 0.09137,
+   "rate": 3.858
+  },
+  {
+   "start": 476.742,
+   "end": 480.778,
+   "text": "chat doesn't have to eat it. we're doing it, here put some on a chip.",
+   "rms": 0.11829,
+   "rate": 3.717
+  },
+  {
+   "start": 480.966,
+   "end": 481.93,
+   "text": "How much?",
+   "rms": 0.08773,
+   "rate": 2.075
+  },
+  {
+   "start": 482.214,
+   "end": 484.554,
+   "text": "just a little, a little dot.",
+   "rms": 0.11866,
+   "rate": 2.564
+  },
+  {
+   "start": 484.934,
+   "end": 487.562,
+   "text": "Okay, oh okay that's nice",
+   "rms": 0.09598,
+   "rate": 1.903
+  },
+  {
+   "start": 487.878,
+   "end": 490.474,
+   "text": "That's actually sweet, that's fruity.",
+   "rms": 0.12399,
+   "rate": 1.926
+  },
+  {
+   "start": 490.662,
+   "end": 491.53,
+   "text": "wait for",
+   "rms": 0.09567,
+   "rate": 2.304
+  },
+  {
+   "start": 491.686,
+   "end": 494.794,
+   "text": "Oh, oh no. Okay, there it is.",
+   "rms": 0.16032,
+   "rate": 2.252
+  },
+  {
+   "start": 495.174,
+   "end": 496.042,
+   "text": "There it is.",
+   "rms": 0.15577,
+   "rate": 3.456
+  },
+  {
+   "start": 497.062,
+   "end": 499.114,
+   "text": "That's the habener I'll catch you now.",
+   "rms": 0.13152,
+   "rate": 3.411
+  },
+  {
+   "start": 499.59,
+   "end": 510.922,
+   "text": "Marcus described it for a che- a scale of 1 to 10. It's like a 7, no an 8. It keeps going up the longer I talk. Stop talking then. I can't, it's my job.",
+   "rms": 0.09984,
+   "rate": 3.089
+  },
+  {
+   "start": 511.366,
+   "end": 519.85,
+   "text": "He's sweating already. I'm fine. I'm fine. Can somebody get me milk? Okay, so, while Marcus recovers, the jalapeno one.",
+   "rms": 0.10905,
+   "rate": 2.357
+  },
+  {
+   "start": 520.07,
+   "end": 530.826,
+   "text": "Here's the full breakdown. That one was 400 grams of red jalapenos, 60 grams of garlic, and then the brine was 600 grams of water, so 1,060.",
+   "rms": 0.09198,
+   "rate": 2.51
+  },
+  {
+   "start": 531.078,
+   "end": 532.874,
+   "text": "and then the salt from there.",
+   "rms": 0.07529,
+   "rate": 3.341
+  },
+  {
+   "start": 533.158,
+   "end": 547.594,
+   "text": "Okay. And then I took the same ratio as the batch from before, the one from the spring. But swapped the onion for a more garlic, and I blended it at day 19 instead of day 21. Cool, cool. Okay, I'm back. I can feel my face again.",
+   "rms": 0.11397,
+   "rate": 3.325
+  },
+  {
+   "start": 547.814,
+   "end": 552.554,
+   "text": "Do you want to try the whole pain though one? Not right now. Give me like 10 minutes.",
+   "rms": 0.12889,
+   "rate": 3.797
+  },
+  {
+   "start": 552.774,
+   "end": 570.858,
+   "text": "I'll try it. Okay. Oh, that's good. That's garlicky. That's like a pizza sauce. Right? That one goes on everything. Inks tuckos pizza. I would put this on eggs. Can I keep this jar? You can have a jar. Not this jar. This jar is for the stream. Okay, fair.",
+   "rms": 0.1069,
+   "rate": 2.765
+  },
+  {
+   "start": 571.27,
+   "end": 578.282,
+   "text": "The chat is asking if you sell it. No, I don't sell it. I just give it to people. Selling it is like a whole thing with permits.",
+   "rms": 0.13951,
+   "rate": 3.993
+  },
+  {
+   "start": 578.982,
+   "end": 580.33,
+   "text": "Yeah, see out of that.",
+   "rms": 0.09255,
+   "rate": 3.709
+  },
+  {
+   "start": 580.614,
+   "end": 583.786,
+   "text": "Maybe someday, like a little stand at the farmer's market.",
+   "rms": 0.14875,
+   "rate": 3.153
+  },
+  {
+   "start": 584.038,
+   "end": 587.562,
+   "text": "I would buy from that stand. I would watch from a safe distance.",
+   "rms": 0.09509,
+   "rate": 3.689
+  },
+  {
+   "start": 588.454,
+   "end": 603.658,
+   "text": "So actually disconnects to basketball because Priya tell the story about the other team. Oh yeah, okay, so there's this crew from across town that comes to our court on Saturdays. And they're really good and they're kind of trash talkers. They're mean. Just say mean.",
+   "rms": 0.10849,
+   "rate": 3.026
+  },
+  {
+   "start": 603.814,
+   "end": 612.202,
+   "text": "They're mean so I decided peace offering. I brought a jar of the ghost pepper batch and I said hey made this try it and they all loaded up their chips like tough guys.",
+   "rms": 0.14537,
+   "rate": 4.053
+  },
+  {
+   "start": 612.55,
+   "end": 622.09,
+   "text": "And then the game started and two of their guys were just, like, bent over at half court, crying, asking for water. We won by nine and they have not trashed talked me once since.",
+   "rms": 0.12776,
+   "rate": 3.669
+  },
+  {
+   "start": 622.246,
+   "end": 626.57,
+   "text": "That's a war crime. That was a gift. Did they ever ask for a recipe?",
+   "rms": 0.10195,
+   "rate": 3.469
+  },
+  {
+   "start": 626.886,
+   "end": 630.41,
+   "text": "One of them did actually, quietly, like after.",
+   "rms": 0.13958,
+   "rate": 2.27
+  },
+  {
+   "start": 630.694,
+   "end": 631.594,
+   "text": "respect.",
+   "rms": 0.06472,
+   "rate": 1.111
+  },
+  {
+   "start": 631.878,
+   "end": 636.394,
+   "text": "Okay, and I'm still a little scared of you. Okay, so I have a thought about pickup generally.",
+   "rms": 0.0991,
+   "rate": 3.986
+  },
+  {
+   "start": 636.582,
+   "end": 654.346,
+   "text": "Go. Fake up basketball is the only place on earth where a forty year old accountant genuinely believes he's a point guard. He's got the headband, he's calling place, he's waiting people off, and on Monday he's going to go back to doing spread. Shoots like nothing happened. That's literally Dave. I didn't say Dave. I'm not naming anybody.",
+   "rms": 0.07529,
+   "rate": 3.321
+  },
+  {
+   "start": 654.694,
+   "end": 655.914,
+   "text": "It's Dave.",
+   "rms": 0.06946,
+   "rate": 1.639
+  },
+  {
+   "start": 656.262,
+   "end": 659.242,
+   "text": "Ok I'm, chat says we should make the Ava Hot Sauce.",
+   "rms": 0.10902,
+   "rate": 3.691
+  },
+  {
+   "start": 659.942,
+   "end": 661.578,
+   "text": "Does Dave watch the stream?",
+   "rms": 0.11597,
+   "rate": 3.056
+  },
+  {
+   "start": 661.766,
+   "end": 662.762,
+   "text": "I don't think so",
+   "rms": 0.08206,
+   "rate": 4.016
+  },
+  {
+   "start": 662.982,
+   "end": 669.002,
+   "text": "I hope not. If you're watching Dave, we love you. We do love Dave. He brings the extra ball.",
+   "rms": 0.1055,
+   "rate": 3.156
+  },
+  {
+   "start": 669.382,
+   "end": 671.722,
+   "text": "State is the backbone of the court, honestly.",
+   "rms": 0.0704,
+   "rate": 3.419
+  },
+  {
+   "start": 671.91,
+   "end": 682.858,
+   "text": "I could do a day's sauce. Mild but thinks it's hot. Ha, that's perfect. Okay, I'm... what else? Oh, Priya the glove thing. Hell the glove thing. He will need to hear it.",
+   "rms": 0.10634,
+   "rate": 3.014
+  },
+  {
+   "start": 683.206,
+   "end": 695.37,
+   "text": "Yeah, this is actually a safety thing. So when I made the ghost pepper batch, I didn't wear gloves. I just washed my hands after really well twice or so. And then the night, I went to take my contacts out.",
+   "rms": 0.10431,
+   "rate": 3.371
+  },
+  {
+   "start": 695.654,
+   "end": 696.714,
+   "text": "Oh no.",
+   "rms": 0.15896,
+   "rate": 1.887
+  },
+  {
+   "start": 697.03,
+   "end": 703.146,
+   "text": "I could not open my eye for like 40 minutes. I was sitting on the bathroom floor with a bag of frozen peas on my face.",
+   "rms": 0.16146,
+   "rate": 4.251
+  },
+  {
+   "start": 703.43,
+   "end": 705.354,
+   "text": "soap doesn't get the pepper oil off.",
+   "rms": 0.13312,
+   "rate": 3.638
+  },
+  {
+   "start": 705.478,
+   "end": 717.514,
+   "text": "It just spreads around. Or glows. Every time. Even if you think you're fine, you're not fine. That's the lesson of the stream right there. I'm going to be honest, I'm never touching my eyes again after hearing at.",
+   "rms": 0.10908,
+   "rate": 3.24
+  },
+  {
+   "start": 718.054,
+   "end": 728.362,
+   "text": "Okay, I think we're about a time. I'm anybody of anything else? Wait, wait before we go. Are we playing this week? Like Wednesday? I can do Wednesday. Bea?",
+   "rms": 0.10987,
+   "rate": 2.813
+  },
+  {
+   "start": 728.774,
+   "end": 731.466,
+   "text": "When day works, I'll bring the jalapeno on.",
+   "rms": 0.16213,
+   "rate": 2.972
+  },
+  {
+   "start": 732.166,
+   "end": 735.754,
+   "text": "Yeah, bring the jalapeno one. That one that can actually handle.",
+   "rms": 0.10064,
+   "rate": 3.066
+  },
+  {
+   "start": 736.006,
+   "end": 737.29,
+   "text": "Bring note 2",
+   "rms": 0.15255,
+   "rate": 2.336
+  },
+  {
+   "start": 737.478,
+   "end": 747.018,
+   "text": "Ok, Wednesday at the usual spot. Chat, you're not invited, sir. Unless you're good. Also somebody bring a pump. Every ball at that court is flat.",
+   "rms": 0.12118,
+   "rate": 2.725
+  },
+  {
+   "start": 747.302,
+   "end": 754.922,
+   "text": "I'll bring the pump. Then I'll bring the gloves, apparently. Unless you're good. I just want to say 21. 11.",
+   "rms": 0.10576,
+   "rate": 2.625
+  },
+  {
+   "start": 755.238,
+   "end": 760.394,
+   "text": "Okay, bye everybody. Remember next week's at 7. Bye. Peace.",
+   "rms": 0.09448,
+   "rate": 1.939
+  }
+ ],
+ "timings": {
+  "load": 0.44,
+  "vad": 4.12,
+  "asr": 87.94
+ }
+}

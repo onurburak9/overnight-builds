@@ -1,0 +1,36 @@
+{
+ "mode": "text",
+ "tune_ids": [
+  "A",
+  "B"
+ ],
+ "hold_ids": [
+  "C",
+  "D"
+ ],
+ "weights": {
+  "hook": -0.2,
+  "complete": 0.3,
+  "novelty": 0.1,
+  "density": 0.15,
+  "specifics": 0.05,
+  "turn": 0.05,
+  "length": 0.4,
+  "housekeeping": 0.0,
+  "invite": 0.1,
+  "reaction": -0.2,
+  "vague": -0.2,
+  "narrative": 0.0,
+  "sustained": 0.1,
+  "loudness": 0.1,
+  "rate": 0.05
+ },
+ "tune": [
+  0.8571428571428571,
+  0.003948636904847589
+ ],
+ "hold": [
+  0.3125,
+  0.032711712287387305
+ ]
+}

@@ -1,0 +1,11 @@
+Leave one stream out: unit-weight signs learned on 3 streams, scored on the 4th (resegmented, no edge check)
+held out A: unit 3/7  frozen 4/7  structure-only 4/7  signs: -hook +length +invite +sustained
+held out B: unit 2/7  frozen 2/7  structure-only 3/7  signs: +length +invite -vague +sustained
+held out C: unit 5/8  frozen 3/8  structure-only 5/8  signs: -hook +length +invite +reaction -vague +sustained
+held out D: unit 3/8  frozen 4/8  structure-only 5/8  signs: -hook +novelty +density +length +invite +reaction -vague +narrative +sustained
+total: unit 13/30 (43%)  frozen 13/30 (43%)  structure-only 17/30 (57%)
+
+Fixed rules (no fitting; vetoes chosen from the decoy design, so not fully blind), all 4 streams:
+structure (length+sustained)                     17/30 (57%) decoys 4  A:4/7 B:3/7 C:5/8 D:5/8
+structure + vetoes (-housekeeping -vague -hook)  17/30 (57%) decoys 4  A:6/7 B:2/7 C:5/8 D:4/8
+structure + vetoes + invite + reaction           18/30 (60%) decoys 5  A:6/7 B:3/7 C:5/8 D:4/8
