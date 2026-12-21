@@ -1,0 +1,7 @@
+[
+ {"id": "M1_prefix_over_exact", "old": "        for p in self.names:\n            if p.lower() == w:\n                return p, None\n", "new": ""},
+ {"id": "M2_undo_no_unfoul", "old": "        if fouled:\n            self.out.discard(p)\n            self.on.add(p)\n", "new": ""},
+ {"id": "M3_and1_no_ft", "old": "\"and1\": {\"pts\": 3, \"fgm\": 1, \"fga\": 1, \"ftm\": 1, \"fta\": 1}", "new": "\"and1\": {\"pts\": 3, \"fgm\": 1, \"fga\": 1}"},
+ {"id": "M4_six_fouls", "old": "self.stats[p][\"pf\"] >= 5", "new": "self.stats[p][\"pf\"] >= 6"},
+ {"id": "M5_rejected_undoable", "old": "        if p in self.out:\n            return {\"ok\": False, \"error\": \"fouled_out\"}\n        if p not in self.on:\n            return {\"ok\": False, \"error\": \"not_on_court\"}\n", "new": "        if p in self.out:\n            return {\"ok\": False, \"error\": \"fouled_out\"}\n"}
+]

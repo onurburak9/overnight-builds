@@ -1,0 +1,635 @@
+{
+ "task": "courtside_game",
+ "build": "courtside_game-B-1",
+ "passed": 87,
+ "total": 87,
+ "rate": 1.0,
+ "by_clause": {
+  "C0": {
+   "passed": 13,
+   "total": 13
+  },
+  "C1": {
+   "passed": 1,
+   "total": 1
+  },
+  "F1": {
+   "passed": 1,
+   "total": 1
+  },
+  "F2": {
+   "passed": 3,
+   "total": 3
+  },
+  "F3": {
+   "passed": 1,
+   "total": 1
+  },
+  "K1": {
+   "passed": 13,
+   "total": 13
+  },
+  "K2": {
+   "passed": 2,
+   "total": 2
+  },
+  "K3": {
+   "passed": 3,
+   "total": 3
+  },
+  "K4": {
+   "passed": 1,
+   "total": 1
+  },
+  "K5": {
+   "passed": 1,
+   "total": 1
+  },
+  "P1": {
+   "passed": 3,
+   "total": 3
+  },
+  "P2": {
+   "passed": 4,
+   "total": 4
+  },
+  "P3": {
+   "passed": 1,
+   "total": 1
+  },
+  "Q1": {
+   "passed": 1,
+   "total": 1
+  },
+  "Q2": {
+   "passed": 1,
+   "total": 1
+  },
+  "Q3": {
+   "passed": 2,
+   "total": 2
+  },
+  "R1": {
+   "passed": 1,
+   "total": 1
+  },
+  "R2": {
+   "passed": 1,
+   "total": 1
+  },
+  "S1": {
+   "passed": 1,
+   "total": 1
+  },
+  "S2": {
+   "passed": 3,
+   "total": 3
+  },
+  "S3": {
+   "passed": 4,
+   "total": 4
+  },
+  "T1": {
+   "passed": 4,
+   "total": 4
+  },
+  "U1": {
+   "passed": 8,
+   "total": 8
+  },
+  "V2": {
+   "passed": 14,
+   "total": 14
+  }
+ },
+ "tests": [
+  {
+   "test": "test_K1_bad_clock_formats[10:01]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_bad_clock_formats[9:60]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_bad_clock_formats[abc]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_bad_clock_formats[9-58]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_bad_clock_formats[]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_bad_clock_formats[-1:00]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_bad_clock_formats[09:5]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_bad_clock_formats[1:5]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_good_clock_formats[10:00]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_good_clock_formats[9:58]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_good_clock_formats[0:07]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_good_clock_formats[0:00]",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K1_ot_length_limit",
+   "clause": "K1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K2_clock_cannot_go_up",
+   "clause": "K2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K2_first_call_of_period_any_clock",
+   "clause": "K2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K3_end_period_needs_zero",
+   "clause": "K3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K3_regulation_win_ends_game",
+   "clause": "K3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K3_tie_goes_to_overtime_repeatedly",
+   "clause": "K3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K4_game_over_rejects_everything",
+   "clause": "K4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K5_rejected_call_keeps_clock",
+   "clause": "K5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai two-pts-2]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai 3-3pm-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai miss 2-fga-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai miss three-3pa-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai free throw-ftm-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai miss ft-fta-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai rebound-reb-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai assist-ast-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai steal-stl-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[Kai turnover-tov-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_stat_table[foul Kai-pf-1]",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_events",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C0_prefix_and_ambiguity",
+   "clause": "C0",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_C1_bench_and_fouled_out",
+   "clause": "C1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S1_starters",
+   "clause": "S1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S2_sub_and_order",
+   "clause": "S2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S2_sub_errors",
+   "clause": "S2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S2_fouled_out_in_checked_before_team",
+   "clause": "S2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_minutes_simple",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_minutes_across_periods",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_minutes_only_up_to_last_clock",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_sub_back_in",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_F1_team_fouls_and_reset",
+   "clause": "F1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_F2_bonus_flag",
+   "clause": "F2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_F2_bonus_resets_next_period",
+   "clause": "F2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_F2_only_pf_has_bonus",
+   "clause": "F2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_F3_foul_out_stops_minutes",
+   "clause": "F3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T1_timeouts",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T1_timeouts_last_whole_game",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T1_unknown_team",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T1_custom_count",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_undo_stat",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_undo_nothing",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_undo_does_not_cross_period",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_undo_sub_moves_minutes_back",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_undo_foul_out",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_undo_timeout",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_undo_clock_checked",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_U1_undo_is_not_undoable",
+   "clause": "U1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[Kai]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[Kai dunk]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[end]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[end game]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[sub Bea for]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[timeout]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[timeout Home now]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[foul]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[undo please]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[Kai dime]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call[Kai block]",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_call_before_bad_clock",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_bad_clock_before_names",
+   "clause": "V2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_case_and_spaces",
+   "clause": "R2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_Q1_keys",
+   "clause": "Q1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_Q2_team_score",
+   "clause": "Q2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_Q3_state_initial",
+   "clause": "Q3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_Q3_clock_format",
+   "clause": "Q3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P1_header_regulation",
+   "clause": "P1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P1_header_ot_and_final",
+   "clause": "P1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P1_final_regulation",
+   "clause": "P1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_P3_full_report",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_unused_players_left_out",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_bench_player_who_played_listed",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_sort_points_then_roster",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_no_trailing_newline",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R1_small_roster",
+   "clause": "R1",
+   "passed": true,
+   "message": ""
+  }
+ ],
+ "loc": 280,
+ "leak": [],
+ "pipeline": "B",
+ "rep": 1,
+ "calls": 5,
+ "minutes": 9.91
+}

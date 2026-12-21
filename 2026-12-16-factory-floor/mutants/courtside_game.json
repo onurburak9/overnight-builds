@@ -1,0 +1,10 @@
+[
+ {"id": "M1_teamfouls_never_reset", "old": "            tfouls = {t: 0 for t in self.team_names}\n            for e in", "new": "            for e in"},
+ {"id": "M2_bonus_at_4", "old": "r[\"bonus\"] = self.tfouls[self.team_of[p]] >= 5", "new": "r[\"bonus\"] = self.tfouls[self.team_of[p]] >= 4"},
+ {"id": "M3_undo_crosses_period", "old": "mine = [i for i, e in enumerate(self.events) if e[\"period\"] == self.period]", "new": "mine = list(range(len(self.events)))"},
+ {"id": "M4_no_ot_on_tie", "old": "if self.period >= self.periods and scores[0] != scores[1]:", "new": "if self.period >= self.periods:"},
+ {"id": "M5_minutes_not_to_last_clock", "old": "            if end is not None:\n                cursor = run(cursor, end)", "new": "            if end is not None and end == 0:\n                cursor = run(cursor, end)"},
+ {"id": "M6_sort_by_name", "old": "ps.sort(key=lambda p: (-self.st[p][\"pts\"], order[p]))", "new": "ps.sort(key=lambda p: (-self.st[p][\"pts\"], p))"},
+ {"id": "M7_final_no_ot_tag", "old": "label = \"FINAL\" + (\" (OT)\" if self.period > self.periods else \"\")", "new": "label = \"FINAL\""},
+ {"id": "M8_dime_allowed", "old": "(\"assist\",): \"ast\",", "new": "(\"assist\",): \"ast\", (\"dime\",): \"ast\","}
+]

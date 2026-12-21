@@ -1,0 +1,12 @@
+{
+ "task": "turn_replay",
+ "pipeline": "A",
+ "rep": 2,
+ "stages": {
+  "solo": {
+   "start": 1797496737.8993194,
+   "end": 1797496795.3993194
+  }
+ },
+ "mode": "brownfield"
+}

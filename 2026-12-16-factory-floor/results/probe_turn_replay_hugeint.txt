@@ -1,0 +1,9 @@
+Conformance probe: P3 says t must be an int or float, finite, >= 0. A huge int is finite, so it should be accepted (end = t, no errors).
+reference | end at 10**20 (finite int, fits a float): errors=[] end_set=True ; end at 10**400 (finite int, too big for a float): RAISES OverflowError
+turn_replay-A-1-bf | end at 10**20 (finite int, fits a float): errors=[] end_set=True ; end at 10**400 (finite int, too big for a float): errors=[] end_set=True
+turn_replay-A-1 | end at 10**20 (finite int, fits a float): errors=[] end_set=True ; end at 10**400 (finite int, too big for a float): RAISES OverflowError
+turn_replay-A-2-bf | end at 10**20 (finite int, fits a float): errors=[] end_set=True ; end at 10**400 (finite int, too big for a float): errors=[(1, 'bad_t')] end_set=False
+turn_replay-A-2 | end at 10**20 (finite int, fits a float): errors=[] end_set=True ; end at 10**400 (finite int, too big for a float): errors=[] end_set=True
+turn_replay-B-1 | end at 10**20 (finite int, fits a float): errors=[] end_set=True ; end at 10**400 (finite int, too big for a float): errors=[] end_set=True
+turn_replay-C-1-bf | end at 10**20 (finite int, fits a float): errors=[] end_set=True ; end at 10**400 (finite int, too big for a float): errors=[] end_set=True
+turn_replay-C-2-bf | end at 10**20 (finite int, fits a float): errors=[] end_set=True ; end at 10**400 (finite int, too big for a float): errors=[] end_set=True
