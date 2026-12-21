@@ -1,0 +1,4 @@
+1:17 run, render r1 of this container, parakeet_hw hotword 1.5, gym VAD 0.7/0.2/3, 3 games x 164 calls:
+parser | system | cond | hw | vad | calls | ok | asr_err | of_which_no_text | of_which_wrong_player | parser_err | WER
+snap2 | parakeet_hw | clean | 1.5 | 0.7/0.2/3 | 164 | 70% | 27% | 4% | 7% | 3% | 30%
+snap2 | parakeet_hw | gym10 | 1.5 | 0.7/0.2/3 | 164 | 49% | 48% | 16% | 9% | 3% | 46%

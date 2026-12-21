@@ -1,0 +1,35 @@
+4:17 run. Same held-out render as results/confirm_sim.txt. The repeat is the same Piper keeper voice reading the same words,
+with fresh noise at the same level; a real keeper would likely rephrase, so this is a rough guide, not a bound.
+
+say it again: repeat heard right, results/streams_heldout/snap2_parakeet_hw_*_vadautocausal_guard.json
+cond | why re-asked | calls | repeat logged right
+hbabble10 | heard as nothing | 43 | 40%
+hbabble10 | wrong, asked | 16 | 19%
+hbabble5 | heard as nothing | 66 | 29%
+hbabble5 | wrong, asked | 20 | 35%
+hclean | heard as nothing | 24 | 54%
+hclean | wrong, asked | 24 | 54%
+htest10 | heard as nothing | 37 | 43%
+htest10 | wrong, asked | 18 | 22%
+all | all | 248 | 37%
+
+say it again: repeat heard right, results/streams_heldout/snap2_parakeet_hw_*_vadautocausal_guard.json, Piper speed 0.8
+cond | why re-asked | calls | repeat logged right
+hbabble10 | heard as nothing | 43 | 42%
+hbabble10 | wrong, asked | 16 | 38%
+hbabble5 | heard as nothing | 66 | 30%
+hbabble5 | wrong, asked | 20 | 45%
+hclean | heard as nothing | 24 | 54%
+hclean | wrong, asked | 24 | 54%
+htest10 | heard as nothing | 37 | 43%
+htest10 | wrong, asked | 18 | 17%
+all | all | 248 | 40%
+
+Take-aways:
+- A repeat of the same words is logged right only about 4 times in 10 (37% at normal speed, 40% slower; 54% in quiet,
+  17-45% in babble). The calls that fail once are mostly hard for this recognizer (names it mishears, homophones like
+  "steel"), so saying them again the same way often fails again.
+- So confirm_sim's "say it again" rows are an upper bound: with these repeat rates, about 6 in 10 of the fixes it credits
+  would need a second fallback.
+- Product reading: after one failed try, switch to a tap (pick the player and the stat on screen) rather than asking for
+  voice again.

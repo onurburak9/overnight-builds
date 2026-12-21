@@ -1,0 +1,11 @@
+1:17 run, tuning set (hwsweep2.jsonl, same render for both boosts), snap2:
+clean boost 1.5 0.736 with loop guard 0.755 re-decoded 7.7% 220
+gym10 boost 1.5 0.636 with loop guard 0.641 re-decoded 0.9% 220
+Loops (a word 3+ times in a row) in 440 decodes: boost 1.5 = 19 (8 on Kai, 5 Sam, 3 Rosa), boost 1.0 = 0, no boost = 0.
+Own-voice kit dry run (30-line card, one Piper voice 77, clean, no guard): 63.3% right, WER 43%; 2 of the 11 misses were Kai loops.
+Game streams, render r4 of the 1:17 container (keeper voice, 3 games x 164 calls), snap2 boost 1.5, with vs without guard:
+gym VAD clean 70.1 -> 70.1%, gym10 48.8 -> 48.8% (no loops either way); push-to-talk tight clean 72.6 -> 72.6%,
+gym10 60.4 -> 60.4% (2 loop lines -> 0). The guard is neutral on the game voice and +1.9 points on the 4 tuning voices.
+Own-voice dry run again (same 30 recordings): guard 1.5 -> 1.0 still looped once ("Kai Kai ... Kai Fao" at 1.0 too), so the
+guard now falls back to no boost as a last step (own_voice; bench --guard still stops at 1.0). WER 43% -> 33% (1.0 step)
+-> 26% (with the no-boost step); call accuracy 63.3% each time (the de-looped text "Kai Fau" still misses "foul").

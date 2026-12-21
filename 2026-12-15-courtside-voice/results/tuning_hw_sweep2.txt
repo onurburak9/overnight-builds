@@ -1,0 +1,12 @@
+Tuning set (220 isolated blind calls, 4 non-game Piper voices) re-rendered in the 1:17 run (new container, new render), snap2, all systems on the SAME render.
+'@S' = hotword score S; '-Lee' = 'Lee' left out of the boost list (names are the only hotwords for Parakeet). layup->lee = calls with 'layup' said that came out with 'lee'.
+parakeet clean exact 0.659 name 0.611 layup->lee 0 220
+parakeet gym10 exact 0.577 name 0.519 layup->lee 0 220
+parakeet_hw@1.0 clean exact 0.727 name 0.722 layup->lee 2 220
+parakeet_hw@1.0 gym10 exact 0.636 name 0.617 layup->lee 4 220
+parakeet_hw@1.0-Lee clean exact 0.723 name 0.710 layup->lee 0 220
+parakeet_hw@1.0-Lee gym10 exact 0.627 name 0.593 layup->lee 0 220
+parakeet_hw@1.5 clean exact 0.736 name 0.765 layup->lee 3 220
+parakeet_hw@1.5 gym10 exact 0.636 name 0.642 layup->lee 5 220
+parakeet_hw@1.5-Lee clean exact 0.732 name 0.759 layup->lee 0 220
+parakeet_hw@1.5-Lee gym10 exact 0.632 name 0.617 layup->lee 0 220

@@ -1,0 +1,12 @@
+1:17 run, render r1 of this container: why push-to-talk had higher per-line WER (clean 44% vs 31% always-on).
+parakeet_hw hotword 1.5 + snap2, 3 games x 164 calls. "ptt" = button window (call +-0.15 s) plus the bench's extra
+0.25 s pre-roll and 0.1 s tail (0.4 s before the call in all); "ptt_tight" = button window only.
+setup | cond | WER | call accuracy | extra words vs reference | lines with a word repeated 3+ times (of 328, both conds)
+ptt       | clean | 49.7% | 75.0% | 136 | 17
+ptt       | gym10 | 40.8% | 55.5% |  48 |
+ptt_tight | clean | 32.9% | 74.4% |  34 |  2
+ptt_tight | gym10 | 37.2% | 58.5% |  34 |
+Cause confirmed: the pre-roll pulls in the tail of the previous line, and with name hotwords the beam search
+sometimes loops on a name ("Kai Kai Kai ... Kai Steel" for "Kai steal"). Snapping already ignores the loops (collapsing
+repeated words changed no event), so event accuracy barely moves on clean; at gym10 tight is +3 points.
+Suggest: push-to-talk should pass only the button window (ptt_tight) when the page is next re-exported.

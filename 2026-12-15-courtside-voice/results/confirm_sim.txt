@@ -1,0 +1,79 @@
+4:17 run, NEW container, NEW render of the held-out set (render_heldout.py, same seeds/voices; this render's numbers differ from results/heldout.txt by a few points, e.g. quiet 69.5 vs 73.8, as earlier renders did).
+
+== always-on: snap2 + Parakeet + boost 1.5 + guard, auto_causal VAD ==
+confirm simulation on results/streams_heldout/snap2_parakeet_hw_*_vadautocausal_guard.json; mean over games; score off = |Blue diff| + |Gray diff|
+cond | policy | games | score off (of true total) | exact final | box cells wrong | asks per min
+hbabble10 | ask all drop | 3 | 23.0 of 42 | 0/3 | 42.7 | 6.1
+hbabble10 | ask all fix | 3 | 12.7 of 42 | 0/3 | 26.0 | 6.1
+hbabble10 | ask<0.75 drop | 3 | 21.7 of 42 | 0/3 | 43.7 | 1.9
+hbabble10 | ask<0.75 fix | 3 | 16.3 of 42 | 0/3 | 36.0 | 1.9
+hbabble10 | ask<0.9 drop | 3 | 23.0 of 42 | 0/3 | 43.3 | 3.0
+hbabble10 | ask<0.9 fix | 3 | 16.3 of 42 | 0/3 | 33.3 | 3.0
+hbabble10 | no confirm | 3 | 15.7 of 42 | 0/3 | 42.7 | 0.0
+hbabble5 | ask all drop | 3 | 30.0 of 42 | 0/3 | 53.0 | 4.8
+hbabble5 | ask all fix | 3 | 18.3 of 42 | 0/3 | 37.7 | 4.8
+hbabble5 | ask<0.75 drop | 3 | 27.7 of 42 | 0/3 | 52.0 | 1.8
+hbabble5 | ask<0.75 fix | 3 | 22.7 of 42 | 0/3 | 46.0 | 1.8
+hbabble5 | ask<0.9 drop | 3 | 28.7 of 42 | 0/3 | 52.3 | 2.5
+hbabble5 | ask<0.9 fix | 3 | 21.3 of 42 | 0/3 | 44.0 | 2.5
+hbabble5 | no confirm | 3 | 20.7 of 42 | 0/3 | 50.0 | 0.0
+hclean | ask all drop | 3 | 19.0 of 42 | 0/3 | 40.0 | 6.9
+hclean | ask all fix | 3 | 5.0 of 42 | 0/3 | 16.7 | 6.9
+hclean | ask<0.75 drop | 3 | 18.0 of 42 | 0/3 | 36.0 | 2.2
+hclean | ask<0.75 fix | 3 | 6.0 of 42 | 0/3 | 21.3 | 2.2
+hclean | ask<0.9 drop | 3 | 19.0 of 42 | 0/3 | 39.7 | 3.2
+hclean | ask<0.9 fix | 3 | 5.7 of 42 | 0/3 | 18.7 | 3.2
+hclean | no confirm | 3 | 8.0 of 42 | 0/3 | 39.7 | 0.0
+htest10 | ask all drop | 3 | 22.3 of 42 | 0/3 | 42.7 | 6.1
+htest10 | ask all fix | 3 | 12.3 of 42 | 0/3 | 28.3 | 6.1
+htest10 | ask<0.75 drop | 3 | 20.0 of 42 | 0/3 | 40.7 | 1.9
+htest10 | ask<0.75 fix | 3 | 14.0 of 42 | 0/3 | 34.0 | 1.9
+htest10 | ask<0.9 drop | 3 | 21.0 of 42 | 0/3 | 40.7 | 2.9
+htest10 | ask<0.9 fix | 3 | 13.7 of 42 | 0/3 | 33.3 | 2.9
+htest10 | no confirm | 3 | 12.3 of 42 | 0/3 | 41.7 | 0.0
+wrong events asked about (conf < 0.9): 86; of these 25 still give the true call's team the same points
+
+== human push-to-talk with 0.5 s buffer ==
+confirm simulation on results/streams_heldout/snap2_parakeet_hw_*_ptt_human_buf_guard.json; mean over games; score off = |Blue diff| + |Gray diff|
+cond | policy | games | score off (of true total) | exact final | box cells wrong | asks per min
+hbabble10 | ask all drop | 3 | 21.3 of 42 | 0/3 | 39.3 | 5.9
+hbabble10 | ask all fix | 3 | 12.0 of 42 | 0/3 | 25.7 | 5.9
+hbabble10 | ask<0.75 drop | 3 | 20.7 of 42 | 0/3 | 39.3 | 1.9
+hbabble10 | ask<0.75 fix | 3 | 14.0 of 42 | 0/3 | 30.3 | 1.9
+hbabble10 | ask<0.9 drop | 3 | 21.3 of 42 | 0/3 | 40.3 | 2.9
+hbabble10 | ask<0.9 fix | 3 | 13.3 of 42 | 0/3 | 30.0 | 2.9
+hbabble10 | no confirm | 3 | 14.3 of 42 | 0/3 | 38.7 | 0.0
+hbabble5 | ask all drop | 3 | 26.3 of 42 | 0/3 | 48.7 | 5.1
+hbabble5 | ask all fix | 3 | 16.3 of 42 | 0/3 | 34.3 | 5.1
+hbabble5 | ask<0.75 drop | 3 | 23.3 of 42 | 0/3 | 47.7 | 1.6
+hbabble5 | ask<0.75 fix | 3 | 18.3 of 42 | 0/3 | 44.3 | 1.6
+hbabble5 | ask<0.9 drop | 3 | 25.0 of 42 | 0/3 | 49.3 | 2.6
+hbabble5 | ask<0.9 fix | 3 | 19.0 of 42 | 0/3 | 42.0 | 2.6
+hbabble5 | no confirm | 3 | 18.7 of 42 | 0/3 | 53.7 | 0.0
+hclean | ask all drop | 3 | 19.7 of 42 | 0/3 | 33.3 | 6.9
+hclean | ask all fix | 3 | 7.7 of 42 | 0/3 | 17.3 | 6.9
+hclean | ask<0.75 drop | 3 | 19.0 of 42 | 0/3 | 34.0 | 2.1
+hclean | ask<0.75 fix | 3 | 9.3 of 42 | 0/3 | 21.7 | 2.1
+hclean | ask<0.9 drop | 3 | 19.7 of 42 | 0/3 | 34.0 | 2.9
+hclean | ask<0.9 fix | 3 | 9.3 of 42 | 0/3 | 21.3 | 2.9
+hclean | no confirm | 3 | 9.3 of 42 | 0/3 | 37.3 | 0.0
+htest10 | ask all drop | 3 | 24.3 of 42 | 0/3 | 44.3 | 5.7
+htest10 | ask all fix | 3 | 13.0 of 42 | 0/3 | 29.3 | 5.7
+htest10 | ask<0.75 drop | 3 | 20.7 of 42 | 0/3 | 41.7 | 1.8
+htest10 | ask<0.75 fix | 3 | 13.7 of 42 | 0/3 | 34.3 | 1.8
+htest10 | ask<0.9 drop | 3 | 21.3 of 42 | 0/3 | 42.3 | 2.6
+htest10 | ask<0.9 fix | 3 | 13.0 of 42 | 0/3 | 33.0 | 2.6
+htest10 | no confirm | 3 | 12.7 of 42 | 0/3 | 40.7 | 0.0
+wrong events asked about (conf < 0.9): 66; of these 20 still give the true call's team the same points
+
+Take-aways (4:17 run):
+- "ask all" is a bound: the keeper confirms every logged event. Even then, quiet ends ~5 of 42 points off and no game is exact,
+  because calls that never became an event (missed by the detector or heard as nothing) can't be asked about.
+- Dropping an event on "no" makes the final score WORSE (quiet 8 -> 19 points off): the log already runs short of points
+  (missed calls), and about 3 in 10 of the wrong events asked about (25 of 86, ask<0.9) still carry the right team's
+  points with a wrong detail (player on the same team, assist), so deleting them loses real points.
+  On "no" the phone has to ask the keeper to say the call again (fix), not delete it.
+- With fix, ask<0.9 gets most of the box-score gain of asking everything at half the prompts (quiet: 40 -> 19 cells wrong,
+  ~3 prompts a minute vs ~7). The score gain is small in babble (about 16 points off at 10 dB either way) because missed calls dominate there.
+- So the confirm step needs a second half: a way to catch calls that were never logged, e.g. a short tone for every logged
+  event (silence after a call = missed) or an end-of-game review against the players' own count.
