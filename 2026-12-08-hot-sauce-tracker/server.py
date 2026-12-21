@@ -5,6 +5,7 @@
 
 Routes (everything else is 404, so .env and data/ can never be fetched):
     GET  /, /index.html  the page (auth)
+    GET  /atlas          the Heat Atlas page, when atlas.html sits next to server.py (auth)
     GET  /healthz        "ok" (no auth, for the deploy check)
     GET  /api/data       the JSON, or null before the first save (auth)
     PUT  /api/data       replace the JSON (auth); needs If-Match with the version from the last
@@ -111,7 +112,7 @@ class Store:
                 old.unlink(missing_ok=True)
 
 
-def make_handler(page: Path, store: Store, user: str, password: str):
+def make_handler(page: Path, store: Store, user: str, password: str, atlas: Path = None):
     expected = base64.b64encode(f"{user}:{password}".encode()).decode()
 
     class Handler(BaseHTTPRequestHandler):
@@ -154,7 +155,10 @@ def make_handler(page: Path, store: Store, user: str, password: str):
             p = self.path_only()
             if p == "/healthz":
                 return self.send(HTTPStatus.OK, b"ok\n")
-            if p not in ("/", "/index.html", "/api/data"):
+            has_atlas = atlas is not None and atlas.is_file()
+            if p == "/atlas/" and has_atlas:
+                return self.send(HTTPStatus.MOVED_PERMANENTLY, b"", headers={"Location": "/atlas"})
+            if p not in ("/", "/index.html", "/api/data") and not (p == "/atlas" and has_atlas):
                 return self.send(HTTPStatus.NOT_FOUND, b"Not found\n")
             if not self.authed():
                 return
@@ -163,7 +167,7 @@ def make_handler(page: Path, store: Store, user: str, password: str):
                 return self.send(HTTPStatus.OK, raw if raw is not None else b"null",
                                  "application/json; charset=utf-8",
                                  {"X-Data-Version": ver, "Cache-Control": "no-store"})
-            self.send(HTTPStatus.OK, page.read_bytes(), "text/html; charset=utf-8",
+            self.send(HTTPStatus.OK, (atlas if p == "/atlas" else page).read_bytes(), "text/html; charset=utf-8",
                       {"Cache-Control": "no-cache"})
 
         def do_PUT(self):
@@ -210,6 +214,8 @@ def main():
     ap.add_argument("--env", type=Path, default=here.parent / ".env")
     ap.add_argument("--data-dir", type=Path, default=here.parent / "data")
     ap.add_argument("--page", type=Path, default=here / "index.html")
+    ap.add_argument("--atlas", type=Path, default=here / "atlas.html",
+                    help="Heat Atlas page served at /atlas; /atlas is 404 when the file is missing")
     a = ap.parse_args()
 
     if not a.env.is_file():
@@ -222,7 +228,7 @@ def main():
         sys.exit(f"missing page {a.page}")
 
     store = Store(a.data_dir)
-    httpd = ThreadingHTTPServer((a.host, a.port), make_handler(a.page, store, user, password))
+    httpd = ThreadingHTTPServer((a.host, a.port), make_handler(a.page, store, user, password, a.atlas))
     print(f"hot sauce tracker on http://{a.host}:{a.port} (data in {store.file})", flush=True)
     try:
         httpd.serve_forever()

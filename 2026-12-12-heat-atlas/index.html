@@ -97,6 +97,7 @@ details{margin-top:10px}code{overflow-wrap:anywhere}
 details.bottles{margin:8px 0 12px}details.bottles>summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:24px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header><div class="wrap">
+<p class="small" id="backlink" hidden><a href="./">← Hot sauce tracker</a></p>
 <h1>From bell pepper to Pepper X, heat spans six orders of magnitude</h1>
 <p><span id="npep">58</span> chili peppers on one log scale, with where your own hot sauce lands. A fresno and habanero mash lands with Tabasco Habanero and the El Yucateco habanero sauces; one swap to ghost pepper puts it past them, still under Dawson's. Habanero sauces on sale hint that habanero estimates run about four times high, so <a href="#method">read the method</a> before trusting a single number.</p>
 <nav class="scroll" aria-label="Sections" style="flex-wrap:wrap;row-gap:6px"><a href="#ladder-sec">Heat ladder</a><a href="#estimator">Your sauce</a><a href="#method">How it works</a><a href="#sources">Sources</a></nav>
@@ -754,6 +755,10 @@ $('tgt').addEventListener('change',drawTarget);$('tpep').addEventListener('chang
 $('tadd').addEventListener('click',()=>{const p=byId[$('tpep').value];if(!(tg>0&&isFinite(tg)))return;guess=null;cur=-1;dirty=true;rows.push({name:p.name,pepperId:p.id,grams:Math.round(tg*10)/10,form:p.form,auto:true});drawTable();estimateNow()});
 $('srcs').innerHTML=Object.entries(SOURCES).map(([k,s])=>`<li><a href="${s.url}">${esc(s.name)}</a></li>`).join('')+`<li>Reference sauce figures are the makers' or retailers' published numbers as these sources report them (Chili Pepper Madness, Pepper Geek, Tabasco, Wikipedia, HotSauce.com); where two disagree, the range spans both. Pepper shares for the back-test come from the bottles' European labels (Irish Times for Sriracha, Morrisons for Tabasco, Tabasco Green, Cholula and Frank's, Ocado for Tabasco Habanero, Tabasco Sriracha and El Yucateco red, green and jalapeño, Tesco Ireland for El Yucateco Caribbean, Kärkkäinen in Finland for Tabasco Scorpion).</li>`;
 $("npep").textContent=PEPPERS.length;drawWide();drawRows();drawCard();loadRecipe(SEED);drawBack();
+// Served by the tracker's server.py (at /atlas): load the recipes saved there, so there's nothing to paste.
+if(/^https?:$/.test(location.protocol)&&typeof fetch==='function')fetch('api/data',{cache:'no-store',credentials:'same-origin'}).then(r=>r.ok&&r.headers.get('X-Data-Version')&&(r.headers.get('Content-Type')||'').includes('json')?r.text():null).then(t=>{
+ if(!t)return;$('backlink').hidden=false;let d;try{d=JSON.parse(t)}catch(e){return}
+ if(d&&Array.isArray(d.recipes)&&d.recipes.some(r=>r&&Array.isArray(r.ingredients)&&r.ingredients.length))loadFileData(t,'your tracker recipes')}).catch(()=>{});
 }
 
 </script>
