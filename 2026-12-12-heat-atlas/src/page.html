@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heat Atlas</title>
+<meta name="claude:search" content="An interactive Scoville chart of 58 chili peppers on a log scale, from bell pepper to Pepper X, with species filters and a pepper card for each. A hot sauce heat estimator turns a recipe of peppers, vegetables, salt and vinegar into an estimated sauce heat and places it beside well-known bottled sauces. Red and white kitchen-poster look; also called a pepper heat ladder or hot sauce calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#170b0a);--ink:light-dark(#1d1110,#f7ece8);--mut:light-dark(#6e5551,#c9b1ab);--red:#b3121b;--redd:light-dark(#8e0d14,#ff6b5e);--band:light-dark(#b3121b,#5c0a0e);--line:light-dark(#ead9d3,#3a2421);--card:light-dark(#ffffff,#22120f);--green:light-dark(#2e7d32,#7ccf7f);
+--an:light-dark(#d9480f,#ff8a4c);--ba:light-dark(#e2a400,#ffd24d);--ch:light-dark(#b3121b,#ff5d5d);--fr:light-dark(#2e7d32,#7ccf7f);--pu:light-dark(#6a3fa0,#c2a1f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fffaf6;--ink:#1d1110;--mut:#6e5551;--redd:#8e0d14;--band:#b3121b;--line:#ead9d3;--card:#fff;--green:#2e7d32;--an:#d9480f;--ba:#e2a400;--ch:#b3121b;--fr:#2e7d32;--pu:#6a3fa0}
+ @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#170b0a;--ink:#f7ece8;--mut:#c9b1ab;--redd:#ff6b5e;--band:#5c0a0e;--line:#3a2421;--card:#22120f;--green:#7ccf7f;--an:#ff8a4c;--ba:#ffd24d;--ch:#ff5d5d;--fr:#7ccf7f;--pu:#c2a1f0}}
+ :root[data-theme=dark]{--bg:#170b0a;--ink:#f7ece8;--mut:#c9b1ab;--redd:#ff6b5e;--band:#5c0a0e;--line:#3a2421;--card:#22120f;--green:#7ccf7f;--an:#ff8a4c;--ba:#ffd24d;--ch:#ff5d5d;--fr:#7ccf7f;--pu:#c2a1f0}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--band);color:#fff;padding:28px 0 22px}
+header p{max-width:68ch;margin:0;color:#ffe3df}
+.scroll{overflow-x:auto;display:flex;gap:16px;padding:10px 0 0}.scroll a{flex:none;color:#fff}
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+.assume{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.assume .ctl{margin:0 0 6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+input,select,button,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+button{min-height:44px;border-radius:999px;border:2px solid var(--redd);background:var(--red);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--redd)}
+button.chip{background:transparent;color:var(--ink);border-color:var(--line);padding:6px 14px}
+button.chip[aria-pressed=true]{border-color:currentColor;background:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.row:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}#card{order:-1;position:static}}
+#ladder{position:relative}
+.axis{position:relative;height:22px;margin-left:var(--lab);font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:24px;cursor:pointer;border-radius:6px}
+.row:hover,.row.sel{background:var(--card)}
+.row .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.row .tr{position:relative;height:24px}
+@media(pointer:coarse){.row{min-height:34px}.row .tr{height:34px}.row .tr i{top:12px}.row .tr b{top:7px}}
+.row .tr i{position:absolute;top:7px;height:10px;border-radius:5px;min-width:10px}
+.row .tr b{position:absolute;top:2px;width:2px;height:20px;background:var(--line)}
+#ladder{--lab:190px}@media(max-width:600px){#ladder{--lab:118px}.row .nm{font-size:13px}}
+#rowsw{position:relative}#ov{position:absolute;top:0;bottom:0;left:var(--lab);right:0;pointer-events:none}
+#ov .sm{position:absolute;top:0;bottom:0;border-left:2px dashed var(--mut);opacity:.75}
+#ov .sm span{position:absolute;top:-2px;left:3px;font-size:11px;color:var(--mut);white-space:nowrap;writing-mode:vertical-rl}
+#ov .yb{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--red) 18%,transparent);border-left:2px solid var(--red);border-right:2px solid var(--red)}
+#ov .yb span{position:absolute;bottom:4px;left:4px;font-size:12px;font-weight:600;color:var(--redd);white-space:nowrap;background:var(--bg);padding:0 4px;border-radius:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:12px}
+.card .big{font-family:'Archivo Black',Impact,sans-serif;font-size:30px;line-height:1.1;color:var(--redd)}
+.small{font-size:14px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:600}
+.est .big{font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.05;color:var(--redd)}
+.strip{position:relative;height:388px;margin:20px 0 4px;border-top:1px solid var(--line)}
+.strip .m{position:absolute;top:0;width:2px;background:var(--mut)}
+.strip .m span{position:absolute;left:4px;font-size:12px;line-height:14px;white-space:nowrap;color:var(--mut);z-index:2;padding:0 3px;border-radius:3px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+#blist .b{display:grid;grid-template-columns:minmax(0,11em) 1fr auto;gap:8px;align-items:center;width:100%;min-height:36px;margin:0 0 4px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:400;text-align:left}
+#blist .b[aria-current=true]{border-color:var(--red)}
+#blist .b .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#blist .b .t{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--mut) 18%,transparent)}
+#blist .b .t i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--red)}
+#blist .b .v{font-size:13px;color:var(--mut);white-space:nowrap}
+@media (max-width:520px){#blist .b{grid-template-columns:minmax(0,1fr)}#blist .b .t{grid-column:1/-1;grid-row:3}#blist .b .v{white-space:normal}}
+.strip .offl{position:absolute;top:0;right:12px;color:var(--redd);font-weight:600}
+.strip .pa{position:absolute;top:0;height:350px;border-left:2px dashed var(--mut);border-right:2px dashed var(--mut);background:color-mix(in srgb,var(--mut) 12%,transparent)}
+.strip .altr{position:absolute;top:0;height:350px;border-left:2px dotted var(--red);border-right:2px dotted var(--red);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--red) 14%,transparent) 0 4px,transparent 4px 8px)}.strip .altr b{position:absolute;top:-17px;left:0;font-size:12px;font-weight:400;color:var(--red);white-space:nowrap}
+.strip .pa b{position:absolute;bottom:-18px;left:0;font-size:12px;color:var(--mut)}
+.strip .you{position:absolute;top:0;height:350px;background:color-mix(in srgb,var(--red) 25%,transparent);border-left:2px solid var(--red);border-right:2px solid var(--red)}
+.share{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.share .bars{display:flex;flex-direction:column;gap:3px}
+.share .bars i{display:block;border-radius:5px}
+.share .bars .h{height:10px;background:var(--red)}
+.share .bars .w{height:5px;background:var(--mut);opacity:.6}
+td input,td select{max-width:100%}
+input[type=checkbox]{min-height:0;width:18px;height:18px;padding:0;margin:0 6px 0 0;vertical-align:-3px;accent-color:var(--red)}
+#tgt,#tpep,#swf,#swt{max-width:100%}.est label:has(#tgt),.est label:has(#tpep),.est label:has(#swf),.est label:has(#swt){max-width:100%}
+details{margin-top:10px}code{overflow-wrap:anywhere}
+.warn{color:var(--redd);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.row .tr i{transition:left .2s,width .2s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+.fitplot{margin:14px 0}.fitplot .key{white-space:nowrap;margin-inline-start:10px}.fitplot .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.dot.hab{background:var(--ch)}.dot.oth{border:2px solid var(--mut);box-sizing:border-box;background:var(--bg)}
+#fitplot .fr{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:8px;align-items:center;min-height:26px}
+#fitplot .fr>span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fitplot .ft{position:relative;height:22px;border-bottom:1px solid var(--line)}
+#fitplot .ft .dot{position:absolute;top:6px;width:12px;height:12px;margin-left:-6px;cursor:default}
+#fitplot .ft .dot.hab{box-shadow:0 0 0 2px var(--bg)}
+#fitplot .ref{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--mut)}
+#fitplot .ax{position:relative;height:34px}#fitplot .ax .rl{transform:translateX(-100%)}#fitplot .ax .rr{transform:translateX(-50%)}#fitplot .ax span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap}
+#fitplot .flr{position:absolute;top:3px;font-size:12px;color:var(--mut)}
+@media(max-width:520px){#fitplot .fr{grid-template-columns:minmax(0,8.5em) 1fr}}
+details.bottles{margin:8px 0 12px}details.bottles>summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:24px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div class="wrap">
+<h1>From bell pepper to Pepper X, heat spans six orders of magnitude</h1>
+<p><span id="npep">58</span> chili peppers on one log scale, with where your own hot sauce lands. A fresno and habanero mash lands with Tabasco Habanero and the El Yucateco habanero sauces; one swap to ghost pepper puts it past them, still under Dawson's. Habanero sauces on sale hint that habanero estimates run about four times high, so <a href="#method">read the method</a> before trusting a single number.</p>
+<nav class="scroll" aria-label="Sections" style="flex-wrap:wrap;row-gap:6px"><a href="#ladder-sec">Heat ladder</a><a href="#estimator">Your sauce</a><a href="#method">How it works</a><a href="#sources">Sources</a></nav>
+</div></header>
+
+<section id="ladder-sec"><div class="wrap">
+<div class="ctl" id="filters" role="group" aria-label="Filter by species"></div>
+<div class="ctl" role="group" aria-label="Scale"><button type="button" class="chip" aria-pressed="true" id="mlisted">Listed SHU (dry)</button><button type="button" class="chip" aria-pressed="false" id="meaten">As eaten, with sauces</button></div>
+<div class="ctl"><label for="q" class="small">Search</label><input id="q" type="search" placeholder="Pepper, origin or flavor" autocomplete="off"><span class="small" id="count"></span></div>
+<div class="grid">
+<div><div id="ladder"><div class="axis" id="axis"></div><div id="rowsw"><div id="rows"></div><div id="ov" aria-hidden="true"></div></div></div>
+<p class="small" id="lnote"></p></div>
+<aside class="card" id="card" aria-label="Pepper details"></aside>
+</div></div></section>
+
+<section id="estimator" class="est"><div class="wrap">
+<h2>How hot will your sauce be?</h2>
+<p>List what goes in the jar. Peppers count toward heat, everything else (and the salt and vinegar) spreads it out. Load the Hot Sauce Tracker's starter recipe, or open your own tracker file.</p>
+<div class="ctl"><button type="button" id="seed">Load "Red fresno and carrot"</button><button type="button" class="alt" id="ghost">Swap habanero for ghost</button><label class="small" for="file">Open tracker JSON</label><input id="file" type="file" accept=".json,application/json"><select id="recipes" hidden aria-label="Recipe from file"></select></div>
+<details><summary>Paste tracker JSON instead</summary><textarea id="paste" rows="4" style="width:100%" aria-label="Tracker JSON"></textarea><button type="button" class="alt" id="pasteload">Load pasted recipes</button></details>
+<p class="warn" id="ferr" role="alert"></p>
+<div id="batches" hidden><h3 style="margin:10px 0 6px">All recipes in your file, hottest first</h3><div id="blist"></div><p class="small" id="bnote"></p></div>
+<div class="scroll" style="display:block"><table class="stack" id="itab"><thead><tr><th>Ingredient</th><th>Pepper</th><th>Grams</th><th>Form</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="assume"><p class="small" style="margin:0 0 6px"><b>Assumptions</b> (the method below explains both)</p>
+<div class="ctl" role="group" aria-label="Fresh pod factor"><span class="small">Fresh pod factor</span><button type="button" class="chip" aria-pressed="true" id="cal6">Fitted to bottles (×0.6)</button><button type="button" class="chip" aria-pressed="false" id="cal1">Scale definition (×0.1)</button></div>
+<label class="small"><input type="checkbox" id="strain" autocomplete="off"> I strain out skins and seeds (rough guess: keeps about ¾ of the heat)</label><br><label class="small"><input type="checkbox" id="habsep" autocomplete="off" aria-describedby="habd"> Read habanero-type peppers (habanero, scotch bonnet, datil, fatalii, Devil's Tongue) at the habanero bottles' fit</label> <span class="small" id="habd">(<span id="habk">×0.14</span> in place of ×0.6, dried pods scaled the same way; four bottles from two makers, one only a floor; works with the ×0.6 factor only; Red Savina and chocolate habanero run above 400,000 and count as superhots instead)</span> <b class="small" id="haboff" hidden>(off at ×0.1)</b></div>
+<div class="ctl" style="margin-top:10px"><button type="button" class="alt" id="add">Add ingredient</button>
+<label>Salt (g) <input id="salt" type="number" min="0" step="0.5" inputmode="decimal" style="width:7em"></label>
+<label>Vinegar (g) <input id="vin" type="number" min="0" step="1" inputmode="decimal" style="width:7em"></label>
+<label>Water kept (g) <input id="wat" type="number" min="0" step="1" inputmode="decimal" style="width:7em"></label></div>
+<div class="grid" style="margin-top:14px">
+<div><div class="big" id="res"></div><p id="resline"></p><div class="ctl"><button type="button" class="alt" id="pin">Pin this recipe as A</button><button type="button" class="alt" id="unpin" hidden>Clear A</button></div><p id="cmp" role="status"></p><div class="strip" id="strip" aria-hidden="true"></div><p class="small" id="unm"></p><div class="ctl"><button type="button" class="alt" id="copy">Copy a summary</button><span class="small" id="copied" role="status"></span></div></div>
+<div><h3 style="margin:0 0 6px">Where the heat comes from</h3><div id="shares"></div>
+<h3 style="margin:18px 0 6px">Aim for a bottle</h3><div class="ctl"><label>As hot as <select id="tgt"></select></label><label>using <select id="tpep"></select></label></div><p id="tres"></p><button type="button" class="alt" id="tadd" hidden>Add it to the recipe</button><button type="button" class="alt" id="tdil" hidden>Add the base to the recipe</button>
+<h3 style="margin:18px 0 6px">Swap a pepper, keep the heat</h3><div class="ctl"><label>Swap <select id="swf"></select></label><label>for <select id="swt"></select></label></div><p id="swres" role="status" tabindex="-1"></p><button type="button" class="alt" id="swgo" hidden>Make the swap</button></div>
+</div></div></section>
+
+<section id="method"><div class="wrap">
+<h2>The estimate is grams times heat, spread over the whole jar, checked against thirteen bottles</h2>
+<div class="card" id="inshort" style="position:static;margin:0 0 16px"><b>In short</b><ul class="small" style="margin:6px 0 0;padding-inline-start:20px">
+<li>The <span id="is6n">7</span> bottles that aren't habanero, superhot or Frank's fit a fresh-pod factor with a median near <span id="is6">×0.64</span>; the page rounds that to ×0.6 as its default.</li>
+<li>Habanero sauces fit about <span id="ishab">×0.14</span>, so habanero recipes likely read a few times high; a box below reads them at that fit.</li>
+<li>One superhot bottle (Tabasco Scorpion) fits about <span id="issc">×0.04</span>, so superhot recipes may read many times high; the estimate line says so and gives a second reading when superhots give a quarter of the heat or more.</li>
+<li>Frank's RedHot fits about <span id="isfr">×0.03</span> and stays unexplained: read every estimate as a band to compare, not a lab value.</li></ul></div>
+<p>Scoville heat units count how far a pepper's capsaicin must be diluted before it stops tasting hot. The scale defines them per gram of <b>dry</b> pepper, and fresh pods are about 90% water, which would make each fresh gram carry a tenth of its listed SHU. The page uses:</p>
+<p><code>sauce SHU ≈ Σ (grams × factor × pepper SHU) ÷ total grams</code></p>
+<p>where total grams count peppers, vegetables, salt, vinegar and any water you keep (brine you pour off doesn't count), dried pods use a factor of 0.9, and fresh pods use the factor you pick above.</p>
+<p class="small">Dried pods read only about 1.5 times a fresh gram at ×0.6, not the nine or ten times that drying out 90% water would suggest. That is on purpose: the fresh factor is fitted to bottles rather than worked out from water, and the dried evidence doesn't point to a bigger number. It is mixed. Cholula would read hotter than its bottle if its chiles went in dried at 0.9, and El Yucateco's chipotle sauce, left out of the back-test, reads about five times above its bottle at 0.9. Tabasco's chipotle sauce goes the other way: its spec sheet gives 16–20% total solids, including 5.5–6.5% salt (<a href="https://media.thomasridley.co.uk/Products/SPECS/14963.pdf">Thomas Ridley</a>), so dry chipotle is at most about an eighth of the bottle, and at 0.9 that reads at least about four times below its 1,500–2,500 SHU (<a href="https://www.tabasco.com/hot-sauces/chipotle-sauce">Tabasco</a>). One dried-chile bottle does land on it: Valentina's Dutch label lists dried peppers at 15%, chili and puya (<a href="https://ah.nl/producten/product/wi575459/valentina-salsa-piccante">Albert Heijn</a>), and read as all puya at 0.9 it comes out at <span id="valdry">675–1,080</span> SHU against its 900 (<a href="https://en.wikipedia.org/wiki/Valentina_(hot_sauce)">Wikipedia</a>). That is one bottle, with a press figure for its heat, so it stays out of the back-test table. So read dried estimates as uncertain both ways; 0.9 sits between those bottles. The habanero box scales dried habanero-type pods the same way as fresh, so the two keep that ratio.</p>
+<p>The teaspoon line under the estimate compares 5 g of your sauce with fresh jalapeño. For a sauce made from fresh peppers it reads the same at either factor, since the factor sits on both sides; only dried pods move it. The milligrams use the scale's conversion of about 15 to 16 SHU per part per million of capsaicinoids (<a href="https://en.wikipedia.org/wiki/Scoville_scale">Wikipedia</a>).</p>
+<h3>Why the default factor is 0.6, not 0.1</h3>
+<p>A check against real bottles mostly settles it. Huy Fong's label lists 82.3% chili (<a href="https://www.irishtimes.com/life-and-style/food-and-drink/what-s-really-in-sriracha-or-hot-chilli-sauce-1.4081818">Irish Times</a>), and its peppers are fresh red jalapeños (<a href="https://en.wikipedia.org/wiki/Sriracha_sauce_(Huy_Fong_Foods)">Wikipedia</a>). With the scale's 0.1, the model puts Sriracha at a few hundred SHU, far below its published 2,200–2,500. With 0.6 it lands on it. So the published pepper ranges behave more like fresh-weight numbers than the dry-mass definition suggests.</p>
+<div class="scroll" style="display:block"><table class="stack" id="back"><thead><tr><th>Sauce</th><th>Peppers in it</th><th>Model at ×0.1</th><th>Model at ×0.6</th><th>Published SHU</th><th>Factor that fits</th></tr></thead><tbody></tbody></table></div>
+<figure class="fitplot" aria-labelledby="fitcap"><figcaption id="fitcap" class="small">The factor that fits each bottle, on a log scale. <span class="key"><i class="dot hab"></i> habanero sauces</span> <span class="key"><i class="dot oth"></i> other sauces</span></figcaption><div id="fitplot"></div></figure>
+<details class="bottles"><summary class="small">Bottle by bottle: what each label says and how it fits (twelve more bottles)</summary>
+<p class="small">A second bottle backs it up. Tabasco's UK label lists red pepper at 19% (<a href="https://groceries.morrisons.com/products/tabasco-original-red-pepper-sauce/100376937">Morrisons</a>), and tabasco peppers run 30,000–50,000 SHU. At ×0.6 the model reads Tabasco at <span id="tab6">3,420–5,700</span>, a little above its published 2,500–5,000; the factor that fits is about <span id="tabfit">×0.48</span>. Tabasco's mash is strained of skins and seeds before bottling, which takes some heat out, so a slightly lower fit is what you'd expect.</p>
+<p class="small">A third bottle doesn't fit: Frank's RedHot lists 35% aged cayenne (<a href="https://groceries.morrisons.com/products/franks-red-hot-original-cayenne-pepper-sauce-250837011">Morrisons</a>), yet its published 450 SHU fits a factor of about <span id="frfit">×0.03</span>, 15 to 20 times below the others. Its "aged" peppers are a salted mash, its peppers are "a variety of cayenne" that may be milder than the 30,000–50,000 listed, and the 450 (repeated by <a href="https://en.wikipedia.org/wiki/Frank%27s_RedHot">Wikipedia</a> and others) isn't a lab test we could find, so any of these could explain it.</p>
+<p class="small">A fourth bottle lands close to the first two. Cholula's UK label lists chilli peppers at 5%, árbol and piquin (<a href="https://groceries.morrisons.com/products/cholula-hot-sauce-original-150ml/100419669">Morrisons</a>), without the split between them. Read as half each, the factor that fits is about <span id="chfit">×0.63</span>, right beside Sriracha. If those chiles go in dried, as árbol usually is, the page's dried factor of 0.9 would read it hotter than the bottle. A fifth bottle, from the same maker as the second, lands there too. Tabasco Green Jalapeño's UK label lists jalapeño at 30% (<a href="https://groceries.morrisons.com/products/tabasco-mild-green-jalapeno-pepper-hot-sauce-57ml/114229461">Morrisons</a>) and <a href="https://www.tabasco.com/product/green-jalapeno-sauce/">Tabasco</a> gives it 600–1,200 SHU; the factor that fits is about <span id="tgfit">×0.63</span>. Its jalapeños are likely picked green, which may run a little milder than the ripe ones the jalapeño row covers. Tabasco's own sriracha, a sixth bottle, fits higher than Huy Fong's: its UK label lists red jalapeño at 42.8% (<a href="https://www.ocado.com/products/tabasco-sriracha-hot-chilli-sauce/508505011">Ocado</a>), <a href="https://www.tabasco.com/product/sriracha-sauce/">Tabasco</a> rates it 1,000–3,000 SHU, and the factor that fits is about <span id="tsfit">×0.90</span>, above the 0.48–0.64 cluster, as does Salsa Picante below; its rating is wide, and the low end would fit about ×0.5. Its label also lists original Tabasco sauce last, after the thickener, so by weight it is the smallest ingredient; even at 1% of the bottle it would add only a few percent of the heat, which the fit leaves out. A seventh bottle, Tabasco's milder Salsa Picante, lands beside it: its Swedish label lists red jalapeño at 35% (<a href="https://www.ica.se/produkt/salsa-picante-270g-tabasco-2165795/">ICA</a>), <a href="https://www.tabasco.com/products/hot-sauces/salsa-picante/">Tabasco</a> rates it 1,000–1,800 SHU, and the factor that fits is about <span id="spfit">×0.86</span>. It also holds a little chili sauce whose share the label doesn't give, so the true fit may sit slightly lower. With the two Tabasco jalapeño sauces at about ×0.9 and Huy Fong's at ×0.64, red jalapeño sauces cluster between 0.6 and 0.9.</p>
+<p class="small">An eighth bottle reads well below the rest, and it matters for habanero recipes like the starter. Tabasco Habanero's UK label lists habanero at 28% (<a href="https://www.ocado.com/products/tabasco-extra-hot-habanero-pepper-sauce-37088011">Ocado</a>), and <a href="https://www.tabasco.com/hot-sauces/habanero-sauce/">Tabasco</a> rates it at over 7,000 SHU. At 7,000 the factor that fits is about <span id="thfit">×0.13</span>. That rating is a floor, so the real fit is higher by however much the sauce passes 7,000; habanero's own range is wide (100,000 to 350,000), so milder pods would also explain it. The 11.5% of original Tabasco sauce in it adds about 400 SHU, which the fit takes off first.</p>
+<p class="small">A ninth bottle, from another maker, says the same thing with a real range rather than a floor. El Yucateco's red habanero sauce lists habanero at 30% on its UK label (<a href="https://www.ocado.com/products/el-yucateco-habanero-red-salsa-656075011">Ocado</a>), and <a href="https://en.wikipedia.org/wiki/El_Yucateco">Wikipedia</a> gives it 7,600–9,500 SHU; the factor that fits is about <span id="yufit">×0.15</span>. Two more from the same maker agree: its green habanero sauce lists habanero at 30% (<a href="https://www.ocado.com/products/el-yucateco-habanero-green/656073011">Ocado</a>) at 7,700–8,800 SHU, and its Caribbean habanero sauce lists 28% (<a href="https://www.tesco.ie/shop/en-IE/products/317410404">Tesco Ireland</a>) at 6,300–7,700 (both <a href="https://en.wikipedia.org/wiki/El_Yucateco">Wikipedia</a>). So all four habanero bottles fit near 0.14, about four times below the others. That is weaker evidence than four bottles sounds: three are El Yucateco sauces whose heat figures all come from one source, and Tabasco Habanero's is only a floor. It suggests the habanero row's published 100,000–350,000 runs high for the pods sauce makers use, or that habanero heat is lost in a way the others' isn't. A lab study of habanero grown in Yucatán doesn't settle it: it measured whole fruit from freeze-dried samples, reported per gram of fresh weight, at mostly 405,000 to 893,000 SHU, with the least pungent line at about 146,000 (<a href="https://journals.ashs.org/view/journals/hortsci/43/5/article-p1344.xml">HortScience, vol. 43</a>). That is above the published range, not below it, so the gap isn't explained by habanero simply being milder; why sauce-maker habanero fits so low stays open. Read a habanero-heavy recipe's estimate as likely a few times high; the estimate line says so when habanero-type peppers give a quarter of the heat or more.</p>
+<p class="small">A twelfth bottle checks whether the maker is the reason. El Yucateco's own jalapeño sauce lists jalapeño at 30% (<a href="https://www.ocado.com/products/el-yucateco-jalapeno-sauce/656074011">Ocado</a>) at 1,500–1,900 SHU (<a href="https://en.wikipedia.org/wiki/El_Yucateco">Wikipedia</a>), and fits about <span id="yjfit">×1.26</span>, 1.4 to 2 times the other jalapeño bottles rather than four times below them. So this maker's sauces don't read low across the board; the low fit belongs to its habanero sauces, which suggests the habanero numbers. It's one bottle with the same single source, so it only hints.</p>
+<p class="small">A thirteenth bottle, from the same pepper family as habanero, reads lower still. Tabasco Scorpion lists Trinidad Scorpion at 40% on its EU label (<a href="https://www.karkkainen.com/en/tabasco-scorpion-60ml-sauce">Kärkkäinen</a>), and <a href="https://www.tabasco.com/hot-sauces/scorpion-sauce/">Tabasco</a> rates it at 23,000–33,000 SHU. Read as Moruga Scorpion (1.2 to 2 million), the factor that fits is about <span id="scfit">×0.04</span>, so at ×0.6 the page would read it more than ten times too hot (about nine times if it's Butch T Scorpion). Its label lists original Tabasco sauce last, as Tabasco Sriracha's does, so that part is too small to move the fit. The habanero box doesn't cover superhots, since this is one bottle and the scorpion type isn't named; read a superhot recipe's estimate as possibly many times high.</p>
+</details>
+<p class="small">So four of the eight non-chinense bottles put the factor between about 0.48 and 0.64, with Tabasco Sriracha, Tabasco Salsa Picante and El Yucateco jalapeño above (×0.9, ×0.86 and ×1.26) and Frank's far below, and the page keeps 0.6; Frank's is a reminder that a recipe's real heat can land well below the estimate. Read every estimate as a band to compare, not a lab value: it overlapped six bottles' ranges, read El Yucateco jalapeño about twice too mild, read all four habanero bottles about four times high and Tabasco Scorpion more than ten times high, and missed Frank's by 15 to 20 times. The page assumes listed SHU are comparable across peppers; real pods vary with soil, heat and ripeness.</p>
+<h3>How far off on a bottle it wasn't fitted to</h3>
+<p class="small">A fair test hides each bottle in turn: fit the factor on the others (their median, so Frank's alone can't drag it), then read the hidden one. The first column skips the fitting and uses the page's own ×0.6; the second fits one factor for every pepper; the third gives habanero its own factor, fitted on the other habanero bottles; the fourth does the same for every pepper of habanero's species, scorpion included. <span id="loosum"></span></p>
+<div class="scroll" style="display:block"><table class="stack" id="loo"><caption class="small" style="text-align:start">Each bottle hidden in turn: the factor used, and how far the model then reads from its published middle</caption><thead><tr><th scope="col">Hidden bottle</th><th scope="col">Page's ×0.6</th><th scope="col">One fitted factor</th><th scope="col">Habanero apart</th><th scope="col">Chinense apart</th></tr></thead><tbody></tbody></table></div>
+<p>Fermenting doesn't need a correction: a 2022 study of 21-day spontaneous ferments of chili pastes, Carolina Reaper and Fatalii included, found capsaicinoids very stable, with no notable difference between fresh and fermented paste (<a href="https://mdpi.com/2223-7747/11/8/1080">Kádár et al., Plants, 2022</a>). Straining does change things: the pulp you strain out takes some heat with it. The "I strain" box keeps ¾ of the heat. That number is a rough guess, not a measured fit: Tabasco (strained) fits at about ×0.48 and Sriracha (not strained) at ×0.64, but Tabasco's published range is itself twice as wide, and it is aged and heavy on vinegar, so the gap may not all be straining.</p>
+<h3>Diluting, cutting and swapping</h3>
+<p class="small">Blending in a base with no heat leaves the capsaicin the same and grows the jar, so the estimate falls by jar weight before over jar weight after; the page solves that for the grams that land on a bottle. Cutting one pepper next batch and swapping one pepper for another are found by trying amounts until the middle of the estimate lands where it should, with every other ingredient kept as it is. All three aim at the middle of the range, so the range itself can come out wider or narrower than before. A swap keeps the heat of the jar it makes, which can weigh more or less than the one you have.</p>
+<h3>The 1 to 5 heat level</h3>
+<p class="small">The tracker asks for heat from 1 to 5. The page reads its estimate onto that scale using the bottles above: 1 is under 1,000 SHU (Frank's RedHot, Texas Pete, Valentina), 2 is 1,000 to under 3,300 (Cholula, Sriracha, Crystal, Tapatío), 3 is 3,300 to under 20,000 (Tabasco, Tabasco Habanero, the El Yucateco habanero sauces), 4 is 20,000 to under 100,000 (Tabasco Scorpion, Dawson's) and 5 is 100,000 or more (Da Bomb). It goes by the middle of the estimate, so a wide range can sit across two levels. The bands come from bottle numbers, which fit the ×0.6 factor, so with ×0.1 picked the page gives no level.</p>
+<h3>Where the numbers are least certain</h3>
+<p class="small">The peppers whose published high is the most times their low. A recipe built on these has a wider band. Tap one to see its card.</p>
+<ol id="wide" class="small"></ol>
+</div></section>
+
+<section id="sources"><div class="wrap">
+<h2>Sources</h2>
+<p class="small">Each pepper's card lists which of these give its range and species. Ranges were checked against at least two sources where they exist; where sources disagree, the card's range covers the common span.</p>
+<ul id="srcs"></ul>
+</div></section>
+<script>
+/*DATA*/
+/*CALC*/
+</script>
+<script>
+/*APP*/
+</script>
+</body></html>
