@@ -286,4 +286,8 @@ $('tgt').addEventListener('change',drawTarget);$('tpep').addEventListener('chang
 $('tadd').addEventListener('click',()=>{const p=byId[$('tpep').value];if(!(tg>0&&isFinite(tg)))return;guess=null;cur=-1;dirty=true;rows.push({name:p.name,pepperId:p.id,grams:Math.round(tg*10)/10,form:p.form,auto:true});drawTable();estimateNow()});
 $('srcs').innerHTML=Object.entries(SOURCES).map(([k,s])=>`<li><a href="${s.url}">${esc(s.name)}</a></li>`).join('')+`<li>Reference sauce figures are the makers' or retailers' published numbers as these sources report them (Chili Pepper Madness, Pepper Geek, Tabasco, Wikipedia, HotSauce.com); where two disagree, the range spans both. Pepper shares for the back-test come from the bottles' European labels (Irish Times for Sriracha, Morrisons for Tabasco, Tabasco Green, Cholula and Frank's, Ocado for Tabasco Habanero, Tabasco Sriracha and El Yucateco red, green and jalapeño, Tesco Ireland for El Yucateco Caribbean, Kärkkäinen in Finland for Tabasco Scorpion).</li>`;
 $("npep").textContent=PEPPERS.length;drawWide();drawRows();drawCard();loadRecipe(SEED);drawBack();
+// Served by the tracker's server.py (at /atlas): load the recipes saved there, so there's nothing to paste.
+if(/^https?:$/.test(location.protocol)&&typeof fetch==='function')fetch('api/data',{cache:'no-store',credentials:'same-origin'}).then(r=>r.ok&&r.headers.get('X-Data-Version')&&(r.headers.get('Content-Type')||'').includes('json')?r.text():null).then(t=>{
+ if(!t)return;$('backlink').hidden=false;let d;try{d=JSON.parse(t)}catch(e){return}
+ if(d&&Array.isArray(d.recipes)&&d.recipes.some(r=>r&&Array.isArray(r.ingredients)&&r.ingredients.length))loadFileData(t,'your tracker recipes')}).catch(()=>{});
 }

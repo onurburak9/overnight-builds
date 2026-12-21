@@ -76,3 +76,7 @@ NODE_PATH=/tmp/jsd/node_modules node test/page.test.js
 - A teaspoon of the starter recipe has about the heat of 17 g of fresh jalapeño, roughly 1.5–5.9 mg of capsaicinoids.
 - To bring the starter recipe down to Sriracha's level you'd blend in about 1.7 kg of no-heat base, 3 times
   the jar; using about 3.7 g of habanero instead of 40 g next batch gets there too.
+
+## Online
+
+The tracker's server also serves this page at `/atlas` (https://hotsauce.onurburak.com/atlas and https://hotsauce.maite.dev/atlas, same login). Served there, it loads the recipes saved in the tracker on its own; opened as a file, it starts with the starter recipe and the open and paste boxes as before. After a change here, run `python3 build.py` and then `./deploy.sh` in `../2026-12-08-hot-sauce-tracker/`.

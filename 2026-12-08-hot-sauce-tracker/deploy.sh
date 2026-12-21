@@ -4,7 +4,8 @@
 #   ./deploy.sh
 #
 # Layout on the droplet (DEPLOY.md has the why):
-#   ~/hotsauce/app/    index.html + server.py, replaced on every deploy (rsync --delete)
+#   ~/hotsauce/app/    index.html + server.py + atlas.html (the Heat Atlas, from
+#                      ../2026-12-12-heat-atlas/index.html), replaced on every deploy (rsync --delete)
 #   ~/hotsauce/.env    HOTSAUCE_USER / HOTSAUCE_PASSWORD, written once by hand, never touched here
 #   ~/hotsauce/data/   hot-sauce.json + backups/, never touched here
 #
@@ -30,7 +31,10 @@ fi
 "${SSH[@]}" "mkdir -p ~/$DIR/app ~/$DIR/data && chmod 700 ~/$DIR ~/$DIR/data && chmod 600 ~/$DIR/.env"
 
 say "2/4 code -> $HOST:~/$DIR/app"
-rsync -az --delete index.html server.py "$HOST:$DIR/app/"
+stage="$(mktemp -d)"; trap 'rm -rf "$stage"' EXIT
+cp index.html server.py "$stage/"
+cp ../2026-12-12-heat-atlas/index.html "$stage/atlas.html"
+rsync -az --delete "$stage/" "$HOST:$DIR/app/"
 
 say "3/4 pm2 app $APP on 127.0.0.1:$PORT"
 "${SSH[@]}" bash -s -- "$DIR" "$APP" "$PORT" <<'REMOTE'
@@ -50,7 +54,12 @@ for _ in $(seq 1 20); do
   if "${SSH[@]}" "curl -fsS http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1; then
     code="$("${SSH[@]}" "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$PORT/")"
     if [ "$code" = 401 ]; then
-      echo "up: /healthz ok, / asks for a login (401)"
+      atlas="$("${SSH[@]}" "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$PORT/atlas")"
+      if [ "$atlas" != 401 ]; then
+        echo "unexpected status from /atlas: $atlas" >&2
+        exit 1
+      fi
+      echo "up: /healthz ok, / and /atlas ask for a login (401)"
       exit 0
     fi
     echo "unexpected status from /: $code" >&2

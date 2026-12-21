@@ -113,6 +113,7 @@ a{color:var(--redd)}
 <section class="band hero">
  <div class="wrap">
   <h1>Hot sauce batch tracker</h1>
+  <p id="atlaslink" hidden><a href="atlas" style="color:#fff;font-weight:700">Heat Atlas →</a> how hot your recipes are, on a Scoville map with bottled sauces.</p>
   <p>Keep your recipes and every batch you make in one JSON file on your computer. Pick a recipe and a batch size, and the label works out the salt, the vinegar, the ferment timeline and how many bottles you'll fill.</p>
   <div class="filebar">
    <p id="fstat" role="status"></p>
@@ -275,6 +276,7 @@ const LS='hot-sauce-tracker',LSU='hot-sauce-tracker-unsynced',LSP='hot-sauce-tra
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const HTTP=/^https?:$/.test(location.protocol);
+if(HTTP)document.getElementById('atlaslink').hidden=false;
 const FS='showSaveFilePicker' in window&&'showOpenFilePicker' in window;
 const TYPES=[{description:'Hot sauce tracker JSON',accept:{'application/json':['.json']}}];
 

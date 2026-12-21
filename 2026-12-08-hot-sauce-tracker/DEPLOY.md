@@ -10,7 +10,8 @@ on the laptop.
 |---|---|
 | URL | https://hotsauce.onurburak.com and https://hotsauce.maite.dev (same app, data and login) |
 | pm2 app | `hotsauce`, `/usr/bin/python3 -I -u server.py` on `127.0.0.1:8200` |
-| Code | `~/hotsauce/app/` (`index.html`, `server.py`), replaced by every deploy |
+| Code | `~/hotsauce/app/` (`index.html`, `server.py`, and `atlas.html` copied from `../2026-12-12-heat-atlas/index.html`), replaced by every deploy |
+| Heat Atlas | `/atlas` on both domains, behind the same login. It reads the recipes from `/api/data` (read-only), so there is nothing to paste |
 | Login | `~/hotsauce/.env`, mode 600, written once on the droplet |
 | Data | `~/hotsauce/data/hot-sauce.json`, mode 600 |
 | Backups | `~/hotsauce/data/backups/hot-sauce-YYYY-MM-DD.json`: a copy of the previous file before the first save of each day, last 60 kept. DigitalOcean's weekly disk image covers the rest. |
