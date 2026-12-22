@@ -1,0 +1,14 @@
+/* "A small program that rings": shows ring.py, copies it, and fills the two results from ring_replay.json. */
+const RingTool=(()=>{const n=v=>Math.round(v).toLocaleString('en-US');
+ return{never:u=>`Never turned it on: it rang in ${Math.round(100*u.rang/u.games)}% of ${n(u.games)} games and caught ${n(u.caught)} of ${n(u.close)} close finishes. Of the games it rang in, about ${Math.round(10*u.idle/u.rang)} in 10 never got close in the end.`,
+ rule:u=>`Turned it off by the rule of 7: it caught ${n(u.caught)} of the ${n(u.close)} that got close again. That's a few more than above, because it speaks up at once if the lead is already 8.`,
+ night:N=>{const g=N.games,r=g.filter(x=>x.rings.length),q=g.filter(x=>!x.rings.length&&x.close).length;return{head:`One real night, all ${g.length} games: ${r.length} rang, ${g.length-r.length} stayed quiet${q?`, and ${q} of those got close`:', and none of those got close'}.`,rows:r.sort((a,b)=>a.rings[0].time<b.rings[0].time?-1:1).map(x=>`${x.rings[0].time}, ${x.game}, ${x.rings[0].when}. ${x.close?'It got within 3':'It never got within 3 late'}, and ended ${x.margin} apart.`)}},
+ half:u=>`Turned it off at a 15-point lead before halftime: ${n(u.caught)} of ${n(u.close)}.`}})();
+if(typeof module!='undefined')module.exports=RingTool;
+if(typeof document!='undefined')Promise.all([fetch('ring.py').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('ring_replay.json').then(r=>r.json()),fetch('one_night.json').then(r=>r.json())]).then(([src,R,N])=>{
+ const $=i=>document.getElementById(i);$('rp').textContent=src;$('rl').innerHTML='';for(const [f,k] of [['never','never on'],['half','15 in the first half'],['rule','rule']]){const li=document.createElement('li');li.textContent=RingTool[f](R['unseen|'+k+'|']);$('rl').append(li)}
+ const ni=RingTool.night(N);$('rn').textContent=ni.head;for(const t of ni.rows){const li=document.createElement('li');li.textContent=t;$('rr').append(li)}
+ $('rc').onclick=()=>navigator.clipboard.writeText(src).then(()=>$('rs').textContent='Copied. Save it as ring.py.',()=>{$('rd').open=true;getSelection().selectAllChildren($('rp'));$('rs').textContent='Copying is blocked here. The code is selected below: copy it by hand.'});$('ringtool').hidden=false}).catch(()=>{});
+/* The phone version below it: shows and copies call.py. Hidden if the file doesn't load. */
+if(typeof document!='undefined'){const $=i=>document.getElementById(i),p=$('phonetool');p.hidden=true;fetch('call.py').then(r=>{if(!r.ok)throw 0;return r.text()}).then(src=>{$('pp').textContent=src;p.hidden=false;
+ $('pc').onclick=()=>navigator.clipboard.writeText(src).then(()=>$('ps').textContent='Copied. Save it as call.py, next to ring.py.',()=>{$('pd').open=true;getSelection().selectAllChildren($('pp'));$('ps').textContent='Copying is blocked here. The code is selected below: copy it by hand.'})}).catch(()=>{})}

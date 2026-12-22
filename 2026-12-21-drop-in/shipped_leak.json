@@ -1,0 +1,98 @@
+{
+ "winner|2026": {
+  "pregame": 0.757,
+  "shipped": 0.781,
+  "lift_ci": [
+   0.009,
+   0.041
+  ]
+ },
+ "winner|2027": {
+  "pregame": 0.738,
+  "shipped": 0.775,
+  "lift_ci": [
+   0.008,
+   0.068
+  ]
+ },
+ "overtime|2026": {
+  "pregame": 0.566,
+  "shipped": 0.768,
+  "lift_ci": [
+   0.128,
+   0.274
+  ]
+ },
+ "overtime|2027": {
+  "pregame": 0.404,
+  "shipped": 0.759,
+  "lift_ci": [
+   0.214,
+   0.505
+  ]
+ },
+ "within5|2026": {
+  "pregame": 0.565,
+  "shipped": 0.873,
+  "lift_ci": [
+   0.274,
+   0.346
+  ]
+ },
+ "within5|2027": {
+  "pregame": 0.525,
+  "shipped": 0.831,
+  "lift_ci": [
+   0.238,
+   0.379
+  ]
+ },
+ "exact|2026|30min": {
+  "gain": 0.063,
+  "ci": [
+   0.047,
+   0.081
+  ],
+  "avg_minutes": 38
+ },
+ "exact|2026|hour": {
+  "gain": 0.037,
+  "ci": [
+   0.03,
+   0.043
+  ],
+  "avg_minutes": 56
+ },
+ "exact|2026|evening": {
+  "gain": 0.037,
+  "ci": [
+   0.03,
+   0.043
+  ],
+  "avg_minutes": 71
+ },
+ "exact|2027|30min": {
+  "gain": 0.069,
+  "ci": [
+   0.04,
+   0.103
+  ],
+  "avg_minutes": 37
+ },
+ "exact|2027|hour": {
+  "gain": 0.033,
+  "ci": [
+   0.023,
+   0.043
+  ],
+  "avg_minutes": 57
+ },
+ "exact|2027|evening": {
+  "gain": 0.034,
+  "ci": [
+   0.023,
+   0.046
+  ],
+  "avg_minutes": 71
+ }
+}

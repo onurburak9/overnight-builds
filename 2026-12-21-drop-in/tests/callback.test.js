@@ -1,0 +1,11 @@
+const C=require('../callback.js'),W=require('../watcher.json'),R=require('../rule.json'),a=require('assert');let n=0;const t=(k,f)=>{f();n++};
+const U=W.runs['unseen|1|1'],F=W.runs['fit|1|1'];
+t('counts add up at every stop',()=>{for(const v of Object.values(W.runs))for(let k=3;k<=12;k++){const u=v[k];a.ok(Math.abs(u.close-u.caught-u.missed)<.11&&u.wasted<=u.rings&&u.flips_caught<=u.flips&&u.missed_range[0]<=u.missed+.05&&u.missed_range[1]>=u.missed-.05,k)}});
+t('higher lead rings more and catches no fewer',()=>{for(let k=4;k<=12;k++)a.ok(U[k].rings>=U[k-1].rings&&U[k].caught>=U[k-1].caught)});
+t('same switched-off games as the rule of 7',()=>{a.equal(U[8].off,R['plus|unseen'].n);a.equal(U[8].close,R['plus|unseen'].close);a.equal(U[8].flips,R['plus|unseen'].lost);a.equal(W.all_close.unseen,R['plus|unseen'].all_close)});
+t('the pick follows the stated rule on earlier seasons',()=>{const p=W.pick;a.ok(F[p].caught>=.8*F[p].close&&F[p-1].caught<.8*F[p-1].close)});
+t('live class matched every game',()=>a.equal(W.agree[0],W.agree[1]));
+t('wording',()=>{const u={off:100,close:10,caught:8,missed:2,rings:20,wasted:10,flips:2,flips_caught:1,watch:7.3,watch_mean:10.2};a.match(C.line(6,u,50),/8 of the 10 .* 1 of the 2 comeback wins\. You miss 4% .* instead of 20%/);a.match(C.cost(6,u,{rings:150}),/20% .*50% .*7 more minutes \(10 on average.*10 rings/)});
+t('ring against caution',()=>{const E=require('../earlier.json'),x=E.runs,g=x['unseen|7'][8],b=x['unseen|9'].none;a.ok(g.minutes>b.minutes&&g.missed<b.missed);a.deepEqual(E.best,[7,8]);a.ok(Math.abs(g.missed-100*U[8].missed/W.all_close.unseen)<.6);const P=C.plans(E);a.deepEqual(P[1].slice(0,3),['Add 7, ring at 8',17,3]);const z=P.map(p=>p[3]/P[1][3]);a.ok(z[0]>2.5&&z[0]<3.7,'three times as many');a.ok(z[4]>1.7&&z[4]<2.4,'half as many');a.equal(P[2][2],'under 1');a.match(C.why(E),/frees 1\.[5-7] more.*2\.[4-7] fewer.*frees 2 more/)});
+t('no-ring miss is the same number in the text and the table',()=>{const E=require('../earlier.json'),u=W.runs['unseen|1|1'][8];a.equal(C.plans(E)[3][2],Math.round(100*u.close/W.all_close.unseen))});
+console.log(n+' callback tests passed');

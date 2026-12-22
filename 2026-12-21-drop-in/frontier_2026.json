@@ -1,0 +1,93 @@
+{
+ "any play": {
+  "minutes": 30.0,
+  "drama": 0.748,
+  "vs_fixed": 0.268,
+  "skip": 0.42,
+  "ot": 0.71,
+  "ot_pre": 0.49,
+  "close": 0.8,
+  "close_pre": 0.59,
+  "winner": 0.77,
+  "winner_pre": 0.75,
+  "p_ot_top": null
+ },
+ "any play to Q4 6:00": {
+  "minutes": 30.0,
+  "drama": 0.748,
+  "vs_fixed": 0.267,
+  "skip": 0.44,
+  "ot": 0.72,
+  "ot_pre": 0.49,
+  "close": 0.8,
+  "close_pre": 0.59,
+  "winner": 0.77,
+  "winner_pre": 0.75,
+  "p_ot_top": null
+ },
+ "every 3 min to Q4 6:00": {
+  "minutes": 30.0,
+  "drama": 0.739,
+  "vs_fixed": 0.253,
+  "skip": 0.44,
+  "ot": 0.69,
+  "ot_pre": 0.49,
+  "close": 0.81,
+  "close_pre": 0.59,
+  "winner": 0.77,
+  "winner_pre": 0.75,
+  "p_ot_top": 0.23
+ },
+ "quarter starts + Q4 6:00": {
+  "minutes": 30.0,
+  "drama": 0.71,
+  "vs_fixed": 0.204,
+  "skip": 0.46,
+  "ot": 0.74,
+  "ot_pre": 0.49,
+  "close": 0.82,
+  "close_pre": 0.59,
+  "winner": 0.77,
+  "winner_pre": 0.75,
+  "p_ot_top": 0.1
+ },
+ "quarter starts": {
+  "minutes": 30.0,
+  "drama": 0.708,
+  "vs_fixed": 0.199,
+  "skip": 0.47,
+  "ot": 0.74,
+  "ot_pre": 0.49,
+  "close": 0.81,
+  "close_pre": 0.59,
+  "winner": 0.77,
+  "winner_pre": 0.75,
+  "p_ot_top": 0.1
+ },
+ "Q3, Q4": {
+  "minutes": 30.0,
+  "drama": 0.707,
+  "vs_fixed": 0.198,
+  "skip": 0.47,
+  "ot": 0.74,
+  "ot_pre": 0.49,
+  "close": 0.82,
+  "close_pre": 0.59,
+  "winner": 0.77,
+  "winner_pre": 0.75,
+  "p_ot_top": 0.09
+ },
+ "Q4 only": {
+  "minutes": 30.0,
+  "drama": 0.67,
+  "vs_fixed": 0.136,
+  "skip": 0.22,
+  "ot": 0.59,
+  "ot_pre": 0.49,
+  "close": 0.68,
+  "close_pre": 0.59,
+  "winner": 0.76,
+  "winner_pre": 0.75,
+  "p_ot_top": 0.06
+ }
+}

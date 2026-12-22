@@ -1,0 +1,63 @@
+{
+ "20": {
+  "rate": 0.0095,
+  "minutes": 22.3,
+  "per_game": 0.666,
+  "fixed": 0.476,
+  "gain": 0.4,
+  "ci": [
+   0.334,
+   0.479
+  ],
+  "skipped": 0.45
+ },
+ "30": {
+  "rate": 0.007,
+  "minutes": 31.3,
+  "per_game": 0.741,
+  "fixed": 0.587,
+  "gain": 0.262,
+  "ci": [
+   0.226,
+   0.304
+  ],
+  "skipped": 0.39
+ },
+ "45": {
+  "rate": 0.0046,
+  "minutes": 47.9,
+  "per_game": 0.833,
+  "fixed": 0.726,
+  "gain": 0.148,
+  "ci": [
+   0.129,
+   0.17
+  ],
+  "skipped": 0.3
+ },
+ "winner": {
+  "n": 216,
+  "pregame": 0.738,
+  "tier_and_starts": 0.773,
+  "starts_only": 0.75,
+  "one_start": 0.75
+ },
+ "overtime": {
+  "n": 17,
+  "pregame": 0.401,
+  "tier_and_starts": 0.991,
+  "starts_only": 0.989,
+  "one_start": 0.978
+ },
+ "final within 5": {
+  "n": 102,
+  "pregame": 0.525,
+  "tier_and_starts": 0.955,
+  "starts_only": 0.938,
+  "one_start": 0.905
+ },
+ "tiers": [
+  0.8066536959818258,
+  1.7756752386070045
+ ]
+}

@@ -1,0 +1,13 @@
+/* "Turn it off, then get called back": what a ring at a lead of k points or fewer would have caught, with late scores. */
+const Callback=(()=>{
+ const pct=(a,b)=>Math.round(100*a/b),r=Math.round;
+ function line(k,u,all){return `A ring at ${k} brings you back in time for ${r(u.caught)} of the ${r(u.close)} switched-off games that got close, and ${r(u.flips_caught)} of the ${r(u.flips)} comeback wins. You miss ${pct(u.missed,all)}% of all close finishes instead of ${pct(u.close,all)}%.`}
+ function cost(k,u,last){return `The price: it rings in ${pct(u.rings,u.off)}% of the games you turned off, ${pct(u.wasted,u.rings)}% of those rings lead to nothing close, and each typically costs ${r(u.watch)} more minutes (${r(u.watch_mean)} on average). Following one team, expect about ${r(last.rings*2/30)} rings a season.`}
+ const at=(E,c,k)=>E.runs['unseen|'+c][k];
+ function plans(E){return[['Add 5, ring at 8',5,8],['Add 7, ring at 8',7,8],['Add 9, ring at 8',9,8],['Add 7, no ring',7,'none'],['Add 9, no ring',9,'none']].map(([n,c,k])=>[n,r(at(E,c,k).minutes),at(E,c,k).missed<1?'under 1':r(at(E,c,k).missed),at(E,c,k).missed])}
+ function why(E){const a=at(E,7,8),b=at(E,9,'none'),c=at(E,9,8),d=at(E,5,8);return `Here you add the same number every time, whoever leads. With a ring, adding 7 frees ${(a.minutes-b.minutes).toFixed(1)} more minutes a game than adding 9 without one, and misses about half as many close finishes. Add 9 and keep the ring if you hate missing one: ${(a.minutes-c.minutes).toFixed(1)} fewer free minutes. Adding 5 frees ${r(d.minutes-a.minutes)} more but misses three times as many.`}
+ return{line,cost,plans,why}})();
+if(typeof module!='undefined')module.exports=Callback;
+if(typeof document!='undefined')fetch('watcher.json').then(r=>r.json()).then(W=>{
+ const $=i=>document.getElementById(i),s=$('ck'),d=()=>{const k=+s.value,u=W.runs['unseen|1|1'][k];$('co').textContent=k+' points';s.setAttribute('aria-valuetext',k+' points');$('ct').textContent=Callback.line(k,u,W.all_close.unseen);$('cl').textContent=Callback.cost(k,u,W.runs['last|1|1'][k])};
+ s.value=W.pick;$('ch').textContent=`Then have your phone ring if it gets closer. We suggest ${W.pick}.`;s.oninput=d;d();return fetch('earlier.json').then(r=>r.json()).then(E=>{const P=Callback.plans(E),m=Math.max(...P.map(p=>p[3]));$('cv').innerHTML=P.map((p,i)=>`<tr${i==1?' class="win"':''}><th scope="row">${p[0]}</th><td>${p[1]}</td><td><i style="width:${70*p[3]/m}%"></i>${p[2]}%</td></tr>`).join('');$('cw').textContent=Callback.why(E);$('cp').hidden=false}).catch(()=>{})}).catch(()=>{document.getElementById('call').hidden=true});
