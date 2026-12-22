@@ -1,0 +1,155 @@
+{
+ "date": "2026-04-10",
+ "games": [
+  {
+   "game": "DET at CHA",
+   "rings": [],
+   "close": false,
+   "margin": 18,
+   "ot": false,
+   "start": "4:10 PM",
+   "lead_time": null
+  },
+  {
+   "game": "CLE at ATL",
+   "rings": [],
+   "close": false,
+   "margin": 22,
+   "ot": false,
+   "start": "4:13 PM",
+   "lead_time": null
+  },
+  {
+   "game": "MIA at WSH",
+   "rings": [],
+   "close": false,
+   "margin": 23,
+   "ot": false,
+   "start": "4:14 PM",
+   "lead_time": null
+  },
+  {
+   "game": "PHI at IND",
+   "rings": [],
+   "close": false,
+   "margin": 11,
+   "ot": false,
+   "start": "4:40 PM",
+   "lead_time": null
+  },
+  {
+   "game": "NO at BOS",
+   "rings": [],
+   "close": false,
+   "margin": 26,
+   "ot": false,
+   "start": "4:41 PM",
+   "lead_time": null
+  },
+  {
+   "game": "TOR at NY",
+   "rings": [],
+   "close": false,
+   "margin": 17,
+   "ot": false,
+   "start": "4:43 PM",
+   "lead_time": null
+  },
+  {
+   "game": "DAL at SA",
+   "rings": [],
+   "close": false,
+   "margin": 19,
+   "ot": false,
+   "start": "5:10 PM",
+   "lead_time": null
+  },
+  {
+   "game": "ORL at CHI",
+   "rings": [],
+   "close": false,
+   "margin": 24,
+   "ot": false,
+   "start": "5:11 PM",
+   "lead_time": null
+  },
+  {
+   "game": "BKN at MIL",
+   "rings": [],
+   "close": false,
+   "margin": 17,
+   "ot": false,
+   "start": "5:13 PM",
+   "lead_time": null
+  },
+  {
+   "game": "OKC at DEN",
+   "rings": [],
+   "close": false,
+   "margin": 20,
+   "ot": false,
+   "start": "6:10 PM",
+   "lead_time": null
+  },
+  {
+   "game": "MEM at UTAH",
+   "rings": [],
+   "close": false,
+   "margin": 46,
+   "ot": false,
+   "start": "6:42 PM",
+   "lead_time": null
+  },
+  {
+   "game": "MIN at HOU",
+   "rings": [
+    {
+     "time": "8:51 PM",
+     "when": "5:12 left in the 4th quarter"
+    }
+   ],
+   "close": false,
+   "margin": 4,
+   "ot": false,
+   "start": "6:43 PM",
+   "lead_time": null
+  },
+  {
+   "game": "GS at SAC",
+   "rings": [
+    {
+     "time": "9:20 PM",
+     "when": "5:41 left in the 4th quarter"
+    }
+   ],
+   "close": true,
+   "margin": 6,
+   "ot": false,
+   "start": "7:11 PM",
+   "lead_time": 6.5
+  },
+  {
+   "game": "LAC at POR",
+   "rings": [
+    {
+     "time": "9:13 PM",
+     "when": "5:30 left in the 4th quarter"
+    }
+   ],
+   "close": false,
+   "margin": 19,
+   "ot": false,
+   "start": "7:13 PM",
+   "lead_time": null
+  },
+  {
+   "game": "PHX at LAL",
+   "rings": [],
+   "close": false,
+   "margin": 28,
+   "ot": false,
+   "start": "7:40 PM",
+   "lead_time": null
+  }
+ ]
+}

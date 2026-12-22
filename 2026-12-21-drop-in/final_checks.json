@@ -1,0 +1,288 @@
+{
+ "surprise|2026|30min": {
+  "gain": 0.483,
+  "ci": [
+   0.431,
+   0.538
+  ],
+  "where_only": 0.038,
+  "where_ci": [
+   0.024,
+   0.054
+  ],
+  "leadchanges": 1.555,
+  "clutch": 0.314
+ },
+ "surprise|2026|hour": {
+  "gain": 0.256,
+  "ci": [
+   0.233,
+   0.282
+  ],
+  "where_only": 0.028,
+  "where_ci": [
+   0.021,
+   0.035
+  ],
+  "leadchanges": 1.414,
+  "clutch": 0.069
+ },
+ "surprise|2026|evening": {
+  "gain": 0.161,
+  "ci": [
+   0.148,
+   0.174
+  ],
+  "where_only": 0.033,
+  "where_ci": [
+   0.027,
+   0.039
+  ],
+  "leadchanges": 0.998,
+  "clutch": 0.016
+ },
+ "surprise|2027|30min": {
+  "gain": 0.478,
+  "ci": [
+   0.387,
+   0.594
+  ],
+  "where_only": 0.044,
+  "where_ci": [
+   0.02,
+   0.078
+  ],
+  "leadchanges": 1.652,
+  "clutch": 0.242
+ },
+ "surprise|2027|hour": {
+  "gain": 0.24,
+  "ci": [
+   0.203,
+   0.281
+  ],
+  "where_only": 0.024,
+  "where_ci": [
+   0.012,
+   0.035
+  ],
+  "leadchanges": 1.297,
+  "clutch": 0.041
+ },
+ "surprise|2027|evening": {
+  "gain": 0.141,
+  "ci": [
+   0.121,
+   0.161
+  ],
+  "where_only": 0.03,
+  "where_ci": [
+   0.02,
+   0.04
+  ],
+  "leadchanges": 0.77,
+  "clutch": 0.002
+ },
+ "movement|2026|30min": {
+  "gain": 1.204,
+  "ci": [
+   1.108,
+   1.304
+  ],
+  "where_only": 0.038,
+  "where_ci": [
+   0.018,
+   0.058
+  ],
+  "leadchanges": 2.349,
+  "clutch": 0.488
+ },
+ "movement|2026|hour": {
+  "gain": 0.682,
+  "ci": [
+   0.633,
+   0.73
+  ],
+  "where_only": 0.053,
+  "where_ci": [
+   0.038,
+   0.067
+  ],
+  "leadchanges": 1.573,
+  "clutch": 0.039
+ },
+ "movement|2026|evening": {
+  "gain": 0.458,
+  "ci": [
+   0.414,
+   0.501
+  ],
+  "where_only": 0.117,
+  "where_ci": [
+   0.095,
+   0.14
+  ],
+  "leadchanges": 1.415,
+  "clutch": -0.008
+ },
+ "movement|2027|30min": {
+  "gain": 1.19,
+  "ci": [
+   1.023,
+   1.353
+  ],
+  "where_only": 0.05,
+  "where_ci": [
+   0.02,
+   0.081
+  ],
+  "leadchanges": 2.411,
+  "clutch": 0.402
+ },
+ "movement|2027|hour": {
+  "gain": 0.66,
+  "ci": [
+   0.58,
+   0.737
+  ],
+  "where_only": 0.048,
+  "where_ci": [
+   0.027,
+   0.068
+  ],
+  "leadchanges": 1.493,
+  "clutch": 0.018
+ },
+ "movement|2027|evening": {
+  "gain": 0.433,
+  "ci": [
+   0.361,
+   0.504
+  ],
+  "where_only": 0.114,
+  "where_ci": [
+   0.077,
+   0.153
+  ],
+  "leadchanges": 1.238,
+  "clutch": -0.017
+ },
+ "surprise_tree_model|2026|30min": {
+  "gain": 0.455,
+  "ci": [
+   0.395,
+   0.52
+  ],
+  "where_only": 0.043,
+  "where_ci": [
+   0.026,
+   0.062
+  ],
+  "leadchanges": 1.41,
+  "clutch": 0.273
+ },
+ "surprise_tree_model|2026|hour": {
+  "gain": 0.218,
+  "ci": [
+   0.192,
+   0.248
+  ],
+  "where_only": 0.025,
+  "where_ci": [
+   0.018,
+   0.032
+  ],
+  "leadchanges": 1.134,
+  "clutch": 0.069
+ },
+ "surprise_tree_model|2026|evening": {
+  "gain": 0.123,
+  "ci": [
+   0.111,
+   0.135
+  ],
+  "where_only": 0.025,
+  "where_ci": [
+   0.019,
+   0.03
+  ],
+  "leadchanges": 0.749,
+  "clutch": 0.016
+ },
+ "surprise_tree_model|2027|30min": {
+  "gain": 0.473,
+  "ci": [
+   0.36,
+   0.617
+  ],
+  "where_only": 0.049,
+  "where_ci": [
+   0.02,
+   0.096
+  ],
+  "leadchanges": 1.584,
+  "clutch": 0.221
+ },
+ "surprise_tree_model|2027|hour": {
+  "gain": 0.204,
+  "ci": [
+   0.162,
+   0.257
+  ],
+  "where_only": 0.026,
+  "where_ci": [
+   0.011,
+   0.04
+  ],
+  "leadchanges": 1.032,
+  "clutch": 0.045
+ },
+ "surprise_tree_model|2027|evening": {
+  "gain": 0.107,
+  "ci": [
+   0.089,
+   0.126
+  ],
+  "where_only": 0.026,
+  "where_ci": [
+   0.016,
+   0.036
+  ],
+  "leadchanges": 0.581,
+  "clutch": 0.002
+ },
+ "same_pick_other_model|2026": [
+  0.961,
+  0.823,
+  0.784
+ ],
+ "same_pick_other_model|2027": [
+  0.948,
+  0.773,
+  0.809
+ ],
+ "leak|2026|winner": [
+  0.757,
+  0.781
+ ],
+ "leak|2026|overtime": [
+  0.566,
+  0.768
+ ],
+ "leak|2026|within5": [
+  0.565,
+  0.873
+ ],
+ "leak|2027|winner": [
+  0.738,
+  0.773
+ ],
+ "leak|2027|overtime": [
+  0.401,
+  0.759
+ ],
+ "leak|2027|within5": [
+  0.525,
+  0.834
+ ]
+}

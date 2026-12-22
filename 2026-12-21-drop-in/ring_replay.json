@@ -1,0 +1,110 @@
+{
+ "fit|rule|": {
+  "close": 311.0,
+  "caught": 257.0,
+  "rang": 1304.0,
+  "n": 1391.0,
+  "idle": 994.0,
+  "told": 0.0,
+  "games": 3825
+ },
+ "fit|never on|": {
+  "close": 1797.0,
+  "caught": 1766.0,
+  "rang": 2999.0,
+  "n": 3248.0,
+  "idle": 1203.0,
+  "told": 6.0,
+  "games": 5128
+ },
+ "fit|15 in the first half|": {
+  "close": 559.0,
+  "caught": 543.0,
+  "rang": 1014.0,
+  "n": 1089.0,
+  "idle": 456.0,
+  "told": 3.0,
+  "games": 2218
+ },
+ "fit|10 after halftime|": {
+  "close": 1176.0,
+  "caught": 1156.0,
+  "rang": 2786.0,
+  "n": 5133.0,
+  "idle": 1611.0,
+  "told": 2.0,
+  "games": 4060
+ },
+ "unseen|rule|": {
+  "close": 89.0,
+  "caught": 77.0,
+  "rang": 408.0,
+  "n": 436.0,
+  "idle": 319.0,
+  "told": 1.0,
+  "games": 1291
+ },
+ "unseen|never on|": {
+  "close": 571.0,
+  "caught": 565.0,
+  "rang": 937.0,
+  "n": 1011.0,
+  "idle": 366.0,
+  "told": 4.0,
+  "games": 1706
+ },
+ "unseen|15 in the first half|": {
+  "close": 158.0,
+  "caught": 156.0,
+  "rang": 277.5,
+  "n": 297.5,
+  "idle": 119.5,
+  "told": 1.0,
+  "games": 725
+ },
+ "unseen|10 after halftime|": {
+  "close": 388.0,
+  "caught": 383.5,
+  "rang": 923.0,
+  "n": 1690.0,
+  "idle": 535.0,
+  "told": 2.0,
+  "games": 1381
+ },
+ "unseen|rule|1 in 5 fail": {
+  "close": 89.0,
+  "caught": 73.0,
+  "rang": 391.5,
+  "n": 417.5,
+  "idle": 303.0,
+  "told": 8.0,
+  "games": 1291
+ },
+ "unseen|rule|10 minutes out": {
+  "close": 89.0,
+  "caught": 67.0,
+  "rang": 324.5,
+  "n": 347.5,
+  "idle": 241.0,
+  "told": 888.5,
+  "games": 1291
+ },
+ "unseen|never on|1 in 5 fail": {
+  "close": 571.0,
+  "caught": 563.5,
+  "rang": 928.0,
+  "n": 1002.0,
+  "idle": 357.0,
+  "told": 49.0,
+  "games": 1706
+ },
+ "unseen|never on|10 minutes out": {
+  "close": 571.0,
+  "caught": 549.0,
+  "rang": 926.5,
+  "n": 998.0,
+  "idle": 355.5,
+  "told": 1648.5,
+  "games": 1706
+ }
+}
