@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strava Avatar</title>
+<meta name="claude:search" content="A 3D character that grows from a personal workout log: strength sessions shape the shoulders and back, rides and hikes shape the legs, cardio lights an aura. Drag a timeline to watch it change week by week, read why each trait has its score, and try a what-if workout. Like a game character sheet for a fitness log.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff6b3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe8,#0f1a1e);--panel:light-dark(#fffaf2,#16252b);--ink:light-dark(#15201f,#eef3f1);--mute:light-dark(#55625f,#9fb2ae);--line:light-dark(#d8d0c4,#2a3c42);--acc:#ff6b3d;--acc2:light-dark(#0f7c80,#4fd1c5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:4px 0 8px;font-weight:800;max-width:22ch}
+.lead{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;background:radial-gradient(circle at 50% 40%,light-dark(#fff,#1f3640),var(--panel));border:1px solid var(--line);border-radius:14px;height:min(68vh,560px);min-height:340px;overflow:hidden;touch-action:pan-y}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab}
+#stage .tag{position:absolute;left:14px;top:12px;font-weight:600;font-size:14px;color:var(--mute)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.when{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:12px;flex-wrap:wrap}
+.when b{font-size:22px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.week{font-size:14px;color:var(--mute);min-height:2.6em}
+.traits{display:grid;gap:8px}
+.trait{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;grid-template-rows:auto auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%;min-height:44px}
+.trait:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.trait .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.trait .bar i{display:block;height:100%;background:var(--acc2);border-radius:6px;transition:width .25s}
+.trait.up .bar i{background:var(--acc)}
+.trait .n{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.trait svg{grid-column:2/3;width:100%;height:22px;display:block}.trait svg path{fill:none;stroke:var(--mute);stroke-width:1.2;opacity:.7}.trait svg circle{fill:var(--acc)}
+.trait .delta{font-size:13px;color:var(--acc);font-weight:600;grid-column:3}
+.trait .why{grid-column:1/-1;font-size:14px;color:var(--mute);display:none}
+.trait[aria-expanded=true] .why{display:block}
+h2{font-size:22px;margin:28px 0 8px}
+.whatif{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.whatif label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.whatif label[hidden]{display:none}
+select,input[type=number]{font:16px Archivo,system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:9em}
+button.go{font:600 16px Archivo,system-ui,sans-serif;padding:10px 16px;border-radius:8px;border:0;background:var(--acc);color:#1a0d07;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.small{font-size:13px;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ask-q{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font-family:inherit}
+#ask-ex button{min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ticks{position:relative;height:8px;margin:-6px 0 4px 64px}.ticks i{position:absolute;top:0;width:2px;height:8px;background:var(--acc);border-radius:1px}
+.chips button{font:13px Archivo,system-ui,sans-serif;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);color:var(--ink);cursor:pointer;min-height:36px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.trait .bar i{transition:none}}
+.mix{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative}
+@media (prefers-color-scheme: dark){.mix{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b}}
+.mix .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink);margin:0 0 6px}
+.mix .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mix svg{width:100%;height:auto;display:block}
+.mix svg text{fill:var(--mute);font-size:11px}
+.mix .bar{cursor:pointer}.mix .bar:hover rect,.mix .bar:focus rect{opacity:.85}.mix .bar.sel .hit{fill:var(--acc);opacity:.18}
+.mix .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;border-radius:6px;white-space:normal;max-width:min(92%,420px);display:none;z-index:2}
+.mix table{border-collapse:collapse;font-size:13px;width:100%}.mix td,.mix th{padding:3px 6px;text-align:right;border-bottom:1px solid var(--line)}.mix td:first-child,.mix th:first-child{text-align:left}
+.nudge{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}.nudge b{display:block;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}.nudge:empty{display:none}
+.nh ol{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.nh button{width:100%;text-align:left;font:14px Archivo,system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:44px;cursor:pointer}.nh button.sel{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}.nh button i{font-style:normal;color:var(--mute);display:block;font-size:12px}.nh .rep{color:var(--acc);font-weight:600}
+.trait .route{display:block;margin-top:6px;color:var(--ink)}.trait .route:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Your log, as a character</h1>
+  <p class="lead" id="lead">Every activity in the log shapes this figure. The log here is made up. Strength sessions build the shoulders, back and arms; rides, runs and hikes build the legs; cardio lights the aura; trips away from home pin badges on the sash; a steady week streak keeps the flame lit.</p>
+  <section class="hero">
+    <div>
+      <div id="stage"><span class="tag" id="tag"></span><div id="loading">Loading the log…</div></div>
+      <div class="when"><b id="date"></b><label class="small" style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="ghost" style="width:20px;height:20px;accent-color:var(--acc)"> Show today as a ghost</label><span class="small">drag the avatar to turn it</span><button class="go ghost" type="button" id="save" style="font-size:14px;padding:6px 12px">Save as picture</button><span class="small" id="save-msg" role="status"></span></div>
+      <div style="display:flex;gap:10px;align-items:center"><button class="go ghost" type="button" id="play" aria-label="Play the timeline">Play</button><input type="range" id="t" min="0" max="0" value="0" aria-label="Week"></div>
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <div class="week" id="week"></div>
+      <div class="chips" id="big"></div>
+    </div>
+    <div>
+      <div class="nudge" id="nudge" aria-live="polite"></div>
+      <details class="small" id="recap-box" style="margin:0 0 10px"><summary>Spoken recap (voice preview)</summary><p id="recap" style="margin:6px 0"></p><button class="go ghost" type="button" id="hear" style="font-size:14px;padding:6px 12px">Hear it</button> <span id="hear-note"></span></details>
+      <details class="small" id="ask-box" style="margin:0 0 10px"><summary>Ask your avatar (voice preview)</summary><p class="small" style="margin:6px 0">Type a question as you'd say it. Plain rules route it (no AI model, nothing leaves this page) and the answer is written for a speech voice. It answers for the week on the timeline.</p><form id="ask-f" style="display:flex;gap:6px;flex-wrap:wrap"><label for="ask-q" class="sr">Question</label><input id="ask-q" type="text" autocomplete="off" placeholder="how are my legs" style="flex:1;min-width:180px;min-height:44px;font-size:16px;padding:0 10px"><button class="go" type="submit" style="font-size:14px;padding:6px 12px;min-height:44px">Ask</button></form><div class="chips" id="ask-ex" style="margin:6px 0"></div><p id="ask-a" aria-live="polite" style="margin:6px 0"></p><p class="small" id="ask-how" style="margin:0"></p><button class="go ghost" type="button" id="ask-hear" hidden style="font-size:14px;padding:6px 12px;min-height:44px">Hear it</button></details>
+      <div class="traits" id="traits"></div>
+      <label class="small" style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="liftlegs" style="width:20px;height:20px;accent-color:var(--acc)"> Legs from lifting only (rides, runs and hikes count toward engine and endurance instead)</label>
+      <label class="small" style="display:block;margin:6px 0">Traits fade by half after <select id="fade" aria-label="Fade time" style="min-height:44px;margin:0 4px"><option value="21">3 weeks</option><option value="42" selected>6 weeks</option><option value="84">12 weeks</option></select> without that kind of work</label>
+      <p class="small">10 = the best stretch in the whole log for that trait, later weeks included, so a 10 means "as high as you've been", not a fitness standard. New workouts can raise the bar and rescale past weeks. Tap a trait to see why, and what it would take to raise it.</p>
+    </div>
+  </section>
+
+  <h2>Training mix by month</h2>
+  <div class="mix" id="mix"><p class="small" id="mix-lead" style="margin:0 0 6px"></p><div class="legend" id="mix-legend"></div><div id="mix-chart"></div><div class="tip" id="mix-tip" role="status"></div><details><summary class="small">Show as a table</summary><div id="mix-table"></div></details></div>
+
+  <h2>The weekly nudge, looking back</h2>
+  <div class="nh" id="nh"><p class="small" id="nh-lead" style="margin:0 0 6px"></p><label class="small" style="display:block;margin:6px 0">Don't name the same trait again for <select id="nh-cd" aria-label="Nudge cooldown" style="min-height:44px;margin:0 4px"><option value="0">0 weeks (off)</option><option value="1" selected>1 week</option><option value="2">2 weeks</option></select> when another trait also fell</label><ol id="nh-list" aria-label="Nudges for the last 12 weeks"></ol></div>
+
+  <h2>Try a what-if workout</h2>
+  <form class="whatif" id="wf">
+    <label>Workout<select id="w-kind">
+      <option value="Ride">Ride</option><option value="Run">Run</option><option value="Hike">Hike</option>
+      <option value="Push Day">Push day</option><option value="Pull Day">Pull day</option><option value="Lower Body Day">Lower body day</option>
+      <option value="Swim">Swim</option><option value="Yoga">Yoga</option>
+    </select></label>
+    <label>Minutes<input type="number" id="w-min" min="10" max="600" value="90"></label>
+    <label id="w-km-l">Kilometres<input type="number" id="w-km" min="0" max="300" value="30"></label>
+    <p class="small" id="w-note" style="margin:0;flex-basis:100%"></p>
+    <button class="go" type="submit">Add on the selected week</button>
+    <button class="go ghost" type="button" id="w-clear">Clear what-ifs</button>
+  </form>
+  <div class="chips" id="added"></div>
+  <p class="small">Data: a made-up log written by tools/make_sample.mjs, not anyone's training. The timeline starts in July 2025, after 12 weeks of history, so the traits don't start from zero. The figure shows a training mix, not a body: it doesn't estimate weight, fat or shape. What-ifs stay on this page only.</p>
+</main>
+
+<script type="module">
+{
+import('./stats.js').then(async S => {
+  const T = await import('./vendor/three.module.js');
+  const $ = id => document.getElementById(id);
+  const NAMES = { upper: 'Chest & shoulders', back: 'Back', legs: 'Legs', core: 'Core', engine: 'Engine', endurance: 'Endurance', explorer: 'Explorer', consistency: 'Consistency' };
+  const res = await fetch('./activities.csv');
+  const base = S.parseCSV(await res.text());
+  let extra = [];
+  const END = '2026-12-18';
+  let anc = S.anchors(base, END);
+  const weeks = S.weekEnds(base, END);
+  const slider = $('t');
+  slider.max = weeks.length - 1; slider.value = weeks.length - 1;
+  $('loading').remove();
+
+  // --- three.js scene ---
+  const stage = $('stage');
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.appendChild(renderer.domElement);
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
+  cam.position.set(0, 1.55, 7.4); cam.lookAt(0, 1.4, 0);
+  scene.add(new T.HemisphereLight(0xffffff, 0x334455, 1.6));
+  const key = new T.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 4); scene.add(key);
+  const rim = new T.DirectionalLight(0xff8a5c, 1.2); rim.position.set(-4, 3, -3); scene.add(rim);
+
+  const skin = new T.MeshStandardMaterial({ color: 0xd9a47e, roughness: 0.65 });
+  const shirt = new T.MeshStandardMaterial({ color: 0x1f8a8f, roughness: 0.55 });
+  const shorts = new T.MeshStandardMaterial({ color: 0x24313a, roughness: 0.7 });
+  const shoe = new T.MeshStandardMaterial({ color: 0xff6b3d, roughness: 0.4 });
+  const pack = new T.MeshStandardMaterial({ color: 0x3b4a52, roughness: 0.8 });
+
+  const fig = new T.Group(); scene.add(fig);
+  const cap = (r, l, m) => new T.Mesh(new T.CapsuleGeometry(r, l, 6, 16), m);
+  const torso = cap(0.36, 0.55, shirt); torso.position.y = 1.55; fig.add(torso);
+  const pelvis = cap(0.3, 0.1, shorts); pelvis.position.y = 1.08; fig.add(pelvis);
+  const head = new T.Mesh(new T.SphereGeometry(0.23, 24, 18), skin); head.position.y = 2.36; fig.add(head);
+  const neck = cap(0.09, 0.1, skin); neck.position.y = 2.1; fig.add(neck);
+  const limb = (side, upperM, lowerM) => {
+    const g = new T.Group();
+    const up = cap(0.12, 0.38, upperM); up.position.y = -0.3; g.add(up);
+    const lo = cap(0.1, 0.36, lowerM); lo.position.y = -0.82; g.add(lo);
+    g.userData = { up, lo, side };
+    return g;
+  };
+  const arms = [-1, 1].map(s => { const a = limb(s, shirt, skin); fig.add(a); return a; });
+  // Deltoid caps grow with chest & shoulders work.
+  const delts = arms.map(a => { const d = new T.Mesh(new T.SphereGeometry(0.15, 20, 14), shirt); d.position.y = -0.06; a.add(d); return d; });
+  const legs = [-1, 1].map(s => { const l = limb(s, shorts, skin); fig.add(l); return l; });
+  // A quad on the front of each thigh grows with leg work.
+  const quads = legs.map(l => { const q = new T.Mesh(new T.SphereGeometry(0.11, 20, 14), shorts); q.position.set(0, -0.3, 0.05); q.scale.set(1, 2.2, 0.8); l.add(q); return q; });
+  const feet = legs.map(l => { const f = new T.Mesh(new T.BoxGeometry(0.2, 0.1, 0.34), shoe); f.position.set(0, -1.14, 0.06); l.add(f); return f; });
+  // Explorer badges sit on a sash across the chest, so they face the viewer.
+  const sash = new T.Mesh(new T.BoxGeometry(0.16, 1.0, 0.04), pack); sash.rotation.z = 0.62; fig.add(sash);
+  const pins = new T.Group(); sash.add(pins);
+  const pinColors = [0xff6b3d, 0x4fd1c5, 0xffd166, 0x9b8cff, 0x7bd389, 0xff8fab];
+  const pinGeo = new T.CylinderGeometry(0.05, 0.05, 0.03, 16);
+  const pinMats = pinColors.map(color => new T.MeshStandardMaterial({ color }));
+  for (let i = 0; i < 12; i++) {
+    const pin = new T.Mesh(pinGeo, pinMats[i % pinMats.length]);
+    pin.rotation.x = Math.PI / 2; pin.position.set(0, 0.4 - i * 0.075, 0.035); pin.scale.setScalar(0.75); pin.visible = false; pins.add(pin);
+  }
+  const aura = new T.Mesh(new T.SphereGeometry(1.25, 32, 24), new T.MeshBasicMaterial({ color: 0xff6b3d, transparent: true, opacity: 0.1, depthWrite: false, side: T.BackSide }));
+  aura.position.y = 1.3; aura.scale.set(0.9, 1.35, 0.9); scene.add(aura);
+  // Streak flame: an orange outer tongue and a yellow core.
+  const flame = new T.Group(); scene.add(flame);
+  const outer = new T.Mesh(new T.SphereGeometry(0.13, 20, 16), new T.MeshBasicMaterial({ color: 0xff6b3d, transparent: true, opacity: 0.85 }));
+  outer.scale.set(1, 2.1, 1); flame.add(outer);
+  const inner = new T.Mesh(new T.SphereGeometry(0.07, 16, 12), new T.MeshBasicMaterial({ color: 0xffd166 }));
+  inner.scale.set(1, 1.8, 1); inner.position.set(0, -0.06, 0.04); flame.add(inner);
+  const ring = new T.Mesh(new T.RingGeometry(0.6, 0.66, 64), new T.MeshBasicMaterial({ color: 0x4fd1c5, transparent: true, opacity: 0.8, side: T.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.01; scene.add(ring);
+  const floor = new T.Mesh(new T.CircleGeometry(1.6, 48), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.12 }));
+  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+
+  function shape(p) {
+    torso.scale.set(p.shoulderWidth, 1, 0.75 * p.chest);
+    sash.position.set(0, 1.58, 0.27 * p.chest + 0.02);
+    sash.scale.set(1, 0.85 + 0.25 * p.shoulderWidth, 1);
+    pelvis.scale.set(1.05 * p.waist, 1, 0.8 * p.waist);
+    const sx = 0.36 * p.shoulderWidth + 0.1;
+    arms.forEach(a => {
+      a.position.set(a.userData.side * sx, 1.95, 0);
+      a.rotation.z = a.userData.side * (0.12 + 0.12 * (p.lats - 0.8));
+      a.userData.up.scale.set(p.arm, 1, p.arm); a.userData.lo.scale.set(0.9 * p.arm, 1, 0.9 * p.arm);
+    });
+    delts.forEach(d => d.scale.setScalar(0.75 + 0.55 * (p.chest - 0.75) / 0.6));
+    legs.forEach(l => {
+      l.position.set(l.userData.side * (0.13 + 0.07 * p.thigh), 1.12, 0);
+      l.userData.up.scale.set(p.thigh, 1, p.thigh); l.userData.lo.scale.set(p.calf, 1, p.calf);
+      quads[(l.userData.side + 1) / 2].visible = p.thigh > 0.95;
+      quads[(l.userData.side + 1) / 2].scale.set(0.6 * p.thigh, 2.2, 0.8 * p.thigh);
+    });
+    aura.material.opacity = 0.03 + 0.22 * p.aura;
+    aura.scale.set(0.75 + 0.2 * p.aura, 1.15 + 0.2 * p.aura, 0.75 + 0.2 * p.aura);
+    flame.visible = p.flame > 0.05; flame.scale.setScalar(0.4 + 0.9 * p.flame); flame.position.y = 2.7 + 0.18 * (0.4 + 0.9 * p.flame);
+    const r = 0.5 + 0.9 * p.trail; ring.scale.setScalar(r / 0.63); ring.material.opacity = 0.2 + 0.7 * p.trail;
+    // 12 pins are built once and shown or hidden (making new meshes every frame leaked GPU memory during Play).
+    pins.children.forEach((pin, i) => { pin.visible = i < Math.min(p.badges, 12); });
+  }
+
+  let yaw = 0.5, drag = null;
+  const cv = renderer.domElement;
+  cv.addEventListener('pointerdown', e => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (drag !== null) { yaw += (e.clientX - drag) * 0.01; drag = e.clientX; draw(); } });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(ev, () => { drag = null; });
+  const ro = new ResizeObserver(() => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); draw(); });
+  ro.observe(stage);
+  // Ghost: a see-through copy of today's figure, placed beside the selected week's figure.
+  const ghostMat = new T.MeshBasicMaterial({ color: 0x4fd1c5, transparent: true, opacity: 0.22, depthWrite: false });
+  let ghost = null;
+  function makeGhost(plan) {
+    if (ghost) { scene.remove(ghost); ghost = null; }
+    if (!plan) return;
+    shape(plan);
+    ghost = fig.clone(true);
+    ghost.traverse(o => { if (o.isMesh) o.material = ghostMat; });
+    scene.add(ghost);
+  }
+  function draw() {
+    fig.rotation.y = yaw;
+    if (ghost) { ghost.rotation.y = yaw; ghost.position.x = 0.75; fig.position.x = -0.75; } else fig.position.x = 0;
+    aura.position.x = flame.position.x = ring.position.x = fig.position.x;
+    renderer.render(scene, cam);
+  }
+
+  // --- page state ---
+  const open = new Set();
+  let last = null;
+  let prev = null, series = null, before = null, timer = null, lastAsk = '';
+  function buildSeries() { const all = acts(); series = weeks.map(d => S.traits(all, d, anc)); }
+  function spark(k, i) {
+    const W = 200, H = 22, n = series.length - 1;
+    const pts = series.map((t, j) => `${(j / n * W).toFixed(1)},${(H - 2 - t[k] / 10 * (H - 4)).toFixed(1)}`);
+    const [cx, cy] = pts[i].split(',');
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.join('L')}" vector-effect="non-scaling-stroke"/><circle cx="${cx}" cy="${cy}" r="3.5" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  function acts() { return base.concat(extra); }
+  function render() {
+    const day = weeks[+slider.value];
+    const all = acts();
+    const tr = S.traits(all, day, anc);
+    makeGhost($('ghost').checked && +slider.value !== weeks.length - 1 ? S.bodyPlan(S.traits(all, weeks[weeks.length - 1], anc)) : null);
+    shape(S.bodyPlan(tr));
+    draw();
+    const d = new Date(S.dayMs(day));
+    $('date').textContent = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    slider.setAttribute('aria-valuetext', 'Week ending ' + $('date').textContent);
+    $('tag').textContent = (extra.length ? `With ${extra.length} what-if workout${extra.length > 1 ? 's' : ''}` : 'Sample log') + (ghost ? ' · ghost on the right is today (shape only, no flame or ring)' : '');
+    const t0 = S.dayMs(day) - S.weekSpan(day) * 86400000;   // the last, partial week starts after the previous Sunday
+    const wk = all.filter(a => { const x = S.dayMs(a.date); return x > t0 && x <= S.dayMs(day); });
+    const wc = S.weekChange(all, day, anc), hm = m => m >= 60 ? `${Math.floor(m / 60)} h` + (m % 60 ? ` ${m % 60} min` : '') : `${m} min`;
+    $('week').textContent = (wk.length ? `This week, ${wk.length} session${wk.length > 1 ? 's' : ''} (${hm(wc.minutes)}): ` + wk.map(a => a.name).join(' · ') + '.' : 'No activities this week.') +
+      (wc.moves.length ? ' Moved most: ' + wc.moves.map(m => `${NAMES[m.k].toLowerCase()} ${m.d > 0 ? '+' : ''}${m.d.toFixed(1)}`).join(', ') + '.' : ' No trait moved by 0.3 or more.');
+    if (!series) buildSeries();
+    $('traits').innerHTML = S.TRAITS.map(k => {
+      const up = prev && tr[k] > prev[k] + 0.05;
+      const d = before ? tr[k] - before[k] : 0;
+      return `<button type="button" class="trait${up ? ' up' : ''}" data-k="${k}" aria-expanded="${open.has(k)}"><span>${NAMES[k]}</span><span class="bar"><i style="width:${tr[k] * 10}%"></i></span><span class="n">${tr[k].toFixed(1)}</span><span></span>${spark(k, +slider.value)}<span class="delta">${d > 0.05 ? '+' + d.toFixed(1) : ''}</span><span class="why">${esc(S.explain(all, day, k))}${movers(all, day, k)}<span class="route">${open.has(k) ? route(all, day, k, tr[k]) : ''}</span></span></button>`;
+    }).join('');
+    title(tr, day);
+    last = { all, day, tr };
+    const nd = S.nudge(all, day, anc, (extra.length ? withIfsHist() : nudgeHist().hist)[+slider.value].trait), W = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
+    const fmtD = d => new Date(S.dayMs(d)).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    $('nudge').setAttribute('aria-live', timer ? 'off' : 'polite');   // don't read every frame aloud during Play
+    $('nudge').innerHTML = nd ? `<b>Weekly nudge (preview)</b>${esc(`${NAMES[nd.trait]} is down ${nd.drop.toFixed(1)} in 4 weeks (${nd.was.toFixed(1)} to ${nd.now.toFixed(1)}). `)}${esc(nd.route.perWeek ? `About ${W[nd.route.perWeek]} ${nd.route.label}${nd.route.perWeek > 1 ? 's' : ''} a week would get it back by ${fmtD(nd.route.endDay)}.` : `Getting it back by ${fmtD(nd.route.endDay)} would take more than six ${nd.route.label}s a week.`)}` : '';
+    document.querySelectorAll('#mix-chart .bar').forEach(g => g.classList.toggle('sel', g.dataset.m === day.slice(0, 7)));
+    $('recap').textContent = S.spokenRecap(all, day, anc, NAMES, (extra.length ? withIfsHist() : nudgeHist().hist)[+slider.value].trait);
+    renderNudgeHist();
+    if (lastAsk) ask(lastAsk, true);   // keep the answer in step with the timeline, without announcing it
+    prev = tr;
+  }
+  function movers(all, day, k) {
+    const m = S.topMovers(all, day, k);
+    return m.length ? '. Moved most by: ' + m.map(a => esc(`${a.name} (${new Date(S.dayMs(a.date)).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' })})`)).join(', ') : '';
+  }
+  // What would it take: fewest sessions a week of one plain workout to reach a target in 8 weeks (fixed scale).
+  function route(all, day, k, now) {
+    if (!S.ROUTE_TEMPLATES[k]) return '';
+    const target = Math.min(10, Math.max(7, Math.ceil(now + 1)));
+    const r = S.routeTo(all, day, anc, k, target, 8);
+    const by = new Date(S.dayMs(r.endDay)).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    const W = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
+    const plan = r.perWeek ? `about ${W[r.perWeek]} a week` : 'more than six a week';
+    return esc(`To reach ${target.toFixed(1)} by ${by} with only ${r.label}s${['upper', 'back', 'legs'].includes(k) ? ' like your usual ones' : ''}: ${plan}. If you stop, it fades to ${r.baseline.toFixed(1)}.`);
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+  // Headline = the finding: what leads now, and which trait has fallen furthest from its own peak so far.
+  function title(tr, day) {
+    const body = S.TRAITS.filter(k => k !== 'explorer' && k !== 'consistency');
+    const top = [...body].sort((a, b) => tr[b] - tr[a])[0];
+    const i = +slider.value;
+    let drop = null;
+    for (const k of body) {
+      let pk = 0, at = 0;
+      series.slice(0, i + 1).forEach((t, j) => { if (t[k] > pk) { pk = t[k]; at = j; } });
+      const fall = pk - tr[k];
+      if (fall >= 3 && (!drop || fall > drop.fall)) drop = { k, pk, at, fall };
+    }
+    const mon = j => new Date(S.dayMs(weeks[j])).toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    $('title').textContent = drop
+      ? `${NAMES[top]} leads at ${tr[top].toFixed(1)}; ${NAMES[drop.k].toLowerCase()} peaked at ${drop.pk.toFixed(1)} in ${mon(drop.at)} and is now ${tr[drop.k].toFixed(1)}`
+      : `${NAMES[top]} leads at ${tr[top].toFixed(1)} in ${mon(i)}`;
+  }
+  $('traits').addEventListener('click', e => {
+    const b = e.target.closest('.trait'); if (!b) return;
+    const k = b.dataset.k; open.has(k) ? open.delete(k) : open.add(k);
+    b.setAttribute('aria-expanded', open.has(k));
+    if (open.has(k) && last) b.querySelector('.route').innerHTML = route(last.all, last.day, k, last.tr[k]);
+  });
+  slider.addEventListener('input', () => { prev = null; before = null; render(); });
+  $('ghost').addEventListener('change', () => render());
+  // Training mix: stacked monthly hours, one fixed hue per kind (order never changes), click a month to jump there.
+  function mixChart() {
+    const rows = S.monthlyMix(base), G = S.MIX_GROUPS;
+    const fmtM = m => new Date(m + '-15T00:00:00Z').toLocaleDateString(undefined, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const axM = m => new Date(m + '-15T00:00:00Z').toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' }) + ' ’' + m.slice(2, 4);
+    const peak = rows.reduce((a, r) => r.total > a.total ? r : a, rows[0]);
+    const last = rows[rows.length - 1];
+    $('mix-lead').textContent = `Hours a month. The busiest month was ${fmtM(peak.month)} at ${peak.total.toFixed(0)} h; ${fmtM(last.month)} up to ${new Date(END + 'T00:00:00Z').toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' })} is ${last.total.toFixed(1)} h, ${Math.round(100 * last.strength / Math.max(last.total, 0.01))}% of it strength. Tap a month to move the timeline there (faded months are the warm-up before it starts).`;
+    $('mix-legend').innerHTML = G.map((g, i) => `<span><i style="background:var(--s${i + 1})"></i>${S.MIX_LABELS[g]}</span>`).join('');
+    const W = Math.max(300, $('mix-chart').clientWidth || 640), H = 220, L = 28, B = 22, T = 6, n = rows.length, bw = (W - L) / n;
+    const max = Math.ceil(Math.max(...rows.map(r => r.total)) / 5) * 5;
+    const y = v => T + (H - T - B) * (1 - v / max);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stacked bars of training hours per month by kind">`;
+    for (let v = 0; v <= max; v += 5) svg += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 4}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    const first = weeks[0].slice(0, 7);
+    rows.forEach((r, i) => {
+      const warm = r.month < first;
+      const x = L + i * bw, w = Math.max(2, bw - 4);
+      let acc = 0, segs = '';
+      const parts = G.map((g, j) => [g, j, r[g]]).filter(p => p[2] > 0);
+      parts.forEach(([g, j, v], pi) => {
+        const y0 = y(acc), y1 = y(acc + v); acc += v;
+        const top = pi === parts.length - 1;
+        const hgt = Math.max(0, y0 - y1 - 2);
+        segs += top ? `<path d="M${x + 2},${y0 - 2} V${y1 + 4} q0,-4 4,-4 H${x + 2 + w - 4} q4,0 4,4 V${y0 - 2} Z" fill="var(--s${j + 1})"/>` : `<rect x="${x + 2}" y="${y1}" width="${w}" height="${hgt}" fill="var(--s${j + 1})"/>`;
+      });
+      svg += `<g class="bar${warm ? ' warm' : ''}${r.month === weeks[+slider.value].slice(0, 7) ? ' sel' : ''}" tabindex="0" style="${warm ? 'opacity:.45' : ''}" data-i="${i}" data-m="${r.month}" aria-label="${fmtM(r.month)}: ${r.total.toFixed(1)} hours"><rect class="hit" x="${x}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"/>${segs}</g>`;
+      if ((i % 3 === 0 && n - 1 - i >= 2) || i === n - 1) svg += i === n - 1 ? `<text x="${W - 2}" y="${H - 6}" text-anchor="end">${axM(r.month)}</text>` : `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${axM(r.month)}</text>`;
+    });
+    $('mix-chart').innerHTML = svg + '</svg>';
+    $('mix-table').innerHTML = `<table><tr><th>Month</th>${G.map(g => `<th>${S.MIX_LABELS[g]}</th>`).join('')}<th>Total</th></tr>${rows.map(r => `<tr><td>${fmtM(r.month)}</td>${G.map(g => `<td>${r[g].toFixed(1)}</td>`).join('')}<td>${r.total.toFixed(1)}</td></tr>`).join('')}</table>`;
+    const tip = $('mix-tip'), box = $('mix');
+    const show = (g, ev) => {
+      const r = rows[+g.dataset.i];
+      tip.innerHTML = `<b>${fmtM(r.month)}</b> · ${r.total.toFixed(1)} h${r.month < first ? ' · warm-up, before the timeline' : ''}<br>` + G.filter(k => r[k] > 0).map(k => `${S.MIX_LABELS[k]} ${r[k].toFixed(1)} h`).join(' · ');
+      tip.style.display = 'block';
+      const bb = box.getBoundingClientRect(), gb = g.getBoundingClientRect();
+      const left = Math.min(Math.max(4, gb.left - bb.left + gb.width / 2 - tip.offsetWidth / 2), bb.width - tip.offsetWidth - 4);
+      tip.style.left = left + 'px'; tip.style.top = Math.max(4, gb.top - bb.top - tip.offsetHeight + 30) + 'px';
+    };
+    const jump = g => {
+      const m = rows[+g.dataset.i].month;
+      if (m < first) return;   // warm-up months have no timeline week
+      let k = 0; weeks.forEach((w, i) => { if (w.slice(0, 7) <= m) k = i; });
+      slider.value = k; prev = null; before = null; render(); $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    $('mix-chart').querySelectorAll('.bar').forEach(g => {
+      g.addEventListener('pointerenter', e => show(g, e)); g.addEventListener('focus', e => show(g, e));
+      g.addEventListener('pointerleave', () => tip.style.display = 'none'); g.addEventListener('blur', () => tip.style.display = 'none');
+      g.addEventListener('click', () => jump(g)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(g); } });
+    });
+  }
+  mixChart();
+  let mixW = $('mix-chart').clientWidth;
+  new ResizeObserver(() => { const w = $('mix-chart').clientWidth; if (Math.abs(w - mixW) > 8) { mixW = w; mixChart(); } }).observe($('mix-chart'));
+  // --- nudge history (the log only; what-ifs don't count) ---
+  let nhCache = null;
+  function nudgeHist() {
+    const cd = +$('nh-cd').value, key = `${cd}|${S.settings.halfLifeDays}|${S.settings.legsFromCardio}`;
+    if (!nhCache || nhCache.key !== key) {
+      const hist = S.nudgeHistory(base, weeks, anc, cd), off = cd ? S.nudgeHistory(base, weeks, anc, 0) : hist;
+      nhCache = { key, hist, st: S.nudgeStats(hist), offSt: S.nudgeStats(off) };
+    }
+    return nhCache;
+  }
+  let ifCache = null;   // the same cooldown rule over the log plus what-ifs, for the top card only
+  function withIfsHist() {
+    const key = `${$('nh-cd').value}|${S.settings.halfLifeDays}|${S.settings.legsFromCardio}|${JSON.stringify(extra)}`;
+    if (!ifCache || ifCache.key !== key) ifCache = { key, hist: S.nudgeHistory(acts(), weeks, anc, +$('nh-cd').value) };
+    return ifCache.hist;
+  }
+  function renderNudgeHist() {
+    const { hist, st, offSt } = nudgeHist(), cd = +$('nh-cd').value;
+    const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+    const top = Object.entries(st.counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${NAMES[k].toLowerCase()} (${pl(n, 'week')})`).join(', ');
+    const from = Math.max(0, hist.length - 12), shown = hist.length - from;
+    $('nh-lead').textContent = (top ? `Over ${pl(st.weeks, 'week')} the nudge would have named ${top}, and stayed quiet in ${pl(st.quiet, 'week')}. ` : `Over ${pl(st.weeks, 'week')} no trait fell by 1 or more in 4 weeks, so the nudge stayed quiet. `) +
+      (!top ? '' : cd ? `With this rule the same trait comes back the next week ${pl(st.repeats, 'time')} (longest run ${pl(st.longest, 'week')}); with no rule it's ${pl(offSt.repeats, 'time')} (longest ${pl(offSt.longest, 'week')}). ` : `The same trait comes back the next week ${pl(st.repeats, 'time')}, up to ${pl(st.longest, 'week')} in a row. `) +
+      `The last ${shown} are listed; tap one to move the timeline there.`;
+    $('nh-list').setAttribute('aria-label', `Nudges for the last ${shown} weeks`);
+    const sel = weeks[+slider.value];
+    $('nh-list').innerHTML = hist.slice(from).map((h, j) => {
+      const i = from + j, rep = i > 0 && h.trait && hist[i - 1].trait === h.trait;
+      return `<li><button type="button" data-i="${i}" class="${h.week === sel ? 'sel' : ''}"${h.week === sel ? ' aria-current="true"' : ''}><i>${esc(fmtDay(h.week))}</i>${h.trait ? `${esc(NAMES[h.trait])} <span class="small">-${h.drop.toFixed(1)}</span>${rep ? ' <span class="rep">again</span>' : ''}` : '<span class="small">nothing fell</span>'}</button></li>`;
+    }).join('');
+  }
+  const fmtDay = d => new Date(S.dayMs(d)).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  $('nh-cd').addEventListener('change', () => { prev = null; before = null; render(); });
+  $('nh-list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = b.dataset.i; slider.value = i; prev = null; before = null; render(); const nb = $('nh-list').querySelector(`[data-i="${i}"]`); if (nb) nb.focus({ preventScroll: true }); $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  // --- save the current figure as a PNG on this device (nothing is uploaded) ---
+  const hasClaude = !!(window.claude && window.claude.use);
+  let downloads = null;
+  if (hasClaude) { $('save').hidden = true; window.claude.use('downloads').then(d => { downloads = d; $('save').hidden = !d; }, () => {}); }
+  $('save').addEventListener('click', () => {
+    $('save-msg').textContent = '';
+    draw();
+    const src = renderer.domElement, dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light';
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'), cs = getComputedStyle(document.body);
+    g.fillStyle = cs.backgroundColor || (dark ? '#0f1a1e' : '#f3efe8'); g.fillRect(0, 0, W, H);
+    const s = Math.min(W / src.width, 960 / src.height); g.drawImage(src, (W - src.width * s) / 2, 40, src.width * s, src.height * s);
+    const day = weeks[+slider.value], tr = S.traits(acts(), day, anc);
+    g.fillStyle = cs.color || '#15201f'; g.textAlign = 'center';
+    g.font = '600 44px Archivo, system-ui, sans-serif';
+    g.fillText(new Date(S.dayMs(day)).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), W / 2, 1070);
+    g.font = '30px Archivo, system-ui, sans-serif';
+    const keys = ['upper', 'back', 'legs', 'core', 'engine', 'endurance', 'explorer', 'consistency'];
+    [keys.slice(0, 4), keys.slice(4)].forEach((row, j) => g.fillText(row.map(k => `${NAMES[k]} ${tr[k].toFixed(1)}`).join('   '), W / 2, 1140 + j * 48));
+    g.font = '24px Archivo, system-ui, sans-serif'; g.globalAlpha = 0.7;
+    g.fillText(extra.length ? `Includes ${extra.length} what-if workout${extra.length > 1 ? 's' : ''}` : 'From a sample log; 10 = own best stretch', W / 2, 1260);
+    const name = `avatar-${day}.png`;
+    if (!hasClaude) { const a = document.createElement('a'); a.download = name; a.href = c.toDataURL('image/png'); a.click(); return; }   // opened as a local file
+    c.toBlob(blob => { if (!downloads || !blob) { $('save-msg').textContent = 'Couldn\'t make the picture here.'; return; } downloads.save({ filename: name, data: blob }).then(() => { $('save-msg').textContent = 'Saved.'; }, e => {
+      const code = e && e.code;
+      if (code === 'declined') $('save-msg').textContent = '';
+      else if (code === 'rate_limited') $('save-msg').textContent = 'A save is already waiting; try again in a moment.';
+      else if (code === 'host_unavailable') { $('save').disabled = true; $('save-msg').textContent = 'This app can\'t save files; open the page in a browser to save it.'; }
+      else { $('save').disabled = true; $('save-msg').textContent = 'Saving isn\'t available here.'; }
+    }); }, 'image/png');
+  });
+  // --- spoken recap: the browser's own speech voice, on this device only ---
+  if (!('speechSynthesis' in window)) { $('hear').hidden = true; $('hear-note').textContent = 'This browser has no speech voice; the text is the script a voice agent would read.'; }
+  $('hear').addEventListener('click', () => {
+    const sp = window.speechSynthesis;
+    if (sp.speaking) { sp.cancel(); $('hear').textContent = 'Hear it'; return; }
+    const u = new SpeechSynthesisUtterance($('recap').textContent); u.rate = 1.05;
+    u.onend = u.onerror = () => { $('hear').textContent = 'Hear it'; };
+    $('hear').textContent = 'Stop'; sp.speak(u);
+  });
+
+  // --- ask your avatar: rule-based intent router (stats.parseAsk) + spoken answer (stats.answerAsk) ---
+  const ASK_EX = ['how are my legs', 'when did my endurance peak', 'what would it take to get my back to ten', 'how does my core compare to a month ago', 'how were my legs in june', "what's slipping", 'how was my week'];
+  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const WHY_WORDS = { totals: 'a total the page doesn\'t keep', span: 'how long a plan takes (not answered yet)', break: 'what a break would do (not answered yet)', arms: 'arms (not a trait of their own)' };
+  const INTENT_WORDS = { two: 'two traits at once', level: 'how a trait is now', best: 'when it peaked', compare: 'now against earlier', levelAt: 'a past month', take: 'what it would take', week: 'the week', nudge: "what's slipping", unknown: "didn't match a question it knows" };
+  $('ask-ex').innerHTML = ASK_EX.map(q => `<button type="button" class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+
+  function ask(q, quiet = false) {
+    if (!q.trim()) return;
+    lastAsk = q;
+    if ('speechSynthesis' in window && window.speechSynthesis.speaking && $('ask-hear').textContent === 'Stop') { window.speechSynthesis.cancel(); $('ask-hear').textContent = 'Hear it'; }
+    const day = weeks[+slider.value], all = acts(), p = S.parseAsk(q);
+    const pref = (extra.length ? withIfsHist() : nudgeHist().hist)[+slider.value].trait;
+    $('ask-a').setAttribute('aria-live', quiet ? 'off' : 'polite');   // re-answers on a week change are not announced
+    $('ask-a').textContent = (extra.some(a => S.dayMs(a.date) <= S.dayMs(day)) && p.intent !== 'unknown' ? 'Counting your what-if workouts: ' : '') + S.answerAsk(all, day, anc, NAMES, p, weeks, pref, series);
+    $('ask-how').textContent = `Heard as: ${p.why ? WHY_WORDS[p.why] : INTENT_WORDS[p.intent]}${p.trait ? ' · ' + NAMES[p.trait] + (S.askWord(q, p.trait) ? ` (${S.askWord(q, p.trait)} count toward it)` : '') : ''}${p.target ? ' · target ' + p.target : ''}${p.month != null ? ' · ' + (p.yearOnly ? p.year : MONTH_NAMES[p.month] + (p.year ? ' ' + p.year : '')) + (p.month2 != null ? ' to ' + MONTH_NAMES[p.month2] + (p.year2 ? ' ' + p.year2 : '') : '') : p.intent === 'compare' ? ' · ' + p.weeks + ' weeks back' + (p.assumed ? ' (assumed)' : '') : p.intent === 'take' ? ' · ' + p.weeks + '-week plan' : ''}.`;
+    $('ask-hear').hidden = !('speechSynthesis' in window);
+  }
+  $('ask-f').addEventListener('submit', e => { e.preventDefault(); ask($('ask-q').value); });
+  $('ask-ex').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; $('ask-q').value = b.dataset.q; ask(b.dataset.q); });
+  $('ask-hear').addEventListener('click', () => {
+    const sp = window.speechSynthesis;
+    if (sp.speaking) { sp.cancel(); $('ask-hear').textContent = 'Hear it'; return; }
+    const u = new SpeechSynthesisUtterance($('ask-a').textContent); u.rate = 1.05;
+    u.onend = u.onerror = () => { $('ask-hear').textContent = 'Hear it'; };
+    $('ask-hear').textContent = 'Stop'; sp.speak(u);
+  });
+  $('fade').addEventListener('change', e => { S.settings.halfLifeDays = +e.target.value; anc = S.anchors(base, END); series = null; prev = null; before = null; render(); });
+  $('liftlegs').addEventListener('change', e => { S.settings.legsFromCardio = !e.target.checked; anc = S.anchors(base, END); series = null; prev = null; before = null; buildBig(); render(); });
+  // Km only matter for rides, runs and hikes; say how climbing is assumed.
+  function kindNote() {
+    const k = $('w-kind').value, usesKm = ['Ride', 'Run', 'Hike'].includes(k);
+    $('w-km-l').hidden = !usesKm; $('w-km').disabled = !usesKm;   // a hidden, invalid field would block the form
+    $('w-note').textContent = k === 'Hike' ? 'Climbing assumed: 40 m per km.' : k === 'Ride' ? 'Climbing assumed: 8 m per km.' : '';
+  }
+  $('w-kind').addEventListener('change', kindNote); kindNote();
+  $('wf').addEventListener('submit', e => {
+    e.preventDefault();
+    const kind = $('w-kind').value, min = +$('w-min').value || 0, km = +$('w-km').value || 0;
+    const strength = /Day$/.test(kind);
+    const sport = strength ? 'WeightTraining' : kind;
+    before = S.traits(acts(), weeks[+slider.value], anc);
+    extra.push({ date: weeks[+slider.value], sport, name: `What-if: ${kind}`, min, km: ['Ride', 'Run', 'Hike'].includes(kind) ? km : 0, elev: kind === 'Hike' ? km * 40 : kind === 'Ride' ? km * 8 : 0, kcal: 0, re: 0, lb: 0, place: '' });
+    series = null; chips(); render();
+  });
+  $('w-clear').addEventListener('click', () => { extra = []; series = null; before = null; chips(); prev = null; render(); });
+  $('play').addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; $('play').textContent = 'Play'; return; }
+    if (+slider.value >= weeks.length - 1) slider.value = 0;
+    $('play').textContent = 'Pause';
+    timer = setInterval(() => { if (+slider.value >= weeks.length - 1) { clearInterval(timer); timer = null; $('play').textContent = 'Play'; return; } before = null; slider.value = +slider.value + 1; prev = null; render(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 160);
+  });
+  function chips() { $('added').innerHTML = extra.map(a => `<span>${esc(a.name)} · ${a.min} min${a.km ? ' · ' + a.km + ' km' : ''}</span>`).join(''); }
+  addEventListener('keydown', e => { if (e.target === document.body && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { before = null; slider.value = +slider.value + (e.key === 'ArrowRight' ? 1 : -1); prev = null; render(); } });
+  // Big days: marks on the timeline and chips that jump to them.
+  let big = [];
+  const fmt = d => new Date(S.dayMs(d)).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  // Place ticks inside the slider's own box (the thumb is ~16 px, so the track runs 8 px in from each end).
+  function placeTicks() {
+    const tk = $('ticks'), sr = slider.getBoundingClientRect(), pr = tk.parentElement.getBoundingClientRect();
+    tk.style.margin = '-6px 0 4px 0';
+    tk.innerHTML = big.map(h => `<i style="left:${(sr.left - pr.left + 8 + (sr.width - 16) * h.week / (weeks.length - 1) - 1).toFixed(1)}px"></i>`).join('');
+  }
+  // Rebuilt when "Legs from lifting only" changes, since that changes which days stand out.
+  function buildBig() {
+    big = S.highlights(base, weeks, 7);
+    $('big').innerHTML = '<span class="small" style="border:0;background:none;padding:6px 0">Big days:</span>' + big.map((h, i) => `<button type="button" data-i="${i}">${esc(fmt(h.date))} · ${esc(h.label)}</button>`).join('');
+    placeTicks();
+  }
+  buildBig();
+  new ResizeObserver(placeTicks).observe(slider);
+  $('big').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; slider.value = big[+b.dataset.i].week; prev = null; before = null; render(); });
+  render();
+  window.__avatarReady = true;
+}).catch(err => { const l = document.getElementById('loading'); if (l) l.textContent = 'Could not load the avatar: ' + err.message; });
+}
+</script>
+</body>
+</html>

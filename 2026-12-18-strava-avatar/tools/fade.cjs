@@ -1,0 +1,21 @@
+const puppeteer = require('puppeteer');
+const http = require('http'), fs = require('fs'), path = require('path');
+const root = process.argv[2];
+const types = {'.html':'text/html','.js':'text/javascript','.csv':'text/csv','.jpg':'image/jpeg','.gif':'image/gif'};
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const f = path.join(root, u === '/' ? 'index.html' : u); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, {'content-type': types[path.extname(f)] || 'application/octet-stream'}); r.end(b); }); }).listen(8767);
+(async () => {
+  const b = await puppeteer.launch({ args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+  const p = await b.newPage(); await p.setViewport({ width: 390, height: 844 });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://localhost:8767/', { waitUntil: 'networkidle0' });
+  await p.waitForFunction('window.__avatarReady', { timeout: 20000 });
+  const v = () => p.$eval('.trait[data-k=endurance] .n', e => e.textContent);
+  const out = { at42: await v() };
+  await p.select('#fade', '84'); out.at84 = await v();
+  await p.select('#fade', '21'); out.at21 = await v();
+  await p.select('#fade', '42'); out.back42 = await v();
+  const el = await p.$('#fade'); const box = await el.boundingBox(); out.box = box;
+  await p.screenshot({ path: '/tmp/shot/fade.png', clip: { x: 0, y: box.y - 300, width: 390, height: 420 } });
+  console.log(JSON.stringify(out), 'errs', JSON.stringify(errs));
+  await b.close(); srv.close();
+})();
