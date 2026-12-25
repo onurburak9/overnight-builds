@@ -1,0 +1,49 @@
+{
+ "split": "dev",
+ "calls": 240,
+ "beep_calls": 60,
+ "hits": 59,
+ "recall": 0.9833333333333333,
+ "recall_wilson95": [
+  0.911,
+  0.997
+ ],
+ "all_false_per_10min": 6.010551805439067,
+ "sit": {
+  "calls": 42,
+  "found": 42,
+  "latency_s_median": 0.67,
+  "triggers_on_human_calls": 0
+ },
+ "onset_err_ms_median": 10.749999999999815,
+ "false_triggers_by_source": {
+  "sit_tone": 132,
+  "notification": 22,
+  "speech": 2
+ },
+ "speech_false_per_10min": 0.5008793171199223,
+ "minutes": 39.92977812499998,
+ "us_per_frame": 83.21786179487194,
+ "misses": [
+  [
+   "dev-109",
+   "short",
+   1312,
+   0.09
+  ]
+ ],
+ "negatives": {
+  "negative_minutes": 10.414527083333333,
+  "false_triggers": {
+   "hold_music": 0,
+   "dtmf": 0,
+   "ringback_us": 0,
+   "ringback_uk": 0,
+   "appliance": 4,
+   "line_noise": 0,
+   "notification": 16,
+   "hello_pause_hello": 0
+  },
+  "per_10min": 19.20394449019829
+ }
+}

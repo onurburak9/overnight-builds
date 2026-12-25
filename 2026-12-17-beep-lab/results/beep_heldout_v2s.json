@@ -1,0 +1,59 @@
+{
+ "split": "heldout",
+ "calls": 80,
+ "beep_calls": 20,
+ "recall": 0.75,
+ "onset_err_ms_median": 20.18749999999958,
+ "false_triggers_by_source": {
+  "sit_tone": 56,
+  "speech": 1,
+  "notification": 6
+ },
+ "speech_false_per_10min": 0.7976976451716233,
+ "minutes": 12.536078125000001,
+ "us_per_frame": 60.770722191477596,
+ "misses": [
+  [
+   "heldout-001",
+   "chirp",
+   1118,
+   0.13
+  ],
+  [
+   "heldout-005",
+   "chirp",
+   1078,
+   0.14
+  ],
+  [
+   "heldout-037",
+   "triple",
+   909,
+   0.52
+  ],
+  [
+   "heldout-049",
+   "short",
+   1118,
+   0.12
+  ],
+  [
+   "heldout-065",
+   "chirp",
+   1222,
+   0.16
+  ]
+ ],
+ "negatives": {
+  "negative_minutes": 9.351210416666667,
+  "false_triggers": {
+   "hold_music": 0,
+   "dtmf": 0,
+   "ringback_us": 0,
+   "ringback_uk": 0,
+   "appliance": 4,
+   "line_noise": 0
+  },
+  "per_10min": 4.277521114133843
+ }
+}

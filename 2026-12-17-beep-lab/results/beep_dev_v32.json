@@ -1,0 +1,40 @@
+{
+ "split": "dev",
+ "calls": 240,
+ "beep_calls": 60,
+ "recall": 0.9666666666666667,
+ "onset_err_ms_median": 17.843749999999936,
+ "false_triggers_by_source": {
+  "sit_tone": 135,
+  "notification": 22
+ },
+ "speech_false_per_10min": 0.0,
+ "minutes": 39.96750312500002,
+ "us_per_frame": 56.88590219250768,
+ "misses": [
+  [
+   "dev-113",
+   "train",
+   1104,
+   0.2
+  ],
+  [
+   "dev-197",
+   "train",
+   1289,
+   0.23
+  ]
+ ],
+ "negatives": {
+  "negative_minutes": 9.351210416666667,
+  "false_triggers": {
+   "hold_music": 0,
+   "dtmf": 0,
+   "ringback_us": 0,
+   "ringback_uk": 0,
+   "appliance": 4,
+   "line_noise": 0
+  },
+  "per_10min": 4.277521114133843
+ }
+}

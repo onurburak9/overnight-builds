@@ -1,0 +1,41 @@
+{
+ "split": "heldout2B",
+ "calls": 160,
+ "beep_calls": 40,
+ "hits": 38,
+ "recall": 0.95,
+ "recall_wilson95": [
+  0.835,
+  0.986
+ ],
+ "all_false_per_10min": 5.206685818481416,
+ "sit": {
+  "calls": 29,
+  "found": 29,
+  "latency_s_median": 0.67,
+  "triggers_on_human_calls": 0
+ },
+ "onset_err_ms_median": 18.4062500000004,
+ "false_triggers_by_source": {
+  "notification": 12,
+  "sit_tone": 99,
+  "speech": 1
+ },
+ "speech_false_per_10min": 0.40051429372933967,
+ "minutes": 24.96789791666666,
+ "us_per_frame": 85.46194533613394,
+ "misses": [
+  [
+   "heldout2B-005",
+   "dual_wide",
+   621,
+   0.52
+  ],
+  [
+   "heldout2B-157",
+   "dual_wide",
+   565,
+   0.31
+  ]
+ ]
+}

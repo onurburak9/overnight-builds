@@ -1,0 +1,447 @@
+{
+ "heldout": {
+  "none|0": {
+   "late_beeps": 40,
+   "beep_found": 40,
+   "clip": 0,
+   "misses": [],
+   "nobeep_calls": 20,
+   "false_restarts": 0
+  },
+  "none|-6": {
+   "late_beeps": 40,
+   "beep_found": 40,
+   "clip": 0,
+   "misses": []
+  },
+  "none|-12": {
+   "late_beeps": 40,
+   "beep_found": 40,
+   "clip": 0,
+   "misses": []
+  },
+  "-20 dB|0": {
+   "late_beeps": 40,
+   "beep_found": 40,
+   "clip": 0,
+   "misses": [],
+   "nobeep_calls": 20,
+   "false_restarts": 0
+  },
+  "-20 dB|-6": {
+   "late_beeps": 40,
+   "beep_found": 37,
+   "clip": 2,
+   "misses": [
+    "triple",
+    "short",
+    "short"
+   ]
+  },
+  "-20 dB|-12": {
+   "late_beeps": 40,
+   "beep_found": 32,
+   "clip": 3,
+   "misses": [
+    "triple",
+    "triple",
+    "short",
+    "short",
+    "harmonic",
+    "low",
+    "ramped",
+    "dual"
+   ]
+  },
+  "-10 dB|0": {
+   "late_beeps": 40,
+   "beep_found": 35,
+   "clip": 2,
+   "misses": [
+    "triple",
+    "short",
+    "short",
+    "harmonic",
+    "low"
+   ],
+   "nobeep_calls": 20,
+   "false_restarts": 0
+  },
+  "-10 dB|-6": {
+   "late_beeps": 40,
+   "beep_found": 25,
+   "clip": 6,
+   "misses": [
+    "chirp",
+    "triple",
+    "low",
+    "low",
+    "triple",
+    "triple",
+    "short",
+    "short",
+    "harmonic",
+    "dual",
+    "low",
+    "low",
+    "ramped",
+    "chirp",
+    "dual"
+   ]
+  },
+  "-10 dB|-12": {
+   "late_beeps": 40,
+   "beep_found": 12,
+   "clip": 16,
+   "misses": [
+    "chirp",
+    "triple",
+    "low",
+    "low",
+    "triple",
+    "triple",
+    "short",
+    "short",
+    "chirp",
+    "dual",
+    "dual",
+    "short",
+    "harmonic",
+    "dual",
+    "dual",
+    "low",
+    "low",
+    "ramped",
+    "chirp",
+    "harmonic",
+    "low",
+    "dual",
+    "low",
+    "low",
+    "dual",
+    "short",
+    "triple",
+    "chirp"
+   ]
+  },
+  "-10 dB AEC residue|0": {
+   "late_beeps": 40,
+   "beep_found": 31,
+   "clip": 2,
+   "misses": [
+    "low",
+    "short",
+    "short",
+    "harmonic",
+    "low",
+    "ramped",
+    "low",
+    "low",
+    "dual"
+   ],
+   "nobeep_calls": 20,
+   "false_restarts": 0
+  },
+  "-10 dB AEC residue|-6": {
+   "late_beeps": 40,
+   "beep_found": 18,
+   "clip": 11,
+   "misses": [
+    "chirp",
+    "sweep",
+    "sweep",
+    "low",
+    "low",
+    "triple",
+    "triple",
+    "short",
+    "triple",
+    "short",
+    "harmonic",
+    "dual",
+    "low",
+    "low",
+    "dual",
+    "ramped",
+    "chirp",
+    "low",
+    "dual",
+    "low",
+    "dual",
+    "short"
+   ]
+  },
+  "-10 dB AEC residue|-12": {
+   "late_beeps": 40,
+   "beep_found": 11,
+   "clip": 17,
+   "misses": [
+    "chirp",
+    "sweep",
+    "triple",
+    "sweep",
+    "low",
+    "low",
+    "triple",
+    "triple",
+    "short",
+    "short",
+    "chirp",
+    "triple",
+    "dual",
+    "dual",
+    "short",
+    "harmonic",
+    "dual",
+    "dual",
+    "low",
+    "low",
+    "dual",
+    "ramped",
+    "chirp",
+    "low",
+    "dual",
+    "harmonic",
+    "low",
+    "dual",
+    "short"
+   ]
+  }
+ },
+ "heldout2": {
+  "none|0": {
+   "late_beeps": 40,
+   "beep_found": 34,
+   "clip": 5,
+   "misses": [
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ],
+   "nobeep_calls": 20,
+   "false_restarts": 0
+  },
+  "none|-6": {
+   "late_beeps": 40,
+   "beep_found": 34,
+   "clip": 5,
+   "misses": [
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ]
+  },
+  "none|-12": {
+   "late_beeps": 40,
+   "beep_found": 34,
+   "clip": 5,
+   "misses": [
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ]
+  },
+  "-20 dB|0": {
+   "late_beeps": 40,
+   "beep_found": 34,
+   "clip": 5,
+   "misses": [
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ],
+   "nobeep_calls": 20,
+   "false_restarts": 0
+  },
+  "-20 dB|-6": {
+   "late_beeps": 40,
+   "beep_found": 34,
+   "clip": 5,
+   "misses": [
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ]
+  },
+  "-20 dB|-12": {
+   "late_beeps": 40,
+   "beep_found": 30,
+   "clip": 8,
+   "misses": [
+    "echo",
+    "dual_wide",
+    "am",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ]
+  },
+  "-10 dB|0": {
+   "late_beeps": 40,
+   "beep_found": 33,
+   "clip": 6,
+   "misses": [
+    "dual_wide",
+    "am",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ],
+   "nobeep_calls": 20,
+   "false_restarts": 0
+  },
+  "-10 dB|-6": {
+   "late_beeps": 40,
+   "beep_found": 29,
+   "clip": 8,
+   "misses": [
+    "echo",
+    "eu425",
+    "dual_wide",
+    "am",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ]
+  },
+  "-10 dB|-12": {
+   "late_beeps": 40,
+   "beep_found": 19,
+   "clip": 15,
+   "misses": [
+    "echo",
+    "eu425",
+    "eu425",
+    "dual_wide",
+    "echo",
+    "am",
+    "dual_wide",
+    "dual_wide",
+    "am",
+    "eu425",
+    "dual_wide",
+    "noisy",
+    "dual_wide",
+    "twonote",
+    "dual_wide",
+    "dual_wide",
+    "twonote",
+    "twonote",
+    "dual_wide",
+    "echo",
+    "eu425"
+   ]
+  },
+  "-10 dB AEC residue|0": {
+   "late_beeps": 40,
+   "beep_found": 30,
+   "clip": 8,
+   "misses": [
+    "echo",
+    "eu425",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "eu425",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide"
+   ],
+   "nobeep_calls": 20,
+   "false_restarts": 0
+  },
+  "-10 dB AEC residue|-6": {
+   "late_beeps": 40,
+   "beep_found": 17,
+   "clip": 18,
+   "misses": [
+    "echo",
+    "eu425",
+    "sine_hi",
+    "eu425",
+    "dual_wide",
+    "dual_wide",
+    "sine_hi",
+    "sine_hi",
+    "noisy",
+    "noisy",
+    "twonote",
+    "am",
+    "am",
+    "dual_wide",
+    "dual_wide",
+    "eu425",
+    "echo",
+    "dual_wide",
+    "noisy",
+    "dual_wide",
+    "dual_wide",
+    "dual_wide",
+    "twonote"
+   ]
+  },
+  "-10 dB AEC residue|-12": {
+   "late_beeps": 40,
+   "beep_found": 10,
+   "clip": 23,
+   "misses": [
+    "echo",
+    "eu425",
+    "sine_hi",
+    "eu425",
+    "dual_wide",
+    "dual_wide",
+    "sine_hi",
+    "sine_hi",
+    "noisy",
+    "noisy",
+    "twonote",
+    "echo",
+    "am",
+    "twonote",
+    "am",
+    "am",
+    "dual_wide",
+    "dual_wide",
+    "am",
+    "eu425",
+    "echo",
+    "dual_wide",
+    "am",
+    "noisy",
+    "dual_wide",
+    "am",
+    "twonote",
+    "dual_wide",
+    "dual_wide",
+    "eu425"
+   ]
+  }
+ }
+}

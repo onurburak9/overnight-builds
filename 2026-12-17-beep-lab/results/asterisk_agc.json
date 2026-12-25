@@ -1,0 +1,22 @@
+{
+ "agc": {
+  "accuracy": 0.512,
+  "by_label": {
+   "human": 0.05,
+   "vm-beep": 1.0,
+   "vm-no-beep": 1.0,
+   "unavailable": 0.0
+  },
+  "noise_floor_mean_abs_p10_median": 263.5
+ },
+ "no_agc": {
+  "accuracy": 0.688,
+  "by_label": {
+   "human": 0.75,
+   "vm-beep": 1.0,
+   "vm-no-beep": 1.0,
+   "unavailable": 0.0
+  },
+  "noise_floor_mean_abs_p10_median": 96.0
+ }
+}

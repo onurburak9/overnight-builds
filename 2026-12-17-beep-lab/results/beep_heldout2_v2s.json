@@ -1,0 +1,35 @@
+{
+ "split": "heldout2",
+ "calls": 80,
+ "beep_calls": 20,
+ "recall": 0.85,
+ "onset_err_ms_median": 21.250000000000213,
+ "false_triggers_by_source": {
+  "sit_tone": 49,
+  "notification": 3,
+  "speech": 1
+ },
+ "speech_false_per_10min": 0.7941110051377327,
+ "minutes": 12.592697916666667,
+ "us_per_frame": 59.38031890176747,
+ "misses": [
+  [
+   "heldout2-001",
+   "twonote",
+   1078,
+   0.21
+  ],
+  [
+   "heldout2-025",
+   "twonote",
+   808,
+   0.22
+  ],
+  [
+   "heldout2-041",
+   "dual_wide",
+   497,
+   0.27
+  ]
+ ]
+}

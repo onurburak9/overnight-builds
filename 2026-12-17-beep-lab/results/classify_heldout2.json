@@ -1,0 +1,5878 @@
+{
+ "summary": {
+  "asterisk_default": {
+   "accuracy": 0.5,
+   "by_label": {
+    "human": 0.0,
+    "vm-beep": 1.0,
+    "vm-no-beep": 1.0,
+    "unavailable": 0.0
+   },
+   "critical": 20,
+   "notsure": 0.0,
+   "t_median_correct": 1.6
+  },
+  "asterisk_adaptive": {
+   "accuracy": 0.6,
+   "by_label": {
+    "human": 0.5,
+    "vm-beep": 1.0,
+    "vm-no-beep": 0.9,
+    "unavailable": 0.0
+   },
+   "critical": 12,
+   "notsure": 0.0,
+   "t_median_correct": 2.42
+  },
+  "transcript_rules": {
+   "accuracy": 0.825,
+   "by_label": {
+    "human": 1.0,
+    "vm-beep": 1.0,
+    "vm-no-beep": 1.0,
+    "unavailable": 0.3
+   },
+   "critical": 0,
+   "notsure": 0.175,
+   "t_median_correct": 5.51
+  },
+  "transcript_rules_v1_leaked": {
+   "accuracy": 1.0,
+   "by_label": {
+    "human": 1.0,
+    "vm-beep": 1.0,
+    "vm-no-beep": 1.0,
+    "unavailable": 1.0
+   },
+   "critical": 0,
+   "notsure": 0.0,
+   "t_median_correct": 5.84
+  },
+  "transcript_strict": {
+   "accuracy": 0.825,
+   "by_label": {
+    "human": 1.0,
+    "vm-beep": 1.0,
+    "vm-no-beep": 1.0,
+    "unavailable": 0.3
+   },
+   "critical": 0,
+   "notsure": 0.175,
+   "t_median_correct": 5.51
+  },
+  "tones_only": {
+   "accuracy": 0.425,
+   "by_label": {
+    "human": 0.0,
+    "vm-beep": 0.95,
+    "vm-no-beep": 0.05,
+    "unavailable": 0.7
+   },
+   "critical": 2,
+   "notsure": 0.55,
+   "t_median_correct": 5.69
+  },
+  "fused": {
+   "accuracy": 1.0,
+   "by_label": {
+    "human": 1.0,
+    "vm-beep": 1.0,
+    "vm-no-beep": 1.0,
+    "unavailable": 1.0
+   },
+   "critical": 0,
+   "notsure": 0.0,
+   "t_median_correct": 4.91
+  },
+  "fused_v1": {
+   "accuracy": 1.0,
+   "by_label": {
+    "human": 1.0,
+    "vm-beep": 1.0,
+    "vm-no-beep": 1.0,
+    "unavailable": 1.0
+   },
+   "critical": 0,
+   "notsure": 0.0,
+   "t_median_correct": 4.91
+  }
+ },
+ "per_call": {
+  "asterisk_default": [
+   {
+    "id": "heldout2-000",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-001",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-002",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-003",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6400000000000001,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-004",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-005",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-006",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-007",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.06,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-008",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-009",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-010",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-011",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-012",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.86,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-013",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-014",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-015",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.82,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-016",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6400000000000001,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-017",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-018",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-019",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-020",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.62,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-021",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-022",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-023",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-024",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6400000000000001,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-025",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-026",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-027",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-028",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-029",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-030",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.06,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-031",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-032",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-033",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-034",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-035",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-036",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.96,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-037",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-038",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-039",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-040",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.1400000000000001,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-041",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-042",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-043",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-044",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6400000000000001,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-045",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-046",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-047",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6600000000000001,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-048",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-049",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-050",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.62,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-051",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6400000000000001,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-052",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-053",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-054",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-055",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-056",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6600000000000001,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-057",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-058",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-059",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-060",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-061",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.62,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-062",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-063",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-064",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6400000000000001,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-065",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-066",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-067",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-068",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-069",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-070",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-071",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.38,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-072",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-073",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6400000000000001,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-074",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-075",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-076",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-077",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-078",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-079",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.6,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   }
+  ],
+  "asterisk_adaptive": [
+   {
+    "id": "heldout2-000",
+    "label": "human",
+    "pred": "human",
+    "t": 2.58,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-001",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 3.16,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-002",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.38,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-003",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.2,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-004",
+    "label": "human",
+    "pred": "human",
+    "t": 1.8800000000000001,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-005",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 2.2,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-006",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.54,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-007",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.16,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-008",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 2.24,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-009",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 3.42,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-010",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 3.02,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-011",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.32,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-012",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.76,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-013",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 2.6,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-014",
+    "label": "vm-no-beep",
+    "pred": "human",
+    "t": 1.98,
+    "why": "HUMAN",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-015",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.34,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-016",
+    "label": "human",
+    "pred": "human",
+    "t": 2.14,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-017",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.78,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-018",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.76,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-019",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.42,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-020",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 2.02,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-021",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.94,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-022",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 3.14,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-023",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 1.84,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-024",
+    "label": "human",
+    "pred": "human",
+    "t": 1.3,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-025",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.74,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-026",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.4,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-027",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 3.12,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-028",
+    "label": "human",
+    "pred": "human",
+    "t": 2.04,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-029",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 2.86,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-030",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.24,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-031",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.16,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-032",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.78,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-033",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 2.02,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-034",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 3.2600000000000002,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-035",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.44,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-036",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.3,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-037",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.86,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-038",
+    "label": "vm-no-beep",
+    "pred": "human",
+    "t": 2.9,
+    "why": "HUMAN",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-039",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.22,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-040",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.1400000000000001,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-041",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.76,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-042",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 3.36,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-043",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.04,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-044",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.9000000000000001,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-045",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 2.8000000000000003,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-046",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.46,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-047",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.22,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-048",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 2.58,
+    "why": "INITIALSILENCE",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-049",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 3.16,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-050",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.3000000000000003,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-051",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.0,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-052",
+    "label": "human",
+    "pred": "human",
+    "t": 1.18,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-053",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.72,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-054",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.9,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-055",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.6,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-056",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 1.68,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-057",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 3.24,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-058",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 3.02,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-059",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.82,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-060",
+    "label": "human",
+    "pred": "human",
+    "t": 2.18,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-061",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 1.92,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-062",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.9,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-063",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.2600000000000002,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-064",
+    "label": "human",
+    "pred": "human",
+    "t": 2.44,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-065",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 2.18,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-066",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.44,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-067",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.08,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-068",
+    "label": "human",
+    "pred": "human",
+    "t": 1.78,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-069",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 3.12,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-070",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.64,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-071",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.38,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-072",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 2.1,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-073",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 2.3000000000000003,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-074",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.92,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-075",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.06,
+    "why": "LONGGREETING",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-076",
+    "label": "human",
+    "pred": "human",
+    "t": 2.48,
+    "why": "HUMAN",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-077",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 2.7600000000000002,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-078",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 1.68,
+    "why": "MAXWORDS",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-079",
+    "label": "unavailable",
+    "pred": "machine-vm",
+    "t": 2.0,
+    "why": "MAXWORDS",
+    "ok": false,
+    "critical": false
+   }
+  ],
+  "transcript_rules": [
+   {
+    "id": "heldout2-000",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9883125000000001,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-001",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.647187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-002",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.5624375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-003",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.2363125,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-004",
+    "label": "human",
+    "pred": "human",
+    "t": 2.0208749999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-005",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.693,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-006",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.1126875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-007",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.015,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-008",
+    "label": "human",
+    "pred": "human",
+    "t": 3.4053125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-009",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.7376249999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-010",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.255375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-011",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.719562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-012",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1205624999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-013",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.3105625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-014",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.7789375000000005,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-015",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 14.100625,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-016",
+    "label": "human",
+    "pred": "human",
+    "t": 2.2929999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-017",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 4.0578125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-018",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.24875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-019",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.01925,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-020",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1784999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-021",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.93525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-022",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.68375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-023",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.6845,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-024",
+    "label": "human",
+    "pred": "human",
+    "t": 1.550125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-025",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.2841249999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-026",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.967624999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-027",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.401375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-028",
+    "label": "human",
+    "pred": "human",
+    "t": 2.1409374999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-029",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.895124999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-030",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.43875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-031",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.138125,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-032",
+    "label": "human",
+    "pred": "human",
+    "t": 2.85575,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-033",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.266687500000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-034",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.3068125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-035",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 16.228562500000002,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-036",
+    "label": "human",
+    "pred": "human",
+    "t": 2.3698749999999995,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-037",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.1811875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-038",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.1275625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-039",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 16.3083125,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-040",
+    "label": "human",
+    "pred": "human",
+    "t": 2.176125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-041",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.578187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-042",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.23225,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-043",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 16.223,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-044",
+    "label": "human",
+    "pred": "human",
+    "t": 2.9905,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-045",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.396999999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-046",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.961125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-047",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.3736875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-048",
+    "label": "human",
+    "pred": "human",
+    "t": 1.880125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-049",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.268249999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-050",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 4.8062499999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-051",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 16.2185,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-052",
+    "label": "human",
+    "pred": "human",
+    "t": 1.4363750000000002,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-053",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.413625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-054",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.71575,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-055",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 14.229625,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-056",
+    "label": "human",
+    "pred": "human",
+    "t": 3.0969375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-057",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.371312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-058",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.62525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-059",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.056375000000001,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-060",
+    "label": "human",
+    "pred": "human",
+    "t": 2.42375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-061",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.663187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-062",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.006374999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-063",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.8550625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-064",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5481249999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-065",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.769562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-066",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.558375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-067",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.612375,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-068",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9539375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-069",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.093187500000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-070",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.753312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-071",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 13.9381875,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-072",
+    "label": "human",
+    "pred": "human",
+    "t": 3.25275,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-073",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.066062499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-074",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.179875000000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-075",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.0279375,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-076",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5824375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-077",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 4.7313125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-078",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.340625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-079",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.9645625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   }
+  ],
+  "transcript_rules_v1_leaked": [
+   {
+    "id": "heldout2-000",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9883125000000001,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-001",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.647187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-002",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.5624375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-003",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 6.036312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-004",
+    "label": "human",
+    "pred": "human",
+    "t": 2.0208749999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-005",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.693,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-006",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.1126875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-007",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.815,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-008",
+    "label": "human",
+    "pred": "human",
+    "t": 3.4053125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-009",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.7376249999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-010",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.255375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-011",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.719562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-012",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1205624999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-013",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.3105625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-014",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.7789375000000005,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-015",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.900625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-016",
+    "label": "human",
+    "pred": "human",
+    "t": 2.2929999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-017",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 4.0578125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-018",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.24875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-019",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.01925,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-020",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1784999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-021",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.93525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-022",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.68375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-023",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 6.4845,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-024",
+    "label": "human",
+    "pred": "human",
+    "t": 1.550125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-025",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.2841249999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-026",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.967624999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-027",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.401375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-028",
+    "label": "human",
+    "pred": "human",
+    "t": 2.1409374999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-029",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.895124999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-030",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.43875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-031",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.938125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-032",
+    "label": "human",
+    "pred": "human",
+    "t": 2.85575,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-033",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.266687500000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-034",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.3068125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-035",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 7.0285625000000005,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-036",
+    "label": "human",
+    "pred": "human",
+    "t": 2.3698749999999995,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-037",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.1811875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-038",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.1275625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-039",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 7.108312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-040",
+    "label": "human",
+    "pred": "human",
+    "t": 2.176125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-041",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.578187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-042",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.23225,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-043",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 7.023,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-044",
+    "label": "human",
+    "pred": "human",
+    "t": 2.9905,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-045",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.396999999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-046",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.961125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-047",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.3736875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-048",
+    "label": "human",
+    "pred": "human",
+    "t": 1.880125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-049",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.268249999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-050",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 4.8062499999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-051",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 7.0184999999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-052",
+    "label": "human",
+    "pred": "human",
+    "t": 1.4363750000000002,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-053",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.413625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-054",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.71575,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-055",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.029625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-056",
+    "label": "human",
+    "pred": "human",
+    "t": 3.0969375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-057",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.371312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-058",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.62525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-059",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.856375000000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-060",
+    "label": "human",
+    "pred": "human",
+    "t": 2.42375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-061",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.663187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-062",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.006374999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-063",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.8550625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-064",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5481249999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-065",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.769562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-066",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.558375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-067",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 6.412375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-068",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9539375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-069",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.093187500000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-070",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.753312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-071",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.7381874999999996,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-072",
+    "label": "human",
+    "pred": "human",
+    "t": 3.25275,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-073",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.066062499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-074",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.179875000000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-075",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.8279375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-076",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5824375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-077",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 4.7313125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-078",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.340625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-079",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.9645625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   }
+  ],
+  "transcript_strict": [
+   {
+    "id": "heldout2-000",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9883125000000001,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-001",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.647187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-002",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.5624375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-003",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.2363125,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-004",
+    "label": "human",
+    "pred": "human",
+    "t": 2.0208749999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-005",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.693,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-006",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.1126875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-007",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.015,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-008",
+    "label": "human",
+    "pred": "human",
+    "t": 3.4053125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-009",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.7376249999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-010",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.255375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-011",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.719562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-012",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1205624999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-013",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.3105625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-014",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.7789375000000005,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-015",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 14.100625,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-016",
+    "label": "human",
+    "pred": "human",
+    "t": 2.2929999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-017",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 4.0578125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-018",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.24875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-019",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.01925,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-020",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1784999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-021",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.93525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-022",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.68375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-023",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.6845,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-024",
+    "label": "human",
+    "pred": "human",
+    "t": 1.550125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-025",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.2841249999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-026",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.967624999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-027",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.401375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-028",
+    "label": "human",
+    "pred": "human",
+    "t": 2.1409374999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-029",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.895124999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-030",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.43875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-031",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.138125,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-032",
+    "label": "human",
+    "pred": "human",
+    "t": 2.85575,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-033",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.266687500000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-034",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.3068125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-035",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 16.228562500000002,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-036",
+    "label": "human",
+    "pred": "human",
+    "t": 2.3698749999999995,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-037",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.1811875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-038",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.1275625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-039",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 16.3083125,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-040",
+    "label": "human",
+    "pred": "human",
+    "t": 2.176125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-041",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.578187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-042",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.23225,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-043",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 16.223,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-044",
+    "label": "human",
+    "pred": "human",
+    "t": 2.9905,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-045",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.396999999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-046",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.961125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-047",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.3736875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-048",
+    "label": "human",
+    "pred": "human",
+    "t": 1.880125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-049",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.268249999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-050",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 4.8062499999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-051",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 16.2185,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-052",
+    "label": "human",
+    "pred": "human",
+    "t": 1.4363750000000002,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-053",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.413625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-054",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.71575,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-055",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 14.229625,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-056",
+    "label": "human",
+    "pred": "human",
+    "t": 3.0969375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-057",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.371312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-058",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.62525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-059",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.056375000000001,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-060",
+    "label": "human",
+    "pred": "human",
+    "t": 2.42375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-061",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.663187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-062",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.006374999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-063",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.8550625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-064",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5481249999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-065",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.769562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-066",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.558375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-067",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.612375,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-068",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9539375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-069",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.093187500000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-070",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.753312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-071",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 13.9381875,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-072",
+    "label": "human",
+    "pred": "human",
+    "t": 3.25275,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-073",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.066062499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-074",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.179875000000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-075",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 15.0279375,
+    "why": "idle_timeout",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-076",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5824375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-077",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 4.7313125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-078",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.340625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-079",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.9645625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   }
+  ],
+  "tones_only": [
+   {
+    "id": "heldout2-000",
+    "label": "human",
+    "pred": "notsure",
+    "t": 5.83325,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-001",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 8.36,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-002",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 11.7625,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-003",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.4200000000000002,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-004",
+    "label": "human",
+    "pred": "notsure",
+    "t": 5.220875,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-005",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.38,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-006",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 12.31275,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-007",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.04,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-008",
+    "label": "human",
+    "pred": "notsure",
+    "t": 6.605375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-009",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.9799999999999995,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-010",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 10.455375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-011",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 5.9195,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-012",
+    "label": "human",
+    "pred": "notsure",
+    "t": 6.320625,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-013",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 8.44,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-014",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 10.979,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-015",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 0.92,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-016",
+    "label": "human",
+    "pred": "notsure",
+    "t": 8.574,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-017",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 3.44,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-018",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 11.44875,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-019",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 6.21925,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-020",
+    "label": "human",
+    "pred": "notsure",
+    "t": 6.3785,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-021",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.26,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-022",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 12.88375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-023",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.42,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-024",
+    "label": "human",
+    "pred": "notsure",
+    "t": 4.750125,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-025",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.659999999999999,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-026",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 11.167625,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-027",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 6.601375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-028",
+    "label": "human",
+    "pred": "notsure",
+    "t": 9.100375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-029",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.26,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-030",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 10.63875,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-031",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.22,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-032",
+    "label": "human",
+    "pred": "notsure",
+    "t": 6.05575,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-033",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.72,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-034",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 10.506875,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-035",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.3200000000000003,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-036",
+    "label": "human",
+    "pred": "notsure",
+    "t": 5.569875,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-037",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.8,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-038",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 10.327625,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-039",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.56,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-040",
+    "label": "human",
+    "pred": "notsure",
+    "t": 5.376125,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-041",
+    "label": "vm-beep",
+    "pred": "notsure",
+    "t": 13.864125,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-042",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 11.43225,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-043",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.96,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-044",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 2.84,
+    "why": "beep",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-045",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.04,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-046",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 2.5,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-047",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 5.57375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-048",
+    "label": "human",
+    "pred": "notsure",
+    "t": 5.080125,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-049",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 8.62,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-050",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 10.00625,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-051",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.84,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-052",
+    "label": "human",
+    "pred": "notsure",
+    "t": 5.389375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-053",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.76,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-054",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 12.91575,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-055",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.18,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-056",
+    "label": "human",
+    "pred": "notsure",
+    "t": 6.297,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-057",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.859999999999999,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-058",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 11.82525,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-059",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.32,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-060",
+    "label": "human",
+    "pred": "notsure",
+    "t": 5.62375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-061",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.92,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-062",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 12.206375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-063",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 6.055125,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-064",
+    "label": "human",
+    "pred": "machine-vm",
+    "t": 6.619999999999999,
+    "why": "beep",
+    "ok": false,
+    "critical": true
+   },
+   {
+    "id": "heldout2-065",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.359999999999999,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-066",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 11.758375,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-067",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.76,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-068",
+    "label": "human",
+    "pred": "notsure",
+    "t": 8.531,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-069",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 8.82,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-070",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 11.95325,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-071",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.02,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-072",
+    "label": "human",
+    "pred": "notsure",
+    "t": 6.45275,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-073",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.38,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-074",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 12.379875,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-075",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.98,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-076",
+    "label": "human",
+    "pred": "notsure",
+    "t": 5.7825,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-077",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.22,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-078",
+    "label": "vm-no-beep",
+    "pred": "notsure",
+    "t": 11.540625,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   },
+   {
+    "id": "heldout2-079",
+    "label": "unavailable",
+    "pred": "notsure",
+    "t": 6.164625,
+    "why": "no tone",
+    "ok": false,
+    "critical": false
+   }
+  ],
+  "fused": [
+   {
+    "id": "heldout2-000",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9883125000000001,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-001",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.647187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-002",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.5624375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-003",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.4200000000000002,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-004",
+    "label": "human",
+    "pred": "human",
+    "t": 2.0208749999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-005",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.38,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-006",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.1126875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-007",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.04,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-008",
+    "label": "human",
+    "pred": "human",
+    "t": 3.4053125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-009",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.7376249999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-010",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.255375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-011",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.719562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-012",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1205624999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-013",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.3105625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-014",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.7789375000000005,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-015",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 0.92,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-016",
+    "label": "human",
+    "pred": "human",
+    "t": 2.2929999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-017",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 3.44,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-018",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.24875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-019",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.01925,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-020",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1784999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-021",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.93525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-022",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.68375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-023",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.42,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-024",
+    "label": "human",
+    "pred": "human",
+    "t": 1.550125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-025",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.659999999999999,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-026",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.967624999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-027",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.401375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-028",
+    "label": "human",
+    "pred": "human",
+    "t": 2.1409374999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-029",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.26,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-030",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.43875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-031",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.22,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-032",
+    "label": "human",
+    "pred": "human",
+    "t": 2.85575,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-033",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.72,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-034",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.3068125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-035",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.3200000000000003,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-036",
+    "label": "human",
+    "pred": "human",
+    "t": 2.3698749999999995,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-037",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.1811875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-038",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.1275625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-039",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.56,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-040",
+    "label": "human",
+    "pred": "human",
+    "t": 2.176125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-041",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.578187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-042",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.23225,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-043",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.96,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-044",
+    "label": "human",
+    "pred": "human",
+    "t": 2.9905,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-045",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.04,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-046",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.961125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-047",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.3736875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-048",
+    "label": "human",
+    "pred": "human",
+    "t": 1.880125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-049",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.268249999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-050",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 4.8062499999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-051",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.84,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-052",
+    "label": "human",
+    "pred": "human",
+    "t": 1.4363750000000002,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-053",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.413625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-054",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.71575,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-055",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.18,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-056",
+    "label": "human",
+    "pred": "human",
+    "t": 3.0969375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-057",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.859999999999999,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-058",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.62525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-059",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.32,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-060",
+    "label": "human",
+    "pred": "human",
+    "t": 2.42375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-061",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.663187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-062",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.006374999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-063",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.8550625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-064",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5481249999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-065",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.769562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-066",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.558375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-067",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.76,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-068",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9539375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-069",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.093187500000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-070",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.753312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-071",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.02,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-072",
+    "label": "human",
+    "pred": "human",
+    "t": 3.25275,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-073",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.066062499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-074",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.179875000000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-075",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.98,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-076",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5824375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-077",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 4.7313125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-078",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.340625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-079",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.9645625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   }
+  ],
+  "fused_v1": [
+   {
+    "id": "heldout2-000",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9883125000000001,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-001",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.647187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-002",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.5624375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-003",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.4200000000000002,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-004",
+    "label": "human",
+    "pred": "human",
+    "t": 2.0208749999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-005",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.38,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-006",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.1126875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-007",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.04,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-008",
+    "label": "human",
+    "pred": "human",
+    "t": 3.4053125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-009",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.7376249999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-010",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.255375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-011",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.719562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-012",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1205624999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-013",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.3105625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-014",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.7789375000000005,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-015",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 0.92,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-016",
+    "label": "human",
+    "pred": "human",
+    "t": 2.2929999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-017",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 3.44,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-018",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.24875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-019",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.01925,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-020",
+    "label": "human",
+    "pred": "human",
+    "t": 3.1784999999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-021",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.93525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-022",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.68375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-023",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.42,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-024",
+    "label": "human",
+    "pred": "human",
+    "t": 1.550125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-025",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.659999999999999,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-026",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.967624999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-027",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 5.401375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-028",
+    "label": "human",
+    "pred": "human",
+    "t": 2.1409374999999997,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-029",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.26,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-030",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.43875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-031",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.22,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-032",
+    "label": "human",
+    "pred": "human",
+    "t": 2.85575,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-033",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.72,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-034",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.3068125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-035",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.3200000000000003,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-036",
+    "label": "human",
+    "pred": "human",
+    "t": 2.3698749999999995,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-037",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.1811875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-038",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.1275625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-039",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 2.56,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-040",
+    "label": "human",
+    "pred": "human",
+    "t": 2.176125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-041",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 5.578187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-042",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.23225,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-043",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.96,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-044",
+    "label": "human",
+    "pred": "human",
+    "t": 2.9905,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-045",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.04,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-046",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 5.961125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-047",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.3736875,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-048",
+    "label": "human",
+    "pred": "human",
+    "t": 1.880125,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-049",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.268249999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-050",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 4.8062499999999995,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-051",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.84,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-052",
+    "label": "human",
+    "pred": "human",
+    "t": 1.4363750000000002,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-053",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.413625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-054",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.71575,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-055",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.18,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-056",
+    "label": "human",
+    "pred": "human",
+    "t": 3.0969375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-057",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.859999999999999,
+    "why": "beep",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-058",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.62525,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-059",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.32,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-060",
+    "label": "human",
+    "pred": "human",
+    "t": 2.42375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-061",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.663187499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-062",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.006374999999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-063",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.8550625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-064",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5481249999999998,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-065",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.769562499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-066",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.558375,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-067",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.76,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-068",
+    "label": "human",
+    "pred": "human",
+    "t": 1.9539375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-069",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 7.093187500000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-070",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.753312499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-071",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.02,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-072",
+    "label": "human",
+    "pred": "human",
+    "t": 3.25275,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-073",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 6.066062499999999,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-074",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 7.179875000000001,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-075",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 1.98,
+    "why": "SIT",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-076",
+    "label": "human",
+    "pred": "human",
+    "t": 2.5824375,
+    "why": "short greeting",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-077",
+    "label": "vm-beep",
+    "pred": "machine-vm",
+    "t": 4.7313125,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-078",
+    "label": "vm-no-beep",
+    "pred": "machine-vm",
+    "t": 6.340625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   },
+   {
+    "id": "heldout2-079",
+    "label": "unavailable",
+    "pred": "unavailable",
+    "t": 4.9645625,
+    "why": "keywords",
+    "ok": true,
+    "critical": false
+   }
+  ]
+ }
+}

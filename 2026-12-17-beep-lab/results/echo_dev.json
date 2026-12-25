@@ -1,0 +1,44 @@
+{
+ "none": {
+  "late_beeps": 24,
+  "beep_found": 0.833,
+  "clip": 0.167,
+  "nobeep_calls": 12,
+  "false_restarts": 0
+ },
+ "-30": {
+  "late_beeps": 24,
+  "beep_found": 0.833,
+  "clip": 0.167,
+  "nobeep_calls": 12,
+  "false_restarts": 0
+ },
+ "-20": {
+  "late_beeps": 24,
+  "beep_found": 0.833,
+  "clip": 0.167,
+  "nobeep_calls": 12,
+  "false_restarts": 0
+ },
+ "-10": {
+  "late_beeps": 24,
+  "beep_found": 0.833,
+  "clip": 0.167,
+  "nobeep_calls": 12,
+  "false_restarts": 0
+ },
+ "-5": {
+  "late_beeps": 24,
+  "beep_found": 0.625,
+  "clip": 0.208,
+  "nobeep_calls": 12,
+  "false_restarts": 0
+ },
+ "0": {
+  "late_beeps": 24,
+  "beep_found": 0.542,
+  "clip": 0.25,
+  "nobeep_calls": 12,
+  "false_restarts": 0
+ }
+}

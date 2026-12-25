@@ -1,0 +1,42 @@
+{
+ "policies_dev:beep_restart_3.5s": {
+  "calls": 208,
+  "restart_rate": 0.0,
+  "wasted_s_median": 0.0
+ },
+ "policies_dev:beep_restart_1.5s": {
+  "calls": 208,
+  "restart_rate": 0.519,
+  "wasted_s_median": 1.41
+ },
+ "policies_heldout:beep_restart_3.5s": {
+  "calls": 156,
+  "restart_rate": 0.0,
+  "wasted_s_median": 0.0
+ },
+ "policies_heldout:beep_restart_1.5s": {
+  "calls": 156,
+  "restart_rate": 0.538,
+  "wasted_s_median": 1.41
+ },
+ "policies_dev_gap6:beep_restart_3.5s": {
+  "calls": 104,
+  "restart_rate": 0.452,
+  "wasted_s_median": 1.89
+ },
+ "policies_dev_gap6:beep_restart_1.5s": {
+  "calls": 104,
+  "restart_rate": 0.76,
+  "wasted_s_median": 2.89
+ },
+ "policies_heldout_gap6:beep_restart_3.5s": {
+  "calls": 78,
+  "restart_rate": 0.449,
+  "wasted_s_median": 1.92
+ },
+ "policies_heldout_gap6:beep_restart_1.5s": {
+  "calls": 78,
+  "restart_rate": 0.756,
+  "wasted_s_median": 2.88
+ }
+}

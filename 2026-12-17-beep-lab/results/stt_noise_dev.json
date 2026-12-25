@@ -1,0 +1,42 @@
+{
+ "0.0": {
+  "transcript_rules": {
+   "accuracy": 0.983,
+   "critical_mean": 0.0
+  },
+  "fused": {
+   "accuracy": 0.982,
+   "critical_mean": 0.0
+  }
+ },
+ "0.1": {
+  "transcript_rules": {
+   "accuracy": 0.897,
+   "critical_mean": 0.0
+  },
+  "fused": {
+   "accuracy": 0.946,
+   "critical_mean": 0.0
+  }
+ },
+ "0.2": {
+  "transcript_rules": {
+   "accuracy": 0.792,
+   "critical_mean": 1.0
+  },
+  "fused": {
+   "accuracy": 0.889,
+   "critical_mean": 0.4
+  }
+ },
+ "0.3": {
+  "transcript_rules": {
+   "accuracy": 0.698,
+   "critical_mean": 0.6
+  },
+  "fused": {
+   "accuracy": 0.847,
+   "critical_mean": 0.8
+  }
+ }
+}

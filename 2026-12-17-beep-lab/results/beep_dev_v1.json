@@ -1,0 +1,35 @@
+{
+ "split": "dev",
+ "calls": 240,
+ "beep_calls": 60,
+ "recall": 0.9833333333333333,
+ "onset_err_ms_median": 20.62500000000078,
+ "false_triggers_by_source": {
+  "sit_tone": 149,
+  "speech": 1,
+  "notification": 16
+ },
+ "speech_false_per_10min": 0.24998651114450282,
+ "minutes": 40.002158333333334,
+ "us_per_frame": 45.90974009676942,
+ "misses": [
+  [
+   "dev-069",
+   "sine",
+   1518,
+   0.15
+  ]
+ ]
+}
+{
+ "negative_minutes": 9.351210416666667,
+ "false_triggers": {
+  "hold_music": 0,
+  "dtmf": 0,
+  "ringback_us": 0,
+  "ringback_uk": 0,
+  "appliance": 4,
+  "line_noise": 0
+ },
+ "per_10min": 4.277521114133843
+}
