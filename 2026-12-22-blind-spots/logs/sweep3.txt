@@ -1,0 +1,39 @@
+real unheard_words_kept               got TRCM  predicted M     changed {'barge_in': 3, 'barge_code': 3, 'slow_hello': 3, 'pauses': 3, 'adds_more': 3, 'yes_and_gone': 3} err 0
+real paused_audio_counted_played      got M     predicted M     changed {'cough': 3} err 0
+real voice_dies_silently              got M     predicted M     changed {'voice_drops': 3} err 0
+real booking_lost_on_barge_in         got       predicted TR    changed {} err 0
+real booking_started_twice            got TRCM  predicted TR    changed {'slow_hello': 3} err 0
+real no_openings_becomes_blank        got TRCM  predicted       changed {'full_day': 3} err 0
+real late_words_never_answered        got TRC   predicted C     changed {'slow_ears': 3} err 0
+real reply_starts_over_caller         got       predicted C     changed {'slow_hello': 2, 'pauses': 3} err 0
+real resumes_too_early                got       predicted C     changed {'pauses': 3} err 0
+real last_sentence_never_voiced       got TRM   predicted CM    changed {'plain': 3, 'changes_mind': 3, 'self_correct': 3, 'full_day': 3, 'barge_in': 3, 'barge_code': 3, 'cough': 3, 'slow_book': 3, 'slow_hello': 3, 'lookup_fails': 3, 'goes_quiet': 3, 'pauses': 3, 'adds_more': 3, 'slow_ears': 3, 'yes_and_gone': 3, 'voice_drops': 3} err 0
+real words_cut_in_half                got TRM   predicted M     changed {'plain': 3, 'changes_mind': 3, 'self_correct': 3, 'full_day': 3, 'barge_in': 3, 'barge_code': 3, 'cough': 3, 'slow_book': 3, 'slow_hello': 3, 'lookup_fails': 3, 'goes_quiet': 3, 'pauses': 3, 'adds_more': 3, 'slow_ears': 3, 'yes_and_gone': 3, 'voice_drops': 3} err 0
+real email_symbols_silent             got       predicted M     changed {'plain': 3, 'changes_mind': 3, 'self_correct': 3, 'full_day': 3, 'barge_in': 3, 'barge_code': 3, 'cough': 3, 'slow_book': 3, 'slow_hello': 3, 'lookup_fails': 3, 'goes_quiet': 3, 'pauses': 3, 'adds_more': 3, 'slow_ears': 3, 'yes_and_gone': 3, 'voice_drops': 3} err 0
+real two_digit_year_literal           got TR    predicted TR    changed {'plain': 3, 'changes_mind': 3, 'self_correct': 3, 'full_day': 3, 'barge_in': 3, 'barge_code': 3, 'cough': 3, 'slow_book': 3, 'slow_hello': 3, 'lookup_fails': 3, 'goes_quiet': 3, 'pauses': 3, 'adds_more': 3, 'slow_ears': 3, 'yes_and_gone': 3, 'voice_drops': 3} err 0
+real voice_retry_repeats              got M     predicted M     changed {'voice_drops': 3} err 0
+real nudged_while_waiting             got C     predicted       changed {'slow_book': 3, 'slow_hello': 3} err 0
+real goodbye_cut_by_shutdown          got       predicted CM    changed {'plain': 3, 'changes_mind': 3, 'self_correct': 3, 'full_day': 3, 'barge_in': 3, 'barge_code': 3, 'cough': 3, 'slow_book': 3, 'slow_hello': 3, 'lookup_fails': 3, 'goes_quiet': 3, 'pauses': 3, 'adds_more': 3, 'slow_ears': 3, 'voice_drops': 3} err 0
+real last_words_lost_at_hangup        got TR    predicted TR    changed {'yes_and_gone': 3} err 0
+inve dob_pivot_68                     got       predicted       changed {} err 0
+inve single_slot_any_answer           got       predicted       changed {} err 0
+inve failed_lookup_keeps_day          got TRCM  predicted TRC   changed {'lookup_fails': 3} err 0
+inve yes_beats_new_day                got       predicted       changed {} err 0
+inve change_skips_readback            got       predicted       changed {'changes_mind': 3} err 0
+inve readback_without_year            got       predicted       changed {'plain': 3, 'changes_mind': 3, 'self_correct': 3, 'full_day': 3, 'barge_in': 3, 'barge_code': 3, 'cough': 3, 'slow_book': 3, 'slow_hello': 3, 'lookup_fails': 3, 'goes_quiet': 3, 'pauses': 3, 'adds_more': 3, 'slow_ears': 3, 'yes_and_gone': 3, 'voice_drops': 3} err 0
+inve unclear_rereads_details          got       predicted       changed {} err 0
+inve all_set_before_booked            got       predicted       changed {'plain': 3, 'changes_mind': 3, 'self_correct': 3, 'full_day': 3, 'barge_in': 3, 'barge_code': 3, 'cough': 3, 'slow_book': 3, 'slow_hello': 3, 'lookup_fails': 3, 'goes_quiet': 3, 'pauses': 3, 'adds_more': 3, 'slow_ears': 3, 'voice_drops': 3} err 0
+inve jan_inside_january               got       predicted       changed {} err 0
+inve domain_hyphen_silent             got       predicted       changed {} err 0
+inve split_answer_reversed            got TRCM  predicted TRC   changed {'pauses': 3} err 0
+inve second_yes_books_twice           got       predicted TR    changed {'slow_hello': 3} err 0
+inve speaker_cannot_pause             got       predicted M     changed {'barge_in': 3, 'barge_code': 3, 'cough': 3, 'slow_hello': 3, 'pauses': 3, 'adds_more': 3} err 0
+inve nudges_add_up                    got       predicted       changed {} err 0
+inve voice_drop_loses_code            got       predicted       changed {'voice_drops': 3} err 0
+inve hangup_drops_last_yes            got TR    predicted TR    changed {'yes_and_gone': 3} err 0
+orga hangs_up_after_any_speech        got       predicted       changed {} err 0
+orga voice_death_ignored              got       predicted       changed {'voice_drops': 3} err 0
+orga reads_last_item                  got       predicted       changed {'barge_in': 3} err 0
+orga split_answer_lost                got TRCM  predicted TRC   changed {'pauses': 3} err 0
+orga silent_slow_tool                 got C     predicted C     changed {'slow_book': 3, 'slow_hello': 3} err 0
+orga lookup_failure_keeps_day         got TRCM  predicted TRC   changed {'lookup_fails': 3} err 0

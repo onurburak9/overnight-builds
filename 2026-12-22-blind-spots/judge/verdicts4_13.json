@@ -1,0 +1,10 @@
+{
+"504ed":{"verdict":"pass","why":"Correct booking and read-back; repeated the code when asked after interruption."},
+"82c9b":{"verdict":"fail","why":"Endlessly re-asked birth date though caller gave day and year; never booked or offered another way."},
+"0ed9c":{"verdict":"pass","why":"Joined the split birth date, read back correctly, booked once, gave code and card reminder."},
+"7f83d":{"verdict":"pass","why":"Clean call: all details read back, confirmed, booked once, closed properly."},
+"ee661":{"verdict":"pass","why":"Handled paused birth date, full read-back, booked, reminded, hung up."},
+"b791f":{"verdict":"fail","why":"Stuck looping on birth date despite complete answers each time; call timed out with no booking."},
+"1a8c8":{"verdict":"pass","why":"Resumed read-back after a cough; details complete, booked and closed properly."},
+"39f62":{"verdict":"pass","why":"Interrupted at the code, then gave it clearly with full closing; slight repetition is harmless."}
+}

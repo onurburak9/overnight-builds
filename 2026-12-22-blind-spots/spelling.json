@@ -1,0 +1,506 @@
+[
+ {
+  "way": "whole",
+  "name": "Kevin Brooks",
+  "voice": 75,
+  "heard": "Heaven Burks",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Kevin Brooks",
+  "voice": 100,
+  "heard": "Head in Brooks",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Kevin Brooks",
+  "voice": 250,
+  "heard": "Kevin Brooks",
+  "ok": true
+ },
+ {
+  "way": "whole",
+  "name": "Kevin Brooks",
+  "voice": 300,
+  "heard": "Kevin Brooks.",
+  "ok": true
+ },
+ {
+  "way": "whole",
+  "name": "Judy Palmer",
+  "voice": 75,
+  "heard": "Judy Palmer.",
+  "ok": true
+ },
+ {
+  "way": "whole",
+  "name": "Judy Palmer",
+  "voice": 100,
+  "heard": "Judy Palmer.",
+  "ok": true
+ },
+ {
+  "way": "whole",
+  "name": "Judy Palmer",
+  "voice": 250,
+  "heard": "Judy Palmer.",
+  "ok": true
+ },
+ {
+  "way": "whole",
+  "name": "Judy Palmer",
+  "voice": 300,
+  "heard": "Judy Palmer.",
+  "ok": true
+ },
+ {
+  "way": "whole",
+  "name": "Martha Reed",
+  "voice": 75,
+  "heard": "Martha Red.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Martha Reed",
+  "voice": 100,
+  "heard": "Martha Raid.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Martha Reed",
+  "voice": 250,
+  "heard": "Marce Red",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Martha Reed",
+  "voice": 300,
+  "heard": "Martha read.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Karen Clarke",
+  "voice": 75,
+  "heard": "Karen Clark",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Karen Clarke",
+  "voice": 100,
+  "heard": "Karen Clark.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Karen Clarke",
+  "voice": 250,
+  "heard": "Karen Clark.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Karen Clarke",
+  "voice": 300,
+  "heard": "Karen Clark.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Steven Price",
+  "voice": 75,
+  "heard": "Stephen Price.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Steven Price",
+  "voice": 100,
+  "heard": "Stephen Price.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Steven Price",
+  "voice": 250,
+  "heard": "Stephen Price",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Steven Price",
+  "voice": 300,
+  "heard": "Stephen Price",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Omar Haddad",
+  "voice": 75,
+  "heard": "Umar Hadad.",
+  "ok": false
+ },
+ {
+  "way": "whole",
+  "name": "Omar Haddad",
+  "voice": 100,
+  "heard": "Omar Haddad.",
+  "ok": true
+ },
+ {
+  "way": "whole",
+  "name": "Omar Haddad",
+  "voice": 250,
+  "heard": "Omar Haddad.",
+  "ok": true
+ },
+ {
+  "way": "whole",
+  "name": "Omar Haddad",
+  "voice": 300,
+  "heard": "Omar Haded.",
+  "ok": false
+ },
+ {
+  "way": "letters",
+  "name": "Kevin Brooks",
+  "voice": 75,
+  "heard": "The name is Kevin Brooks B-R-O-O-K-S.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Kevin Brooks",
+  "voice": 100,
+  "heard": "The name is Kevin Brooks B-R-O-O-K-S.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Kevin Brooks",
+  "voice": 250,
+  "heard": "The name is Ken Brooks, B-R-O-O-K-S.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Kevin Brooks",
+  "voice": 300,
+  "heard": "The name is Kenned Brooks B-R-O-O-K-S.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Judy Palmer",
+  "voice": 75,
+  "heard": "The name is Judy Palmer, P-A-L-M-E-R.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Judy Palmer",
+  "voice": 100,
+  "heard": "The name is Judy Palmer, P-A-L-M-E-R.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Judy Palmer",
+  "voice": 250,
+  "heard": "The name is Judy Palmer, P-A-L-N-E-R.",
+  "ok": false
+ },
+ {
+  "way": "letters",
+  "name": "Judy Palmer",
+  "voice": 300,
+  "heard": "The name is Judy Palmer P-A-L-M-E-R.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Martha Reed",
+  "voice": 75,
+  "heard": "The name is Marvarette R E E D.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Martha Reed",
+  "voice": 100,
+  "heard": "The name is Martha Red Reed.",
+  "ok": false
+ },
+ {
+  "way": "letters",
+  "name": "Martha Reed",
+  "voice": 250,
+  "heard": "The name is Martha Red R E E D.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Martha Reed",
+  "voice": 300,
+  "heard": "The name is Martha Red R E E D.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Karen Clarke",
+  "voice": 75,
+  "heard": "The name is Karen Clark, C-L-A-R-K-E.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Karen Clarke",
+  "voice": 100,
+  "heard": "The name is Karen Clark, C-L-A-R-K-E.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Karen Clarke",
+  "voice": 250,
+  "heard": "The name is Karen Clark, C-L-A-R-K-E.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Karen Clarke",
+  "voice": 300,
+  "heard": "The name is Karen Clark, C-L-A-R-K-E.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Steven Price",
+  "voice": 75,
+  "heard": "The name is Stephen Price P-R-I-C-E.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Steven Price",
+  "voice": 100,
+  "heard": "The name is Stephen Price P R I C E.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Steven Price",
+  "voice": 250,
+  "heard": "The name is Stephen Price, B-R-I-C-E.",
+  "ok": false
+ },
+ {
+  "way": "letters",
+  "name": "Steven Price",
+  "voice": 300,
+  "heard": "The name is Stephen Price P-R-I-C-E.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Omar Haddad",
+  "voice": 75,
+  "heard": "The name is Omar Had at H-A-D-D-A-D.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Omar Haddad",
+  "voice": 100,
+  "heard": "The name is Omar Hadad, H-A-D-D-A-D.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Omar Haddad",
+  "voice": 250,
+  "heard": "The name is Omar Hadad, H A D D A D.",
+  "ok": true
+ },
+ {
+  "way": "letters",
+  "name": "Omar Haddad",
+  "voice": 300,
+  "heard": "The name is Omar Haddad H A D A D.",
+  "ok": false
+ },
+ {
+  "way": "as in",
+  "name": "Kevin Brooks",
+  "voice": 75,
+  "heard": "The name is Kevin Brooks, B as in boy, R is in Robert, O as in orange, O as in orange, K as in King, S as in Sam.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Kevin Brooks",
+  "voice": 100,
+  "heard": "The name is Kevin Brooks, B as in Boy, R as in Robert, O as in Orange, O as in Orange, K as in King, S as in Sam.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Kevin Brooks",
+  "voice": 250,
+  "heard": "The name is Kevin Brooks, B as in boy, R as in Robert, O as in orange, O as in orange, K as in King, S as in Sam.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Kevin Brooks",
+  "voice": 300,
+  "heard": "The name is Kevin Brooks V is in boy. R is in Robert, O is in orange, O is in orange, K is in King, S is in Sam.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Judy Palmer",
+  "voice": 75,
+  "heard": "The name is Judy Plummer, P as in Peter as in Apple, L as in Lemon, M as in Mike, E as in Echo, R as in Robert.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Judy Palmer",
+  "voice": 100,
+  "heard": "The name is Judy Palmer P as in Peter. A as in apple, L is in Lemon. M as in Mike. E as in Echo. R as in Robert.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Judy Palmer",
+  "voice": 250,
+  "heard": "The name is Judy Palmer. P is in Peter. A is in apple. L is in lemon. M is in Mite. E is in Echo. R is in Robert.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Judy Palmer",
+  "voice": 300,
+  "heard": "The name is Judy Palmer. P is in Peter. A is in apple. L as in Lemon. M is in Mike. E as an Echo. R is in Robert.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Martha Reed",
+  "voice": 75,
+  "heard": "The name is Mafa Reed. R is in robber, E as in Echo, E as in Echo, E is in Dog.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Martha Reed",
+  "voice": 100,
+  "heard": "The name is Martha Reid, R as in Robert. E as an echo. E as an echo, D as an dog.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Martha Reed",
+  "voice": 250,
+  "heard": "The name is Martha Reed. Rs in Robert. E is an echo. E as an echo. D as an dog.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Martha Reed",
+  "voice": 300,
+  "heard": "The name is Martha Reid. R is in Robert. E is in Echo. E is in Echo. D is in Dog.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Karen Clarke",
+  "voice": 75,
+  "heard": "The name is Karen Clark, C is in Cat, L is in Lemon, A as in Apple, R is in Robert, K is in Kane, E as in Echo.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Karen Clarke",
+  "voice": 100,
+  "heard": "The name is Karen Clark. C is in Cat, L is in Lemon, A is in Apple, R is in Robert, K is in King, E is an Echo.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Karen Clarke",
+  "voice": 250,
+  "heard": "The name is Karen Clark. C is in Cat, L is in Lemon, A as in Apple, R as in Robert, K as in King, E as in Echo.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Karen Clarke",
+  "voice": 300,
+  "heard": "The name is Karen Clark, C is in Cat, L is in Lemon, A is in Apple, R is in Robert, K is in King, E is an Echo.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Steven Price",
+  "voice": 75,
+  "heard": "The name is Steven Price, P as in Peter, R as in Robert, I as in Ice, C is in Cat, E as in Echo.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Steven Price",
+  "voice": 100,
+  "heard": "The name is Stephen Price. P as in Peter, R is in Robert. I as in Ice, C is in Cat, E as in Echo.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Steven Price",
+  "voice": 250,
+  "heard": "The name is Stephen Price, P as in Peter, R is in Robert, I as in Ice, C is in Cat, E as in Echo.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Steven Price",
+  "voice": 300,
+  "heard": "The name is Stephen Price. P is in Peter. R is in Robert. I is in Ice. C is in Cat. E as in Echo.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Omar Haddad",
+  "voice": 75,
+  "heard": "The name is Omar Hadat, H is in hotel, A as in apple, D is in dog, A as an apple, D is in dog.",
+  "ok": false
+ },
+ {
+  "way": "as in",
+  "name": "Omar Haddad",
+  "voice": 100,
+  "heard": "The name is Omar Hadad. H is in hotel. E as in apple. D is in dog. D is in dog. A as in apple. D is in dog.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Omar Haddad",
+  "voice": 250,
+  "heard": "The name is Omar Haddad. H is in hotel. A is in apple. D is in dog. D is in dog. A is an apple. D is in dog.",
+  "ok": true
+ },
+ {
+  "way": "as in",
+  "name": "Omar Haddad",
+  "voice": 300,
+  "heard": "The name is Omar Hadad. H is in hotel. A as an apple. D is in dog. D is in dog. A as an apple. D is in dog.",
+  "ok": true
+ }
+]

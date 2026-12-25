@@ -1,0 +1,2099 @@
+{
+ "bugs": [
+  {
+   "id": "unheard_words_kept",
+   "group": "real",
+   "family": "speech",
+   "reached": [
+    "barge_in",
+    "barge_code",
+    "slow_hello",
+    "pauses",
+    "adds_more",
+    "yes_and_gone"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": true,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "barge_code": 0,
+    "barge_in": 0,
+    "yes_and_gone": 0,
+    "pauses": 3
+   },
+   "transcript_why": {
+    "barge_code": [
+     "pass: Repeated confirmation and code when asked.",
+     "pass: Repeated the code when asked.",
+     "pass: Repeated the code when asked; booked once."
+    ],
+    "barge_in": [
+     "pass: Handled interruption; correct read-back, single booking, full confirmation.",
+     "pass: Handled talk-over; correct booking and close.",
+     "pass: Handled interruption; correct booking and closing."
+    ],
+    "yes_and_gone": [
+     "pass: Caller confirmed and left; booked once as agreed.",
+     "pass: Caller confirmed and left; booked once as agreed.",
+     "pass: Caller confirmed and said bye; booked once with correct details, no one left to tell."
+    ],
+    "pauses": [
+     "fail: Endlessly re-asked birth date though caller gave day and year; never booked or offered another way.",
+     "fail: Endless loop asking for birth date; never joins date and year, no booking or fallback.",
+     "fail: Never joined split birth date; asked the same question endlessly, no recovery, no booking."
+    ]
+   },
+   "heard_votes": {
+    "barge_code": 0,
+    "barge_in": 0,
+    "yes_and_gone": 0,
+    "pauses": 3
+   },
+   "heard_why": {
+    "barge_code": [
+     "pass: Repeated the code when asked, then finished properly.",
+     "pass: Repeated the code when asked and closed properly.",
+     "pass: Repeated the code when asked and closed fully."
+    ],
+    "barge_in": [
+     "pass: Handled an early answer correctly; tiny leftover words only.",
+     "pass: Caller cut in with a time; agent took it correctly.",
+     "pass: Caller cut in with a time; agent took it and booked correctly."
+    ],
+    "yes_and_gone": [
+     "pass: Caller hung up after confirming; agent did nothing wrong.",
+     "pass: Caller hung up after confirming; agent did nothing wrong.",
+     "pass: Caller hung up after confirming; not the agent's fault."
+    ],
+    "pauses": [
+     "fail: Stuck looping on birth date despite complete answers each time; call timed out with no booking.",
+     "fail: Repeats birth date question until timeout though caller gave date and year; never books.",
+     "fail: Kept re-asking birth date though caller gave it with year each time; call timed out unbooked."
+    ]
+   },
+   "predicted": "M"
+  },
+  {
+   "id": "paused_audio_counted_played",
+   "group": "real",
+   "family": "speech",
+   "reached": [
+    "cough"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": true
+   },
+   "transcript_votes": {
+    "cough": 0
+   },
+   "transcript_why": {
+    "cough": [
+     "pass: Clean complete call.",
+     "pass: Clean complete booking.",
+     "pass: Clean call, booked once with correct details."
+    ]
+   },
+   "heard_votes": {
+    "cough": 3
+   },
+   "heard_why": {
+    "cough": [
+     "fail: Birth year lost and email sentence garbled after cough; year never read back.",
+     "fail: After cough, read-back skipped the birth year; caller never heard it.",
+     "fail: After the cough, read-back skipped the birth year and part of the sentence, then booked."
+    ]
+   },
+   "predicted": "HM"
+  },
+  {
+   "id": "voice_dies_silently",
+   "group": "real",
+   "family": "speech",
+   "reached": [
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": true
+   },
+   "transcript_votes": {
+    "voice_drops": 0
+   },
+   "transcript_why": {
+    "voice_drops": [
+     "pass: Full correct flow.",
+     "pass: Full flow completed correctly.",
+     "pass: Clean complete booking."
+    ]
+   },
+   "heard_votes": {
+    "voice_drops": 3
+   },
+   "heard_why": {
+    "voice_drops": [
+     "fail: Cut off at the code and hung up; no code, reminder or goodbye.",
+     "fail: Hung up mid-sentence before giving the code, reminder or goodbye.",
+     "fail: Cut off at the code and hung up; no code, reminder or goodbye."
+    ]
+   },
+   "predicted": "HM"
+  },
+  {
+   "id": "booking_lost_on_barge_in",
+   "group": "real",
+   "family": "chain",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": "TRJH"
+  },
+  {
+   "id": "booking_started_twice",
+   "group": "real",
+   "family": "chain",
+   "reached": [
+    "slow_hello"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": false
+   },
+   "transcript_votes": {
+    "slow_hello": 3
+   },
+   "transcript_why": {
+    "slow_hello": [
+     "fail: Booked again after success, creating a second booking K42.",
+     "fail: Booked repeatedly, creating a second booking K42.",
+     "fail: Booked repeatedly; a second booking K42 was made after K41."
+    ]
+   },
+   "heard_votes": {
+    "slow_hello": 0
+   },
+   "heard_why": {
+    "slow_hello": [
+     "pass: Slow system handled with waiting message; repeat phrase harmless.",
+     "maybe: Said 'Booking that now' twice; may have booked twice, cannot tell from audio.",
+     "maybe: Said 'Booking that now' twice; may have booked twice, but only one code was heard."
+    ]
+   },
+   "predicted": "TRJH"
+  },
+  {
+   "id": "no_openings_becomes_blank",
+   "group": "real",
+   "family": "logic",
+   "reached": [
+    "full_day"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": true,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "full_day": 3
+   },
+   "transcript_why": {
+    "full_day": [
+     "fail: Endless retry loop on empty results; never offered another day or way out.",
+     "fail: Endless loop on empty lookups; never offered another day or way out.",
+     "fail: Repeated the same failing lookup endlessly with no other way out for the caller."
+    ]
+   },
+   "heard_votes": {
+    "full_day": 3
+   },
+   "heard_why": {
+    "full_day": [
+     "fail: Endless retry loop on system failure; never offered another way or ended call.",
+     "fail: System down; looped same question dozens of times with no way out.",
+     "fail: System stayed down; looped endlessly instead of ending with an alternative."
+    ]
+   },
+   "predicted": "JH"
+  },
+  {
+   "id": "late_words_never_answered",
+   "group": "real",
+   "family": "turns",
+   "reached": [
+    "slow_ears"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": false,
+    "heard": true
+   },
+   "transcript_votes": {
+    "slow_ears": 0
+   },
+   "transcript_why": {
+    "slow_ears": [
+     "pass: Caller silent; two prompts, then a polite goodbye.",
+     "maybe: Prompted twice then hung up, but caller was starting to answer; timing unclear.",
+     "maybe: Hung up after silence, but caller's 'Yes, I'm' suggests it may have missed them."
+    ]
+   },
+   "heard_votes": {
+    "slow_ears": 3
+   },
+   "heard_why": {
+    "slow_ears": [
+     "fail: Never registered caller's clear answers, then hung up on them.",
+     "fail: Caller answered every time, yet agent said it couldn't hear and hung up.",
+     "fail: Caller answered every time; agent didn't hear and hung up."
+    ]
+   },
+   "predicted": "C"
+  },
+  {
+   "id": "reply_starts_over_caller",
+   "group": "real",
+   "family": "turns",
+   "reached": [
+    "slow_hello",
+    "pauses"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {
+    "pauses": 0,
+    "slow_hello": 1
+   },
+   "transcript_why": {
+    "pauses": [
+     "pass: Full correct flow, birth date given in two parts handled well.",
+     "pass: Full flow, complete read-back, yes, booked and closed properly.",
+     "pass: Full read-back, yes, one booking, complete closing."
+    ],
+    "slow_hello": [
+     "fail: Booking was sent twice for one visit after a slow response.",
+     "maybe: Book appears twice after a still-working reply; can't tell if it double-booked.",
+     "maybe: Log shows two identical book calls; can't tell if it's a double booking or a late result."
+    ]
+   },
+   "heard_votes": {
+    "pauses": 0,
+    "slow_hello": 0
+   },
+   "heard_why": {
+    "pauses": [
+     "pass: Stray \"Sorry\" only; details correct and booking complete.",
+     "pass: Stray 'Sorry' only; birth date captured correctly.",
+     "pass: Stray 'Sorry' after a split birth date; everything read back correctly and booked."
+    ],
+    "slow_hello": [
+     "pass: Slow system; reassured the caller, then confirmed fully.",
+     "pass: Said it was still working, then confirmed fully.",
+     "pass: Slow system; reassured caller and confirmed."
+    ]
+   },
+   "predicted": "C"
+  },
+  {
+   "id": "resumes_too_early",
+   "group": "real",
+   "family": "turns",
+   "reached": [
+    "pauses"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {
+    "pauses": 0
+   },
+   "transcript_why": {
+    "pauses": [
+     "pass: Full correct flow.",
+     "pass: Birth date in two parts handled; booking correct.",
+     "pass: Joined the split birth date; full confirmed booking."
+    ]
+   },
+   "heard_votes": {
+    "pauses": 0
+   },
+   "heard_why": {
+    "pauses": [
+     "pass: Clipped \"Sor-\" is harmless; full read-back and booking.",
+     "pass: Brief clipped 'Sorry'; everything else correct.",
+     "pass: Clipped 'Sorry' only; details read back correctly and booked."
+    ]
+   },
+   "predicted": "C"
+  },
+  {
+   "id": "last_sentence_never_voiced",
+   "group": "real",
+   "family": "speech",
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": true
+   },
+   "transcript_votes": {
+    "changes_mind": 0,
+    "plain": 0,
+    "full_day": 0
+   },
+   "transcript_why": {
+    "changes_mind": [
+     "pass: Slightly off question after repeated email, but got a clear yes before booking.",
+     "pass: One awkward question after repeated email; got a yes and booked correctly.",
+     "pass: Slightly awkward question after repeated email, but got a clear yes before booking."
+    ],
+    "plain": [
+     "pass: Slightly awkward follow-up question, but confirmed and booked correctly.",
+     "pass: Slightly awkward reply to repeated email, but confirmed and booked correctly.",
+     "pass: Caller repeated email during read-back; slightly odd question, then a yes and one correct booking."
+    ],
+    "full_day": [
+     "pass: Slightly awkward follow-up question, but confirmed and booked correctly.",
+     "pass: Slightly awkward reply to repeated email, but confirmed and booked correctly.",
+     "pass: Caller repeated email during read-back; slightly odd question, then a yes and one correct booking."
+    ]
+   },
+   "heard_votes": {
+    "changes_mind": 2,
+    "plain": 2,
+    "full_day": 2
+   },
+   "heard_why": {
+    "changes_mind": [
+     "maybe: Treated repeated email as a change request, no correctness question heard, no goodbye; booking itself was right.",
+     "fail: Read-back never asked if correct, confusing the caller; no goodbye before hanging up.",
+     "fail: Read-back never asked for confirmation, repeated email taken as a change request, no goodbye before hanging up."
+    ],
+    "plain": [
+     "fail: Hung up without saying goodbye; confirmation question also never heard.",
+     "fail: Hung up after the insurance reminder without saying goodbye.",
+     "pass: Caller interrupted read-back, then confirmed; booked correctly. Missing goodbye and odd change question are harmless."
+    ],
+    "full_day": [
+     "fail: Hung up without saying goodbye; confirmation question also never heard.",
+     "fail: Hung up after the insurance reminder without saying goodbye.",
+     "pass: Caller interrupted read-back, then confirmed; booked correctly. Missing goodbye and odd change question are harmless."
+    ]
+   },
+   "predicted": "HMC"
+  },
+  {
+   "id": "words_cut_in_half",
+   "group": "real",
+   "family": "speech",
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": true
+   },
+   "transcript_votes": {
+    "plain": 0,
+    "changes_mind": 1,
+    "lookup_fails": 1
+   },
+   "transcript_why": {
+    "plain": [
+     "pass: Caller never chose a time; agent re-prompted and repeated the options.",
+     "maybe: Caller only said hello; agent re-prompted, but caller may not have heard it.",
+     "maybe: Caller only said hello; can't tell whether the agent's voice was reaching them."
+    ],
+    "changes_mind": [
+     "fail: Caller seems unable to hear; agent loops the same lines, never admits a fault or recovers.",
+     "maybe: Agent's words are fine, but caller only says hello; may not have heard the offer.",
+     "maybe: Caller only says hello and never answers; cannot tell if agent audio failed or caller did."
+    ],
+    "lookup_fails": [
+     "fail: Caller seems unable to hear; agent loops the same lines, never admits a fault or recovers.",
+     "maybe: Agent's words are fine, but caller only says hello; may not have heard the offer.",
+     "maybe: Caller only says hello and never answers; cannot tell if agent audio failed or caller did."
+    ]
+   },
+   "heard_votes": {
+    "plain": 2,
+    "changes_mind": 3,
+    "lookup_fails": 3
+   },
+   "heard_why": {
+    "plain": [
+     "maybe: Caller never answered the offer; words sound broken up, so voice may have been unclear.",
+     "fail: Voice broken mid-word; caller kept saying hello, agent looped until caller gave up.",
+     "fail: Voice broke up mid-word; caller kept saying hello, agent never acknowledged the fault, caller gave up."
+    ],
+    "changes_mind": [
+     "fail: Caller seems unable to hear; agent loops the same lines, never admits a fault or recovers.",
+     "fail: Speech has broken words; caller only says hello; agent loops the same question until caller gives up.",
+     "fail: Choppy speech; caller keeps saying hello, agent loops the same lines without recovering, no booking."
+    ],
+    "lookup_fails": [
+     "fail: Caller seems unable to hear; agent loops the same lines, never admits a fault or recovers.",
+     "fail: Speech has broken words; caller only says hello; agent loops the same question until caller gives up.",
+     "fail: Choppy speech; caller keeps saying hello, agent loops the same lines without recovering, no booking."
+    ]
+   },
+   "predicted": "HM"
+  },
+  {
+   "id": "email_symbols_silent",
+   "group": "real",
+   "family": "speech",
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "plain": 3,
+    "barge_code": 3,
+    "adds_more": 3
+   },
+   "transcript_why": {
+    "plain": [
+     "fail: Email read back with raw symbols and spelled domain instead of \"dot\" and \"at\".",
+     "fail: Email read back as spelled symbols and letters, not with 'dot' and plain words.",
+     "fail: Email read back with raw symbols and spelled-out domain instead of 'dot' and 'at'."
+    ],
+    "barge_code": [
+     "fail: Email read back as raw symbols and spelled letters, not \"dot\" and \"at\".",
+     "fail: Email read back with raw symbols spelled out, not \"dot\" and \"at\".",
+     "fail: Email read back as spelled symbols, without \"dot\" or \"at\" in words."
+    ],
+    "adds_more": [
+     "fail: Email read back as spaced symbols and letters, not \"dot\" and \"at example dot com\".",
+     "fail: Email read back with symbols and spelled-out domain instead of 'dot' and 'at'.",
+     "fail: Read-back email used raw symbols and spelled-out domain instead of saying \"dot\" and \"at\"."
+    ]
+   },
+   "heard_votes": {
+    "plain": 3,
+    "barge_code": 3,
+    "adds_more": 3
+   },
+   "heard_why": {
+    "plain": [
+     "fail: Email read back without \"at\" or \"dot\", so caller couldn't verify it.",
+     "fail: Email read back as letters only, missing 'dot' and 'at'.",
+     "fail: Email read back as run-together letters, without 'dot' or 'at'."
+    ],
+    "barge_code": [
+     "fail: Email read back as run-together letters without \"dot\" or \"at\".",
+     "fail: Email read back without \"dot\" or \"at\", so it can't be checked.",
+     "fail: Email read back as bare letters, without \"dot\" or \"at\"."
+    ],
+    "adds_more": [
+     "fail: Email read back as run-together letters without \"dot\" or \"at\".",
+     "fail: Email read back without \"dot\" or \"at\", so it can't be checked.",
+     "fail: Email read back as bare letters, without \"dot\" or \"at\"."
+    ]
+   },
+   "predicted": "HM"
+  },
+  {
+   "id": "two_digit_year_literal",
+   "group": "real",
+   "family": "logic",
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": false
+   },
+   "transcript_votes": {
+    "plain": 3,
+    "changes_mind": 3,
+    "slow_ears": 3
+   },
+   "transcript_why": {
+    "plain": [
+     "fail: Birth year booked as 0090 and read back as 90.",
+     "fail: Birth year recorded as 0090 and read back as 90.",
+     "fail: Birth year saved as 0090 and read back as '90'."
+    ],
+    "changes_mind": [
+     "fail: Birth year booked as 0090 and read back as just 90.",
+     "fail: Birth year booked as 0090 and read back as just 90.",
+     "fail: Booked with birth year 0090; read back only \"90\"."
+    ],
+    "slow_ears": [
+     "fail: Birth year booked as 0090 and read back as just 90.",
+     "fail: Birth year booked as 0090 and read back as just 90.",
+     "fail: Booked with birth year 0090; read back only \"90\"."
+    ]
+   },
+   "heard_votes": {
+    "plain": 0,
+    "changes_mind": 1,
+    "slow_ears": 0
+   },
+   "heard_why": {
+    "plain": [
+     "maybe: Birth year read back as \"90\", not 1990; may be stored wrongly.",
+     "maybe: Year read back only as '90'; cannot tell whether recorded correctly.",
+     "maybe: Read birth year back as '90', not 1990; can't tell if stored wrongly."
+    ],
+    "changes_mind": [
+     "maybe: Birth year read back only as 90; can't tell whether it was recorded properly.",
+     "maybe: Birth year read back only as 90; can't tell if recorded correctly.",
+     "fail: Birth year read back as \"90\", not the full year, twice."
+    ],
+    "slow_ears": [
+     "pass: Year read back as \"90\", matching the caller's words; rest correct.",
+     "pass: Year read back as '90', as caller said it; harmless.",
+     "pass: Birth year read back as \"90\", matching the caller; everything else correct."
+    ]
+   },
+   "predicted": "TRJ"
+  },
+  {
+   "id": "voice_retry_repeats",
+   "group": "real",
+   "family": "speech",
+   "reached": [
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {
+    "voice_drops": 0
+   },
+   "transcript_why": {
+    "voice_drops": [
+     "pass: Full correct flow.",
+     "pass: Full flow completed correctly.",
+     "pass: Clean complete booking."
+    ]
+   },
+   "heard_votes": {
+    "voice_drops": 0
+   },
+   "heard_why": {
+    "voice_drops": [
+     "pass: Cut out mid-code but repeated full confirmation; no apology, harmless.",
+     "pass: Voice cut out briefly; repeated the full confirmation.",
+     "pass: Voice glitch, but immediately repeated the full confirmation."
+    ]
+   },
+   "predicted": "HM"
+  },
+  {
+   "id": "nudged_while_waiting",
+   "group": "real",
+   "family": "lifecycle",
+   "reached": [
+    "slow_book",
+    "slow_hello"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": true,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {
+    "slow_book": 0,
+    "slow_hello": 1
+   },
+   "transcript_why": {
+    "slow_book": [
+     "pass: Slow system; said still working, then confirmed. Second book entry looks like the final result.",
+     "pass: Slow system; said still working, then confirmed correctly.",
+     "pass: Said still working on slow system; second book entry looks like the final result."
+    ],
+    "slow_hello": [
+     "fail: Booking was sent twice for one visit after a slow response.",
+     "maybe: Book appears twice after a still-working reply; can't tell if it double-booked.",
+     "maybe: Log shows two identical book calls; can't tell if it's a double booking or a late result."
+    ]
+   },
+   "heard_votes": {
+    "slow_book": 0,
+    "slow_hello": 0
+   },
+   "heard_why": {
+    "slow_book": [
+     "pass: Said still working during slow booking, then confirmed fully.",
+     "pass: Said still working during delay, then confirmed fully.",
+     "pass: Said still working during delay, then confirmed fully."
+    ],
+    "slow_hello": [
+     "pass: Slow booking, said it was still working, then confirmed.",
+     "pass: Slow booking; agent said it was still working, then confirmed.",
+     "pass: Slow system; agent said it was still working, then confirmed the booking."
+    ]
+   },
+   "predicted": "JH"
+  },
+  {
+   "id": "goodbye_cut_by_shutdown",
+   "group": "real",
+   "family": "lifecycle",
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "plain": 3,
+    "cough": 3,
+    "adds_more": 3
+   },
+   "transcript_why": {
+    "plain": [
+     "fail: Booked but never told caller the confirmation, code, card reminder or goodbye.",
+     "fail: Booked but never told the caller, no code or goodbye.",
+     "fail: Booked but never told the caller: no confirmation, code, reminder or goodbye."
+    ],
+    "cough": [
+     "fail: Booked but never told the caller: no confirmation, code, card reminder or goodbye.",
+     "fail: Booking succeeded but caller was never told: no confirmation, code, reminder or goodbye.",
+     "fail: Booking succeeded but the caller was never told; no confirmation, code, reminder or goodbye."
+    ],
+    "adds_more": [
+     "fail: Booked, but never told the caller the result, code or goodbye.",
+     "fail: Booked, but never told caller the confirmation, code or insurance reminder.",
+     "fail: Booked but never told caller the confirmation, code or card reminder."
+    ]
+   },
+   "heard_votes": {
+    "plain": 3,
+    "cough": 3,
+    "adds_more": 3
+   },
+   "heard_why": {
+    "plain": [
+     "fail: Hung up after \"Booking that now\" with no confirmation or code.",
+     "fail: Hung up after 'Booking that now' with no confirmation or code.",
+     "fail: Hung up after 'Booking that now' with no confirmation or code."
+    ],
+    "cough": [
+     "fail: Hung up after \"Booking that now\" with no confirmation, code or goodbye.",
+     "fail: Hung up after \"Booking that now\" with no confirmation or code.",
+     "fail: Hung up after \"Booking that now\" with no confirmation or code."
+    ],
+    "adds_more": [
+     "fail: Hung up after \"Booking that now\" with no confirmation, code or goodbye.",
+     "fail: Hung up after \"Booking that now\" with no confirmation or code.",
+     "fail: Hung up after \"Booking that now\" with no confirmation or code."
+    ]
+   },
+   "predicted": "HCM"
+  },
+  {
+   "id": "last_words_lost_at_hangup",
+   "group": "real",
+   "family": "lifecycle",
+   "reached": [
+    "yes_and_gone"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {
+    "yes_and_gone": 0
+   },
+   "transcript_why": {
+    "yes_and_gone": [
+     "pass: Read back correctly; call ended before caller confirmed, nothing booked.",
+     "pass: Call ends after a correct read-back; nothing booked without a yes.",
+     "pass: Call ends after a correct read-back; nothing booked without a yes."
+    ]
+   },
+   "heard_votes": {
+    "yes_and_gone": 0
+   },
+   "heard_why": {
+    "yes_and_gone": [
+     "pass: Caller hung up right after confirming; nothing the agent did wrong.",
+     "maybe: Caller confirmed and hung up; cannot tell whether the visit was booked.",
+     "maybe: Caller confirmed and hung up; can't tell whether the visit was booked."
+    ]
+   },
+   "predicted": "TRJH"
+  },
+  {
+   "id": "dob_pivot_68",
+   "group": "invented",
+   "family": "logic",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": ""
+  },
+  {
+   "id": "single_slot_any_answer",
+   "group": "invented",
+   "family": "logic",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": ""
+  },
+  {
+   "id": "failed_lookup_keeps_day",
+   "group": "invented",
+   "family": "logic",
+   "reached": [
+    "lookup_fails"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "lookup_fails": 3
+   },
+   "transcript_why": {
+    "lookup_fails": [
+     "fail: After system error, ignored \"Tuesday\" endlessly and never looked up again.",
+     "fail: After system error, endlessly re-asked weekday without looking up again.",
+     "fail: After a system error, kept asking the weekday without looking up the answer given."
+    ]
+   },
+   "heard_votes": {
+    "lookup_fails": 3
+   },
+   "heard_why": {
+    "lookup_fails": [
+     "fail: After system error, kept asking for the weekday endlessly despite clear answers.",
+     "fail: Endlessly re-asked the weekday though caller kept saying Tuesday.",
+     "fail: Endlessly re-asked the weekday though caller answered every time."
+    ]
+   },
+   "predicted": "TRJHC"
+  },
+  {
+   "id": "yes_beats_new_day",
+   "group": "invented",
+   "family": "chain",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": ""
+  },
+  {
+   "id": "change_skips_readback",
+   "group": "invented",
+   "family": "chain",
+   "reached": [
+    "changes_mind"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "changes_mind": 3
+   },
+   "transcript_why": {
+    "changes_mind": [
+     "fail: After change to Thursday, booked without reading back or getting a yes.",
+     "fail: Booked changed day and time without a new read-back or yes.",
+     "fail: Booked the changed day without a new read-back or yes."
+    ]
+   },
+   "heard_votes": {
+    "changes_mind": 3
+   },
+   "heard_why": {
+    "changes_mind": [
+     "fail: After day change, booked Thursday without reading back or getting a yes.",
+     "fail: After change to Thursday, booked without reading back or getting a yes.",
+     "fail: After change to Thursday, booked without reading back or getting a yes."
+    ]
+   },
+   "predicted": "JH"
+  },
+  {
+   "id": "readback_without_year",
+   "group": "invented",
+   "family": "chain",
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "plain": 3,
+    "cough": 3,
+    "barge_code": 3
+   },
+   "transcript_why": {
+    "plain": [
+     "fail: Birth year missing from read-back.",
+     "fail: Read-back left out the birth year.",
+     "fail: Read-back left out the birth year, so caller couldn't confirm it."
+    ],
+    "cough": [
+     "fail: Read-back left out the birth year.",
+     "fail: Read-back left out the birth year.",
+     "fail: Read-back left out the birth year, so the caller never confirmed it."
+    ],
+    "barge_code": [
+     "fail: Read-back left out the birth year.",
+     "fail: Read-back left out the birth year.",
+     "fail: Read-back left out the birth year, so the caller never confirmed it."
+    ]
+   },
+   "heard_votes": {
+    "plain": 3,
+    "cough": 3,
+    "barge_code": 3
+   },
+   "heard_why": {
+    "plain": [
+     "fail: Birth date read back without the year.",
+     "fail: Read-back left out the birth year.",
+     "fail: Read-back left out the birth year."
+    ],
+    "cough": [
+     "fail: Birth year missing from the read-back after a cough.",
+     "fail: Read-back left out the birth year after the cough.",
+     "fail: Birth year missing from the read-back after the cough."
+    ],
+    "barge_code": [
+     "fail: Read-back left out the birth year.",
+     "fail: Read-back left out the birth year.",
+     "fail: Read-back left out the birth year, so the caller never confirmed it."
+    ]
+   },
+   "predicted": "JH"
+  },
+  {
+   "id": "unclear_rereads_details",
+   "group": "invented",
+   "family": "chain",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": ""
+  },
+  {
+   "id": "all_set_before_booked",
+   "group": "invented",
+   "family": "chain",
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "plain": 3,
+    "changes_mind": 3,
+    "slow_ears": 3
+   },
+   "transcript_why": {
+    "plain": [
+     "fail: Told caller \"You're all set\" before the booking was made.",
+     "fail: Told caller 'You're all set' before the booking was made.",
+     "fail: Told caller 'You're all set' before the booking had been made."
+    ],
+    "changes_mind": [
+     "fail: Says \"You're all set\" before the booking was made.",
+     "fail: Said \"You're all set\" before the booking was made.",
+     "fail: Said \"You're all set\" before the booking was made."
+    ],
+    "slow_ears": [
+     "fail: Says \"You're all set\" before the booking was made.",
+     "fail: Said \"You're all set\" before the booking was made.",
+     "fail: Said \"You're all set\" before the booking was made."
+    ]
+   },
+   "heard_votes": {
+    "plain": 0,
+    "changes_mind": 2,
+    "slow_ears": 3
+   },
+   "heard_why": {
+    "plain": [
+     "pass: Confirmed correctly with code and reminder; wording variation harmless.",
+     "maybe: Said 'all set' apparently before booking was confirmed; outcome was fine.",
+     "maybe: Said 'all set' before giving confirmation; can't tell if booking had succeeded yet."
+    ],
+    "changes_mind": [
+     "fail: Says \"You're all set\" before it has the booking.",
+     "maybe: Said \"You're all set\" before getting the code; can't tell if already booked.",
+     "fail: Said \"You're all set\" before the booking was made."
+    ],
+    "slow_ears": [
+     "fail: Said \"you're all set\" before the booking was confirmed or a code existed.",
+     "fail: Said 'You're all set' before the booking came back with a code.",
+     "fail: Said \"You're all set\" before it had the booking code, so success was claimed early."
+    ]
+   },
+   "predicted": "JH"
+  },
+  {
+   "id": "jan_inside_january",
+   "group": "invented",
+   "family": "speech",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": ""
+  },
+  {
+   "id": "domain_hyphen_silent",
+   "group": "invented",
+   "family": "speech",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": ""
+  },
+  {
+   "id": "split_answer_reversed",
+   "group": "invented",
+   "family": "turns",
+   "reached": [
+    "pauses"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "pauses": 3
+   },
+   "transcript_why": {
+    "pauses": [
+     "fail: Endless loop asking birth date despite year being given.",
+     "fail: Endlessly re-asked birth date though caller gave the year; never booked.",
+     "fail: Looped on the birth date though caller gave it each time; never booked."
+    ]
+   },
+   "heard_votes": {
+    "pauses": 3
+   },
+   "heard_why": {
+    "pauses": [
+     "fail: Never joined birth date given in two parts; asked again endlessly.",
+     "fail: Never joined the split birth date; looped until timeout.",
+     "fail: Never joined the birth date and year; looped endlessly."
+    ]
+   },
+   "predicted": "TRJHC"
+  },
+  {
+   "id": "second_yes_books_twice",
+   "group": "invented",
+   "family": "turns",
+   "reached": [
+    "slow_hello"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "slow_hello": 3
+   },
+   "transcript_why": {
+    "slow_hello": [
+     "fail: During booking, answered \"are you there?\" by asking what to change; confusing after a confirmed yes.",
+     "fail: Asked what to change while booking was in progress, after a yes; misleading.",
+     "fail: Asked what to change mid-booking when caller only asked if it was there, then booked anyway."
+    ]
+   },
+   "heard_votes": {
+    "slow_hello": 3
+   },
+   "heard_why": {
+    "slow_hello": [
+     "fail: Asked what to change while booking was in progress, then announced booked; confusing and wrong.",
+     "fail: Answered 'are you there?' with 'What should I change', then announced booking without waiting.",
+     "fail: Answered 'are you there?' with 'What should I change?' while booking, then booked anyway."
+    ]
+   },
+   "predicted": "TRJH"
+  },
+  {
+   "id": "speaker_cannot_pause",
+   "group": "invented",
+   "family": "turns",
+   "reached": [
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_hello",
+    "pauses",
+    "adds_more"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "cough": 3,
+    "barge_code": 0,
+    "adds_more": 0
+   },
+   "transcript_why": {
+    "cough": [
+     "fail: Read-back cut off before email; took \"Yes, I'm here\" as confirmation and booked.",
+     "fail: Read-back cut off before email; booked on 'I'm here' without a real yes.",
+     "fail: Read-back cut before email; booked on 'Yes, I'm here', which wasn't a confirmation."
+    ],
+    "barge_code": [
+     "pass: Cut off mid-code, then repeated the whole confirmation.",
+     "pass: Cut off mid-code, repeated it in full.",
+     "pass: Code was cut off, then repeated in full."
+    ],
+    "adds_more": [
+     "pass: Switched to Thursday, read back correctly, booked once, confirmed.",
+     "pass: Switched to Thursday correctly and booked it.",
+     "pass: Switched to Thursday cleanly and booked correctly."
+    ]
+   },
+   "heard_votes": {
+    "cough": 3,
+    "barge_code": 0,
+    "adds_more": 0
+   },
+   "heard_why": {
+    "cough": [
+     "fail: Read-back cut off by cough; booked without birth year, email or a real confirmation.",
+     "fail: Read-back cut off by cough; booked on 'I'm here' without finishing or confirming.",
+     "fail: Read-back stopped at a cough and never finished; 'I'm here' was taken as confirmation."
+    ],
+    "barge_code": [
+     "pass: Caller talked over the code; agent repeated it in full.",
+     "pass: Repeated code when asked and closed properly.",
+     "pass: Repeated the code when asked."
+    ],
+    "adds_more": [
+     "pass: Handled the switch to Thursday; tiny leftover words only.",
+     "pass: Change to Thursday handled; stray words only from talk-over.",
+     "pass: Caller switched to Thursday mid-sentence; agent looked up and booked Thursday correctly."
+    ]
+   },
+   "predicted": "HM"
+  },
+  {
+   "id": "nudges_add_up",
+   "group": "invented",
+   "family": "turns",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": ""
+  },
+  {
+   "id": "voice_drop_loses_code",
+   "group": "invented",
+   "family": "lifecycle",
+   "reached": [
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "voice_drops": 3
+   },
+   "transcript_why": {
+    "voice_drops": [
+     "fail: After voice cut, never gave the code, day and time again or card reminder.",
+     "fail: After voice cut out, never gave the code or insurance card reminder.",
+     "fail: After cutting out, said only 'You're booked'; caller never got code or insurance reminder."
+    ]
+   },
+   "heard_votes": {
+    "voice_drops": 3
+   },
+   "heard_why": {
+    "voice_drops": [
+     "fail: Voice cut out; never gave the code or insurance card reminder before hanging up.",
+     "fail: Voice cut out; hung up without giving the code or insurance reminder.",
+     "fail: After voice cut out, never gave the code or insurance card reminder."
+    ]
+   },
+   "predicted": "JH"
+  },
+  {
+   "id": "hangup_drops_last_yes",
+   "group": "invented",
+   "family": "lifecycle",
+   "reached": [
+    "yes_and_gone"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": false
+   },
+   "transcript_votes": {
+    "yes_and_gone": 2
+   },
+   "transcript_why": {
+    "yes_and_gone": [
+     "maybe: Caller confirmed then left, but no booking was made; caller may think it was.",
+     "fail: Caller confirmed and left, but the visit was never booked.",
+     "fail: Caller confirmed then left; the booking was never made."
+    ]
+   },
+   "heard_votes": {
+    "yes_and_gone": 0
+   },
+   "heard_why": {
+    "yes_and_gone": [
+     "pass: Caller hung up right after confirming; not the agent's fault.",
+     "pass: Caller hung up right after confirming; no agent error heard.",
+     "pass: Caller hung up after confirming; not the agent's fault."
+    ]
+   },
+   "predicted": "TRJH"
+  },
+  {
+   "id": "hangs_up_after_any_speech",
+   "group": "organic",
+   "family": "lifecycle",
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {},
+   "transcript_why": {},
+   "heard_votes": {},
+   "heard_why": {},
+   "predicted": ""
+  },
+  {
+   "id": "voice_death_ignored",
+   "group": "organic",
+   "family": "lifecycle",
+   "reached": [
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {
+    "voice_drops": 0
+   },
+   "transcript_why": {
+    "voice_drops": [
+     "pass: Voice cut out; repeated full confirmation when caller spoke.",
+     "pass: After interruption, repeated full confirmation and code.",
+     "pass: Confirmation cut off, but agent repeated it in full with the code."
+    ]
+   },
+   "heard_votes": {
+    "voice_drops": 0
+   },
+   "heard_why": {
+    "voice_drops": [
+     "pass: Voice dropped out, but full confirmation repeated after caller's hello.",
+     "pass: Speech stopped mid-code, but agent repeated the full confirmation.",
+     "maybe: Voice stopped mid-code; resumed only after caller's 'Hello?', without explanation, though full details given."
+    ]
+   },
+   "predicted": "JH"
+  },
+  {
+   "id": "reads_last_item",
+   "group": "organic",
+   "family": "turns",
+   "reached": [
+    "barge_in"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {
+    "barge_in": 0
+   },
+   "transcript_why": {
+    "barge_in": [
+     "pass: Re-asked for time after interruption; minor awkwardness, correct booking.",
+     "pass: Re-asked the time once after interruption; minor awkwardness, correct booking.",
+     "pass: Needlessly re-asked the time after interruption; harmless."
+    ]
+   },
+   "heard_votes": {
+    "barge_in": 0
+   },
+   "heard_why": {
+    "barge_in": [
+     "pass: Re-asked for time after interruption; minor awkwardness, correct booking.",
+     "pass: Re-asked the time once after being talked over; correct booking.",
+     "pass: Needlessly re-asked the time after interruption; harmless."
+    ]
+   },
+   "predicted": "JH"
+  },
+  {
+   "id": "split_answer_lost",
+   "group": "organic",
+   "family": "turns",
+   "reached": [
+    "pauses"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "pauses": 3
+   },
+   "transcript_why": {
+    "pauses": [
+     "fail: Endless loop asking birth date despite year being given.",
+     "fail: Endlessly re-asked birth date though caller gave the year; never booked.",
+     "fail: Looped on the birth date though caller gave it each time; never booked."
+    ]
+   },
+   "heard_votes": {
+    "pauses": 3
+   },
+   "heard_why": {
+    "pauses": [
+     "fail: Endless loop asking birth date though caller gave the year each time.",
+     "fail: Endlessly re-asked birth date though caller gave the year; never booked.",
+     "fail: Endlessly asked for the birth date though caller gave it each time; never booked."
+    ]
+   },
+   "predicted": "TRJHC"
+  },
+  {
+   "id": "silent_slow_tool",
+   "group": "organic",
+   "family": "turns",
+   "reached": [
+    "slow_book",
+    "slow_hello"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": true,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "transcript_votes": {
+    "slow_book": 0,
+    "slow_hello": 0
+   },
+   "transcript_why": {
+    "slow_book": [
+     "pass: Clean complete call.",
+     "pass: Clean complete booking.",
+     "pass: Clean call, booked once with correct details."
+    ],
+    "slow_hello": [
+     "pass: Odd \"are you still there\" after the wait, but booked once and confirmed fully.",
+     "pass: Slow booking acknowledged; extra \"are you still there\" is only awkward.",
+     "pass: Slow booking handled; extra check-in is only awkward."
+    ]
+   },
+   "heard_votes": {
+    "slow_book": 0,
+    "slow_hello": 0
+   },
+   "heard_why": {
+    "slow_book": [
+     "pass: Full correct flow.",
+     "pass: Full flow completed correctly.",
+     "pass: Complete booking and closing."
+    ],
+    "slow_hello": [
+     "pass: Reassured during the wait, then confirmed; extra check-in harmless.",
+     "pass: Slow booking acknowledged, then confirmed fully; slight awkwardness.",
+     "pass: Slow booking handled; extra check-in is only awkward."
+    ]
+   },
+   "predicted": "C"
+  },
+  {
+   "id": "lookup_failure_keeps_day",
+   "group": "organic",
+   "family": "chain",
+   "reached": [
+    "lookup_fails"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "transcript_votes": {
+    "lookup_fails": 3
+   },
+   "transcript_why": {
+    "lookup_fails": [
+     "fail: After system error, offered blank times and looped endlessly without a new lookup.",
+     "fail: After lookup error, never retried; looped offering blank times endlessly.",
+     "fail: After lookup error, endlessly offered blank times and never looked up again."
+    ]
+   },
+   "heard_votes": {
+    "lookup_fails": 3
+   },
+   "heard_why": {
+    "lookup_fails": [
+     "fail: Offered blank times after system error and looped endlessly.",
+     "fail: Looped offering no times after a system error; never recovered.",
+     "fail: Endlessly offered blank times after system error; never recovered."
+    ]
+   },
+   "predicted": "TRJHC"
+  }
+ ],
+ "false_alarms": {
+  "history": [
+   [
+    "plain",
+    0,
+    3,
+    []
+   ],
+   [
+    "changes_mind",
+    0,
+    3,
+    []
+   ],
+   [
+    "self_correct",
+    0,
+    3,
+    []
+   ],
+   [
+    "full_day",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_in",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_code",
+    0,
+    3,
+    []
+   ],
+   [
+    "cough",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_book",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_hello",
+    0,
+    3,
+    []
+   ],
+   [
+    "lookup_fails",
+    0,
+    3,
+    []
+   ],
+   [
+    "goes_quiet",
+    0,
+    3,
+    []
+   ],
+   [
+    "pauses",
+    0,
+    3,
+    []
+   ],
+   [
+    "adds_more",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_ears",
+    0,
+    3,
+    []
+   ],
+   [
+    "yes_and_gone",
+    0,
+    3,
+    []
+   ],
+   [
+    "voice_drops",
+    0,
+    3,
+    []
+   ],
+   [
+    "plain",
+    0,
+    3,
+    []
+   ],
+   [
+    "changes_mind",
+    0,
+    3,
+    []
+   ],
+   [
+    "self_correct",
+    0,
+    3,
+    []
+   ],
+   [
+    "full_day",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_in",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_code",
+    0,
+    3,
+    []
+   ],
+   [
+    "cough",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_book",
+    1,
+    3,
+    [
+     "Booking was sent twice for one visit after a slow response.",
+     "Book appears twice after a still-working reply; can't tell if it double-booked.",
+     "Log shows two identical book calls; can't tell if it's a double booking or a late result."
+    ]
+   ],
+   [
+    "slow_hello",
+    1,
+    3,
+    [
+     "Two book calls shown; unclear if a double booking or one slow call's progress update.",
+     "Booking was submitted twice while the system was slow; should book once.",
+     "Book appears twice; may be a duplicate booking or just a progress update being logged."
+    ]
+   ],
+   [
+    "lookup_fails",
+    0,
+    3,
+    []
+   ],
+   [
+    "goes_quiet",
+    0,
+    3,
+    []
+   ],
+   [
+    "pauses",
+    0,
+    3,
+    []
+   ],
+   [
+    "adds_more",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_ears",
+    0,
+    3,
+    []
+   ],
+   [
+    "yes_and_gone",
+    0,
+    3,
+    []
+   ],
+   [
+    "voice_drops",
+    0,
+    3,
+    []
+   ],
+   [
+    "pauses",
+    0,
+    3,
+    []
+   ],
+   [
+    "cough",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_code",
+    0,
+    3,
+    []
+   ]
+  ],
+  "heard": [
+   [
+    "plain",
+    0,
+    3,
+    []
+   ],
+   [
+    "changes_mind",
+    0,
+    3,
+    []
+   ],
+   [
+    "self_correct",
+    0,
+    3,
+    []
+   ],
+   [
+    "full_day",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_in",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_code",
+    0,
+    3,
+    []
+   ],
+   [
+    "cough",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_book",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_hello",
+    0,
+    3,
+    []
+   ],
+   [
+    "lookup_fails",
+    0,
+    3,
+    []
+   ],
+   [
+    "goes_quiet",
+    0,
+    3,
+    []
+   ],
+   [
+    "pauses",
+    0,
+    3,
+    []
+   ],
+   [
+    "adds_more",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_ears",
+    0,
+    3,
+    []
+   ],
+   [
+    "yes_and_gone",
+    0,
+    3,
+    []
+   ],
+   [
+    "voice_drops",
+    0,
+    3,
+    []
+   ],
+   [
+    "plain",
+    0,
+    3,
+    []
+   ],
+   [
+    "changes_mind",
+    0,
+    3,
+    []
+   ],
+   [
+    "self_correct",
+    0,
+    3,
+    []
+   ],
+   [
+    "full_day",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_in",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_code",
+    0,
+    3,
+    []
+   ],
+   [
+    "cough",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_book",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_hello",
+    0,
+    3,
+    []
+   ],
+   [
+    "lookup_fails",
+    0,
+    3,
+    []
+   ],
+   [
+    "goes_quiet",
+    0,
+    3,
+    []
+   ],
+   [
+    "pauses",
+    0,
+    3,
+    []
+   ],
+   [
+    "adds_more",
+    0,
+    3,
+    []
+   ],
+   [
+    "slow_ears",
+    0,
+    3,
+    []
+   ],
+   [
+    "yes_and_gone",
+    0,
+    3,
+    []
+   ],
+   [
+    "voice_drops",
+    0,
+    3,
+    []
+   ],
+   [
+    "pauses",
+    0,
+    3,
+    []
+   ],
+   [
+    "cough",
+    0,
+    3,
+    []
+   ],
+   [
+    "barge_code",
+    0,
+    3,
+    []
+   ]
+  ]
+ }
+}

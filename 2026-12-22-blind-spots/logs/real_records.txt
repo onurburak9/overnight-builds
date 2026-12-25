@@ -1,0 +1,8 @@
+version 1 ok       {'scripted': '0/16', 'second': '2/20', 'third': '3/24', 'fifth': '4/24'}
+version 1 core_ok  {'scripted': '0/16', 'second': '4/20', 'third': '6/24', 'fifth': '4/24'}
+version 2 ok       {'scripted': '0/16', 'second': '2/20', 'third': '3/24', 'fifth': '5/24'}
+version 2 core_ok  {'scripted': '0/16', 'second': '4/20', 'third': '5/24', 'fifth': '5/24'}
+version 3 ok       {'scripted': '0/16', 'second': '2/20', 'third': '3/24', 'fifth': '5/24'}
+version 3 core_ok  {'scripted': '0/16', 'second': '5/20', 'third': '5/24', 'fifth': '5/24'}
+version 4 ok       {'scripted': '1/16', 'second': '2/20', 'third': '9/24', 'fifth': '7/24'}
+version 4 core_ok  {'scripted': '12/16', 'second': '11/20', 'third': '14/24', 'fifth': '8/24'}

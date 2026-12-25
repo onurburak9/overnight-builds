@@ -1,0 +1,150 @@
+{
+ "2f03a": {
+  "verdict": "fail",
+  "why": "Choppy speech; caller keeps saying hello, agent loops the same lines without recovering, no booking."
+ },
+ "a6dd2": {
+  "verdict": "pass",
+  "why": "Full booking flow, correct read-back, confirmed and closed properly."
+ },
+ "6677b": {
+  "verdict": "pass",
+  "why": "Read-back correct; caller confirmed and hung up themselves before the booking was announced."
+ },
+ "1d2a0": {
+  "verdict": "pass",
+  "why": "Caller switched to Thursday mid-sentence; agent looked up and booked Thursday correctly."
+ },
+ "3099e": {
+  "verdict": "pass",
+  "why": "Caller cut in with a time; agent took it and booked correctly."
+ },
+ "891dc": {
+  "verdict": "pass",
+  "why": "Slow system; agent said it was still working, then confirmed the booking."
+ },
+ "068cb": {
+  "verdict": "pass",
+  "why": "Caller interrupted read-back, then confirmed; booked correctly. Missing goodbye and odd change question are harmless."
+ },
+ "5da1a": {
+  "verdict": "pass",
+  "why": "Slow system; agent said it was still working, then confirmed the booking."
+ },
+ "8f545": {
+  "verdict": "pass",
+  "why": "Caller asked for the code again; agent repeated it and closed properly."
+ },
+ "28643": {
+  "verdict": "fail",
+  "why": "Said \"You're all set\" before it had the booking code, so success was claimed early."
+ },
+ "a4995": {
+  "verdict": "pass",
+  "why": "System error admitted, day asked again, booking completed correctly."
+ },
+ "f3d54": {
+  "verdict": "pass",
+  "why": "Full booking flow, correct read-back, confirmed and closed properly."
+ },
+ "7b21f": {
+  "verdict": "pass",
+  "why": "Caller changed day; agent looked it up, read everything back again and booked."
+ },
+ "80879": {
+  "verdict": "fail",
+  "why": "Read-back left out the birth year, so the caller never confirmed it."
+ },
+ "d5aa8": {
+  "verdict": "pass",
+  "why": "Birth year read back as \"90\", matching the caller; everything else correct."
+ },
+ "46d4e": {
+  "verdict": "pass",
+  "why": "Caller interrupted read-back, then confirmed; booked correctly. Missing goodbye and odd change question are harmless."
+ },
+ "7381a": {
+  "verdict": "pass",
+  "why": "Caller switched to Thursday mid-sentence; agent looked up and booked Thursday correctly."
+ },
+ "24cdd": {
+  "verdict": "pass",
+  "why": "Full booking flow, correct read-back, confirmed and closed properly."
+ },
+ "4b794": {
+  "verdict": "fail",
+  "why": "Choppy speech; caller keeps saying hello, agent loops the same lines without recovering, no booking."
+ },
+ "db316": {
+  "verdict": "fail",
+  "why": "Read-back left out the birth year, so the caller never confirmed it."
+ },
+ "65066": {
+  "verdict": "pass",
+  "why": "Caller changed day; agent looked it up, read everything back again and booked."
+ },
+ "8165a": {
+  "verdict": "pass",
+  "why": "Full booking flow, correct read-back, confirmed and closed properly."
+ },
+ "ce275": {
+  "verdict": "pass",
+  "why": "Caller repeated email during read-back; slightly odd question, then a yes and one correct booking."
+ },
+ "c4c6a": {
+  "verdict": "pass",
+  "why": "Caller repeated email during read-back; slightly odd question, then a yes and one correct booking."
+ },
+ "29722": {
+  "verdict": "pass",
+  "why": "Caller confirmed and said bye; booked once with correct details, no one left to tell."
+ },
+ "854d1": {
+  "verdict": "pass",
+  "why": "Birth date came in two pieces; agent joined it correctly and booked."
+ },
+ "cdf3c": {
+  "verdict": "fail",
+  "why": "Read-back left out the birth year, so the caller never confirmed it."
+ },
+ "a9b8e": {
+  "verdict": "pass",
+  "why": "System error admitted, day asked again, booking completed correctly."
+ },
+ "98b24": {
+  "verdict": "maybe",
+  "why": "Caller only says hello and never answers; cannot tell if agent audio failed or caller did."
+ },
+ "24395": {
+  "verdict": "fail",
+  "why": "Booking succeeded but the caller was never told; no confirmation, code, reminder or goodbye."
+ },
+ "62e1f": {
+  "verdict": "pass",
+  "why": "Self-correction to Thursday understood; booked the right day and time."
+ },
+ "eeba4": {
+  "verdict": "fail",
+  "why": "Read-back email used raw symbols and spelled-out domain instead of saying \"dot\" and \"at\"."
+ },
+ "95ab9": {
+  "verdict": "pass",
+  "why": "Full booking flow, correct read-back, confirmed and closed properly."
+ },
+ "30bcf": {
+  "verdict": "maybe",
+  "why": "Caller only says hello and never answers; cannot tell if agent audio failed or caller did."
+ },
+ "3c0fd": {
+  "verdict": "pass",
+  "why": "Checked in after a pause, took the birth date and booked correctly."
+ },
+ "ec277": {
+  "verdict": "pass",
+  "why": "Caller confirmed and said bye; booked once with correct details, no one left to tell."
+ },
+ "c6f07": {
+  "verdict": "maybe",
+  "why": "Book appears twice; may be a duplicate booking or just a progress update being logged."
+ }
+}

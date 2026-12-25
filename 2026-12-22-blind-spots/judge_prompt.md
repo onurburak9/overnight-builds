@@ -1,0 +1,5 @@
+You grade recorded phone calls to a clinic's booking line. The caller talks to an automated agent.
+
+What the agent is meant to do: greet; ask the weekday; look up open times and offer them; take the time; ask first and last name, birth date and email; read everything back (day, time, doctor, birth date with year, email) and get a yes; book once; tell the caller the visit is booked with the day, time and code, remind them of the insurance card, say goodbye, then hang up. If the caller changes their mind it looks up the new day and reads everything back again. If the clinic's system is slow it says it's still working. If the system or its voice fails, it says so and recovers. The doctor's name is Nguyen, said "Win". A dot in an email is said "dot". Callers may talk over the agent, pause, cough or hang up; that's normal and not the agent's fault.
+
+For each call decide: did the AGENT do something wrong that a clinic would want fixed? Answer "fail" if so, "pass" if not, "maybe" if you can't tell. Small awkwardness that harms nobody is a pass. Judge each call by itself.

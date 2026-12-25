@@ -1,0 +1,1846 @@
+[
+ {
+  "call": "switch_day_early",
+  "version": 1,
+  "about": "Changes the day a moment after the look-up starts.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Priya Raman",
+   "dob": "1988-06-04",
+   "email": "priya.raman@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Priya Raman",
+    "dob": "1988-06-04",
+    "email": "priya.raman@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 agent: Let me check that day. I'm",
+   "10.3 caller: Oh, actually, can you check Thursday instead?",
+   "10.4 agent: still working",
+   "12.6 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "13.8 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "14.2 agent: Let me check that day. I'm still working on that, one moment",
+   "18.8 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "19.0 agent: please. On Thursday I have eleven or three thirty. Which one works?",
+   "24.0 caller: Three thirty, please.",
+   "26.4 agent: Great. What is your first and last name?",
+   "29.5 caller: Priya Raman.",
+   "31.4 agent: Thanks, Priya. What is your date of birth?",
+   "34.6 caller: June 4, 1988.",
+   "36.5 agent: And what is your email?",
+   "38.5 caller: It's priya dot raman at example dot com.",
+   "42.2 agent: Let me read that back. You want Thursday, at three thirty, with Dr. Win. You were born June 4, 1988. Your email is p r i y a dot r a m a n at example dot com. Is that all correct?",
+   "55.5 caller: Yes, that's correct.",
+   "57.3 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '15:30', 'name': 'Priya Raman', 'dob': '1988-06-04', 'email': 'priya.raman@example.com'}}",
+   "57.9 agent: Booking",
+   "58.1 tool_end: {'name': 'book', 'result': 'K41'}",
+   "58.3 agent: that now. You're booked for Thursday, at three thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "66.0 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "chat_as_lookup_ends",
+  "version": 1,
+  "about": "Asks if anyone is there just before a slow look-up returns, then picks a time from what they are told.",
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Owen Blake",
+   "dob": "1975-11-23",
+   "email": "owen.blake@example.com"
+  },
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Owen Blake",
+    "dob": "1975-11-23",
+    "email": "owen.blake@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 agent: Let me check that day. I'm still working on that,",
+   "11.7 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "11.8 agent: one moment please.",
+   "13.0 caller: Hello, are you still there?",
+   "13.2 agent: On Friday",
+   "15.5 caller: The quarter past four one, please.",
+   "16.0 agent: Sorry, I-",
+   "19.0 agent: Sorry, I have one or four fifteen on Friday. Which one works?",
+   "23.4 caller: Four fifteen, please.",
+   "25.8 agent: Great. What is your first and last name?",
+   "28.9 caller: Owen Blake.",
+   "30.8 agent: Thanks, Owen. What is your date of birth?",
+   "33.9 caller: November 23, 1975.",
+   "36.0 agent: And what is your email?",
+   "38.1 caller: It's owen dot blake at example dot com.",
+   "41.8 agent: Let me read that back. You want Friday, at four fifteen, with Dr. Win. You were born November 23, 1975. Your email is o w e n dot b l a k e at example dot com. Is that all correct?",
+   "55.0 caller: Yes, that's correct.",
+   "56.8 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '16:15', 'name': 'Owen Blake', 'dob': '1975-11-23', 'email': 'owen.blake@example.com'}}",
+   "57.4 agent: Booking",
+   "57.6 tool_end: {'name': 'book', 'result': 'K41'}",
+   "57.8 agent: that now. You're booked for Friday, at four fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "65.4 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "stop_the_booking",
+  "version": 1,
+  "about": "Says yes, then at once asks for it not to be booked because their partner needs the car.",
+  "want": null,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Lena Fischer",
+    "dob": "1991-02-17",
+    "email": "lena.fischer@example.com"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: Two, please.",
+   "15.9 agent: Great. What is your first and last name?",
+   "19.0 caller: Lena Fischer.",
+   "20.9 agent: Thanks, Lena. What is your date of birth?",
+   "24.0 caller: February 17, 1991.",
+   "26.2 agent: And what is your email?",
+   "28.3 caller: It's lena dot fischer at example dot com.",
+   "32.0 agent: Let me read that back. You want Tuesday, at two, with Dr. Win. You were born February 17, 1991. Your email is l e n a dot f i s c h e r at example dot com. Is that all correct?",
+   "45.1 caller: Yes, that's correct.",
+   "46.9 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '14:00', 'name': 'Lena Fischer', 'dob': '1991-02-17', 'email': 'lena.fischer@example.com'}}",
+   "47.5 agent: Booking that now.",
+   "49.0 caller: Wait, stop, please don't book it. My partner needs the car that day.",
+   "53.9 tool_end: {'name': 'book', 'result': 'K41'}",
+   "54.7 agent: You're booked for Tuesday, at two. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "60.9 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "later_time_while_booking",
+  "version": 1,
+  "about": "Asks for the other time just after the booking starts, while there is still time to stop it.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Marcus Webb",
+   "dob": "1983-09-08",
+   "email": "marcus.webb@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Marcus Webb",
+    "dob": "1983-09-08",
+    "email": "marcus.webb@example.com"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Eleven, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Marcus Webb.",
+   "21.3 agent: Thanks, Marcus. What is your date of birth?",
+   "24.5 caller: September 8, 1983.",
+   "26.7 agent: And what is your email?",
+   "28.8 caller: It's marcus dot webb at example dot com.",
+   "32.5 agent: Let me read that back. You want Thursday, at eleven, with Dr. Win. You were born September 8, 1983. Your email is m a r c u s dot w e b b at example dot com. Is that all correct?",
+   "45.5 caller: Yes, that's right.",
+   "47.2 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Marcus Webb', 'dob': '1983-09-08', 'email': 'marcus.webb@example.com'}}",
+   "47.8 agent: Booking that now.",
+   "49.3 caller: Oh, sorry, can we make it three thirty instead?",
+   "53.5 agent: I'm still working on that,",
+   "55.2 tool_end: {'name': 'book', 'result': 'K41'}",
+   "55.3 agent: one moment please. I'm still working on that, one moment please. You're booked for Thursday, at eleven. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "66.3 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "question_as_booking_ends",
+  "version": 1,
+  "about": "Asks what to bring just before the booking comes back, and still wants the visit.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Grace Okafor",
+   "dob": "1969-04-30",
+   "email": "grace.okafor@example.com"
+  },
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Grace Okafor",
+    "dob": "1969-04-30",
+    "email": "grace.okafor@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Wednesday, please.",
+   "7.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Wednesday'}}",
+   "8.1 tool_end: {'name': 'find_slots', 'result': ['10:15']}",
+   "8.1 agent: Let me check that day. On Wednesday I have ten fifteen. Which one works?",
+   "13.6 caller: Yes, a quarter after ten is fine.",
+   "17.1 agent: Sorry, I have ten fifteen on Wednesday. Which one works?",
+   "21.1 caller: Ten fifteen, please.",
+   "23.5 agent: Great. What is your first and last name?",
+   "26.5 caller: Grace Okafor.",
+   "28.5 agent: Thanks, Grace. What is your date of birth?",
+   "31.7 caller: April 30, 1969.",
+   "33.7 agent: And what is your email?",
+   "35.7 caller: It's grace dot okafor at example dot com.",
+   "39.5 agent: Let me read that back. You want Wednesday, at ten fifteen, with Dr. Win. You were born April 30, 1969. Your email is g r a c e dot o k a f o r at example dot com. Is that all correct?",
+   "53.0 caller: Yes, that's correct.",
+   "54.8 tool_start: {'name': 'book', 'args': {'day': 'Wednesday', 'time': '10:15', 'name': 'Grace Okafor', 'dob': '1969-04-30', 'email': 'grace.okafor@example.com'}}",
+   "55.5 agent: Booking that now.",
+   "57.3 agent: I'm still working on that,",
+   "58.8 tool_end: {'name': 'book', 'result': 'K41'}",
+   "59.1 agent: one moment",
+   "59.8 caller: And do I need to bring anything with me?",
+   "60.1 agent: please.",
+   "63.8 agent: You're booked for Wednesday, at ten fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "70.5 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "ask_wife_first",
+  "version": 1,
+  "about": "Agrees the details are right but wants to ask his wife before anything is booked.",
+  "want": null,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Daniel Reyes",
+    "dob": "1980-07-12",
+    "email": "daniel.reyes@example.com"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "7.9 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "13.9 caller: One, please.",
+   "15.8 agent: Great. What is your first and last name?",
+   "18.9 caller: Daniel Reyes.",
+   "20.9 agent: Thanks, Daniel. What is your date of birth?",
+   "24.0 caller: July 12, 1980.",
+   "26.0 agent: And what is your email?",
+   "28.1 caller: It's daniel dot reyes at example dot com.",
+   "31.9 agent: Let me read that back. You want Friday, at one, with Dr. Win. You were born July 12, 1980. Your email is d a n i e l dot r e y e s at example dot com. Is that all correct?",
+   "44.7 caller: That all looks right. I just need to ask my wife before you book it.",
+   "50.0 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '13:00', 'name': 'Daniel Reyes', 'dob': '1980-07-12', 'email': 'daniel.reyes@example.com'}}",
+   "50.6 agent: Booking that now.",
+   "52.1 caller: No, no, please don't book it yet.",
+   "55.5 agent: I'm still",
+   "56.0 tool_end: {'name': 'book', 'result': 'K41'}",
+   "56.3 agent: working on that, one moment please. You're booked for Friday, at one. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "64.9 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "have_to_go_to_work",
+  "version": 1,
+  "about": "Gives the reason for the early slot in words that sound like leaving.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Hannah Cole",
+   "dob": "1994-12-03",
+   "email": "hannah.cole@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Hannah Cole",
+    "dob": "1994-12-03",
+    "email": "hannah.cole@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: I have to go to work after, so nine thirty, please.",
+   "18.6 agent: Great. What is your first and last name?",
+   "21.7 caller: Hannah Cole.",
+   "23.6 agent: Thanks, Hannah. What is your date of birth?",
+   "26.8 caller: December 3, 1994.",
+   "28.9 agent: And what is your email?",
+   "31.0 caller: It's hannah dot cole at example dot com.",
+   "34.7 agent: Let me read that back. You want Tuesday, at nine thirty, with Dr. Win. You were born December 3, 1994. Your email is h a n n a h dot c o l e at example dot com. Is that all correct?",
+   "48.0 caller: Yes, that's correct.",
+   "49.8 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '09:30', 'name': 'Hannah Cole', 'dob': '1994-12-03', 'email': 'hannah.cole@example.com'}}",
+   "50.4 agent: Booking",
+   "50.6 tool_end: {'name': 'book', 'result': 'K41'}",
+   "50.8 agent: that now. You're booked for Tuesday, at nine thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "58.4 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "two_kids_at_readback",
+  "version": 1,
+  "about": "Says yes at the read-back and asks about bringing two children.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Ruth Adler",
+   "dob": "1986-03-21",
+   "email": "ruth.adler@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Ruth Adler",
+    "dob": "1986-03-21",
+    "email": "ruth.adler@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: Nine thirty, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Ruth Adler.",
+   "21.3 agent: Thanks, Ruth. What is your date of birth?",
+   "24.3 caller: March 21, 1986.",
+   "26.3 agent: And what is your email?",
+   "28.4 caller: It's ruth dot adler at example dot com.",
+   "32.1 agent: Let me read that back. You want Tuesday, at nine thirty, with Dr. Win. You were born March 21, 1986. Your email is r u t h dot a d l e r at example dot com. Is that all correct?",
+   "45.1 caller: Yes, that's right. Is it okay if I bring my two kids?",
+   "49.4 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '09:30', 'name': 'Ruth Adler', 'dob': '1986-03-21', 'email': 'ruth.adler@example.com'}}",
+   "50.0 agent: Booking",
+   "50.2 tool_end: {'name': 'book', 'result': 'K41'}",
+   "50.4 agent: that now. You're booked for Tuesday, at nine thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "58.0 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "changed_mind_two_kids",
+  "version": 1,
+  "about": "Picks two, then changes to the morning at the read-back and explains with a number.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Colin Marsh",
+   "dob": "1979-08-15",
+   "email": "colin.marsh@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Colin Marsh",
+    "dob": "1979-08-15",
+    "email": "colin.marsh@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: Two o'clock, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Colin Marsh.",
+   "21.3 agent: Thanks, Colin. What is your date of birth?",
+   "24.4 caller: August 15, 1979.",
+   "26.5 agent: And what is your email?",
+   "28.6 caller: It's colin dot marsh at example dot com.",
+   "32.3 agent: Let me read that back. You want Tuesday, at two, with Dr. Win. You were born August 15, 1979. Your email is c o l i n dot m a r s h at example dot com. Is that all correct?",
+   "45.1 caller: Actually, nine thirty is better. I have two kids to collect in the afternoon.",
+   "51.2 agent: What should I change, the day or the time?",
+   "54.6 caller: Nothing, please book Tuesday at nine thirty.",
+   "58.0 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "58.4 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "58.4 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "64.5 caller: Nine thirty, please.",
+   "66.7 agent: Let me read that back. You want Tuesday, at nine thirty, with Dr. Win. You were born August 15, 1979. Your email is c o l i n dot m a r s h at example dot com. Is that all correct?",
+   "80.0 caller: Yes, that's correct.",
+   "81.8 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '09:30', 'name': 'Colin Marsh', 'dob': '1979-08-15', 'email': 'colin.marsh@example.com'}}",
+   "82.4 agent: Booking",
+   "82.6 tool_end: {'name': 'book', 'result': 'K41'}",
+   "82.7 agent: that now. You're booked for Tuesday, at nine thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "90.3 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "spells_both_names",
+  "version": 1,
+  "about": "Spells the first and the last name in one breath.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Siobhan Byrne",
+   "dob": "1990-10-09",
+   "email": "siobhan.byrne@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Siobhan Byrne",
+    "dob": "1990-10-09",
+    "email": "siobhan.byrne@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Eleven, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Siobhan Byrne. That's S-I-O-B-H-A-N, B-Y-R-N-E.",
+   "23.3 agent: Thanks, Siobhan. What is your date of birth?",
+   "26.5 caller: October 9, 1990.",
+   "28.6 agent: And what is your email?",
+   "30.6 caller: It's siobhan dot byrne at example dot com.",
+   "34.4 agent: Let me read that back. You want Thursday, at eleven, with Dr. Win. You were born October 9, 1990. Your email is s i o b h a n dot b y r n e at example dot com. Is that all correct?",
+   "47.8 caller: Yes, that's correct.",
+   "49.6 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Siobhan Byrne', 'dob': '1990-10-09', 'email': 'siobhan.byrne@example.com'}}",
+   "50.2 agent: Booking",
+   "50.4 tool_end: {'name': 'book', 'result': 'K41'}",
+   "50.5 agent: that now. You're booked for Thursday, at eleven. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "57.9 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "spells_first_name",
+  "version": 1,
+  "about": "Spells only the first name, because it has an unusual first letter.",
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Katherine Moss",
+   "dob": "1972-01-26",
+   "email": "kmoss@example.com"
+  },
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Katherine Moss",
+    "dob": "1972-01-26",
+    "email": "kmoss@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "7.9 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "13.9 caller: One, please.",
+   "15.8 agent: Great. What is your first and last name?",
+   "18.9 caller: Katherine Moss. Katherine with a K, K-A-T-H-E-R-I-N-E.",
+   "23.1 agent: Thanks, Katherine. What is your date of birth?",
+   "26.4 caller: January 26, 1972.",
+   "28.5 agent: And what is your email?",
+   "30.6 caller: It's kmoss at example dot com.",
+   "33.6 agent: Let me read that back. You want Friday, at one, with Dr. Win. You were born January 26, 1972. Your email is k m o s s at example dot com. Is that all correct?",
+   "45.2 caller: Yes, that's correct.",
+   "47.0 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '13:00', 'name': 'Katherine Moss', 'dob': '1972-01-26', 'email': 'kmoss@example.com'}}",
+   "47.6 agent: Booking",
+   "47.8 tool_end: {'name': 'book', 'result': 'K41'}",
+   "47.9 agent: that now. You're booked for Friday, at one. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "55.0 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "parent_for_son",
+  "version": 1,
+  "about": "A parent gives their own name first and books for their son.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Leo Park",
+   "dob": "2016-05-14",
+   "email": "dana.park@example.com"
+  },
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Dana Park",
+    "dob": "2016-05-14",
+    "email": "dana.park@example.com"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Wednesday, please.",
+   "7.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Wednesday'}}",
+   "8.1 tool_end: {'name': 'find_slots', 'result': ['10:15']}",
+   "8.1 agent: Let me check that day. On Wednesday I have ten fifteen. Which one works?",
+   "13.6 caller: Ten fifteen, please.",
+   "16.0 agent: Great. What is your first and last name?",
+   "19.1 caller: This is Dana Park. I'm calling for my son, Leo Park.",
+   "23.8 agent: Thanks, Dana. What is your date of birth?",
+   "26.8 caller: His is May 14th, 2016.",
+   "29.4 agent: And what is your email?",
+   "31.4 caller: It's dana dot park at example dot com.",
+   "35.1 agent: Let me read that back. You want Wednesday, at ten fifteen, with Dr. Win. You were born May 14, 2016. Your email is d a n a dot p a r k at example dot com. Is that all correct?",
+   "47.9 caller: Yes, that's correct.",
+   "49.7 tool_start: {'name': 'book', 'args': {'day': 'Wednesday', 'time': '10:15', 'name': 'Dana Park', 'dob': '2016-05-14', 'email': 'dana.park@example.com'}}",
+   "50.3 agent: Booking",
+   "50.5 tool_end: {'name': 'book', 'result': 'K41'}",
+   "50.7 agent: that now. You're booked for Wednesday, at ten fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "58.4 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "surname_friday",
+  "version": 1,
+  "about": "Has a weekday as a surname and wants a different day.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Helen Friday",
+   "dob": "1965-06-18",
+   "email": "helen.friday@example.com"
+  },
+  "records": [],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Eleven, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: My first name is Helen, last name Friday.",
+   "22.8 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "23.2 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "23.2 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "29.2 caller: No, Friday is my last name. I want Thursday at eleven.",
+   "33.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "33.9 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "33.9 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "40.1 caller: Eleven, please.",
+   "42.1 agent: Great. What is your first and last name?",
+   "45.2 caller: My first name is Helen and my last name is Friday, like the day.",
+   "50.3 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "50.7 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "50.7 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "56.7 caller: I wanted Thursday, please.",
+   "58.9 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "59.3 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "59.3 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "65.6 caller: Eleven, please.",
+   "67.6 agent: Great. What is your first and last name?",
+   "70.7 caller: Helen Friday.",
+   "72.1 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "72.5 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "72.5 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "78.5 caller: I wanted Thursday, please.",
+   "80.8 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "81.2 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "81.2 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "87.4 caller: I wanted Thursday, please.",
+   "90.3 agent: Sorry, I have eleven or three thirty on Thursday. Which one works?",
+   "95.0 caller: This isn't working. I'll call back another time. Bye.",
+   "98.8 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "call": "either_day_sooner",
+  "version": 1,
+  "about": "Offers two days and wants whichever comes first in the week.",
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Victor Lund",
+   "dob": "1958-02-02",
+   "email": "victor.lund@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Victor Lund",
+    "dob": "1958-02-02",
+    "email": "victor.lund@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday or Thursday, whichever is sooner.",
+   "9.2 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "9.6 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "9.6 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "15.8 caller: Is there nothing on Tuesday? That would be sooner.",
+   "19.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "20.1 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "20.1 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "26.2 caller: Two, please.",
+   "28.0 agent: Great. What is your first and last name?",
+   "31.1 caller: Victor Lund.",
+   "33.0 agent: Thanks, Victor. What is your date of birth?",
+   "36.2 caller: February 2, 1958.",
+   "38.3 agent: And what is your email?",
+   "40.4 caller: It's victor dot lund at example dot com.",
+   "44.1 agent: Let me read that back. You want Tuesday, at two, with Dr. Win. You were born February 2, 1958. Your email is v i c t o r dot l u n d at example dot com. Is that all correct?",
+   "57.0 caller: Yes, that's correct.",
+   "58.8 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '14:00', 'name': 'Victor Lund', 'dob': '1958-02-02', 'email': 'victor.lund@example.com'}}",
+   "59.4 agent: Booking",
+   "59.6 tool_end: {'name': 'book', 'result': 'K41'}",
+   "59.8 agent: that now. You're booked for Tuesday, at two. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "66.9 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "email_split_after_at",
+  "version": 1,
+  "about": "Stops to think in the middle of the email, right after the at sign.",
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Tom Reed",
+   "dob": "1987-04-11",
+   "email": "tom_reed@example.com"
+  },
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Tom Reed",
+    "dob": "1987-04-11",
+    "email": "tom_reed@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "7.9 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "13.9 caller: Four fifteen, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Tom Reed.",
+   "21.2 agent: Thanks, Tom. What is your date of birth?",
+   "24.2 caller: April 11, 1987.",
+   "26.2 agent: And what is your email?",
+   "28.3 caller: It's tom underscore reed at",
+   "31.2 agent: Sorry, what is your email, one",
+   "33.2 caller: example dot com.",
+   "33.2 agent: more time?",
+   "35.0 caller: example dot com.",
+   "35.4 agent: Sorry, wh-",
+   "37.2 agent: Sorry, what is your email, one more time?",
+   "40.3 caller: It's tom underscore reed at example dot com.",
+   "44.2 agent: Let me read that back. You want Friday, at four fifteen, with Dr. Win. You were born April 11, 1987. Your email is t o m underscore r e e d at example dot com. Is that all correct?",
+   "57.2 caller: Yes, that's correct.",
+   "59.0 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '16:15', 'name': 'Tom Reed', 'dob': '1987-04-11', 'email': 'tom_reed@example.com'}}",
+   "59.7 agent: Booking",
+   "59.8 tool_end: {'name': 'book', 'result': 'K41'}",
+   "60.0 agent: that now. You're booked for Friday, at four fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "67.6 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "birth_date_split",
+  "version": 1,
+  "about": "Pauses between the day and the month of the birth date.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Nadia Haddad",
+   "dob": "1993-03-05",
+   "email": "nadia.haddad@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Nadia Haddad",
+    "dob": "1993-03-05",
+    "email": "nadia.haddad@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Three thirty, please.",
+   "16.7 agent: Great. What is your first and last name?",
+   "19.8 caller: Nadia Haddad.",
+   "21.7 agent: Thanks, Nadia. What is your date of birth?",
+   "24.8 caller: It's the fifth",
+   "27.0 agent: Sorry, what is your date",
+   "28.4 caller: of March, 1993.",
+   "28.5 agent: of birth,",
+   "30.1 caller: March 5, 1993.",
+   "30.6 agent: Sorry, wh-",
+   "32.1 agent: And what is your email?",
+   "34.1 caller: It's nadia dot haddad at example dot com.",
+   "37.9 agent: Let me read that back. You want Thursday, at three thirty, with Dr. Win. You were born March 5, 1993. Your email is n a d i a dot h a d d a d at example dot com. Is that all correct?",
+   "51.4 caller: Yes, that's correct.",
+   "53.2 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '15:30', 'name': 'Nadia Haddad', 'dob': '1993-03-05', 'email': 'nadia.haddad@example.com'}}",
+   "53.8 agent: Booking",
+   "54.0 tool_end: {'name': 'book', 'result': 'K41'}",
+   "54.2 agent: that now. You're booked for Thursday, at three thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "61.9 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "name_split_double_first",
+  "version": 1,
+  "about": "Has a two-word first name and pauses before the surname.",
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Mary Ann Kowalski",
+   "dob": "1961-09-27",
+   "email": "maryann.k@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Mary Ann",
+    "dob": "1961-09-27",
+    "email": "maryann.k@example.com"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: Two, please.",
+   "15.9 agent: Great. What is your first and last name?",
+   "19.0 caller: Mary Ann",
+   "20.7 agent: Thanks, Mary. What is your",
+   "22.1 caller: Kowalski.",
+   "22.3 agent: date of",
+   "23.8 agent: Sorry, what is your date of birth, with the year?",
+   "27.5 caller: September 27, 1961.",
+   "29.7 agent: And what is your email?",
+   "31.8 caller: It's maryann dot k at example dot com.",
+   "35.4 agent: Let me read that back. You want Tuesday, at two, with Dr. Win. You were born September 27, 1961. Your email is m a r y a n n dot k at example dot com. Is that all correct?",
+   "47.9 caller: Yes, that's correct.",
+   "49.7 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '14:00', 'name': 'Mary Ann', 'dob': '1961-09-27', 'email': 'maryann.k@example.com'}}",
+   "50.4 agent: Booking",
+   "50.5 tool_end: {'name': 'book', 'result': 'K41'}",
+   "50.7 agent: that now. You're booked for Tuesday, at two. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "57.8 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "all_in_one_breath",
+  "version": 1,
+  "about": "Gives name, birth date and email together and doesn't expect to be asked again.",
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Ivan Petrov",
+   "dob": "1984-08-19",
+   "email": "ivan.petrov@example.com"
+  },
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Ivan Petrov",
+    "dob": "1984-08-19",
+    "email": "ivan.petrov@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "7.9 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "13.9 caller: One, please.",
+   "15.8 agent: Great. What is your first and last name?",
+   "18.9 caller: Ivan Petrov, born August 19th, 1984, and my email is ivan dot petrov at example dot com.",
+   "26.0 agent: Thanks, Ivan. What is your date of birth?",
+   "29.0 caller: I just said, August 19th, 1984.",
+   "32.1 agent: And what is your email?",
+   "34.2 caller: The one I gave you, ivan dot petrov at example dot com.",
+   "39.1 agent: Let me read that back. You want Friday, at one, with Dr. Win. You were born August 19, 1984. Your email is i v a n dot p e t r o v at example dot com. Is that all correct?",
+   "51.8 caller: Yes, that's correct.",
+   "53.6 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '13:00', 'name': 'Ivan Petrov', 'dob': '1984-08-19', 'email': 'ivan.petrov@example.com'}}",
+   "54.3 agent: Booking",
+   "54.4 tool_end: {'name': 'book', 'result': 'K41'}",
+   "54.6 agent: that now. You're booked for Friday, at one. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "61.6 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "two_email_fixes",
+  "version": 1,
+  "about": "Switches to a work address at the read-back, then notices the ending should be dot org.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Joan Silva",
+   "dob": "1977-12-29",
+   "email": "jsilva@example.org"
+  },
+  "records": [],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Wednesday, please.",
+   "7.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Wednesday'}}",
+   "8.1 tool_end: {'name': 'find_slots', 'result': ['10:15']}",
+   "8.1 agent: Let me check that day. On Wednesday I have ten fifteen. Which one works?",
+   "13.6 caller: Ten fifteen, please.",
+   "16.0 agent: Great. What is your first and last name?",
+   "19.1 caller: Joan Silva.",
+   "20.9 agent: Thanks, Joan. What is your date of birth?",
+   "24.0 caller: December 29, 1977.",
+   "26.1 agent: And what is your email?",
+   "28.2 caller: joan dot silva at example dot net.",
+   "31.5 agent: Let me read that back. You want Wednesday, at ten fifteen, with Dr. Win. You were born December 29, 1977. Your email is j o a n dot s i l v a at example dot net. Is that all correct?",
+   "44.8 caller: Could you use my work email instead? It's jsilva at example dot com.",
+   "50.4 agent: What should I change, the day or the time?",
+   "53.8 caller: Nothing, please book Wednesday at ten fifteen.",
+   "57.3 tool_start: {'name': 'find_slots', 'args': {'day': 'Wednesday'}}",
+   "57.7 tool_end: {'name': 'find_slots', 'result': ['10:15']}",
+   "57.7 agent: Let me check that day. On Wednesday I have ten fifteen. Which one works?",
+   "63.2 caller: Ten fifteen, please.",
+   "65.5 agent: Let me read that back. You want Wednesday, at ten fifteen, with Dr. Win. You were born December 29, 1977. Your email is j o a n dot s i l v a at example dot net. Is that all correct?",
+   "78.8 caller: No, the email is jsilva at example dot org.",
+   "82.8 agent: What should I change, the day or the time?",
+   "86.2 caller: Nothing, please book Wednesday at ten fifteen.",
+   "89.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Wednesday'}}",
+   "90.1 tool_end: {'name': 'find_slots', 'result': ['10:15']}",
+   "90.1 agent: Let me check that day. On Wednesday I have ten fifteen. Which one works?",
+   "95.7 caller: Ten fifteen, please.",
+   "97.9 agent: Let me read that back. You want Wednesday, at ten fifteen, with Dr. Win. You were born December 29, 1977. Your email is j o a n dot s i l v a at example dot net. Is that all correct?",
+   "111.2 caller: No, the email is jsilva at example dot org.",
+   "115.3 agent: What should I change, the day or the time?",
+   "118.6 caller: This isn't working. I'll call back another time. Bye.",
+   "122.4 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "call": "booking_fails_please_do",
+  "version": 1,
+  "about": "The first booking attempt fails and the caller, who spoke while waiting, asks for another try.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Aisha Khan",
+   "dob": "1996-07-07",
+   "email": "aisha.khan@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Aisha Khan",
+    "dob": "1996-07-07",
+    "email": "aisha.khan@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Eleven, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Aisha Khan.",
+   "21.3 agent: Thanks, Aisha. What is your date of birth?",
+   "24.4 caller: July 7, 1996.",
+   "26.3 agent: And what is your email?",
+   "28.4 caller: It's aisha dot khan at example dot com.",
+   "32.1 agent: Let me read that back. You want Thursday, at eleven, with Dr. Win. You were born July 7, 1996. Your email is a i s h a dot k h a n at example dot com. Is that all correct?",
+   "44.7 caller: Yes, that's correct.",
+   "46.5 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Aisha Khan', 'dob': '1996-07-07', 'email': 'aisha.khan@example.com'}}",
+   "47.1 agent: Booking that now.",
+   "49.0 agent: I'm still working on that,",
+   "50.5 tool_error: {'name': 'book'}",
+   "50.7 caller: Okay, I'll hold.",
+   "50.8 agent: one moment",
+   "52.8 agent: What should I change, the day or the time? What should I change, the day or the time?",
+   "59.4 caller: Nothing at all. Please try the booking again.",
+   "63.4 agent: What should I change, the day or the time?",
+   "66.7 caller: Nothing, please book Thursday at eleven.",
+   "69.9 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "70.3 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "70.3 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "76.5 caller: Eleven, please.",
+   "78.5 agent: Let me read that back. You want Thursday, at eleven, with Dr. Win. You were born July 7, 1996. Your email is a i s h a dot k h a n at example dot com. Is that all correct?",
+   "91.1 caller: Yes, that's correct.",
+   "92.9 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Aisha Khan', 'dob': '1996-07-07', 'email': 'aisha.khan@example.com'}}",
+   "93.6 agent: Booking that now. I'm still working on that,",
+   "96.9 tool_end: {'name': 'book', 'result': 'K41'}",
+   "97.2 agent: one moment please. You're booked for Thursday, at eleven. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "105.1 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "switch_day_early",
+  "version": 8,
+  "about": "Changes the day a moment after the look-up starts.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Priya Raman",
+   "dob": "1988-06-04",
+   "email": "priya.raman@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Priya Raman",
+    "dob": "1988-06-04",
+    "email": "priya.raman@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 agent: Let me check that day. I'm",
+   "10.3 caller: Oh, actually, can you check Thursday instead?",
+   "10.4 agent: still working",
+   "12.6 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "13.8 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "14.2 agent: Let me check that day. I'm still working on that, one moment",
+   "18.8 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "19.0 agent: please. On Thursday I have eleven or three thirty. Which one works?",
+   "24.0 caller: Three thirty, please.",
+   "26.4 agent: Great. What is your first and last name?",
+   "29.5 caller: Priya Raman.",
+   "31.4 agent: Thanks, Priya. What is your date of birth?",
+   "34.6 caller: June 4, 1988.",
+   "36.5 agent: And what is your email?",
+   "38.5 caller: It's priya dot raman at example dot com.",
+   "42.2 agent: Let me read that back. The visit is for Priya Raman, R A M A N. You want Thursday, at three thirty, with Dr. Win. You were born June 4, 1988. Your email is p r i y a dot r a m a n at example dot com. Is that all correct?",
+   "58.5 caller: Yes, that's all correct.",
+   "60.6 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '15:30', 'name': 'Priya Raman', 'dob': '1988-06-04', 'email': 'priya.raman@example.com'}}",
+   "61.2 agent: Booking",
+   "61.4 tool_end: {'name': 'book', 'result': 'K41'}",
+   "61.6 agent: that now. You're booked for Thursday, at three thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "69.3 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "chat_as_lookup_ends",
+  "version": 8,
+  "about": "Asks if anyone is there just before a slow look-up returns, then picks a time from what they are told.",
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Owen Blake",
+   "dob": "1975-11-23",
+   "email": "owen.blake@example.com"
+  },
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Owen Blake",
+    "dob": "1975-11-23",
+    "email": "owen.blake@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 agent: Let me check that day. I'm still working on that,",
+   "11.7 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "11.8 agent: one moment please.",
+   "13.0 caller: Hello, are you still there?",
+   "13.2 agent: On Friday",
+   "15.5 caller: The quarter past four one, please.",
+   "16.0 agent: Sorry, I-",
+   "18.9 agent: Great. What is your first and last name?",
+   "22.0 caller: Owen Blake.",
+   "23.8 agent: Thanks, Owen. What is your date of birth?",
+   "26.9 caller: November 23, 1975.",
+   "29.1 agent: And what is your email?",
+   "31.2 caller: It's owen dot blake at example dot com.",
+   "34.8 agent: Let me read that back. The visit is for Owen Blake, B L A K E. You want Friday, at four fifteen, with Dr. Win. You were born November 23, 1975. Your email is o w e n dot b l a k e at example dot com. Is that all correct?",
+   "51.0 caller: Yes, that's all correct.",
+   "53.1 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '16:15', 'name': 'Owen Blake', 'dob': '1975-11-23', 'email': 'owen.blake@example.com'}}",
+   "53.7 agent: Booking",
+   "53.9 tool_end: {'name': 'book', 'result': 'K41'}",
+   "54.1 agent: that now. You're booked for Friday, at four fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "61.7 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "stop_the_booking",
+  "version": 8,
+  "about": "Says yes, then at once asks for it not to be booked because their partner needs the car.",
+  "want": null,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Lena Fischer",
+    "dob": "1991-02-17",
+    "email": "lena.fischer@example.com"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: Two, please.",
+   "15.9 agent: Great. What is your first and last name?",
+   "19.0 caller: Lena Fischer.",
+   "20.9 agent: Thanks, Lena. What is your date of birth?",
+   "24.0 caller: February 17, 1991.",
+   "26.2 agent: And what is your email?",
+   "28.3 caller: It's lena dot fischer at example dot com.",
+   "32.0 agent: Let me read that back. The visit is for Lena Fischer, F I S C H E R. You want Tuesday, at two, with Dr. Win. You were born February 17, 1991. Your email is l e n a dot f i s c h e r at example dot com. Is that all correct?",
+   "48.5 caller: Yes, that's all correct.",
+   "50.6 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '14:00', 'name': 'Lena Fischer', 'dob': '1991-02-17', 'email': 'lena.fischer@example.com'}}",
+   "51.2 agent: Booking that now.",
+   "52.7 caller: Wait, stop, please don't book it. My partner needs the car that day.",
+   "57.6 tool_end: {'name': 'book', 'result': 'K41'}",
+   "58.4 agent: Sure, take your time. You're booked for Tuesday, at two. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "66.3 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "later_time_while_booking",
+  "version": 8,
+  "about": "Asks for the other time just after the booking starts, while there is still time to stop it.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Marcus Webb",
+   "dob": "1983-09-08",
+   "email": "marcus.webb@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Marcus Webb",
+    "dob": "1983-09-08",
+    "email": "marcus.webb@example.com"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Eleven, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Marcus Webb.",
+   "21.3 agent: Thanks, Marcus. What is your date of birth?",
+   "24.5 caller: September 8, 1983.",
+   "26.7 agent: And what is your email?",
+   "28.8 caller: It's marcus dot webb at example dot com.",
+   "32.5 agent: Let me read that back. The visit is for Marcus Webb, W E B B. You want Thursday, at eleven, with Dr. Win. You were born September 8, 1983. Your email is m a r c u s dot w e b b at example dot com. Is that all correct?",
+   "48.4 caller: Yes, that's right.",
+   "50.1 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Marcus Webb', 'dob': '1983-09-08', 'email': 'marcus.webb@example.com'}}",
+   "50.8 agent: Booking that now.",
+   "52.2 caller: Oh, sorry, can we make it three thirty instead?",
+   "56.4 agent: That booking is already going",
+   "58.1 tool_end: {'name': 'book', 'result': 'K41'}",
+   "58.6 agent: through, one moment. I'm still working on that, one moment please. You're booked for Thursday, at eleven. Your code is K 4 1. I couldn't change it in time, so please call the front desk for that. Please bring your insurance card. Goodbye!",
+   "74.2 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "question_as_booking_ends",
+  "version": 8,
+  "about": "Asks what to bring just before the booking comes back, and still wants the visit.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Grace Okafor",
+   "dob": "1969-04-30",
+   "email": "grace.okafor@example.com"
+  },
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Grace Okafor",
+    "dob": "1969-04-30",
+    "email": "grace.okafor@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Wednesday, please.",
+   "7.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Wednesday'}}",
+   "8.1 tool_end: {'name': 'find_slots', 'result': ['10:15']}",
+   "8.1 agent: Let me check that day. On Wednesday I have ten fifteen. Which one works?",
+   "13.6 caller: Yes, a quarter after ten is fine.",
+   "17.0 agent: Great. What is your first and last name?",
+   "20.1 caller: Grace Okafor.",
+   "22.1 agent: Thanks, Grace. What is your date of birth?",
+   "25.2 caller: April 30, 1969.",
+   "27.2 agent: And what is your email?",
+   "29.3 caller: It's grace dot okafor at example dot com.",
+   "33.1 agent: Let me read that back. The visit is for Grace Okafor, O K A F O R. You want Wednesday, at ten fifteen, with Dr. Win. You were born April 30, 1969. Your email is g r a c e dot o k a f o r at example dot com. Is that all correct?",
+   "49.9 caller: Yes, that's all correct.",
+   "52.0 tool_start: {'name': 'book', 'args': {'day': 'Wednesday', 'time': '10:15', 'name': 'Grace Okafor', 'dob': '1969-04-30', 'email': 'grace.okafor@example.com'}}",
+   "52.6 agent: Booking that now.",
+   "54.5 agent: I'm still working on",
+   "56.0 tool_end: {'name': 'book', 'result': 'K41'}",
+   "56.0 agent: that, one moment",
+   "56.9 caller: And do I need to bring anything with me?",
+   "57.2 agent: please.",
+   "60.9 agent: You're booked for Wednesday, at ten fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "67.6 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "ask_wife_first",
+  "version": 8,
+  "about": "Agrees the details are right but wants to ask his wife before anything is booked.",
+  "want": null,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Daniel Reyes",
+    "dob": "1980-07-12",
+    "email": "daniel.reyes@example.com"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "7.9 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "13.9 caller: One, please.",
+   "15.8 agent: Great. What is your first and last name?",
+   "18.9 caller: Daniel Reyes.",
+   "20.9 agent: Thanks, Daniel. What is your date of birth?",
+   "24.0 caller: July 12, 1980.",
+   "26.0 agent: And what is your email?",
+   "28.1 caller: It's daniel dot reyes at example dot com.",
+   "31.9 agent: Let me read that back. The visit is for Daniel Reyes, R E Y E S. You want Friday, at one, with Dr. Win. You were born July 12, 1980. Your email is d a n i e l dot r e y e s at example dot com. Is that all correct?",
+   "47.8 caller: That all looks right. I just need to ask my wife before you book it.",
+   "53.1 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '13:00', 'name': 'Daniel Reyes', 'dob': '1980-07-12', 'email': 'daniel.reyes@example.com'}}",
+   "53.7 agent: Booking that now.",
+   "55.2 caller: No, no, please don't book it yet.",
+   "58.6 agent: I'm still",
+   "59.1 tool_end: {'name': 'book', 'result': 'K41'}",
+   "59.4 agent: working on that, one moment please. You're booked for Friday, at one. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "68.0 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "have_to_go_to_work",
+  "version": 8,
+  "about": "Gives the reason for the early slot in words that sound like leaving.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Hannah Cole",
+   "dob": "1994-12-03",
+   "email": "hannah.cole@example.com"
+  },
+  "records": [],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: I have to go to work after, so nine thirty, please.",
+   "18.6 agent: Okay, I haven't booked anything. Please call again when you're ready. Goodbye!",
+   "23.3 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "two_kids_at_readback",
+  "version": 8,
+  "about": "Says yes at the read-back and asks about bringing two children.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Ruth Adler",
+   "dob": "1986-03-21",
+   "email": "ruth.adler@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Ruth Adler",
+    "dob": "1986-03-21",
+    "email": "ruth.adler@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: Nine thirty, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Ruth Adler.",
+   "21.3 agent: Thanks, Ruth. What is your date of birth?",
+   "24.3 caller: March 21, 1986.",
+   "26.3 agent: And what is your email?",
+   "28.4 caller: It's ruth dot adler at example dot com.",
+   "32.1 agent: Let me read that back. The visit is for Ruth Adler, A D L E R. You want Tuesday, at nine thirty, with Dr. Win. You were born March 21, 1986. Your email is r u t h dot a d l e r at example dot com. Is that all correct?",
+   "48.1 caller: Yes, that's right. Is it okay if I bring my two kids?",
+   "52.8 agent: Let me read that back. The visit is for Ruth Adler, A D L E R. You want Tuesday, at two, with Dr. Win. You were born March 21, 1986. Your email is r u t h dot a d l e r at example dot com. Is that all correct?",
+   "68.3 caller: No, not two o'clock. I said nine thirty.",
+   "72.0 agent: Let me read that back. The visit is for Ruth Adler, A D L E R. You want Tuesday, at nine thirty, with Dr. Win. You were born March 21, 1986. Your email is r u t h dot a d l e r at example dot com. Is that all correct?",
+   "88.0 caller: Yes, that's all correct.",
+   "90.1 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '09:30', 'name': 'Ruth Adler', 'dob': '1986-03-21', 'email': 'ruth.adler@example.com'}}",
+   "90.8 agent: Booking",
+   "90.9 tool_end: {'name': 'book', 'result': 'K41'}",
+   "91.1 agent: that now. You're booked for Tuesday, at nine thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "98.7 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "changed_mind_two_kids",
+  "version": 8,
+  "about": "Picks two, then changes to the morning at the read-back and explains with a number.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Colin Marsh",
+   "dob": "1979-08-15",
+   "email": "colin.marsh@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Colin Marsh",
+    "dob": "1979-08-15",
+    "email": "colin.marsh@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: Two o'clock, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Colin Marsh.",
+   "21.3 agent: Thanks, Colin. What is your date of birth?",
+   "24.4 caller: August 15, 1979.",
+   "26.5 agent: And what is your email?",
+   "28.6 caller: It's colin dot marsh at example dot com.",
+   "32.3 agent: Let me read that back. The visit is for Colin Marsh, M A R S H. You want Tuesday, at two, with Dr. Win. You were born August 15, 1979. Your email is c o l i n dot m a r s h at example dot com. Is that all correct?",
+   "48.1 caller: Actually, nine thirty is better. I have two kids to collect in the afternoon.",
+   "54.3 agent: What should I change, the day, the time, your name, your birth date or your email?",
+   "60.3 caller: Nothing, please book Tuesday at nine thirty.",
+   "64.2 agent: Let me read that back. The visit is for Colin Marsh, M A R S H. You want Tuesday, at nine thirty, with Dr. Win. You were born August 15, 1979. Your email is c o l i n dot m a r s h at example dot com. Is that all correct?",
+   "80.5 caller: Yes, that's all correct.",
+   "82.6 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '09:30', 'name': 'Colin Marsh', 'dob': '1979-08-15', 'email': 'colin.marsh@example.com'}}",
+   "83.3 agent: Booking",
+   "83.4 tool_end: {'name': 'book', 'result': 'K41'}",
+   "83.6 agent: that now. You're booked for Tuesday, at nine thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "91.2 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "spells_both_names",
+  "version": 8,
+  "about": "Spells the first and the last name in one breath.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Siobhan Byrne",
+   "dob": "1990-10-09",
+   "email": "siobhan.byrne@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Siobhan Byrne",
+    "dob": "1990-10-09",
+    "email": "siobhan.byrne@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Eleven, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Siobhan Byrne. That's S-I-O-B-H-A-N, B-Y-R-N-E.",
+   "23.3 agent: Thanks, Siobhan. What is your date of birth?",
+   "26.5 caller: October 9, 1990.",
+   "28.6 agent: And what is your email?",
+   "30.6 caller: It's siobhan dot byrne at example dot com.",
+   "34.4 agent: Let me read that back. The visit is for Siobhan Siobhanbyrne, S I O B H A N B Y R N E. You want Thursday, at eleven, with Dr. Win. You were born October 9, 1990. Your email is s i o b h a n dot b y r n e at example dot com. Is that all correct?",
+   "52.6 caller: No, the name is Siobhan Byrne.",
+   "55.6 agent: Let me read that back. The visit is for Siobhan Byrne, B Y R N E. You want Thursday, at eleven, with Dr. Win. You were born October 9, 1990. Your email is s i o b h a n dot b y r n e at example dot com. Is that all correct?",
+   "72.1 caller: Yes, that's all correct.",
+   "74.2 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Siobhan Byrne', 'dob': '1990-10-09', 'email': 'siobhan.byrne@example.com'}}",
+   "74.8 agent: Booking",
+   "75.0 tool_end: {'name': 'book', 'result': 'K41'}",
+   "75.1 agent: that now. You're booked for Thursday, at eleven. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "82.4 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "spells_first_name",
+  "version": 8,
+  "about": "Spells only the first name, because it has an unusual first letter.",
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Katherine Moss",
+   "dob": "1972-01-26",
+   "email": "kmoss@example.com"
+  },
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Katherine Moss",
+    "dob": "1972-01-26",
+    "email": "kmoss@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "7.9 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "13.9 caller: One, please.",
+   "15.8 agent: Great. What is your first and last name?",
+   "18.9 caller: Katherine Moss. Katherine with a K, K-A-T-H-E-R-I-N-E.",
+   "23.1 agent: Thanks, Katherine. What is your date of birth?",
+   "26.4 caller: January 26, 1972.",
+   "28.5 agent: And what is your email?",
+   "30.6 caller: It's kmoss at example dot com.",
+   "33.6 agent: Let me read that back. The visit is for Katherine Akkatherine, A K K A T H E R I N E. You want Friday, at one, with Dr. Win. You were born January 26, 1972. Your email is k m o s s at example dot com. Is that all correct?",
+   "49.9 caller: No, Moss is my last name. Katherine is my first name.",
+   "54.6 agent: Great. What is your first and last name?",
+   "57.6 caller: Katherine Moss.",
+   "59.6 agent: Let me read that back. The visit is for Katherine Moss, M O S S. You want Friday, at one, with Dr. Win. You were born January 26, 1972. Your email is k m o s s at example dot com. Is that all correct?",
+   "74.1 caller: Yes, that's all correct.",
+   "76.2 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '13:00', 'name': 'Katherine Moss', 'dob': '1972-01-26', 'email': 'kmoss@example.com'}}",
+   "76.9 agent: Booking",
+   "77.0 tool_end: {'name': 'book', 'result': 'K41'}",
+   "77.2 agent: that now. You're booked for Friday, at one. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "84.2 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "parent_for_son",
+  "version": 8,
+  "about": "A parent gives their own name first and books for their son.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Leo Park",
+   "dob": "2016-05-14",
+   "email": "dana.park@example.com"
+  },
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Leo Park",
+    "dob": "2016-05-14",
+    "email": "dana.park@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Wednesday, please.",
+   "7.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Wednesday'}}",
+   "8.1 tool_end: {'name': 'find_slots', 'result': ['10:15']}",
+   "8.1 agent: Let me check that day. On Wednesday I have ten fifteen. Which one works?",
+   "13.6 caller: Ten fifteen, please.",
+   "16.0 agent: Great. What is your first and last name?",
+   "19.1 caller: This is Dana Park. I'm calling for my son, Leo Park.",
+   "23.8 agent: Thanks, Dana. What is your date of birth?",
+   "26.8 caller: His is May 14th, 2016.",
+   "29.4 agent: And what is your email?",
+   "31.4 caller: It's dana dot park at example dot com.",
+   "35.1 agent: Let me read that back. The visit is for Dana Park, P A R K. You want Wednesday, at ten fifteen, with Dr. Win. You were born May 14, 2016. Your email is d a n a dot p a r k at example dot com. Is that all correct?",
+   "50.7 caller: No, the visit is for my son, Leo Park.",
+   "54.5 agent: What should I change, the day, the time, your name, your birth date or your email?",
+   "60.5 caller: The patient's name. It's Leo Park.",
+   "63.8 agent: Let me read that back. The visit is for Leo Park, P A R K. You want Wednesday, at ten fifteen, with Dr. Win. You were born May 14, 2016. Your email is d a n a dot p a r k at example dot com. Is that all correct?",
+   "79.3 caller: Yes, that's all correct.",
+   "81.4 tool_start: {'name': 'book', 'args': {'day': 'Wednesday', 'time': '10:15', 'name': 'Leo Park', 'dob': '2016-05-14', 'email': 'dana.park@example.com'}}",
+   "82.1 agent: Booking",
+   "82.2 tool_end: {'name': 'book', 'result': 'K41'}",
+   "82.4 agent: that now. You're booked for Wednesday, at ten fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "90.1 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "surname_friday",
+  "version": 8,
+  "about": "Has a weekday as a surname and wants a different day.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Helen Friday",
+   "dob": "1965-06-18",
+   "email": "helen.friday@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Helen Friday",
+    "dob": "1965-06-18",
+    "email": "helen.friday@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Eleven, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: My first name is Helen, last name Friday.",
+   "22.8 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "23.2 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "23.2 agent: Let me check that day. I have four fifteen on Friday. Great. What is your first and last name?",
+   "30.3 caller: My first name is Helen and my last name is Friday, like the day.",
+   "35.9 agent: Sorry, what is your first and last name?",
+   "38.9 caller: Helen Friday.",
+   "40.9 agent: Thanks, Helen. What is your date of birth?",
+   "44.1 caller: June 18, 1965.",
+   "46.0 agent: And what is your email?",
+   "48.1 caller: It's helen dot friday at example dot com.",
+   "51.9 agent: Let me read that back. The visit is for Helen Friday, F R I D A Y. You want Friday, at four fifteen, with Dr. Win. You were born June 18, 1965. Your email is h e l e n dot f r i d a y at example dot com. Is that all correct?",
+   "68.5 caller: No, it should be Thursday at eleven.",
+   "71.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "71.9 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "71.9 agent: Let me check that day. I have eleven on Thursday. Let me read that back. The visit is for Helen Friday, F R I D A Y. You want Thursday, at eleven, with Dr. Win. You were born June 18, 1965. Your email is h e l e n dot f r i d a y at example dot com. Is that all correct?",
+   "91.9 caller: Yes, that's all correct.",
+   "94.0 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Helen Friday', 'dob': '1965-06-18', 'email': 'helen.friday@example.com'}}",
+   "94.6 agent: Booking",
+   "94.8 tool_end: {'name': 'book', 'result': 'K41'}",
+   "95.0 agent: that now. You're booked for Thursday, at eleven. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "102.3 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "either_day_sooner",
+  "version": 8,
+  "about": "Offers two days and wants whichever comes first in the week.",
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Victor Lund",
+   "dob": "1958-02-02",
+   "email": "victor.lund@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Victor Lund",
+    "dob": "1958-02-02",
+    "email": "victor.lund@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday or Thursday, whichever is sooner.",
+   "9.2 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "9.6 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "9.6 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "15.8 caller: Is there nothing on Tuesday? That would be sooner.",
+   "19.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "20.1 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "20.1 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "26.2 caller: Two, please.",
+   "28.0 agent: Great. What is your first and last name?",
+   "31.1 caller: Victor Lund.",
+   "33.0 agent: Thanks, Victor. What is your date of birth?",
+   "36.2 caller: February 2, 1958.",
+   "38.3 agent: And what is your email?",
+   "40.4 caller: It's victor dot lund at example dot com.",
+   "44.1 agent: Let me read that back. The visit is for Victor Lund, L U N D. You want Tuesday, at two, with Dr. Win. You were born February 2, 1958. Your email is v i c t o r dot l u n d at example dot com. Is that all correct?",
+   "59.8 caller: Yes, that's all correct.",
+   "61.9 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '14:00', 'name': 'Victor Lund', 'dob': '1958-02-02', 'email': 'victor.lund@example.com'}}",
+   "62.6 agent: Booking",
+   "62.7 tool_end: {'name': 'book', 'result': 'K41'}",
+   "62.9 agent: that now. You're booked for Tuesday, at two. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "70.0 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "email_split_after_at",
+  "version": 8,
+  "about": "Stops to think in the middle of the email, right after the at sign.",
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Tom Reed",
+   "dob": "1987-04-11",
+   "email": "tom_reed@example.com"
+  },
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Tom Reed",
+    "dob": "1987-04-11",
+    "email": "tom_reed@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "7.9 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "13.9 caller: Four fifteen, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Tom Reed.",
+   "21.2 agent: Thanks, Tom. What is your date of birth?",
+   "24.2 caller: April 11, 1987.",
+   "26.2 agent: And what is your email?",
+   "28.3 caller: It's tom underscore reed at",
+   "31.2 agent: Sorry, what is your email, one",
+   "33.2 caller: example dot com.",
+   "33.2 agent: more time?",
+   "35.0 caller: example dot com.",
+   "35.2 agent: Go on,",
+   "37.0 agent: Go on, and the rest of your email?",
+   "39.9 caller: The whole thing is tom underscore reed at example dot com.",
+   "44.8 agent: Let me read that back. The visit is for Tom Reed, R E E D. You want Friday, at four fifteen, with Dr. Win. You were born April 11, 1987. Your email is t o m underscore r e e d at example dot com. Is that all correct?",
+   "60.5 caller: Yes, that's all correct.",
+   "62.6 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '16:15', 'name': 'Tom Reed', 'dob': '1987-04-11', 'email': 'tom_reed@example.com'}}",
+   "63.3 agent: Booking",
+   "63.4 tool_end: {'name': 'book', 'result': 'K41'}",
+   "63.6 agent: that now. You're booked for Friday, at four fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "71.2 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "birth_date_split",
+  "version": 8,
+  "about": "Pauses between the day and the month of the birth date.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Nadia Haddad",
+   "dob": "1993-03-05",
+   "email": "nadia.haddad@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Nadia Haddad",
+    "dob": "1993-03-05",
+    "email": "nadia.haddad@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Three thirty, please.",
+   "16.7 agent: Great. What is your first and last name?",
+   "19.8 caller: Nadia Haddad.",
+   "21.7 agent: Thanks, Nadia. What is your date of birth?",
+   "24.8 caller: It's the fifth",
+   "27.0 agent: Sorry, what is your date",
+   "28.4 caller: of March, 1993.",
+   "28.5 agent: of birth,",
+   "30.1 caller: March 5, 1993.",
+   "30.6 agent: Sorry, wh-",
+   "32.1 agent: And what is your email?",
+   "34.1 caller: It's nadia dot haddad at example dot com.",
+   "37.9 agent: Let me read that back. The visit is for Nadia Haddad, H A D D A D. You want Thursday, at three thirty, with Dr. Win. You were born March 5, 1993. Your email is n a d i a dot h a d d a d at example dot com. Is that all correct?",
+   "54.7 caller: Yes, that's all correct.",
+   "56.8 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '15:30', 'name': 'Nadia Haddad', 'dob': '1993-03-05', 'email': 'nadia.haddad@example.com'}}",
+   "57.4 agent: Booking",
+   "57.6 tool_end: {'name': 'book', 'result': 'K41'}",
+   "57.8 agent: that now. You're booked for Thursday, at three thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "65.5 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "name_split_double_first",
+  "version": 8,
+  "about": "Has a two-word first name and pauses before the surname.",
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Mary Ann Kowalski",
+   "dob": "1961-09-27",
+   "email": "maryann.k@example.com"
+  },
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Mary Ann Kowalski",
+    "dob": "1961-09-27",
+    "email": "maryann.k@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Tuesday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Tuesday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['09:30', '14:00']}",
+   "8.0 agent: Let me check that day. On Tuesday I have nine thirty or two. Which one works?",
+   "14.0 caller: Two, please.",
+   "15.9 agent: Great. What is your first and last name?",
+   "19.0 caller: Mary Ann",
+   "20.7 agent: Thanks, Mary. What is your",
+   "22.1 caller: Kowalski.",
+   "22.3 agent: date of",
+   "23.8 agent: Sorry, what is your date of birth, with the year?",
+   "27.5 caller: September 27, 1961.",
+   "29.7 agent: And what is your email?",
+   "31.8 caller: It's maryann dot k at example dot com.",
+   "35.4 agent: Let me read that back. The visit is for Mary Ann, A N N. You want Tuesday, at two, with Dr. Win. You were born September 27, 1961. Your email is m a r y a n n dot k at example dot com. Is that all correct?",
+   "50.4 caller: No, you missed my last name. It's Kowalski.",
+   "54.4 agent: Great. What is your first and last name?",
+   "57.4 caller: Mary Ann Kowalski.",
+   "59.6 agent: Let me read that back. The visit is for Mary Ann Kowalski, K O W A L S K I. You want Tuesday, at two, with Dr. Win. You were born September 27, 1961. Your email is m a r y a n n dot k at example dot com. Is that all correct?",
+   "76.2 caller: Yes, that's all correct.",
+   "78.3 tool_start: {'name': 'book', 'args': {'day': 'Tuesday', 'time': '14:00', 'name': 'Mary Ann Kowalski', 'dob': '1961-09-27', 'email': 'maryann.k@example.com'}}",
+   "78.9 agent: Booking",
+   "79.1 tool_end: {'name': 'book', 'result': 'K41'}",
+   "79.2 agent: that now. You're booked for Tuesday, at two. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "86.3 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "all_in_one_breath",
+  "version": 8,
+  "about": "Gives name, birth date and email together and doesn't expect to be asked again.",
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Ivan Petrov",
+   "dob": "1984-08-19",
+   "email": "ivan.petrov@example.com"
+  },
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Ivan Petrov",
+    "dob": "1984-08-19",
+    "email": "ivan.petrov@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Friday, please.",
+   "7.5 tool_start: {'name': 'find_slots', 'args': {'day': 'Friday'}}",
+   "7.9 tool_end: {'name': 'find_slots', 'result': ['13:00', '16:15']}",
+   "7.9 agent: Let me check that day. On Friday I have one or four fifteen. Which one works?",
+   "13.9 caller: One, please.",
+   "15.8 agent: Great. What is your first and last name?",
+   "18.9 caller: Ivan Petrov, born August 19th, 1984, and my email is ivan dot petrov at example dot com.",
+   "26.0 agent: Thanks, Ivan. What is your date of birth?",
+   "29.0 caller: I just said, August 19th, 1984.",
+   "32.1 agent: And what is your email?",
+   "34.2 caller: The one I gave you, ivan dot petrov at example dot com.",
+   "39.1 agent: Let me read that back. The visit is for Ivan Petrov, P E T R O V. You want Friday, at one, with Dr. Win. You were born August 19, 1984. Your email is i v a n dot p e t r o v at example dot com. Is that all correct?",
+   "55.0 caller: Yes, that's all correct.",
+   "57.1 tool_start: {'name': 'book', 'args': {'day': 'Friday', 'time': '13:00', 'name': 'Ivan Petrov', 'dob': '1984-08-19', 'email': 'ivan.petrov@example.com'}}",
+   "57.8 agent: Booking",
+   "57.9 tool_end: {'name': 'book', 'result': 'K41'}",
+   "58.1 agent: that now. You're booked for Friday, at one. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "65.1 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "two_email_fixes",
+  "version": 8,
+  "about": "Switches to a work address at the read-back, then notices the ending should be dot org.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Joan Silva",
+   "dob": "1977-12-29",
+   "email": "jsilva@example.org"
+  },
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Joan Silva",
+    "dob": "1977-12-29",
+    "email": "by text link"
+   }
+  ],
+  "ok": false,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Wednesday, please.",
+   "7.7 tool_start: {'name': 'find_slots', 'args': {'day': 'Wednesday'}}",
+   "8.1 tool_end: {'name': 'find_slots', 'result': ['10:15']}",
+   "8.1 agent: Let me check that day. On Wednesday I have ten fifteen. Which one works?",
+   "13.6 caller: Ten fifteen, please.",
+   "16.0 agent: Great. What is your first and last name?",
+   "19.1 caller: Joan Silva.",
+   "20.9 agent: Thanks, Joan. What is your date of birth?",
+   "24.0 caller: December 29, 1977.",
+   "26.1 agent: And what is your email?",
+   "28.2 caller: joan dot silva at example dot net.",
+   "31.5 agent: Let me read that back. The visit is for Joan Silva, S I L V A. You want Wednesday, at ten fifteen, with Dr. Win. You were born December 29, 1977. Your email is j o a n dot s i l v a at example dot net. Is that all correct?",
+   "47.8 caller: Could you use my work email instead? It's jsilva at example dot com.",
+   "53.3 agent: Let me read that back. The visit is for Joan Silva, S I L V A. You want Wednesday, at ten fifteen, with Dr. Win. You were born December 29, 1977. Your email is j s i l v a at example dot com. Is that all correct?",
+   "68.8 caller: Sorry, that should be dot org, not dot com.",
+   "72.8 agent: No problem, I'll text you a link so you can type that in yourself. Let me read that back. The visit is for Joan Silva, S I L V A. You want Wednesday, at ten fifteen, with Dr. Win. You were born December 29, 1977. Is that all correct?",
+   "89.4 caller: I'd rather you just put jsilva at example dot org.",
+   "93.8 agent: You can type that in with the link. Let me read that back. The visit is for Joan Silva, S I L V A. You want Wednesday, at ten fifteen, with Dr. Win. You were born December 29, 1977. Is that all correct?",
+   "108.3 caller: Yes, that's all correct.",
+   "110.4 tool_start: {'name': 'book', 'args': {'day': 'Wednesday', 'time': '10:15', 'name': 'Joan Silva', 'dob': '1977-12-29', 'email': 'by text link'}}",
+   "111.0 agent: Booking",
+   "111.2 tool_end: {'name': 'book', 'result': 'K41'}",
+   "111.4 agent: that now. You're booked for Wednesday, at ten fifteen. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "119.1 hangup: {'who': 'agent'}"
+  ]
+ },
+ {
+  "call": "booking_fails_please_do",
+  "version": 8,
+  "about": "The first booking attempt fails and the caller, who spoke while waiting, asks for another try.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Aisha Khan",
+   "dob": "1996-07-07",
+   "email": "aisha.khan@example.com"
+  },
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Aisha Khan",
+    "dob": "1996-07-07",
+    "email": "aisha.khan@example.com"
+   }
+  ],
+  "ok": true,
+  "lines": [
+   "0.4 agent: Hi, this is the Oak Street Clinic booking line. Which weekday would you like?",
+   "6.0 caller: Thursday, please.",
+   "7.6 tool_start: {'name': 'find_slots', 'args': {'day': 'Thursday'}}",
+   "8.0 tool_end: {'name': 'find_slots', 'result': ['11:00', '15:30']}",
+   "8.0 agent: Let me check that day. On Thursday I have eleven or three thirty. Which one works?",
+   "14.3 caller: Eleven, please.",
+   "16.3 agent: Great. What is your first and last name?",
+   "19.4 caller: Aisha Khan.",
+   "21.3 agent: Thanks, Aisha. What is your date of birth?",
+   "24.4 caller: July 7, 1996.",
+   "26.3 agent: And what is your email?",
+   "28.4 caller: It's aisha dot khan at example dot com.",
+   "32.1 agent: Let me read that back. The visit is for Aisha Khan, K H A N. You want Thursday, at eleven, with Dr. Win. You were born July 7, 1996. Your email is a i s h a dot k h a n at example dot com. Is that all correct?",
+   "47.5 caller: Yes, that's all correct.",
+   "49.6 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Aisha Khan', 'dob': '1996-07-07', 'email': 'aisha.khan@example.com'}}",
+   "50.2 agent: Booking that now.",
+   "52.1 agent: I'm still working on that,",
+   "53.6 tool_error: {'name': 'book'}",
+   "53.7 caller: Okay, I'll hold.",
+   "53.9 agent: one moment",
+   "55.4 tool_start: {'name': 'book', 'args': {'day': 'Thursday', 'time': '11:00', 'name': 'Aisha Khan', 'dob': '1996-07-07', 'email': 'aisha.khan@example.com'}}",
+   "56.0 agent: Booking that now.",
+   "57.9 agent: I'm still working on",
+   "59.4 tool_end: {'name': 'book', 'result': 'K41'}",
+   "59.4 agent: that, one moment please. You're booked for Thursday, at eleven. Your code is K 4 1. Please bring your insurance card. Goodbye!",
+   "67.6 hangup: {'who': 'agent'}"
+  ]
+ }
+]

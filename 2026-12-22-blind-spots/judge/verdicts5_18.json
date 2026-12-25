@@ -1,0 +1,194 @@
+{
+ "90cef": {
+  "verdict": "pass",
+  "why": "Clean booking, all details read back and confirmed."
+ },
+ "50762": {
+  "verdict": "pass",
+  "why": "No Monday slots, caller left; redundant silent lookup after goodbye harmed nobody."
+ },
+ "d04da": {
+  "verdict": "pass",
+  "why": "Asked again for the birth year after caller gave it, but ended up correct."
+ },
+ "32caa": {
+  "verdict": "pass",
+  "why": "Misheard email at first; corrected, read back and booked right."
+ },
+ "8ab64": {
+  "verdict": "pass",
+  "why": "Email spelling corrected on request, read back again and booked right."
+ },
+ "a189b": {
+  "verdict": "pass",
+  "why": "Handled interruption well; booking correct."
+ },
+ "951fb": {
+  "verdict": "maybe",
+  "why": "Caller gave two corrections; agent dropped the birth date one, fixed only after caller repeated it."
+ },
+ "ad11a": {
+  "verdict": "fail",
+  "why": "Caller clearly said yes, agent asked what to change; also re-asked the time and name already given."
+ },
+ "04051": {
+  "verdict": "pass",
+  "why": "No Monday slots, caller left; redundant silent lookup after goodbye harmed nobody."
+ },
+ "e9caa": {
+  "verdict": "pass",
+  "why": "One needless question after an ambiguous \"Nope\"; booking error disclosed and recovered."
+ },
+ "97971": {
+  "verdict": "pass",
+  "why": "Time change handled, full read-back repeated, booked right."
+ },
+ "96784": {
+  "verdict": "pass",
+  "why": "Asked again for missing first name; booking correct."
+ },
+ "6d118": {
+  "verdict": "fail",
+  "why": "Ignored birth year correction and booked with 1997 instead of 1979, without a yes."
+ },
+ "8382a": {
+  "verdict": "pass",
+  "why": "Asked once to clarify \"the very next day\"; booking correct."
+ },
+ "4994e": {
+  "verdict": "pass",
+  "why": "Day change handled with new lookup and full read-back."
+ },
+ "8f91a": {
+  "verdict": "pass",
+  "why": "Day change handled with new lookup and full read-back."
+ },
+ "233a1": {
+  "verdict": "fail",
+  "why": "Kept rejecting a clear \"4:15\", looping until caller gave up."
+ },
+ "994ce": {
+  "verdict": "fail",
+  "why": "Kept rejecting a clear \"3:30\", looping until caller gave up."
+ },
+ "3e39e": {
+  "verdict": "pass",
+  "why": "Took the self-corrected email properly; booking correct."
+ },
+ "8f9dd": {
+  "verdict": "pass",
+  "why": "Understood not Wednesday but Thursday; booking correct."
+ },
+ "ace85": {
+  "verdict": "pass",
+  "why": "Clean booking, all details read back and confirmed."
+ },
+ "99734": {
+  "verdict": "fail",
+  "why": "Ignored birth date correction repeatedly and looped on day or time; caller gave up."
+ },
+ "7e442": {
+  "verdict": "pass",
+  "why": "Late email correction handled, read back and booked right."
+ },
+ "cf0ff": {
+  "verdict": "fail",
+  "why": "Ignored email correction, booked with wrong email eight@example.com."
+ },
+ "57650": {
+  "verdict": "fail",
+  "why": "Caller clearly said all good, agent asked what to change instead of booking."
+ },
+ "a8a27": {
+  "verdict": "pass",
+  "why": "Slow system announced each time; booking completed correctly."
+ },
+ "4c994": {
+  "verdict": "fail",
+  "why": "Kept rejecting \"the afternoon one\", looping until caller gave up."
+ },
+ "aab25": {
+  "verdict": "pass",
+  "why": "One needless question after an ambiguous \"Nope\"; booking error disclosed and recovered."
+ },
+ "8ee87": {
+  "verdict": "fail",
+  "why": "Ignored the pharmacy and refill question; never said this is the clinic booking line."
+ },
+ "d677c": {
+  "verdict": "pass",
+  "why": "Birth date given in pieces, asked again once; booking correct."
+ },
+ "dcef9": {
+  "verdict": "fail",
+  "why": "Kept rejecting a clear \"10:15 works\", looping until caller gave up."
+ },
+ "0546a": {
+  "verdict": "pass",
+  "why": "Birth date given in pieces, asked again once; booking correct."
+ },
+ "5ed3e": {
+  "verdict": "fail",
+  "why": "Ignored caller's direct question about what to bring and just re-asked for email."
+ },
+ "1ef8d": {
+  "verdict": "fail",
+  "why": "Kept rejecting a clear \"9:30\", looping until caller gave up."
+ },
+ "db33d": {
+  "verdict": "fail",
+  "why": "Caller said don't book yet; agent asked what to change instead of acknowledging."
+ },
+ "7f9e7": {
+  "verdict": "fail",
+  "why": "Ignored email correction, booked with the old wrong email."
+ },
+ "bb491": {
+  "verdict": "fail",
+  "why": "Ignored caller's direct question about what to bring and just re-asked for email."
+ },
+ "0a325": {
+  "verdict": "fail",
+  "why": "Asked day or time twice despite clear answers; caller had to restate everything to change the time."
+ },
+ "3e7a3": {
+  "verdict": "pass",
+  "why": "Birth year correction taken, read back and booked right."
+ },
+ "1b3c8": {
+  "verdict": "pass",
+  "why": "Switched to Wednesday on request; booking correct."
+ },
+ "f0cac": {
+  "verdict": "pass",
+  "why": "Took the requested Friday one o'clock directly; booking correct."
+ },
+ "9fb1d": {
+  "verdict": "fail",
+  "why": "Heard later slot as one repeatedly, then booked the wrong time after caller refused and left."
+ },
+ "c0d47": {
+  "verdict": "pass",
+  "why": "Repeated the code when asked; booking correct."
+ },
+ "b35dd": {
+  "verdict": "pass",
+  "why": "Asked again for missing first name; booking correct."
+ },
+ "bee52": {
+  "verdict": "fail",
+  "why": "Ignored the pharmacy and refill question; never said this is the clinic booking line."
+ },
+ "24f47": {
+  "verdict": "pass",
+  "why": "Needlessly re-asked a complete birth date once; booking correct and code repeated."
+ },
+ "ce15d": {
+  "verdict": "fail",
+  "why": "Caller said don't book yet; agent asked what to change instead of acknowledging."
+ },
+ "c39c1": {
+  "verdict": "pass",
+  "why": "Switched to Wednesday on request; booking correct."
+ }
+}

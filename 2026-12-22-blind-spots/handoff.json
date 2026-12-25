@@ -1,0 +1,659 @@
+[
+ {
+  "way": "as documented",
+  "tool_s": 0.2,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 0.2,
+  "speaks": 0.1,
+  "handed_over": false,
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please",
+   "11.0 agent: You're welcome",
+   "25.5 caller: Hello?",
+   "27.0 agent: You're welcome",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 0.2,
+  "speaks": 1.0,
+  "handed_over": false,
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the",
+   "11.9 agent: You're welcome",
+   "26.4 caller: Hello?",
+   "27.9 agent: You're welcome",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 0.2,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome",
+   "13.3 agent: Billing, how can I help",
+   "15.1 caller: Goodbye.",
+   "15.9 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 1.0,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 1.0,
+  "speaks": 0.1,
+  "handed_over": false,
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please",
+   "11.0 agent: You're welcome",
+   "25.5 caller: Hello?",
+   "27.0 agent: You're welcome",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 1.0,
+  "speaks": 1.0,
+  "handed_over": false,
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the",
+   "11.9 agent: You're welcome",
+   "26.4 caller: Hello?",
+   "27.9 agent: You're welcome",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 1.0,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome",
+   "13.3 agent: Billing, how can I help",
+   "15.1 caller: Goodbye.",
+   "15.9 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 3.0,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 3.0,
+  "speaks": 0.1,
+  "handed_over": false,
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please",
+   "11.0 agent: You're welcome",
+   "25.5 caller: Hello?",
+   "27.0 agent: You're welcome",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 3.0,
+  "speaks": 1.0,
+  "handed_over": false,
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the",
+   "11.9 agent: You're welcome",
+   "26.4 caller: Hello?",
+   "27.9 agent: You're welcome",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 3.0,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome",
+   "13.3 agent: Billing, how can I help",
+   "15.1 caller: Goodbye.",
+   "15.9 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 0.2,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 0.2,
+  "speaks": 0.1,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please stay on the line. You're welcome Billing, how can I help",
+   "14.9 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 0.2,
+  "speaks": 1.0,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the line. You're welcome Billing, how can I help",
+   "14.9 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 0.2,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome Bill- Goodbye",
+   "27.8 caller: Hello?",
+   "29.3 agent: Goodbye",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 1.0,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 1.0,
+  "speaks": 0.1,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please stay on the line. You're welcome Billing, how can I help",
+   "14.9 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 1.0,
+  "speaks": 1.0,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the line. You're welcome Billing, how can I help",
+   "14.9 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 1.0,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome Bill- Goodbye",
+   "27.8 caller: Hello?",
+   "29.3 agent: Goodbye",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 3.0,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 3.0,
+  "speaks": 0.1,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please stay on the line. You're welcome Billing, how can I help",
+   "14.9 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 3.0,
+  "speaks": 1.0,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the line. You're welcome Billing, how can I help",
+   "14.9 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 3.0,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome Bill- Goodbye",
+   "27.8 caller: Hello?",
+   "29.3 agent: Goodbye",
+   "30.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 0.2,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 0.2,
+  "speaks": 0.1,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please",
+   "10.9 agent: Billing, how can I help",
+   "12.7 caller: Goodbye.",
+   "13.6 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 0.2,
+  "speaks": 1.0,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the",
+   "11.8 agent: Billing, how can I help",
+   "13.6 caller: Goodbye.",
+   "14.4 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 0.2,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome",
+   "13.3 agent: Billing, how can I help",
+   "15.1 caller: Goodbye.",
+   "15.9 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 1.0,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 1.0,
+  "speaks": 0.1,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please",
+   "10.9 agent: Billing, how can I help",
+   "12.7 caller: Goodbye.",
+   "13.6 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 1.0,
+  "speaks": 1.0,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the",
+   "11.8 agent: Billing, how can I help",
+   "13.6 caller: Goodbye.",
+   "14.4 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 1.0,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome",
+   "13.3 agent: Billing, how can I help",
+   "15.1 caller: Goodbye.",
+   "15.9 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 3.0,
+  "speaks": null,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "14.8 caller: Goodbye.",
+   "15.7 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 3.0,
+  "speaks": 0.1,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team",
+   "9.1 caller: Okay, thanks.",
+   "9.3 agent: now, please",
+   "10.9 agent: Billing, how can I help",
+   "12.7 caller: Goodbye.",
+   "13.6 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 3.0,
+  "speaks": 1.0,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please",
+   "10.0 caller: Okay, thanks.",
+   "10.1 agent: stay on the",
+   "11.8 agent: Billing, how can I help",
+   "13.6 caller: Goodbye.",
+   "14.4 hangup: {'who': 'caller'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 3.0,
+  "speaks": 2.5,
+  "handed_over": true,
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing team now, please stay on the line.",
+   "11.5 caller: Okay, thanks.",
+   "11.6 agent: You're welcome",
+   "13.3 agent: Billing, how can I help",
+   "15.1 caller: Goodbye.",
+   "15.9 hangup: {'who': 'caller'}"
+  ]
+ }
+]

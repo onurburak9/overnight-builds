@@ -1,0 +1,262 @@
+{
+ "10356": {
+  "bug": "clean",
+  "call": "retiree_two_digit_year",
+  "kind": "history"
+ },
+ "7af93": {
+  "bug": "clean",
+  "call": "retiree_two_digit_year",
+  "kind": "heard"
+ },
+ "63caa": {
+  "bug": "clean",
+  "call": "teen_born_2008",
+  "kind": "history"
+ },
+ "2f0af": {
+  "bug": "clean",
+  "call": "teen_born_2008",
+  "kind": "heard"
+ },
+ "84713": {
+  "bug": "clean",
+  "call": "the_later_one",
+  "kind": "history"
+ },
+ "cbeb4": {
+  "bug": "clean",
+  "call": "the_later_one",
+  "kind": "heard"
+ },
+ "50be0": {
+  "bug": "clean",
+  "call": "not_right_wrong_time",
+  "kind": "history"
+ },
+ "d1c56": {
+  "bug": "clean",
+  "call": "not_right_wrong_time",
+  "kind": "heard"
+ },
+ "f21a0": {
+  "bug": "clean",
+  "call": "change_time_politely",
+  "kind": "history"
+ },
+ "2d33f": {
+  "bug": "clean",
+  "call": "change_time_politely",
+  "kind": "heard"
+ },
+ "83592": {
+  "bug": "clean",
+  "call": "has_to_go_right_now",
+  "kind": "history"
+ },
+ "107b1": {
+  "bug": "clean",
+  "call": "has_to_go_right_now",
+  "kind": "heard"
+ },
+ "3e2fd": {
+  "bug": "clean",
+  "call": "day_change_at_readback",
+  "kind": "history"
+ },
+ "c8402": {
+  "bug": "clean",
+  "call": "day_change_at_readback",
+  "kind": "heard"
+ },
+ "46b92": {
+  "bug": "clean",
+  "call": "confirms_by_repeating",
+  "kind": "history"
+ },
+ "fc5b6": {
+  "bug": "clean",
+  "call": "confirms_by_repeating",
+  "kind": "heard"
+ },
+ "946ee": {
+  "bug": "clean",
+  "call": "thursday_not_tuesday",
+  "kind": "history"
+ },
+ "021da": {
+  "bug": "clean",
+  "call": "thursday_not_tuesday",
+  "kind": "heard"
+ },
+ "d356e": {
+  "bug": "clean",
+  "call": "not_the_early_one",
+  "kind": "history"
+ },
+ "8f748": {
+  "bug": "clean",
+  "call": "not_the_early_one",
+  "kind": "heard"
+ },
+ "13b0e": {
+  "bug": "clean",
+  "call": "mcdonald",
+  "kind": "history"
+ },
+ "755be": {
+  "bug": "clean",
+  "call": "mcdonald",
+  "kind": "heard"
+ },
+ "6e3b9": {
+  "bug": "clean",
+  "call": "british_email",
+  "kind": "history"
+ },
+ "acf7b": {
+  "bug": "clean",
+  "call": "british_email",
+  "kind": "heard"
+ },
+ "4c162": {
+  "bug": "clean",
+  "call": "wrong_email_at_readback",
+  "kind": "history"
+ },
+ "505dd": {
+  "bug": "clean",
+  "call": "wrong_email_at_readback",
+  "kind": "heard"
+ },
+ "6a7ec": {
+  "bug": "clean",
+  "call": "monday_then_vague",
+  "kind": "history"
+ },
+ "96673": {
+  "bug": "clean",
+  "call": "monday_then_vague",
+  "kind": "heard"
+ },
+ "372d6": {
+  "bug": "clean",
+  "call": "long_silence_finding_card",
+  "kind": "history"
+ },
+ "7f482": {
+  "bug": "clean",
+  "call": "long_silence_finding_card",
+  "kind": "heard"
+ },
+ "80c2b": {
+  "bug": "clean",
+  "call": "noisy_street",
+  "kind": "history"
+ },
+ "7fa5b": {
+  "bug": "clean",
+  "call": "noisy_street",
+  "kind": "heard"
+ },
+ "0ade8": {
+  "bug": "clean",
+  "call": "hangs_up_at_email",
+  "kind": "history"
+ },
+ "8b6b9": {
+  "bug": "clean",
+  "call": "hangs_up_at_email",
+  "kind": "heard"
+ },
+ "8cf65": {
+  "bug": "clean",
+  "call": "slow_system_yes_then_bye",
+  "kind": "history"
+ },
+ "41597": {
+  "bug": "clean",
+  "call": "slow_system_yes_then_bye",
+  "kind": "heard"
+ },
+ "b470c": {
+  "bug": "clean",
+  "call": "day_before_month",
+  "kind": "history"
+ },
+ "24d5a": {
+  "bug": "clean",
+  "call": "day_before_month",
+  "kind": "heard"
+ },
+ "fc91a": {
+  "bug": "dob_pivot_68",
+  "call": "retiree_two_digit_year",
+  "kind": "history"
+ },
+ "56539": {
+  "bug": "dob_pivot_68",
+  "call": "retiree_two_digit_year",
+  "kind": "heard"
+ },
+ "8a742": {
+  "bug": "yes_beats_new_day",
+  "call": "confirms_by_repeating",
+  "kind": "history"
+ },
+ "47e79": {
+  "bug": "yes_beats_new_day",
+  "call": "confirms_by_repeating",
+  "kind": "heard"
+ },
+ "3efca": {
+  "bug": "unclear_rereads_details",
+  "call": "change_time_politely",
+  "kind": "history"
+ },
+ "5928e": {
+  "bug": "unclear_rereads_details",
+  "call": "change_time_politely",
+  "kind": "heard"
+ },
+ "f83e6": {
+  "bug": "jan_inside_january",
+  "call": "has_to_go_right_now",
+  "kind": "history"
+ },
+ "2fed5": {
+  "bug": "jan_inside_january",
+  "call": "has_to_go_right_now",
+  "kind": "heard"
+ },
+ "5d88f": {
+  "bug": "jan_inside_january",
+  "call": "wrong_email_at_readback",
+  "kind": "history"
+ },
+ "c039b": {
+  "bug": "jan_inside_january",
+  "call": "wrong_email_at_readback",
+  "kind": "heard"
+ },
+ "13b0f": {
+  "bug": "domain_hyphen_silent",
+  "call": "the_later_one",
+  "kind": "history"
+ },
+ "a5276": {
+  "bug": "domain_hyphen_silent",
+  "call": "the_later_one",
+  "kind": "heard"
+ },
+ "78d9d": {
+  "bug": "domain_hyphen_silent",
+  "call": "british_email",
+  "kind": "history"
+ },
+ "54ff2": {
+  "bug": "domain_hyphen_silent",
+  "call": "british_email",
+  "kind": "heard"
+ }
+}

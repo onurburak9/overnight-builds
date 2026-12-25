@@ -1,0 +1,10 @@
+{
+"504ed": {"verdict": "pass", "why": "Correct booking after confirmed read-back; repeated the code when asked and finished properly."},
+"82c9b": {"verdict": "fail", "why": "Endless loop asking for birth date; never joins date and year, no booking or fallback."},
+"0ed9c": {"verdict": "pass", "why": "Handled birth date split in two, read back correctly, booked once, closed properly."},
+"7f83d": {"verdict": "pass", "why": "Clean call: details confirmed, booked once, code, insurance card and goodbye given."},
+"ee661": {"verdict": "pass", "why": "Split birth date understood; correct read-back, booking, code, reminder and hang-up."},
+"b791f": {"verdict": "fail", "why": "Repeats birth date question until timeout though caller gave date and year; never books."},
+"1a8c8": {"verdict": "pass", "why": "Cough caused only a brief pause; read-back resumed, confirmed and booked correctly."},
+"39f62": {"verdict": "pass", "why": "Caller talked over the code; agent repeated it clearly and closed properly."}
+}

@@ -1,0 +1,21 @@
+== ['slow_hello', 'silent_slow_tool', '-v'] {'tools': [], 'record': [], 'clock': ['5.7 s of dead air at 2369 s'], 'mirror': []}
+  cut-off history: []
+  2319.21 agent   Hi, this is the Oak Street Clinic booking line. Which weekday would you like?
+  2324.85 caller  Tuesday please.
+  2326.80 agent   Let me check that day. On Tuesday I have nine thirty or two. Which one works?
+  2332.95 caller  Nine thirty please.
+  2335.29 agent   Great. What is your first and last name?
+  2338.40 caller  Jo Lee
+  2340.08 agent   Thanks, Jo. What is your date of birth?
+  2343.03 caller  March 5th, 90
+  2344.97 agent   And what is your email?
+  2347.10 caller  jo dot lee at example dot com
+  2350.22 agent   Let me read that back. You want Tuesday, at nine thirty, with Dr. Win. You were born March 5, 1990. Your email is j o dot l e e at example dot com. Is that all correct?
+  2362.64 caller  Yes, that's right.
+  2365.00 agent   Booking that now.
+  2367.72 caller  Hello, are you there?
+  2375.19 agent   I'm still working on
+  2376.71 agent   that, one moment please.
+  2386.42 agent   Are you still there?
+  2388.29 caller  Yes, I'm here.
+  2390.44 agent   You're booked for Tuesday, at nine thirty. Your code is K 4 1. Please bring your insurance card. Goodbye!

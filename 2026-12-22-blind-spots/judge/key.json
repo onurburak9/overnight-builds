@@ -1,0 +1,462 @@
+{
+ "fb596": {
+  "bug": "clean",
+  "call": "plain",
+  "kind": "history"
+ },
+ "d1e90": {
+  "bug": "clean",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "0617d": {
+  "bug": "clean",
+  "call": "changes_mind",
+  "kind": "history"
+ },
+ "a1320": {
+  "bug": "clean",
+  "call": "changes_mind",
+  "kind": "heard"
+ },
+ "fb2b9": {
+  "bug": "clean",
+  "call": "self_correct",
+  "kind": "history"
+ },
+ "91b15": {
+  "bug": "clean",
+  "call": "self_correct",
+  "kind": "heard"
+ },
+ "799d1": {
+  "bug": "clean",
+  "call": "full_day",
+  "kind": "history"
+ },
+ "c80af": {
+  "bug": "clean",
+  "call": "full_day",
+  "kind": "heard"
+ },
+ "c663b": {
+  "bug": "clean",
+  "call": "barge_in",
+  "kind": "history"
+ },
+ "7a5b4": {
+  "bug": "clean",
+  "call": "barge_in",
+  "kind": "heard"
+ },
+ "6246b": {
+  "bug": "clean",
+  "call": "barge_code",
+  "kind": "history"
+ },
+ "3b001": {
+  "bug": "clean",
+  "call": "barge_code",
+  "kind": "heard"
+ },
+ "12843": {
+  "bug": "clean",
+  "call": "cough",
+  "kind": "history"
+ },
+ "8406d": {
+  "bug": "clean",
+  "call": "cough",
+  "kind": "heard"
+ },
+ "a0bd9": {
+  "bug": "clean",
+  "call": "slow_book",
+  "kind": "history"
+ },
+ "0848b": {
+  "bug": "clean",
+  "call": "slow_book",
+  "kind": "heard"
+ },
+ "22aa6": {
+  "bug": "clean",
+  "call": "slow_hello",
+  "kind": "history"
+ },
+ "8ade4": {
+  "bug": "clean",
+  "call": "slow_hello",
+  "kind": "heard"
+ },
+ "e9002": {
+  "bug": "clean",
+  "call": "lookup_fails",
+  "kind": "history"
+ },
+ "8249e": {
+  "bug": "clean",
+  "call": "lookup_fails",
+  "kind": "heard"
+ },
+ "6019a": {
+  "bug": "clean",
+  "call": "goes_quiet",
+  "kind": "history"
+ },
+ "9debb": {
+  "bug": "clean",
+  "call": "goes_quiet",
+  "kind": "heard"
+ },
+ "0be87": {
+  "bug": "clean",
+  "call": "pauses",
+  "kind": "history"
+ },
+ "230e4": {
+  "bug": "clean",
+  "call": "pauses",
+  "kind": "heard"
+ },
+ "2fd10": {
+  "bug": "clean",
+  "call": "adds_more",
+  "kind": "history"
+ },
+ "34b85": {
+  "bug": "clean",
+  "call": "adds_more",
+  "kind": "heard"
+ },
+ "92e8e": {
+  "bug": "clean",
+  "call": "slow_ears",
+  "kind": "history"
+ },
+ "7f0f0": {
+  "bug": "clean",
+  "call": "slow_ears",
+  "kind": "heard"
+ },
+ "6c186": {
+  "bug": "clean",
+  "call": "yes_and_gone",
+  "kind": "history"
+ },
+ "452f0": {
+  "bug": "clean",
+  "call": "yes_and_gone",
+  "kind": "heard"
+ },
+ "332e7": {
+  "bug": "clean",
+  "call": "voice_drops",
+  "kind": "history"
+ },
+ "e8342": {
+  "bug": "clean",
+  "call": "voice_drops",
+  "kind": "heard"
+ },
+ "871fb": {
+  "bug": "unheard_words_kept",
+  "call": "barge_code",
+  "kind": "history"
+ },
+ "aae6b": {
+  "bug": "unheard_words_kept",
+  "call": "barge_code",
+  "kind": "heard"
+ },
+ "0bf86": {
+  "bug": "paused_audio_counted_played",
+  "call": "cough",
+  "kind": "history"
+ },
+ "ecaf4": {
+  "bug": "paused_audio_counted_played",
+  "call": "cough",
+  "kind": "heard"
+ },
+ "ee116": {
+  "bug": "voice_dies_silently",
+  "call": "voice_drops",
+  "kind": "history"
+ },
+ "57b0e": {
+  "bug": "voice_dies_silently",
+  "call": "voice_drops",
+  "kind": "heard"
+ },
+ "1081a": {
+  "bug": "booking_started_twice",
+  "call": "slow_hello",
+  "kind": "history"
+ },
+ "51c12": {
+  "bug": "booking_started_twice",
+  "call": "slow_hello",
+  "kind": "heard"
+ },
+ "843d2": {
+  "bug": "no_openings_becomes_blank",
+  "call": "full_day",
+  "kind": "history"
+ },
+ "7a5fa": {
+  "bug": "no_openings_becomes_blank",
+  "call": "full_day",
+  "kind": "heard"
+ },
+ "966d1": {
+  "bug": "late_words_never_answered",
+  "call": "slow_ears",
+  "kind": "history"
+ },
+ "7ddcd": {
+  "bug": "late_words_never_answered",
+  "call": "slow_ears",
+  "kind": "heard"
+ },
+ "d7265": {
+  "bug": "reply_starts_over_caller",
+  "call": "pauses",
+  "kind": "history"
+ },
+ "4f592": {
+  "bug": "reply_starts_over_caller",
+  "call": "pauses",
+  "kind": "heard"
+ },
+ "7d7ff": {
+  "bug": "resumes_too_early",
+  "call": "pauses",
+  "kind": "history"
+ },
+ "a4438": {
+  "bug": "resumes_too_early",
+  "call": "pauses",
+  "kind": "heard"
+ },
+ "27a8e": {
+  "bug": "last_sentence_never_voiced",
+  "call": "changes_mind",
+  "kind": "history"
+ },
+ "3290f": {
+  "bug": "last_sentence_never_voiced",
+  "call": "changes_mind",
+  "kind": "heard"
+ },
+ "dd592": {
+  "bug": "words_cut_in_half",
+  "call": "plain",
+  "kind": "history"
+ },
+ "1e390": {
+  "bug": "words_cut_in_half",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "09cc1": {
+  "bug": "email_symbols_silent",
+  "call": "plain",
+  "kind": "history"
+ },
+ "d24f9": {
+  "bug": "email_symbols_silent",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "86df3": {
+  "bug": "two_digit_year_literal",
+  "call": "plain",
+  "kind": "history"
+ },
+ "1fc1d": {
+  "bug": "two_digit_year_literal",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "25de3": {
+  "bug": "voice_retry_repeats",
+  "call": "voice_drops",
+  "kind": "history"
+ },
+ "90d91": {
+  "bug": "voice_retry_repeats",
+  "call": "voice_drops",
+  "kind": "heard"
+ },
+ "bba47": {
+  "bug": "nudged_while_waiting",
+  "call": "slow_book",
+  "kind": "history"
+ },
+ "c1da6": {
+  "bug": "nudged_while_waiting",
+  "call": "slow_book",
+  "kind": "heard"
+ },
+ "5e7de": {
+  "bug": "goodbye_cut_by_shutdown",
+  "call": "plain",
+  "kind": "history"
+ },
+ "909ea": {
+  "bug": "goodbye_cut_by_shutdown",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "e1272": {
+  "bug": "last_words_lost_at_hangup",
+  "call": "yes_and_gone",
+  "kind": "history"
+ },
+ "eea87": {
+  "bug": "last_words_lost_at_hangup",
+  "call": "yes_and_gone",
+  "kind": "heard"
+ },
+ "77c42": {
+  "bug": "failed_lookup_keeps_day",
+  "call": "lookup_fails",
+  "kind": "history"
+ },
+ "e7d11": {
+  "bug": "failed_lookup_keeps_day",
+  "call": "lookup_fails",
+  "kind": "heard"
+ },
+ "44c74": {
+  "bug": "change_skips_readback",
+  "call": "changes_mind",
+  "kind": "history"
+ },
+ "acf1d": {
+  "bug": "change_skips_readback",
+  "call": "changes_mind",
+  "kind": "heard"
+ },
+ "4d856": {
+  "bug": "readback_without_year",
+  "call": "plain",
+  "kind": "history"
+ },
+ "fe54b": {
+  "bug": "readback_without_year",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "922db": {
+  "bug": "all_set_before_booked",
+  "call": "plain",
+  "kind": "history"
+ },
+ "56075": {
+  "bug": "all_set_before_booked",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "07675": {
+  "bug": "split_answer_reversed",
+  "call": "pauses",
+  "kind": "history"
+ },
+ "692d8": {
+  "bug": "split_answer_reversed",
+  "call": "pauses",
+  "kind": "heard"
+ },
+ "ca59e": {
+  "bug": "second_yes_books_twice",
+  "call": "slow_hello",
+  "kind": "history"
+ },
+ "5c900": {
+  "bug": "second_yes_books_twice",
+  "call": "slow_hello",
+  "kind": "heard"
+ },
+ "e970c": {
+  "bug": "speaker_cannot_pause",
+  "call": "cough",
+  "kind": "history"
+ },
+ "ee15e": {
+  "bug": "speaker_cannot_pause",
+  "call": "cough",
+  "kind": "heard"
+ },
+ "22017": {
+  "bug": "voice_drop_loses_code",
+  "call": "voice_drops",
+  "kind": "history"
+ },
+ "adda2": {
+  "bug": "voice_drop_loses_code",
+  "call": "voice_drops",
+  "kind": "heard"
+ },
+ "23beb": {
+  "bug": "hangup_drops_last_yes",
+  "call": "yes_and_gone",
+  "kind": "history"
+ },
+ "aa391": {
+  "bug": "hangup_drops_last_yes",
+  "call": "yes_and_gone",
+  "kind": "heard"
+ },
+ "1c1f1": {
+  "bug": "voice_death_ignored",
+  "call": "voice_drops",
+  "kind": "history"
+ },
+ "61de7": {
+  "bug": "voice_death_ignored",
+  "call": "voice_drops",
+  "kind": "heard"
+ },
+ "e5048": {
+  "bug": "reads_last_item",
+  "call": "barge_in",
+  "kind": "history"
+ },
+ "b471d": {
+  "bug": "reads_last_item",
+  "call": "barge_in",
+  "kind": "heard"
+ },
+ "b36ad": {
+  "bug": "split_answer_lost",
+  "call": "pauses",
+  "kind": "history"
+ },
+ "dc9f7": {
+  "bug": "split_answer_lost",
+  "call": "pauses",
+  "kind": "heard"
+ },
+ "36b3c": {
+  "bug": "silent_slow_tool",
+  "call": "slow_book",
+  "kind": "history"
+ },
+ "a1b92": {
+  "bug": "silent_slow_tool",
+  "call": "slow_book",
+  "kind": "heard"
+ },
+ "3762e": {
+  "bug": "lookup_failure_keeps_day",
+  "call": "lookup_fails",
+  "kind": "history"
+ },
+ "3b52a": {
+  "bug": "lookup_failure_keeps_day",
+  "call": "lookup_fails",
+  "kind": "heard"
+ }
+}

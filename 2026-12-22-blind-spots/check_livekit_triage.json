@@ -1,0 +1,98 @@
+[
+ {
+  "at": null,
+  "agent": "BillingAgent",
+  "outputs": [
+   ""
+  ],
+  "called": true,
+  "heard": null,
+  "in_time": null,
+  "settled": true,
+  "says": ""
+ },
+ {
+  "at": 0.5,
+  "agent": "BillingAgent",
+  "outputs": [
+   ""
+  ],
+  "called": true,
+  "heard": true,
+  "in_time": true,
+  "settled": true,
+  "says": ""
+ },
+ {
+  "at": 1.5,
+  "agent": "BillingAgent",
+  "outputs": [
+   ""
+  ],
+  "called": true,
+  "heard": true,
+  "in_time": true,
+  "settled": true,
+  "says": ""
+ },
+ {
+  "at": 2.5,
+  "agent": "BillingAgent",
+  "outputs": [
+   ""
+  ],
+  "called": true,
+  "heard": true,
+  "in_time": true,
+  "settled": true,
+  "says": ""
+ },
+ {
+  "at": null,
+  "agent": "BillingAgent",
+  "outputs": [
+   ""
+  ],
+  "called": true,
+  "heard": null,
+  "in_time": null,
+  "settled": true,
+  "says": "Sure, I can help you with that right now. "
+ },
+ {
+  "at": 0.5,
+  "agent": "TriageAgent",
+  "outputs": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "called": true,
+  "heard": true,
+  "in_time": true,
+  "settled": true,
+  "says": "Sure, I can help you with that right now. "
+ },
+ {
+  "at": 1.5,
+  "agent": "TriageAgent",
+  "outputs": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "called": true,
+  "heard": true,
+  "in_time": true,
+  "settled": true,
+  "says": "Sure, I can help you with that right now. "
+ },
+ {
+  "at": 2.5,
+  "agent": "TriageAgent",
+  "outputs": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "called": true,
+  "heard": true,
+  "in_time": true,
+  "settled": true,
+  "says": "Sure, I can help you with that right now. "
+ }
+]

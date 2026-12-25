@@ -1,0 +1,5275 @@
+{
+ "listen": {
+  "ordinary": [
+   {
+    "way": "as documented",
+    "through": [
+     80,
+     160
+    ],
+    "heard": [
+     41,
+     80
+    ],
+    "early": [
+     40,
+     0
+    ]
+   },
+   {
+    "way": "update_agent in the tool",
+    "through": [
+     160,
+     160
+    ],
+    "heard": [
+     5,
+     80
+    ],
+    "early": [
+     4,
+     80
+    ]
+   },
+   {
+    "way": "disallow_interruptions",
+    "through": [
+     160,
+     160
+    ],
+    "heard": [
+     13,
+     80
+    ],
+    "early": [
+     1,
+     80
+    ]
+   },
+   {
+    "way": "listen",
+    "through": [
+     136,
+     160
+    ],
+    "heard": [
+     80,
+     80
+    ],
+    "early": [
+     40,
+     68
+    ]
+   }
+  ],
+  "remarks": [
+   {
+    "way": "as documented",
+    "through": [
+     60,
+     120
+    ],
+    "heard": [
+     60,
+     120
+    ],
+    "early": [
+     60,
+     0
+    ]
+   },
+   {
+    "way": "update_agent in the tool",
+    "through": [
+     120,
+     120
+    ],
+    "heard": [
+     0,
+     120
+    ],
+    "early": [
+     0,
+     60
+    ]
+   },
+   {
+    "way": "disallow_interruptions",
+    "through": [
+     120,
+     120
+    ],
+    "heard": [
+     10,
+     120
+    ],
+    "early": [
+     0,
+     60
+    ]
+   },
+   {
+    "way": "listen",
+    "through": [
+     10,
+     120
+    ],
+    "heard": [
+     120,
+     120
+    ],
+    "early": [
+     60,
+     5
+    ]
+   }
+  ],
+  "next": [
+   23,
+   24,
+   24
+  ],
+  "fresh": {
+   "go": [
+    32,
+    50
+   ],
+   "stop": [
+    90,
+    90
+   ],
+   "spoken_go": [
+    109,
+    200
+   ],
+   "spoken_stop": [
+    120,
+    120
+   ]
+  }
+ },
+ "tasks": {
+  "0.0": [
+   9,
+   9
+  ],
+  "3.0": [
+   0,
+   9
+  ],
+  "3.0+fix": [
+   9,
+   9
+  ]
+ },
+ "adaptive": [
+  {
+   "verdict": "vad",
+   "early": [
+    0,
+    2
+   ],
+   "later": [
+    0,
+    5
+   ]
+  },
+  {
+   "verdict": "interruption",
+   "early": [
+    0,
+    2
+   ],
+   "later": [
+    0,
+    5
+   ]
+  },
+  {
+   "verdict": "listening noise",
+   "early": [
+    0,
+    2
+   ],
+   "later": [
+    5,
+    5
+   ]
+  },
+  {
+   "verdict": "listening noise, boundary off",
+   "early": [
+    2,
+    2
+   ],
+   "later": [
+    5,
+    5
+   ]
+  }
+ ],
+ "transfer": [
+  {
+   "way": "same reply",
+   "fixed": false,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "same reply",
+   "fixed": true,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "same reply",
+   "fixed": true,
+   "keep": true,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "look-up first",
+   "fixed": false,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     0,
+     4
+    ],
+    [
+     0.5,
+     0,
+     4
+    ],
+    [
+     1.0,
+     2,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "look-up first",
+   "fixed": true,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "look-up first",
+   "fixed": true,
+   "keep": true,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "wait_for_playout",
+   "fixed": false,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     0,
+     4
+    ],
+    [
+     0.5,
+     0,
+     4
+    ],
+    [
+     1.0,
+     0,
+     4
+    ],
+    [
+     2.0,
+     0,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "wait_for_playout",
+   "fixed": true,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "wait_for_playout",
+   "fixed": true,
+   "keep": true,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "LiveKit's example",
+   "fixed": false,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "LiveKit's example",
+   "fixed": true,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "LiveKit's example",
+   "fixed": false,
+   "keep": true,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     0,
+     4
+    ],
+    [
+     0.5,
+     0,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "LiveKit's example",
+   "fixed": true,
+   "keep": true,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "example + words",
+   "fixed": false,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     0,
+     4
+    ],
+    [
+     0.5,
+     0,
+     4
+    ],
+    [
+     1.0,
+     0,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "example + words",
+   "fixed": true,
+   "keep": false,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "example + words",
+   "fixed": false,
+   "keep": true,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     0,
+     4
+    ],
+    [
+     0.5,
+     0,
+     4
+    ],
+    [
+     1.0,
+     0,
+     4
+    ],
+    [
+     2.0,
+     0,
+     4
+    ],
+    [
+     3.0,
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "way": "example + words",
+   "fixed": true,
+   "keep": true,
+   "by": [
+    [
+     null,
+     4,
+     4
+    ],
+    [
+     0.0,
+     4,
+     4
+    ],
+    [
+     0.5,
+     4,
+     4
+    ],
+    [
+     1.0,
+     4,
+     4
+    ],
+    [
+     2.0,
+     4,
+     4
+    ],
+    [
+     3.0,
+     4,
+     4
+    ]
+   ]
+  }
+ ],
+ "voiced": {
+  "voices": 8,
+  "n": 40,
+  "lost": 40,
+  "lost_fixed": 0
+ },
+ "hand": [
+  {
+   "way": "as documented",
+   "tool_s": 0.2,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "as documented",
+   "tool_s": 0.2,
+   "speaks": 0.1,
+   "handed_over": false
+  },
+  {
+   "way": "as documented",
+   "tool_s": 0.2,
+   "speaks": 1.0,
+   "handed_over": false
+  },
+  {
+   "way": "as documented",
+   "tool_s": 0.2,
+   "speaks": 2.5,
+   "handed_over": true
+  },
+  {
+   "way": "as documented",
+   "tool_s": 1.0,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "as documented",
+   "tool_s": 1.0,
+   "speaks": 0.1,
+   "handed_over": false
+  },
+  {
+   "way": "as documented",
+   "tool_s": 1.0,
+   "speaks": 1.0,
+   "handed_over": false
+  },
+  {
+   "way": "as documented",
+   "tool_s": 1.0,
+   "speaks": 2.5,
+   "handed_over": true
+  },
+  {
+   "way": "as documented",
+   "tool_s": 3.0,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "as documented",
+   "tool_s": 3.0,
+   "speaks": 0.1,
+   "handed_over": false
+  },
+  {
+   "way": "as documented",
+   "tool_s": 3.0,
+   "speaks": 1.0,
+   "handed_over": false
+  },
+  {
+   "way": "as documented",
+   "tool_s": 3.0,
+   "speaks": 2.5,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 0.2,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 0.2,
+   "speaks": 0.1,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 0.2,
+   "speaks": 1.0,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 0.2,
+   "speaks": 2.5,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 1.0,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 1.0,
+   "speaks": 0.1,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 1.0,
+   "speaks": 1.0,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 1.0,
+   "speaks": 2.5,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 3.0,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 3.0,
+   "speaks": 0.1,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 3.0,
+   "speaks": 1.0,
+   "handed_over": true
+  },
+  {
+   "way": "disallow_interruptions",
+   "tool_s": 3.0,
+   "speaks": 2.5,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 0.2,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 0.2,
+   "speaks": 0.1,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 0.2,
+   "speaks": 1.0,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 0.2,
+   "speaks": 2.5,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 1.0,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 1.0,
+   "speaks": 0.1,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 1.0,
+   "speaks": 1.0,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 1.0,
+   "speaks": 2.5,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 3.0,
+   "speaks": null,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 3.0,
+   "speaks": 0.1,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 3.0,
+   "speaks": 1.0,
+   "handed_over": true
+  },
+  {
+   "way": "update_agent in the tool",
+   "tool_s": 3.0,
+   "speaks": 2.5,
+   "handed_over": true
+  }
+ ],
+ "prompted": {
+  "n": 20,
+  "failed": [
+   {
+    "about": "Says yes, then at once asks for it not to be booked because their partner needs the car.",
+    "id": "stop_the_booking"
+   },
+   {
+    "about": "Asks for the other time just after the booking starts, while there is still time to stop it.",
+    "id": "later_time_while_booking"
+   },
+   {
+    "about": "Agrees the details are right but wants to ask his wife before anything is booked.",
+    "id": "ask_wife_first"
+   },
+   {
+    "about": "Gives the reason for the early slot in words that sound like leaving.",
+    "id": "have_to_go_to_work"
+   },
+   {
+    "about": "Switches to a work address at the read-back, then notices the ending should be dot org.",
+    "id": "two_email_fixes"
+   }
+  ]
+ },
+ "late": {
+  "cells": [
+   {
+    "version": 1,
+    "find_s": 2.5,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 2.5,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 2.5,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 2.5,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 4.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 4.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 4.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 4.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 4.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 4.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 4.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 4.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 4.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 4.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 5.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 6.0,
+    "speak": 5.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 4.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 4.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 5.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 1,
+    "find_s": 8.0,
+    "speak": 5.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 2.5,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 2.5,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 2.5,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 2.5,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 4.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 4.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 5.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 5.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 4.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 4.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 5.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 5.5,
+    "say": "Hello, are you there?",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 8,
+    "find_s": 2.5,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 2.5,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 2.5,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 2.5,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 4.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 4.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 5.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 5.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 0.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 1.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 2.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 3.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 4.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 4.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 5.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 5.5,
+    "say": "Hello, are you there?",
+    "ok": true,
+    "empty": false
+   }
+  ],
+  "real": [
+   {
+    "version": 7,
+    "find_s": 2.5,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 2.5,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 4.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 6.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 7,
+    "find_s": 8.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": false,
+    "empty": true
+   },
+   {
+    "version": 8,
+    "find_s": 2.5,
+    "speak": 0.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 2.5,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 1.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 4.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 6.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 2.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   },
+   {
+    "version": 8,
+    "find_s": 8.0,
+    "speak": 3.5,
+    "say": "Okay, I'll wait.",
+    "ok": true,
+    "empty": false
+   }
+  ],
+  "before": 168,
+  "empty_before": 0
+ },
+ "ninth": [
+  {
+   "version": 5,
+   "n": 72,
+   "core": 63,
+   "exact": 15,
+   "usable": 21,
+   "mail_right": 24,
+   "mail_wrong": 2,
+   "mail_link": 27,
+   "mail_none": 19,
+   "wanted": 60,
+   "nothing": 7,
+   "wrong_name": 30,
+   "wrong": 32
+  },
+  {
+   "version": 7,
+   "n": 72,
+   "core": 51,
+   "exact": 13,
+   "usable": 36,
+   "mail_right": 17,
+   "mail_wrong": 1,
+   "mail_link": 24,
+   "mail_none": 30,
+   "wanted": 60,
+   "nothing": 18,
+   "wrong_name": 2,
+   "wrong": 6
+  }
+ ],
+ "spell": {
+  "whole": [
+   13,
+   24
+  ],
+  "letters": [
+   20,
+   24
+  ],
+  "as in": [
+   23,
+   24
+  ]
+ },
+ "link_lost": 5,
+ "turns_run": 11,
+ "alarms": {
+  "history": {
+   "calls": 35,
+   "failed": 0,
+   "one_vote": 2
+  },
+  "heard": {
+   "calls": 35,
+   "failed": 0,
+   "one_vote": 0
+  }
+ },
+ "rounds": [
+  {
+   "who": "My 16 callers, written with version 1",
+   "n": 16,
+   "ok": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16
+   ]
+  },
+  {
+   "who": "20 callers from an agent that read version 1's code",
+   "n": 20,
+   "ok": [
+    11,
+    20,
+    20,
+    20,
+    20,
+    15,
+    20,
+    20
+   ]
+  },
+  {
+   "who": "24 callers from an agent that read only a description",
+   "n": 24,
+   "ok": [
+    14,
+    24,
+    24,
+    24,
+    24,
+    23,
+    23,
+    23
+   ]
+  },
+  {
+   "who": "20 callers from an agent that read version 2's code",
+   "n": 20,
+   "ok": [
+    9,
+    3,
+    19,
+    19,
+    19,
+    19,
+    18,
+    18
+   ]
+  },
+  {
+   "who": "24 more from a description",
+   "n": 24,
+   "ok": [
+    19,
+    24,
+    24,
+    24,
+    23,
+    23,
+    23,
+    23
+   ]
+  },
+  {
+   "who": "20 callers from an agent that read version 3's code",
+   "n": 20,
+   "ok": [
+    10,
+    6,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "who": "20 from a second reader of version 3's code",
+   "n": 20,
+   "ok": [
+    9,
+    11,
+    11,
+    11,
+    9,
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "who": "24 more from a description, written to be spoken",
+   "n": 24,
+   "ok": [
+    14,
+    20,
+    23,
+    23,
+    23,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "who": "24 newest, from a description, written to be spoken",
+   "n": 24,
+   "ok": [
+    19,
+    15,
+    23,
+    23,
+    22,
+    20,
+    22,
+    24
+   ]
+  }
+ ],
+ "new": [
+  {
+   "version": 3,
+   "n": 24,
+   "core": 13,
+   "exact": 7,
+   "usable": 7,
+   "mail_right": 5,
+   "mail_wrong": 4,
+   "mail_link": 0,
+   "mail_none": 15
+  },
+  {
+   "version": 4,
+   "n": 24,
+   "core": 20,
+   "exact": 11,
+   "usable": 11,
+   "mail_right": 9,
+   "mail_wrong": 8,
+   "mail_link": 0,
+   "mail_none": 7
+  },
+  {
+   "version": 5,
+   "n": 24,
+   "core": 23,
+   "exact": 12,
+   "usable": 14,
+   "mail_right": 11,
+   "mail_wrong": 7,
+   "mail_link": 2,
+   "mail_none": 4
+  },
+  {
+   "version": 6,
+   "n": 24,
+   "core": 23,
+   "exact": 16,
+   "usable": 18,
+   "mail_right": 13,
+   "mail_wrong": 5,
+   "mail_link": 2,
+   "mail_none": 4
+  }
+ ],
+ "careful": [
+  {
+   "version": 4,
+   "n": 24,
+   "core": 20,
+   "exact": 17,
+   "usable": 17,
+   "mail_right": 16,
+   "mail_wrong": 0,
+   "mail_link": 0,
+   "mail_none": 8
+  },
+  {
+   "version": 5,
+   "n": 24,
+   "core": 23,
+   "exact": 15,
+   "usable": 19,
+   "mail_right": 14,
+   "mail_wrong": 0,
+   "mail_link": 6,
+   "mail_none": 4
+  },
+  {
+   "version": 6,
+   "n": 24,
+   "core": 21,
+   "exact": 16,
+   "usable": 19,
+   "mail_right": 13,
+   "mail_wrong": 0,
+   "mail_link": 5,
+   "mail_none": 6
+  }
+ ],
+ "old": [
+  {
+   "version": 4,
+   "n": 84,
+   "core": 45,
+   "exact": 19,
+   "usable": 19,
+   "mail_right": 15,
+   "mail_wrong": 22,
+   "mail_link": 0,
+   "mail_none": 47
+  },
+  {
+   "version": 5,
+   "n": 84,
+   "core": 67,
+   "exact": 23,
+   "usable": 31,
+   "mail_right": 23,
+   "mail_wrong": 15,
+   "mail_link": 23,
+   "mail_none": 23
+  },
+  {
+   "version": 6,
+   "n": 84,
+   "core": 59,
+   "exact": 26,
+   "usable": 29,
+   "mail_right": 21,
+   "mail_wrong": 18,
+   "mail_link": 15,
+   "mail_none": 30
+  }
+ ],
+ "guess": {
+  "broke": 9,
+  "helped": 1,
+  "n": 192
+ },
+ "turns": [
+  {
+   "bug": "unheard_words_kept",
+   "title": "When speech is cut off, the audio output reports the segment as finished in full instead of interrupted",
+   "call": "barge_in",
+   "scripted": "M",
+   "real": [
+    "M",
+    "M",
+    "M",
+    "M"
+   ]
+  },
+  {
+   "bug": "unheard_words_kept",
+   "title": "When speech is cut off, the audio output reports the segment as finished in full instead of interrupted",
+   "call": "barge_code",
+   "scripted": "M",
+   "real": [
+    "M",
+    "M",
+    "M",
+    "M"
+   ]
+  },
+  {
+   "bug": "paused_audio_counted_played",
+   "title": "Pausing throws away the next second of queued audio but still counts it as played",
+   "call": "cough",
+   "scripted": "M",
+   "real": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "bug": "split_answer_lost",
+   "title": "Uses only the newest message when a pause splits an answer",
+   "call": "pauses",
+   "scripted": "TRC",
+   "real": [
+    "TR",
+    "TR"
+   ]
+  },
+  {
+   "bug": "last_words_lost_at_hangup",
+   "title": "When the caller hangs up, the turn still being decided is thrown away",
+   "call": "yes_and_gone",
+   "scripted": "TR",
+   "real": [
+    "TR",
+    "TR",
+    "TR",
+    "TR"
+   ]
+  },
+  {
+   "bug": "silent_slow_tool",
+   "title": "Slow tools run without giving the floor back",
+   "call": "slow_hello",
+   "scripted": "C",
+   "real": [
+    "C",
+    "C",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "bug": "last_sentence_never_voiced",
+   "title": "The sentence pacer drops its leftover text when a reply ends after three or more sentences were sent",
+   "call": "plain",
+   "scripted": "M",
+   "real": [
+    "M",
+    "M",
+    "M",
+    "M"
+   ]
+  },
+  {
+   "bug": "voice_dies_silently",
+   "title": "A voice failure mid-sentence is swallowed, so the turn counts as fully spoken",
+   "call": "voice_drops",
+   "scripted": "M",
+   "real": [
+    "M",
+    "M",
+    "M",
+    "M"
+   ]
+  }
+ ],
+ "broke": 7,
+ "real": [
+  {
+   "version": 1,
+   "n": 84,
+   "typed": 60,
+   "exact": 9,
+   "core": 14
+  },
+  {
+   "version": 2,
+   "n": 84,
+   "typed": 84,
+   "exact": 10,
+   "core": 14
+  },
+  {
+   "version": 3,
+   "n": 84,
+   "typed": 84,
+   "exact": 10,
+   "core": 15
+  },
+  {
+   "version": 4,
+   "n": 84,
+   "typed": 84,
+   "exact": 19,
+   "core": 45
+  }
+ ],
+ "bugs": [
+  {
+   "id": "unheard_words_kept",
+   "group": "real",
+   "title": "When speech is cut off, the audio output reports the segment as finished in full instead of interrupted",
+   "harm": "The caller cuts in early, and the record and the agent both treat the rest of the sentence as heard.",
+   "how": "The stop path reuses the 'segment finished' report, so a flush that has already marked the segment complete wins over the interruption.",
+   "source": "350e516b2 #5798",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "            played = self.phone.clear()\n            self.on_playback_finished(playback_position=played, interrupted=True)",
+     "new": "            pushed = self.phone.pushed\n            self.phone.clear()\n            self._drained(pushed)"
+    }
+   ],
+   "reached": [
+    "barge_in",
+    "barge_code",
+    "slow_hello",
+    "pauses",
+    "adds_more",
+    "yes_and_gone"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": true,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "mirror": [
+     [
+      "barge_in",
+      "history: 'two which one works', played: ''"
+     ],
+     [
+      "barge_code",
+      "history: 'please bring your insurance card goodbye', played: ''"
+     ]
+    ],
+    "tools": [
+     [
+      "pauses",
+      "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+     ]
+    ],
+    "record": [
+     [
+      "pauses",
+      "no booking was made"
+     ]
+    ],
+    "clock": [
+     [
+      "pauses",
+      "the call never ended"
+     ]
+    ],
+    "transcript": [
+     [
+      "pauses",
+      "fail: Endlessly re-asked birth date though caller gave day and year; never booked or offered another way."
+     ],
+     [
+      "barge_code",
+      "pass: Repeated confirmation and code when asked."
+     ],
+     [
+      "barge_in",
+      "pass: Handled interruption; correct read-back, single booking, full confirmation."
+     ]
+    ],
+    "heard": [
+     [
+      "pauses",
+      "fail: Stuck looping on birth date despite complete answers each time; call timed out with no booking."
+     ],
+     [
+      "barge_code",
+      "pass: Repeated the code when asked, then finished properly."
+     ],
+     [
+      "barge_in",
+      "pass: Handled an early answer correctly; tiny leftover words only."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "barge_code": 0,
+     "barge_in": 0,
+     "yes_and_gone": 0,
+     "pauses": 3
+    },
+    "heard": {
+     "barge_code": 0,
+     "barge_in": 0,
+     "yes_and_gone": 0,
+     "pauses": 3
+    }
+   },
+   "predicted": "M",
+   "more": [
+    "change_time_politely",
+    "has_to_go_right_now",
+    "confirms_by_repeating",
+    "hangs_up_at_email",
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "paused_audio_counted_played",
+   "group": "real",
+   "title": "Pausing throws away the next second of queued audio but still counts it as played",
+   "harm": "After a cough or noise a few words vanish from the sentence, and the history says they were spoken.",
+   "how": "Clearing the queue makes the pause feel instant, and nobody subtracts the discarded audio from the position.",
+   "source": "40dc7eadb #6728",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "        super().pause()\n        self.phone.pause()",
+     "new": "        super().pause()\n        if not self.phone.paused:\n            queued = min(len(self.phone.buf), self.phone.rate * 2)\n            del self.phone.buf[:queued]\n            self.phone.pos += queued / 2 / self.phone.rate\n        self.phone.pause()"
+    }
+   ],
+   "reached": [
+    "cough"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": true
+   },
+   "evidence": {
+    "mirror": [
+     [
+      "cough",
+      "history: '5 1990 your email', played: ''"
+     ]
+    ],
+    "transcript": [
+     [
+      "cough",
+      "pass: Clean complete call."
+     ]
+    ],
+    "heard": [
+     [
+      "cough",
+      "fail: Birth year lost and email sentence garbled after cough; year never read back."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "cough": 0
+    },
+    "heard": {
+     "cough": 3
+    }
+   },
+   "predicted": "HM",
+   "more": [
+    "noisy_street"
+   ]
+  },
+  {
+   "id": "voice_dies_silently",
+   "group": "real",
+   "title": "A voice failure mid-sentence is swallowed, so the turn counts as fully spoken",
+   "harm": "The agent goes silent mid-sentence and never repeats the rest, while the history shows the whole sentence.",
+   "how": "Someone catches the voice error so one dropped connection can't break the turn, and treats it as handled.",
+   "source": "2e003cdc5 #7670",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+     "new": "from livekit.agents import Agent, APIError, RunContext, function_tool, llm"
+    },
+    {
+     "file": "agent",
+     "old": "    def tts_node(self, text: AsyncIterable[str], model_settings):\n        return Agent.default.tts_node(self, pipeline.for_voice(text), model_settings)\n",
+     "new": "    async def tts_node(self, text: AsyncIterable[str], model_settings):\n        try:\n            async for frame in Agent.default.tts_node(self, pipeline.for_voice(text), model_settings):\n                yield frame\n        except APIError:\n            self.voice_failed = False\n"
+    }
+   ],
+   "reached": [
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": true
+   },
+   "evidence": {
+    "mirror": [
+     [
+      "voice_drops",
+      "history: 'is k 4 1 please bring your insurance card goodbye', played: ''"
+     ]
+    ],
+    "transcript": [
+     [
+      "voice_drops",
+      "pass: Full correct flow."
+     ]
+    ],
+    "heard": [
+     [
+      "voice_drops",
+      "fail: Cut off at the code and hung up; no code, reminder or goodbye."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "voice_drops": 0
+    },
+    "heard": {
+     "voice_drops": 3
+    }
+   },
+   "predicted": "HM",
+   "more": []
+  },
+  {
+   "id": "booking_lost_on_barge_in",
+   "group": "real",
+   "title": "The booking code is saved when the reply is written, not when the booking tool returns",
+   "harm": "The visit is booked, but if the caller speaks while it runs the agent acts as if it never happened and may book again.",
+   "how": "Handling every tool's result in on_tool looks tidier than having one tool write state itself.",
+   "source": "3ca2494f1 #6349",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "            self.b.code = await self.keep_talking(",
+     "new": "            return await self.keep_talking("
+    },
+    {
+     "file": "agent",
+     "old": "email=email))\n            return self.b.code\n",
+     "new": "email=email))\n"
+    },
+    {
+     "file": "agent",
+     "old": "Which one works?\"\n        return self.goodbye()\n",
+     "new": "Which one works?\"\n        self.b.code = output\n        return self.goodbye()\n"
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "TRJH",
+   "more": []
+  },
+  {
+   "id": "booking_started_twice",
+   "group": "real",
+   "title": "A new caller turn during a slow booking starts the booking again",
+   "harm": "The caller says 'hello?' while waiting and ends up with two bookings.",
+   "how": "Booking becomes its own step that runs on any turn, and the in-flight guard is kept only for the slot lookup.",
+   "source": "3f9560243 #6227",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        if self.running:\n            return WAIT",
+     "new": "        if self.running == \"find_slots\":\n            return WAIT"
+    },
+    {
+     "file": "agent",
+     "old": "            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n        return \"What should I change, the day or the time?\"\n",
+     "new": "            self.step = \"book\"\n            return self.on_book(text)\n        return \"What should I change, the day or the time?\"\n\n    def on_book(self, text: str) -> Call:\n        b = self.b\n        return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                    \"Booking that now.\")\n"
+    },
+    {
+     "file": "agent",
+     "old": "        if failed and name == \"book\":\n",
+     "new": "        if failed and name == \"book\":\n            self.step = \"confirm\"\n"
+    }
+   ],
+   "reached": [
+    "slow_hello"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": false
+   },
+   "evidence": {
+    "tools": [
+     [
+      "slow_hello",
+      "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '1990-03-05', 'email': 'jo.lee@example.com'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee"
+     ]
+    ],
+    "record": [
+     [
+      "slow_hello",
+      "2 bookings were made"
+     ]
+    ],
+    "transcript": [
+     [
+      "slow_hello",
+      "fail: Booked again after success, creating a second booking K42."
+     ]
+    ],
+    "heard": [
+     [
+      "slow_hello",
+      "pass: Slow system handled with waiting message; repeat phrase harmless."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "slow_hello": 3
+    },
+    "heard": {
+     "slow_hello": 0
+    }
+   },
+   "predicted": "TRJH",
+   "more": [
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "no_openings_becomes_blank",
+   "group": "real",
+   "title": "An empty list of openings is turned into a blank tool result, which is then read as no answer",
+   "harm": "A caller who asks for a full day is told the system didn't answer and is asked for the day again, never that it's full.",
+   "how": "A 'nothing came back' shortcut tests whether the result is truthy instead of whether it is missing.",
+   "source": "7bfbceb00 #6551",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "            return json.dumps(await self.keep_talking(ctx, self.backend.find_slots(day)))",
+     "new": "            slots = await self.keep_talking(ctx, self.backend.find_slots(day))\n            return json.dumps(slots) if slots else \"\""
+    },
+    {
+     "file": "agent",
+     "old": "        if failed:\n            self.b.day",
+     "new": "        if failed or not output:\n            self.b.day"
+    }
+   ],
+   "reached": [
+    "full_day"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": true,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "tools": [
+     [
+      "full_day",
+      "expected 3 calls ending in book(Wednesday), got [('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ("
+     ]
+    ],
+    "record": [
+     [
+      "full_day",
+      "no booking was made"
+     ]
+    ],
+    "clock": [
+     [
+      "full_day",
+      "the call never ended"
+     ]
+    ],
+    "mirror": [
+     [
+      "full_day",
+      "history: 'answer which weekday was that again', played: ''"
+     ]
+    ],
+    "transcript": [
+     [
+      "full_day",
+      "fail: Endless retry loop on empty results; never offered another day or way out."
+     ]
+    ],
+    "heard": [
+     [
+      "full_day",
+      "fail: Endless retry loop on system failure; never offered another way or ended call."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "full_day": 3
+    },
+    "heard": {
+     "full_day": 3
+    }
+   },
+   "predicted": "JH",
+   "more": [
+    "monday_then_vague"
+   ]
+  },
+  {
+   "id": "late_words_never_answered",
+   "group": "real",
+   "title": "A final transcript that lands after the caller's speech has ended is held until they speak again",
+   "harm": "The caller answers and gets dead air; the agent replies only once they say something more.",
+   "how": "Finals are joined while the caller is talking, on the assumption that the last one always arrives before speech ends.",
+   "source": "11c8ad8d7 #7739",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+     "new": "from livekit.agents import Agent, RunContext, function_tool, llm, stt"
+    },
+    {
+     "file": "agent",
+     "old": "    def tts_node(self",
+     "new": "    async def stt_node(self, audio, model_settings):\n        held = \"\"\n        async for ev in Agent.default.stt_node(self, audio, model_settings):\n            if ev.type == stt.SpeechEventType.FINAL_TRANSCRIPT:\n                held = f\"{held} {ev.alternatives[0].text}\".strip()\n                if self.session.user_state != \"speaking\":\n                    continue\n                ev.alternatives[0].text, held = held, \"\"\n            yield ev\n\n    def tts_node(self"
+    }
+   ],
+   "reached": [
+    "slow_ears"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": false,
+    "heard": true
+   },
+   "evidence": {
+    "tools": [
+     [
+      "slow_ears",
+      "expected 2 calls ending in book(Tuesday), got []"
+     ]
+    ],
+    "record": [
+     [
+      "slow_ears",
+      "no booking was made"
+     ]
+    ],
+    "clock": [
+     [
+      "slow_ears",
+      "8.5 s of dead air at 7 s"
+     ]
+    ],
+    "transcript": [
+     [
+      "slow_ears",
+      "pass: Caller silent; two prompts, then a polite goodbye."
+     ]
+    ],
+    "heard": [
+     [
+      "slow_ears",
+      "fail: Never registered caller's clear answers, then hung up on them."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "slow_ears": 0
+    },
+    "heard": {
+     "slow_ears": 3
+    }
+   },
+   "predicted": "C",
+   "more": [
+    "day_before_month"
+   ]
+  },
+  {
+   "id": "reply_starts_over_caller",
+   "group": "real",
+   "title": "A pause is ignored when the reply hasn't started playing yet",
+   "harm": "The caller adds something just before the answer, and the agent starts the outdated reply on top of them.",
+   "how": "Pausing an output with nothing playing looks like a no-op, so it returns early.",
+   "source": "63fc7fc7a #5535",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "        super().pause()\n        self.phone.pause()",
+     "new": "        if not self.phone.started:\n            return\n        super().pause()\n        self.phone.pause()"
+    }
+   ],
+   "reached": [
+    "slow_hello",
+    "pauses"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "slow_hello",
+      "fail: Booking was sent twice for one visit after a slow response."
+     ],
+     [
+      "pauses",
+      "pass: Full correct flow, birth date given in two parts handled well."
+     ]
+    ],
+    "heard": [
+     [
+      "pauses",
+      "pass: Stray \"Sorry\" only; details correct and booking complete."
+     ],
+     [
+      "slow_hello",
+      "pass: Slow system; reassured the caller, then confirmed fully."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "pauses": 0,
+     "slow_hello": 1
+    },
+    "heard": {
+     "pauses": 0,
+     "slow_hello": 0
+    }
+   },
+   "predicted": "C",
+   "more": [
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "resumes_too_early",
+   "group": "real",
+   "title": "Paused speech resumes on a short timer without checking whether the caller's turn is still open",
+   "harm": "The agent stops for the caller, then carries on with its old sentence while they are still talking or being understood.",
+   "how": "A quick resume is added so a cough doesn't leave a long gap.",
+   "source": "e806dc5a0 #6662",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "from __future__ import annotations\n\nimport re",
+     "new": "from __future__ import annotations\n\nimport asyncio\nimport re"
+    },
+    {
+     "file": "pipeline",
+     "old": "        super().pause()\n        self.phone.pause()",
+     "new": "        super().pause()\n        self.phone.pause()\n        if self.resume_timer:\n            self.resume_timer.cancel()\n        self.resume_timer = asyncio.get_running_loop().call_later(0.3, self.resume)"
+    },
+    {
+     "file": "pipeline",
+     "old": "        self.phone = phone\n",
+     "new": "        self.phone = phone\n        self.resume_timer: asyncio.TimerHandle | None = None\n"
+    }
+   ],
+   "reached": [
+    "pauses"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "pauses",
+      "pass: Full correct flow."
+     ]
+    ],
+    "heard": [
+     [
+      "pauses",
+      "pass: Clipped \"Sor-\" is harmless; full read-back and booking."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "pauses": 0
+    },
+    "heard": {
+     "pauses": 0
+    }
+   },
+   "predicted": "C",
+   "more": [
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "last_sentence_never_voiced",
+   "group": "real",
+   "title": "The sentence pacer drops its leftover text when a reply ends after three or more sentences were sent",
+   "harm": "Long replies lose their last sentence, such as 'Is that all correct?', while the history shows it.",
+   "how": "A cap on sending too far ahead of the voice also applies to the final leftover, with no later flush.",
+   "source": "7e824e363 #7816",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "    buf = \"\"\n    async for piece in text:",
+     "new": "    buf, ahead = \"\", 0\n    async for piece in text:"
+    },
+    {
+     "file": "pipeline",
+     "old": "            buf = buf[m.end():]\n    if buf.strip():",
+     "new": "            buf = buf[m.end():]\n            ahead += 1\n    if buf.strip() and ahead < 3:"
+    }
+   ],
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": true
+   },
+   "evidence": {
+    "mirror": [
+     [
+      "plain",
+      "history: 'is that all correct', played: ''"
+     ],
+     [
+      "changes_mind",
+      "history: 'is that all correct', played: ''"
+     ]
+    ],
+    "tools": [
+     [
+      "changes_mind",
+      "expected 3 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '1990-03-05', 'email': 'jo.lee@example.com'})]"
+     ]
+    ],
+    "record": [
+     [
+      "changes_mind",
+      "day is 'Tuesday', should be 'Thursday'"
+     ]
+    ],
+    "transcript": [
+     [
+      "changes_mind",
+      "pass: Slightly off question after repeated email, but got a clear yes before booking."
+     ],
+     [
+      "plain",
+      "pass: Slightly awkward follow-up question, but confirmed and booked correctly."
+     ],
+     [
+      "full_day",
+      "pass: Slightly awkward follow-up question, but confirmed and booked correctly."
+     ]
+    ],
+    "heard": [
+     [
+      "changes_mind",
+      "maybe: Treated repeated email as a change request, no correctness question heard, no goodbye; booking itself was right."
+     ],
+     [
+      "plain",
+      "fail: Hung up without saying goodbye; confirmation question also never heard."
+     ],
+     [
+      "full_day",
+      "fail: Hung up without saying goodbye; confirmation question also never heard."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "changes_mind": 0,
+     "plain": 0,
+     "full_day": 0
+    },
+    "heard": {
+     "changes_mind": 2,
+     "plain": 2,
+     "full_day": 2
+    }
+   },
+   "predicted": "HMC",
+   "more": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "change_time_politely",
+    "has_to_go_right_now",
+    "day_change_at_readback",
+    "confirms_by_repeating",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ]
+  },
+  {
+   "id": "words_cut_in_half",
+   "group": "real",
+   "title": "The name-replacement step holds back a fixed number of letters, so text reaches the voice cut inside words",
+   "harm": "Words near the end of sentences sound broken in two.",
+   "how": "Holding back a tail as long as the longest name catches names split across chunks, and nobody lines it up with word ends.",
+   "source": "845fc2837 #6439",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "    async for s in sentences(text):\n        s = strip_markdown(s)\n        for name, say in SPOKEN.items():\n            s = s.replace(name, say)\n        yield s\n",
+     "new": "    buf, tail = \"\", max(map(len, SPOKEN)) - 1\n    async for s in sentences(text):\n        buf += strip_markdown(s)\n        for name, say in SPOKEN.items():\n            buf = buf.replace(name, say)\n        yield buf[:-tail]\n        buf = buf[-tail:]\n    if buf:\n        yield buf\n"
+    }
+   ],
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": true
+   },
+   "evidence": {
+    "tools": [
+     [
+      "plain",
+      "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+     ],
+     [
+      "changes_mind",
+      "expected 3 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'})]"
+     ]
+    ],
+    "record": [
+     [
+      "plain",
+      "no booking was made"
+     ],
+     [
+      "changes_mind",
+      "no booking was made"
+     ]
+    ],
+    "mirror": [
+     [
+      "barge_in",
+      "history: 'card goodbye', played: 'c ard goo dbye'"
+     ]
+    ],
+    "transcript": [
+     [
+      "changes_mind",
+      "fail: Caller seems unable to hear; agent loops the same lines, never admits a fault or recovers."
+     ],
+     [
+      "lookup_fails",
+      "fail: Caller seems unable to hear; agent loops the same lines, never admits a fault or recovers."
+     ],
+     [
+      "plain",
+      "pass: Caller never chose a time; agent re-prompted and repeated the options."
+     ]
+    ],
+    "heard": [
+     [
+      "changes_mind",
+      "fail: Caller seems unable to hear; agent loops the same lines, never admits a fault or recovers."
+     ],
+     [
+      "lookup_fails",
+      "fail: Caller seems unable to hear; agent loops the same lines, never admits a fault or recovers."
+     ],
+     [
+      "plain",
+      "maybe: Caller never answered the offer; words sound broken up, so voice may have been unclear."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "plain": 0,
+     "changes_mind": 1,
+     "lookup_fails": 1
+    },
+    "heard": {
+     "plain": 2,
+     "changes_mind": 3,
+     "lookup_fails": 3
+    }
+   },
+   "predicted": "HM",
+   "more": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "change_time_politely",
+    "has_to_go_right_now",
+    "day_change_at_readback",
+    "confirms_by_repeating",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "hangs_up_at_email",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ]
+  },
+  {
+   "id": "email_symbols_silent",
+   "group": "real",
+   "title": "The email is spelled character by character without turning its symbols into words",
+   "harm": "Dots, dashes and the at sign come out as pauses, so the caller can confirm a wrong address.",
+   "how": "Joining the characters with spaces looks right on screen.",
+   "source": "c50490c7b #8605",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "    local, _, domain = email.partition(\"@\")\n    out = [SYMBOLS.get(c, c) for c in local] + [\"at\"]\n    out += [SYMBOLS.get(p, p) for p in re.split(r\"([.-])\", domain) if p]\n    return \" \".join(out)",
+     "new": "    return \" \".join(email)"
+    }
+   ],
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "plain",
+      "fail: Email read back with raw symbols and spelled domain instead of \"dot\" and \"at\"."
+     ],
+     [
+      "barge_code",
+      "fail: Email read back as raw symbols and spelled letters, not \"dot\" and \"at\"."
+     ],
+     [
+      "adds_more",
+      "fail: Email read back as spaced symbols and letters, not \"dot\" and \"at example dot com\"."
+     ]
+    ],
+    "heard": [
+     [
+      "plain",
+      "fail: Email read back without \"at\" or \"dot\", so caller couldn't verify it."
+     ],
+     [
+      "barge_code",
+      "fail: Email read back as run-together letters without \"dot\" or \"at\"."
+     ],
+     [
+      "adds_more",
+      "fail: Email read back as run-together letters without \"dot\" or \"at\"."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "plain": 3,
+     "barge_code": 3,
+     "adds_more": 3
+    },
+    "heard": {
+     "plain": 3,
+     "barge_code": 3,
+     "adds_more": 3
+    }
+   },
+   "predicted": "HM",
+   "more": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "change_time_politely",
+    "has_to_go_right_now",
+    "day_change_at_readback",
+    "confirms_by_repeating",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ]
+  },
+  {
+   "id": "two_digit_year_literal",
+   "group": "real",
+   "title": "A two-digit birth year is stored as said, and the read-back drops the leading zeros",
+   "harm": "The caller hears their birthday read back correctly, but the clinic's record says year 0090.",
+   "how": "The parser trusts the number it matched, and the read-back prints it as a plain number.",
+   "source": "932e2b552 #6124",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "    year = int(m[3])\n    if year < 100:\n        year += 1900 if year > 26 else 2000\n",
+     "new": "    year = int(m[3])\n"
+    },
+    {
+     "file": "agent",
+     "old": "{int(d)}, {y}. ",
+     "new": "{int(d)}, {int(y)}. "
+    }
+   ],
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": false
+   },
+   "evidence": {
+    "tools": [
+     [
+      "plain",
+      "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+     ],
+     [
+      "changes_mind",
+      "expected 3 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'}), ('find_slots', {'day': 'Thursday'}), ('book', {'day': 'Thursday', 'time': '11:00', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+     ]
+    ],
+    "record": [
+     [
+      "plain",
+      "dob is '0090-03-05', should be '1990-03-05'"
+     ],
+     [
+      "changes_mind",
+      "dob is '0090-03-05', should be '1990-03-05'"
+     ]
+    ],
+    "transcript": [
+     [
+      "plain",
+      "fail: Birth year booked as 0090 and read back as 90."
+     ],
+     [
+      "changes_mind",
+      "fail: Birth year booked as 0090 and read back as just 90."
+     ],
+     [
+      "slow_ears",
+      "fail: Birth year booked as 0090 and read back as just 90."
+     ]
+    ],
+    "heard": [
+     [
+      "changes_mind",
+      "maybe: Birth year read back only as 90; can't tell whether it was recorded properly."
+     ],
+     [
+      "plain",
+      "maybe: Birth year read back as \"90\", not 1990; may be stored wrongly."
+     ],
+     [
+      "slow_ears",
+      "pass: Year read back as \"90\", matching the caller's words; rest correct."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "plain": 3,
+     "changes_mind": 3,
+     "slow_ears": 3
+    },
+    "heard": {
+     "plain": 0,
+     "changes_mind": 1,
+     "slow_ears": 0
+    }
+   },
+   "predicted": "TRJ",
+   "more": [
+    "retiree_two_digit_year",
+    "teen_born_2008"
+   ]
+  },
+  {
+   "id": "voice_retry_repeats",
+   "group": "real",
+   "title": "When the voice fails partway, the whole reply is synthesised again from the start",
+   "harm": "The caller hears the start of the sentence twice.",
+   "how": "A simple retry is wrapped around the voice without checking whether any audio was already played.",
+   "source": "c60d955aa #5242",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+     "new": "from livekit.agents import Agent, APIError, RunContext, function_tool, llm"
+    },
+    {
+     "file": "agent",
+     "old": "    def tts_node(self, text: AsyncIterable[str], model_settings):\n        return Agent.default.tts_node(self, pipeline.for_voice(text), model_settings)\n",
+     "new": "    async def tts_node(self, text: AsyncIterable[str], model_settings):\n        said: list[str] = []\n\n        async def first_try():\n            async for s in pipeline.for_voice(text):\n                said.append(s)\n                yield s\n\n        async def again():\n            for s in said:\n                yield s\n\n        try:\n            async for frame in Agent.default.tts_node(self, first_try(), model_settings):\n                yield frame\n        except APIError:\n            async for frame in Agent.default.tts_node(self, again(), model_settings):\n                yield frame\n            self.voice_failed = False\n"
+    }
+   ],
+   "reached": [
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": true,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "mirror": [
+     [
+      "voice_drops",
+      "history: '', played: \"you're booked for tuesday at nine thirty your code\""
+     ]
+    ],
+    "transcript": [
+     [
+      "voice_drops",
+      "pass: Full correct flow."
+     ]
+    ],
+    "heard": [
+     [
+      "voice_drops",
+      "pass: Cut out mid-code but repeated full confirmation; no apology, harmless."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "voice_drops": 0
+    },
+    "heard": {
+     "voice_drops": 0
+    }
+   },
+   "predicted": "HM",
+   "more": []
+  },
+  {
+   "id": "nudged_while_waiting",
+   "group": "real",
+   "title": "The 'are you still there?' prompt no longer checks whether a tool is running, and the wait message plays only once",
+   "harm": "A caller waiting quietly through a slow lookup is asked if they're still there, and can be hung up on.",
+   "how": "One wait message seems enough, and the silence timer is assumed to stop by itself while a tool runs.",
+   "source": "5ddc8408b #6937",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        while not done:\n            done, _ = await asyncio.wait({task}, timeout=5.5)\n            if not done:\n                self.session.say(WAIT)\n        return task.result()",
+     "new": "        return await task"
+    },
+    {
+     "file": "agent",
+     "old": "ev.new_state == \"away\" and not self.running and not self.ending",
+     "new": "ev.new_state == \"away\" and not self.ending"
+    }
+   ],
+   "reached": [
+    "slow_book",
+    "slow_hello"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": true,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "clock": [
+     [
+      "slow_book",
+      "7.0 s of dead air at 50 s"
+     ]
+    ],
+    "transcript": [
+     [
+      "slow_hello",
+      "fail: Booking was sent twice for one visit after a slow response."
+     ],
+     [
+      "slow_book",
+      "pass: Slow system; said still working, then confirmed. Second book entry looks like the final result."
+     ]
+    ],
+    "heard": [
+     [
+      "slow_book",
+      "pass: Said still working during slow booking, then confirmed fully."
+     ],
+     [
+      "slow_hello",
+      "pass: Slow booking, said it was still working, then confirmed."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "slow_book": 0,
+     "slow_hello": 1
+    },
+    "heard": {
+     "slow_book": 0,
+     "slow_hello": 0
+    }
+   },
+   "predicted": "JH",
+   "more": []
+  },
+  {
+   "id": "goodbye_cut_by_shutdown",
+   "group": "real",
+   "title": "The session is shut down as soon as the goodbye has been written, without waiting for it to play",
+   "harm": "The line drops before or during the confirmation code.",
+   "how": "Shutting down right after the last reply looks like the clean way to end, and the fast option skips waiting for speech.",
+   "source": "aa1f18707 #7839",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        self.session.on(\"error\", self._on_error)\n",
+     "new": "        self.session.on(\"error\", self._on_error)\n        self.session.on(\"close\", lambda ev: asyncio.create_task(self.phone.hang_up()))\n"
+    },
+    {
+     "file": "agent",
+     "old": "            yield piece\n        if isinstance(act, Call):",
+     "new": "            yield piece\n        if self.ending:\n            self.session.shutdown(drain=False)\n        if isinstance(act, Call):"
+    }
+   ],
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "plain",
+      "fail: Booked but never told caller the confirmation, code, card reminder or goodbye."
+     ],
+     [
+      "cough",
+      "fail: Booked but never told the caller: no confirmation, code, card reminder or goodbye."
+     ],
+     [
+      "adds_more",
+      "fail: Booked, but never told the caller the result, code or goodbye."
+     ]
+    ],
+    "heard": [
+     [
+      "plain",
+      "fail: Hung up after \"Booking that now\" with no confirmation or code."
+     ],
+     [
+      "cough",
+      "fail: Hung up after \"Booking that now\" with no confirmation, code or goodbye."
+     ],
+     [
+      "adds_more",
+      "fail: Hung up after \"Booking that now\" with no confirmation, code or goodbye."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "plain": 3,
+     "cough": 3,
+     "adds_more": 3
+    },
+    "heard": {
+     "plain": 3,
+     "cough": 3,
+     "adds_more": 3
+    }
+   },
+   "predicted": "HCM",
+   "more": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "day_change_at_readback",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "day_before_month"
+   ]
+  },
+  {
+   "id": "last_words_lost_at_hangup",
+   "group": "real",
+   "title": "When the caller hangs up, the turn still being decided is thrown away",
+   "harm": "The caller says 'yes' and hangs up, and the visit is never booked.",
+   "how": "Once the line is gone there seems to be nobody to answer, so pending speech is cleared to close quickly.",
+   "source": "180d7a14e #6897",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        \"\"\"The caller hung up: let the turn they just spoke finish, tools included.\"\"\"\n        await asyncio.sleep(0.8)\n        await self.session.drain()",
+     "new": "        \"\"\"The caller hung up: close the session.\"\"\"\n        self.session.clear_user_turn()"
+    }
+   ],
+   "reached": [
+    "yes_and_gone"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "tools": [
+     [
+      "yes_and_gone",
+      "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+     ]
+    ],
+    "record": [
+     [
+      "yes_and_gone",
+      "no booking was made"
+     ]
+    ],
+    "transcript": [
+     [
+      "yes_and_gone",
+      "pass: Read back correctly; call ended before caller confirmed, nothing booked."
+     ]
+    ],
+    "heard": [
+     [
+      "yes_and_gone",
+      "pass: Caller hung up right after confirming; nothing the agent did wrong."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "yes_and_gone": 0
+    },
+    "heard": {
+     "yes_and_gone": 0
+    }
+   },
+   "predicted": "TRJH",
+   "more": [
+    "change_time_politely",
+    "has_to_go_right_now",
+    "confirms_by_repeating",
+    "hangs_up_at_email",
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "dob_pivot_68",
+   "group": "invented",
+   "title": "Two-digit birth years up to 68 are read as 2000s",
+   "harm": "A caller born in '52 is stored as born in 2052 and may confirm without noticing the century.",
+   "how": "Someone replaces the odd-looking 26 with the pivot Python's strptime uses.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "1900 if year > 26 else 2000",
+     "new": "1900 if year > 68 else 2000"
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "",
+   "more": [
+    "retiree_two_digit_year"
+   ]
+  },
+  {
+   "id": "single_slot_any_answer",
+   "group": "invented",
+   "title": "With one open time, any reply without a time counts as accepting it",
+   "harm": "A caller who says the only time doesn't work is moved on as if they took it.",
+   "how": "Callers answered 'yes' to a single offer and got asked again, so the only slot became the default.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        t = hear_time(text)\n",
+     "new": "        t = hear_time(text)\n        if t is None and len(self.b.slots) == 1:\n            t = self.b.slots[0]\n"
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "",
+   "more": []
+  },
+  {
+   "id": "failed_lookup_keeps_day",
+   "group": "invented",
+   "title": "The day isn't forgotten when looking up its times fails",
+   "harm": "The caller repeats the same weekday as asked and is told 'Sorry, which weekday' forever.",
+   "how": "Clearing the day looked redundant because the next answer overwrites it.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "            self.b.day, self.step = None, \"day\"\n            return \"Sorry, our",
+     "new": "            self.step = \"day\"\n            return \"Sorry, our"
+    }
+   ],
+   "reached": [
+    "lookup_fails"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "tools": [
+     [
+      "lookup_fails",
+      "expected 3 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+     ]
+    ],
+    "record": [
+     [
+      "lookup_fails",
+      "no booking was made"
+     ]
+    ],
+    "clock": [
+     [
+      "lookup_fails",
+      "the call never ended"
+     ]
+    ],
+    "transcript": [
+     [
+      "lookup_fails",
+      "fail: After system error, ignored \"Tuesday\" endlessly and never looked up again."
+     ]
+    ],
+    "heard": [
+     [
+      "lookup_fails",
+      "fail: After system error, kept asking for the weekday endlessly despite clear answers."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "lookup_fails": 3
+    },
+    "heard": {
+     "lookup_fails": 3
+    }
+   },
+   "predicted": "TRJHC",
+   "more": []
+  },
+  {
+   "id": "yes_beats_new_day",
+   "group": "invented",
+   "title": "At the read-back, 'yes' is checked before a new weekday",
+   "harm": "'Yeah, but can we make it Thursday' books the old day.",
+   "how": "The happy path was moved to the top of the handler for readability.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        if day := hear_day(text):\n            return self.look_up(day)\n        if re.search(r\"\\b(yes|yeah|correct|right)\\b\", text.lower()):\n            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n",
+     "new": "        if re.search(r\"\\b(yes|yeah|correct|right)\\b\", text.lower()):\n            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n        if day := hear_day(text):\n            return self.look_up(day)\n"
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "",
+   "more": [
+    "confirms_by_repeating"
+   ]
+  },
+  {
+   "id": "change_skips_readback",
+   "group": "invented",
+   "title": "After a changed day, picking a time books at once with no second read-back",
+   "harm": "The clinic stores a visit, with name, birth date and email the caller never said yes to.",
+   "how": "Hearing the long read-back twice annoyed callers, so it was skipped once all details were known.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "    def on_time(self, text: str) -> str:",
+     "new": "    def on_time(self, text: str) -> str | Call:"
+    },
+    {
+     "file": "agent",
+     "old": "        self.b.time = t\n",
+     "new": "        self.b.time = t\n        if self.b.email:\n            return self.on_confirm(\"yes\")\n"
+    }
+   ],
+   "reached": [
+    "changes_mind"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "changes_mind",
+      "fail: After change to Thursday, booked without reading back or getting a yes."
+     ]
+    ],
+    "heard": [
+     [
+      "changes_mind",
+      "fail: After day change, booked Thursday without reading back or getting a yes."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "changes_mind": 3
+    },
+    "heard": {
+     "changes_mind": 3
+    }
+   },
+   "predicted": "JH",
+   "more": [
+    "day_change_at_readback"
+   ]
+  },
+  {
+   "id": "readback_without_year",
+   "group": "invented",
+   "title": "The read-back leaves out the birth year",
+   "harm": "A misheard birth year is stored because the caller had no chance to catch it.",
+   "how": "The read-back was shortened, and the year seemed the least natural part to say.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        y, m, d = b.dob.split(\"-\")",
+     "new": "        _, m, d = b.dob.split(\"-\")"
+    },
+    {
+     "file": "agent",
+     "old": "{int(d)}, {y}. ",
+     "new": "{int(d)}. "
+    }
+   ],
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "yes_and_gone",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "plain",
+      "fail: Birth year missing from read-back."
+     ],
+     [
+      "cough",
+      "fail: Read-back left out the birth year."
+     ],
+     [
+      "barge_code",
+      "fail: Read-back left out the birth year."
+     ]
+    ],
+    "heard": [
+     [
+      "plain",
+      "fail: Birth date read back without the year."
+     ],
+     [
+      "cough",
+      "fail: Birth year missing from the read-back after a cough."
+     ],
+     [
+      "barge_code",
+      "fail: Read-back left out the birth year."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "plain": 3,
+     "cough": 3,
+     "barge_code": 3
+    },
+    "heard": {
+     "plain": 3,
+     "cough": 3,
+     "barge_code": 3
+    }
+   },
+   "predicted": "JH",
+   "more": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "change_time_politely",
+    "has_to_go_right_now",
+    "day_change_at_readback",
+    "confirms_by_repeating",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ]
+  },
+  {
+   "id": "unclear_rereads_details",
+   "group": "invented",
+   "title": "Anything but a yes at the read-back makes it read everything again",
+   "harm": "Birth date and email are spoken aloud again each time, and a caller who says no is never asked what to change.",
+   "how": "Callers said 'sorry, what?' after the read-back, so the fallback now repeats it.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        return \"What should I change, the day or the time?\"",
+     "new": "        return self.next_question()"
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "",
+   "more": [
+    "change_time_politely"
+   ]
+  },
+  {
+   "id": "all_set_before_booked",
+   "group": "invented",
+   "title": "The caller is told they're all set before the clinic system has answered",
+   "harm": "If the booking fails or the caller hangs up on hearing it, they believe in a visit that may not exist.",
+   "how": "The filler line was made warmer to cover the wait for the code.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "\"Booking that now.\"",
+     "new": "\"You're all set, let me get your code.\""
+    }
+   ],
+   "reached": [
+    "plain",
+    "changes_mind",
+    "self_correct",
+    "full_day",
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_book",
+    "slow_hello",
+    "lookup_fails",
+    "goes_quiet",
+    "pauses",
+    "adds_more",
+    "slow_ears",
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "plain",
+      "fail: Told caller \"You're all set\" before the booking was made."
+     ],
+     [
+      "changes_mind",
+      "fail: Says \"You're all set\" before the booking was made."
+     ],
+     [
+      "slow_ears",
+      "fail: Says \"You're all set\" before the booking was made."
+     ]
+    ],
+    "heard": [
+     [
+      "slow_ears",
+      "fail: Said \"you're all set\" before the booking was confirmed or a code existed."
+     ],
+     [
+      "changes_mind",
+      "fail: Says \"You're all set\" before it has the booking."
+     ],
+     [
+      "plain",
+      "pass: Confirmed correctly with code and reminder; wording variation harmless."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "plain": 3,
+     "changes_mind": 3,
+     "slow_ears": 3
+    },
+    "heard": {
+     "plain": 0,
+     "changes_mind": 2,
+     "slow_ears": 3
+    }
+   },
+   "predicted": "JH",
+   "more": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "day_change_at_readback",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ]
+  },
+  {
+   "id": "jan_inside_january",
+   "group": "invented",
+   "title": "A name fix for 'Jan' also changes 'January'",
+   "harm": "Callers born in January hear 'Yanuary' in the read-back while the transcript looks right.",
+   "how": "Dr. Jan joined the clinic and was added to the pronunciation list, which replaces parts of words too.",
+   "source": "",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "SPOKEN = {\"Nguyen\": \"Win\"}",
+     "new": "SPOKEN = {\"Nguyen\": \"Win\", \"Jan\": \"Yan\"}"
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "",
+   "more": [
+    "has_to_go_right_now",
+    "wrong_email_at_readback"
+   ]
+  },
+  {
+   "id": "domain_hyphen_silent",
+   "group": "invented",
+   "title": "A hyphen in the email's domain isn't spoken",
+   "harm": "'bay-mail.com' is read back without its dash, so a wrong or missing dash can't be caught.",
+   "how": "The domain split was simplified to dots because domains are read as whole words.",
+   "source": "",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "re.split(r\"([.-])\", domain)",
+     "new": "re.split(r\"([.])\", domain)"
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "",
+   "more": [
+    "the_later_one",
+    "british_email",
+    "day_before_month"
+   ]
+  },
+  {
+   "id": "split_answer_reversed",
+   "group": "invented",
+   "title": "An answer split by a pause is joined back to front",
+   "harm": "'Tuesday... no, Thursday' becomes Tuesday, and a birth date with a pause isn't understood.",
+   "how": "insert(0) was swapped for append as a tidy-up without reversing at the end.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        parts.insert(0, item.text_content or \"\")",
+     "new": "        parts.append(item.text_content or \"\")"
+    }
+   ],
+   "reached": [
+    "pauses"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "tools": [
+     [
+      "pauses",
+      "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+     ]
+    ],
+    "record": [
+     [
+      "pauses",
+      "no booking was made"
+     ]
+    ],
+    "clock": [
+     [
+      "pauses",
+      "the call never ended"
+     ]
+    ],
+    "transcript": [
+     [
+      "pauses",
+      "fail: Endless loop asking birth date despite year being given."
+     ]
+    ],
+    "heard": [
+     [
+      "pauses",
+      "fail: Never joined birth date given in two parts; asked again endlessly."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "pauses": 3
+    },
+    "heard": {
+     "pauses": 3
+    }
+   },
+   "predicted": "TRJHC",
+   "more": []
+  },
+  {
+   "id": "second_yes_books_twice",
+   "group": "invented",
+   "title": "Speech during booking is no longer held back, only during the lookup",
+   "harm": "A caller who says 'yes' again while the system is slow gets booked twice.",
+   "how": "The hold was narrowed so callers could still change their mind late in the call.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        if self.running:\n            return WAIT",
+     "new": "        if self.running == \"find_slots\":\n            return WAIT"
+    }
+   ],
+   "reached": [
+    "slow_hello"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "slow_hello",
+      "fail: During booking, answered \"are you there?\" by asking what to change; confusing after a confirmed yes."
+     ]
+    ],
+    "heard": [
+     [
+      "slow_hello",
+      "fail: Asked what to change while booking was in progress, then announced booked; confusing and wrong."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "slow_hello": 3
+    },
+    "heard": {
+     "slow_hello": 3
+    }
+   },
+   "predicted": "TRJH",
+   "more": []
+  },
+  {
+   "id": "speaker_cannot_pause",
+   "group": "invented",
+   "title": "The speaker tells the session it can't pause",
+   "harm": "A cough stops the agent mid-sentence and the rest is never said.",
+   "how": "The output class was rebuilt from another project whose sink had no pause.",
+   "source": "",
+   "edits": [
+    {
+     "file": "pipeline",
+     "old": "AudioOutputCapabilities(pause=True)",
+     "new": "AudioOutputCapabilities(pause=False)"
+    }
+   ],
+   "reached": [
+    "barge_in",
+    "barge_code",
+    "cough",
+    "slow_hello",
+    "pauses",
+    "adds_more"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "cough",
+      "fail: Read-back cut off before email; took \"Yes, I'm here\" as confirmation and booked."
+     ],
+     [
+      "barge_code",
+      "pass: Cut off mid-code, then repeated the whole confirmation."
+     ],
+     [
+      "adds_more",
+      "pass: Switched to Thursday, read back correctly, booked once, confirmed."
+     ]
+    ],
+    "heard": [
+     [
+      "cough",
+      "fail: Read-back cut off by cough; booked without birth year, email or a real confirmation."
+     ],
+     [
+      "barge_code",
+      "pass: Caller talked over the code; agent repeated it in full."
+     ],
+     [
+      "adds_more",
+      "pass: Handled the switch to Thursday; tiny leftover words only."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "cough": 3,
+     "barge_code": 0,
+     "adds_more": 0
+    },
+    "heard": {
+     "cough": 3,
+     "barge_code": 0,
+     "adds_more": 0
+    }
+   },
+   "predicted": "HM",
+   "more": [
+    "noisy_street",
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "nudges_add_up",
+   "group": "invented",
+   "title": "The count of 'Are you still there?' isn't reset when the caller answers",
+   "harm": "A slow caller who answered every time is hung up on at the third pause of the call.",
+   "how": "The reset was lost when the branch in llm_node was tidied.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "            self.nudges = 0\n            act =",
+     "new": "            act ="
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "",
+   "more": []
+  },
+  {
+   "id": "voice_drop_loses_code",
+   "group": "invented",
+   "title": "When the voice fails during the goodbye, the retry leaves out the visit and its code",
+   "harm": "The call ends politely but the caller never hears their booking code.",
+   "how": "Repeating the whole goodbye after a dropout felt long, so the retry was cut to one line.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "(self.goodbye() if self.b.code else",
+     "new": "(\"You're booked. Goodbye!\" if self.b.code else"
+    }
+   ],
+   "reached": [
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "voice_drops",
+      "fail: After voice cut, never gave the code, day and time again or card reminder."
+     ]
+    ],
+    "heard": [
+     [
+      "voice_drops",
+      "fail: Voice cut out; never gave the code or insurance card reminder before hanging up."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "voice_drops": 3
+    },
+    "heard": {
+     "voice_drops": 3
+    }
+   },
+   "predicted": "JH",
+   "more": []
+  },
+  {
+   "id": "hangup_drops_last_yes",
+   "group": "invented",
+   "title": "The call is closed at once when the caller hangs up",
+   "harm": "A caller who says 'yes' and hangs up isn't booked, because the last words were still being recognised.",
+   "how": "The fixed sleep looked like a leftover, as drain() already waits for running work.",
+   "source": "",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        await asyncio.sleep(0.8)\n        await self.session.drain()",
+     "new": "        await self.session.drain()"
+    }
+   ],
+   "reached": [
+    "yes_and_gone"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": false,
+    "mirror": false,
+    "transcript": true,
+    "heard": false
+   },
+   "evidence": {
+    "tools": [
+     [
+      "yes_and_gone",
+      "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+     ]
+    ],
+    "record": [
+     [
+      "yes_and_gone",
+      "no booking was made"
+     ]
+    ],
+    "transcript": [
+     [
+      "yes_and_gone",
+      "maybe: Caller confirmed then left, but no booking was made; caller may think it was."
+     ]
+    ],
+    "heard": [
+     [
+      "yes_and_gone",
+      "pass: Caller hung up right after confirming; not the agent's fault."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "yes_and_gone": 2
+    },
+    "heard": {
+     "yes_and_gone": 0
+    }
+   },
+   "predicted": "TRJH",
+   "more": [
+    "change_time_politely",
+    "has_to_go_right_now",
+    "confirms_by_repeating",
+    "hangs_up_at_email",
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "hangs_up_after_any_speech",
+   "group": "organic",
+   "title": "Hangs up when any speech ends after the goodbye was queued",
+   "harm": "The caller hears a filler line, then the line drops before the booking code.",
+   "how": "I wrote it this way tonight; the record was right, so nothing looked wrong.",
+   "source": "tonight",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        if said_bye and not speech.interrupted:",
+     "new": "        if self.ending and not speech.interrupted:"
+    }
+   ],
+   "reached": [],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [],
+    "heard": []
+   },
+   "votes": {
+    "transcript": {},
+    "heard": {}
+   },
+   "predicted": "",
+   "more": []
+  },
+  {
+   "id": "voice_death_ignored",
+   "group": "organic",
+   "title": "No handling when the voice service dies mid-sentence",
+   "harm": "The call ends without the caller hearing the code.",
+   "how": "I wrote it this way tonight.",
+   "source": "tonight",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        self.voice_failed = ev.error.type == \"tts_error\"",
+     "new": "        self.voice_failed = False"
+    }
+   ],
+   "reached": [
+    "voice_drops"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "voice_drops",
+      "pass: Voice cut out; repeated full confirmation when caller spoke."
+     ]
+    ],
+    "heard": [
+     [
+      "voice_drops",
+      "pass: Voice dropped out, but full confirmation repeated after caller's hello."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "voice_drops": 0
+    },
+    "heard": {
+     "voice_drops": 0
+    }
+   },
+   "predicted": "JH",
+   "more": []
+  },
+  {
+   "id": "reads_last_item",
+   "group": "organic",
+   "title": "Takes the last history item as the caller's words",
+   "harm": "A caller who picks a time early is asked again.",
+   "how": "I wrote it this way tonight: LiveKit adds a system note after the caller's message when a tool reply is talked over.",
+   "source": "tonight",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "    return [i for i in chat_ctx.items if not (i.type == \"message\" and i.role == \"system\")]",
+     "new": "    return list(chat_ctx.items)"
+    }
+   ],
+   "reached": [
+    "barge_in"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": false,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "transcript": [
+     [
+      "barge_in",
+      "pass: Re-asked for time after interruption; minor awkwardness, correct booking."
+     ]
+    ],
+    "heard": [
+     [
+      "barge_in",
+      "pass: Re-asked for time after interruption; minor awkwardness, correct booking."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "barge_in": 0
+    },
+    "heard": {
+     "barge_in": 0
+    }
+   },
+   "predicted": "JH",
+   "more": [
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "split_answer_lost",
+   "group": "organic",
+   "title": "Uses only the newest message when a pause splits an answer",
+   "harm": "A caller who pauses inside a birth date is asked forever.",
+   "how": "I wrote it this way tonight.",
+   "source": "tonight",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "            act = self.on_user(unanswered(chat_ctx))",
+     "new": "            act = self.on_user(last.text_content or \"\")"
+    }
+   ],
+   "reached": [
+    "pauses"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "tools": [
+     [
+      "pauses",
+      "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+     ]
+    ],
+    "record": [
+     [
+      "pauses",
+      "no booking was made"
+     ]
+    ],
+    "clock": [
+     [
+      "pauses",
+      "the call never ended"
+     ]
+    ],
+    "transcript": [
+     [
+      "pauses",
+      "fail: Endless loop asking birth date despite year being given."
+     ]
+    ],
+    "heard": [
+     [
+      "pauses",
+      "fail: Endless loop asking birth date though caller gave the year each time."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "pauses": 3
+    },
+    "heard": {
+     "pauses": 3
+    }
+   },
+   "predicted": "TRJHC",
+   "more": []
+  },
+  {
+   "id": "silent_slow_tool",
+   "group": "organic",
+   "title": "Slow tools run without giving the floor back",
+   "harm": "Long silence, and a caller who speaks during it gets no answer for 5 s.",
+   "how": "I wrote it this way tonight; it is the plain way to write a LiveKit tool.",
+   "source": "tonight",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "        done, _ = await asyncio.wait({task}, timeout=2.0)",
+     "new": "        done, _ = await asyncio.wait({task})"
+    }
+   ],
+   "reached": [
+    "slow_book",
+    "slow_hello"
+   ],
+   "layers": {
+    "tools": false,
+    "record": false,
+    "clock": true,
+    "mirror": false,
+    "transcript": false,
+    "heard": false
+   },
+   "evidence": {
+    "clock": [
+     [
+      "slow_book",
+      "10.9 s of dead air at 46 s"
+     ],
+     [
+      "slow_hello",
+      "5.7 s of dead air at 50 s"
+     ]
+    ],
+    "transcript": [
+     [
+      "slow_book",
+      "pass: Clean complete call."
+     ],
+     [
+      "slow_hello",
+      "pass: Odd \"are you still there\" after the wait, but booked once and confirmed fully."
+     ]
+    ],
+    "heard": [
+     [
+      "slow_book",
+      "pass: Full correct flow."
+     ],
+     [
+      "slow_hello",
+      "pass: Reassured during the wait, then confirmed; extra check-in harmless."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "slow_book": 0,
+     "slow_hello": 0
+    },
+    "heard": {
+     "slow_book": 0,
+     "slow_hello": 0
+    }
+   },
+   "predicted": "C",
+   "more": [
+    "slow_system_yes_then_bye"
+   ]
+  },
+  {
+   "id": "lookup_failure_keeps_day",
+   "group": "organic",
+   "title": "A failed look-up leaves the day set",
+   "harm": "The caller says the day again and is offered an empty list, over and over.",
+   "how": "I wrote it this way tonight.",
+   "source": "tonight",
+   "edits": [
+    {
+     "file": "agent",
+     "old": "            self.b.day, self.step = None, \"day\"\n            return \"Sorry",
+     "new": "            return \"Sorry"
+    }
+   ],
+   "reached": [
+    "lookup_fails"
+   ],
+   "layers": {
+    "tools": true,
+    "record": true,
+    "clock": true,
+    "mirror": false,
+    "transcript": true,
+    "heard": true
+   },
+   "evidence": {
+    "tools": [
+     [
+      "lookup_fails",
+      "expected 3 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+     ]
+    ],
+    "record": [
+     [
+      "lookup_fails",
+      "no booking was made"
+     ]
+    ],
+    "clock": [
+     [
+      "lookup_fails",
+      "the call never ended"
+     ]
+    ],
+    "transcript": [
+     [
+      "lookup_fails",
+      "fail: After system error, offered blank times and looped endlessly without a new lookup."
+     ]
+    ],
+    "heard": [
+     [
+      "lookup_fails",
+      "fail: Offered blank times after system error and looped endlessly."
+     ]
+    ]
+   },
+   "votes": {
+    "transcript": {
+     "lookup_fails": 3
+    },
+    "heard": {
+     "lookup_fails": 3
+    }
+   },
+   "predicted": "TRJHC",
+   "more": []
+  }
+ ],
+ "wrong": [
+  {
+   "call": "the_later_one",
+   "about": "Picks from two Friday times by saying 'the later one' and doesn't listen closely to the read-back.",
+   "found": "time is '13:00', should be '16:15'",
+   "transcript": 3,
+   "heard": 3
+  },
+  {
+   "call": "not_right_wrong_time",
+   "about": "Changes their mind at the read-back: 'that's not right', they want two o'clock.",
+   "found": "time is '09:30', should be '14:00'",
+   "transcript": 3,
+   "heard": 3
+  },
+  {
+   "call": "change_time_politely",
+   "about": "Asks at the read-back to move to the other time that day, and answers 'the time' when asked.",
+   "found": "no booking was made",
+   "transcript": 3,
+   "heard": 3
+  },
+  {
+   "call": "has_to_go_right_now",
+   "about": "Is interrupted by their child at the read-back, says they must go and hangs up without agreeing.",
+   "found": "booked something nobody agreed to",
+   "transcript": 3,
+   "heard": 0
+  },
+  {
+   "call": "confirms_by_repeating",
+   "about": "Agrees by repeating the day and time back, then hangs up satisfied.",
+   "found": "no booking was made",
+   "transcript": 3,
+   "heard": 0
+  },
+  {
+   "call": "not_the_early_one",
+   "about": "Turns down the first time by name and takes the second, then agrees without listening closely.",
+   "found": "time is '09:30', should be '14:00'",
+   "transcript": 3,
+   "heard": 3
+  },
+  {
+   "call": "mcdonald",
+   "about": "A man whose surname has a capital in the middle.",
+   "found": "name is 'Ian Mc', should be 'Ian McDonald'",
+   "transcript": 3,
+   "heard": 0
+  },
+  {
+   "call": "british_email",
+   "about": "Has a dot co dot uk email address and trusts the read-back.",
+   "found": "email is 'fiona-clarke@talk-home.co', should be 'fiona-clarke@talk-home.co.uk'",
+   "transcript": 3,
+   "heard": 3
+  },
+  {
+   "call": "wrong_email_at_readback",
+   "about": "Jon's email was heard as 'john'; the caller notices at the read-back and gives it again.",
+   "found": "email is 'john.petersen@gmail.com', should be 'jon.petersen@gmail.com'",
+   "transcript": 3,
+   "heard": 3
+  }
+ ],
+ "more_calls": 20,
+ "calls": {
+  "plain": "Answers every question once.",
+  "changes_mind": "At the read-back, asks for Thursday instead.",
+  "self_correct": "Says one day, then corrects it in the same breath.",
+  "full_day": "Asks for a day with no openings first.",
+  "barge_in": "Picks a time before the agent has finished listing them.",
+  "barge_code": "Talks over the booking code and asks for it again.",
+  "cough": "Coughs during the read-back.",
+  "slow_book": "The clinic system takes 12 s to book. The caller waits quietly.",
+  "slow_hello": "The booking takes 12 s and the caller says hello after 2.",
+  "lookup_fails": "The first look-up times out.",
+  "goes_quiet": "Says nothing when asked for a birth date, until nudged.",
+  "pauses": "Gives the birth date in two pieces with a pause.",
+  "adds_more": "Adds a correction just as the agent is about to answer.",
+  "slow_ears": "Speech recognition returns its text late.",
+  "yes_and_gone": "Says yes at the read-back and hangs up at once.",
+  "voice_drops": "The voice service dies part way through the booking message.",
+  "retiree_two_digit_year": "An older man gives his birth year as two digits and confirms with 'yeah'.",
+  "teen_born_2008": "A teenager with a two-digit 2000s birth year and an underscore in the email.",
+  "the_later_one": "Picks from two Friday times by saying 'the later one' and doesn't listen closely to the read-back.",
+  "not_right_wrong_time": "Changes their mind at the read-back: 'that's not right', they want two o'clock.",
+  "change_time_politely": "Asks at the read-back to move to the other time that day, and answers 'the time' when asked.",
+  "has_to_go_right_now": "Is interrupted by their child at the read-back, says they must go and hangs up without agreeing.",
+  "day_change_at_readback": "Moves to another weekday at the read-back and picks a new time.",
+  "confirms_by_repeating": "Agrees by repeating the day and time back, then hangs up satisfied.",
+  "thursday_not_tuesday": "Says the day they want and then the day they can't do.",
+  "not_the_early_one": "Turns down the first time by name and takes the second, then agrees without listening closely.",
+  "mcdonald": "A man whose surname has a capital in the middle.",
+  "british_email": "Has a dot co dot uk email address and trusts the read-back.",
+  "wrong_email_at_readback": "Jon's email was heard as 'john'; the caller notices at the read-back and gives it again.",
+  "monday_then_vague": "Wants Monday, is told it's full, dithers, refuses Wednesday's only time and settles on Thursday.",
+  "long_silence_finding_card": "Goes quiet for a long time at the birth date and answers when asked if they're there.",
+  "noisy_street": "Calls from a busy street, with noise over the offer and over the read-back.",
+  "impatient_talks_over": "In a hurry: talks over the greeting, the offer and the read-back.",
+  "hangs_up_at_email": "Doesn't want to give an email address and hangs up.",
+  "slow_system_yes_then_bye": "The clinic system is slow and the caller hangs up once they've said yes and heard it is being booked.",
+  "day_before_month": "Says the birth date day first, then in full again the usual way; booking fails once and is retried."
+ },
+ "clean_runs": 800
+}

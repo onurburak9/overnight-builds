@@ -1,0 +1,42 @@
+{
+ "82c9b": {
+  "bug": "unheard_words_kept",
+  "call": "pauses",
+  "kind": "history"
+ },
+ "b791f": {
+  "bug": "unheard_words_kept",
+  "call": "pauses",
+  "kind": "heard"
+ },
+ "0ed9c": {
+  "bug": "clean",
+  "call": "pauses",
+  "kind": "history"
+ },
+ "ee661": {
+  "bug": "clean",
+  "call": "pauses",
+  "kind": "heard"
+ },
+ "7f83d": {
+  "bug": "clean",
+  "call": "cough",
+  "kind": "history"
+ },
+ "1a8c8": {
+  "bug": "clean",
+  "call": "cough",
+  "kind": "heard"
+ },
+ "504ed": {
+  "bug": "clean",
+  "call": "barge_code",
+  "kind": "history"
+ },
+ "39f62": {
+  "bug": "clean",
+  "call": "barge_code",
+  "kind": "heard"
+ }
+}

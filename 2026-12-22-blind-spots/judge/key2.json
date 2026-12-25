@@ -1,0 +1,372 @@
+{
+ "8165a": {
+  "bug": "clean",
+  "call": "plain",
+  "kind": "history"
+ },
+ "a6dd2": {
+  "bug": "clean",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "65066": {
+  "bug": "clean",
+  "call": "changes_mind",
+  "kind": "history"
+ },
+ "7b21f": {
+  "bug": "clean",
+  "call": "changes_mind",
+  "kind": "heard"
+ },
+ "62e1f": {
+  "bug": "clean",
+  "call": "self_correct",
+  "kind": "history"
+ },
+ "3ae97": {
+  "bug": "clean",
+  "call": "self_correct",
+  "kind": "heard"
+ },
+ "95ab9": {
+  "bug": "clean",
+  "call": "full_day",
+  "kind": "history"
+ },
+ "f3d54": {
+  "bug": "clean",
+  "call": "full_day",
+  "kind": "heard"
+ },
+ "79c24": {
+  "bug": "clean",
+  "call": "barge_in",
+  "kind": "history"
+ },
+ "4a7b3": {
+  "bug": "clean",
+  "call": "barge_in",
+  "kind": "heard"
+ },
+ "013e0": {
+  "bug": "clean",
+  "call": "barge_code",
+  "kind": "history"
+ },
+ "8f545": {
+  "bug": "clean",
+  "call": "barge_code",
+  "kind": "heard"
+ },
+ "0e840": {
+  "bug": "clean",
+  "call": "cough",
+  "kind": "history"
+ },
+ "fe8a7": {
+  "bug": "clean",
+  "call": "cough",
+  "kind": "heard"
+ },
+ "58697": {
+  "bug": "clean",
+  "call": "slow_book",
+  "kind": "history"
+ },
+ "61e8f": {
+  "bug": "clean",
+  "call": "slow_book",
+  "kind": "heard"
+ },
+ "c6f07": {
+  "bug": "clean",
+  "call": "slow_hello",
+  "kind": "history"
+ },
+ "5da1a": {
+  "bug": "clean",
+  "call": "slow_hello",
+  "kind": "heard"
+ },
+ "a9b8e": {
+  "bug": "clean",
+  "call": "lookup_fails",
+  "kind": "history"
+ },
+ "a4995": {
+  "bug": "clean",
+  "call": "lookup_fails",
+  "kind": "heard"
+ },
+ "3c0fd": {
+  "bug": "clean",
+  "call": "goes_quiet",
+  "kind": "history"
+ },
+ "2ca32": {
+  "bug": "clean",
+  "call": "goes_quiet",
+  "kind": "heard"
+ },
+ "854d1": {
+  "bug": "clean",
+  "call": "pauses",
+  "kind": "history"
+ },
+ "f077d": {
+  "bug": "clean",
+  "call": "pauses",
+  "kind": "heard"
+ },
+ "68f2a": {
+  "bug": "clean",
+  "call": "adds_more",
+  "kind": "history"
+ },
+ "7381a": {
+  "bug": "clean",
+  "call": "adds_more",
+  "kind": "heard"
+ },
+ "6224e": {
+  "bug": "clean",
+  "call": "slow_ears",
+  "kind": "history"
+ },
+ "24cdd": {
+  "bug": "clean",
+  "call": "slow_ears",
+  "kind": "heard"
+ },
+ "29722": {
+  "bug": "clean",
+  "call": "yes_and_gone",
+  "kind": "history"
+ },
+ "6677b": {
+  "bug": "clean",
+  "call": "yes_and_gone",
+  "kind": "heard"
+ },
+ "e0127": {
+  "bug": "clean",
+  "call": "voice_drops",
+  "kind": "history"
+ },
+ "2710a": {
+  "bug": "clean",
+  "call": "voice_drops",
+  "kind": "heard"
+ },
+ "2cef9": {
+  "bug": "unheard_words_kept",
+  "call": "barge_in",
+  "kind": "history"
+ },
+ "3099e": {
+  "bug": "unheard_words_kept",
+  "call": "barge_in",
+  "kind": "heard"
+ },
+ "ec277": {
+  "bug": "unheard_words_kept",
+  "call": "yes_and_gone",
+  "kind": "history"
+ },
+ "289e1": {
+  "bug": "unheard_words_kept",
+  "call": "yes_and_gone",
+  "kind": "heard"
+ },
+ "36841": {
+  "bug": "reply_starts_over_caller",
+  "call": "slow_hello",
+  "kind": "history"
+ },
+ "8b399": {
+  "bug": "reply_starts_over_caller",
+  "call": "slow_hello",
+  "kind": "heard"
+ },
+ "ce275": {
+  "bug": "last_sentence_never_voiced",
+  "call": "plain",
+  "kind": "history"
+ },
+ "46d4e": {
+  "bug": "last_sentence_never_voiced",
+  "call": "plain",
+  "kind": "heard"
+ },
+ "c4c6a": {
+  "bug": "last_sentence_never_voiced",
+  "call": "full_day",
+  "kind": "history"
+ },
+ "068cb": {
+  "bug": "last_sentence_never_voiced",
+  "call": "full_day",
+  "kind": "heard"
+ },
+ "30bcf": {
+  "bug": "words_cut_in_half",
+  "call": "changes_mind",
+  "kind": "history"
+ },
+ "4b794": {
+  "bug": "words_cut_in_half",
+  "call": "changes_mind",
+  "kind": "heard"
+ },
+ "98b24": {
+  "bug": "words_cut_in_half",
+  "call": "lookup_fails",
+  "kind": "history"
+ },
+ "2f03a": {
+  "bug": "words_cut_in_half",
+  "call": "lookup_fails",
+  "kind": "heard"
+ },
+ "7ad4f": {
+  "bug": "email_symbols_silent",
+  "call": "barge_code",
+  "kind": "history"
+ },
+ "2d242": {
+  "bug": "email_symbols_silent",
+  "call": "barge_code",
+  "kind": "heard"
+ },
+ "eeba4": {
+  "bug": "email_symbols_silent",
+  "call": "adds_more",
+  "kind": "history"
+ },
+ "3a16d": {
+  "bug": "email_symbols_silent",
+  "call": "adds_more",
+  "kind": "heard"
+ },
+ "19ddd": {
+  "bug": "two_digit_year_literal",
+  "call": "changes_mind",
+  "kind": "history"
+ },
+ "77795": {
+  "bug": "two_digit_year_literal",
+  "call": "changes_mind",
+  "kind": "heard"
+ },
+ "c221d": {
+  "bug": "two_digit_year_literal",
+  "call": "slow_ears",
+  "kind": "history"
+ },
+ "d5aa8": {
+  "bug": "two_digit_year_literal",
+  "call": "slow_ears",
+  "kind": "heard"
+ },
+ "faa26": {
+  "bug": "nudged_while_waiting",
+  "call": "slow_hello",
+  "kind": "history"
+ },
+ "891dc": {
+  "bug": "nudged_while_waiting",
+  "call": "slow_hello",
+  "kind": "heard"
+ },
+ "24395": {
+  "bug": "goodbye_cut_by_shutdown",
+  "call": "cough",
+  "kind": "history"
+ },
+ "1240f": {
+  "bug": "goodbye_cut_by_shutdown",
+  "call": "cough",
+  "kind": "heard"
+ },
+ "09a1b": {
+  "bug": "goodbye_cut_by_shutdown",
+  "call": "adds_more",
+  "kind": "history"
+ },
+ "485bf": {
+  "bug": "goodbye_cut_by_shutdown",
+  "call": "adds_more",
+  "kind": "heard"
+ },
+ "cdf3c": {
+  "bug": "readback_without_year",
+  "call": "cough",
+  "kind": "history"
+ },
+ "63533": {
+  "bug": "readback_without_year",
+  "call": "cough",
+  "kind": "heard"
+ },
+ "db316": {
+  "bug": "readback_without_year",
+  "call": "barge_code",
+  "kind": "history"
+ },
+ "80879": {
+  "bug": "readback_without_year",
+  "call": "barge_code",
+  "kind": "heard"
+ },
+ "82834": {
+  "bug": "all_set_before_booked",
+  "call": "changes_mind",
+  "kind": "history"
+ },
+ "c1ceb": {
+  "bug": "all_set_before_booked",
+  "call": "changes_mind",
+  "kind": "heard"
+ },
+ "9e4d4": {
+  "bug": "all_set_before_booked",
+  "call": "slow_ears",
+  "kind": "history"
+ },
+ "28643": {
+  "bug": "all_set_before_booked",
+  "call": "slow_ears",
+  "kind": "heard"
+ },
+ "b8185": {
+  "bug": "speaker_cannot_pause",
+  "call": "barge_code",
+  "kind": "history"
+ },
+ "19160": {
+  "bug": "speaker_cannot_pause",
+  "call": "barge_code",
+  "kind": "heard"
+ },
+ "6c9a5": {
+  "bug": "speaker_cannot_pause",
+  "call": "adds_more",
+  "kind": "history"
+ },
+ "1d2a0": {
+  "bug": "speaker_cannot_pause",
+  "call": "adds_more",
+  "kind": "heard"
+ },
+ "0b529": {
+  "bug": "silent_slow_tool",
+  "call": "slow_hello",
+  "kind": "history"
+ },
+ "3d62e": {
+  "bug": "silent_slow_tool",
+  "call": "slow_hello",
+  "kind": "heard"
+ }
+}
