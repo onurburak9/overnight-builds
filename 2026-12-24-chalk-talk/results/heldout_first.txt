@@ -1,0 +1,32 @@
+
+mix
+last touch                 {"touched":43.5,"untouched":66.8,"all":52.7,"sentence":21.4}
+nearest in time            {"touched":68.8,"untouched":77.2,"all":72.1,"sentence":45.5}
+k-th word, k-th touch      {"touched":83.5,"untouched":88.9,"all":85.7,"sentence":66.1}
+order + type, no time      {"touched":90.9,"untouched":87.8,"all":89.7,"sentence":76.6}
+order + time, no type      {"touched":92.1,"untouched":89.2,"all":90.9,"sentence":77.4}
+fusion                     {"touched":96.6,"untouched":91.3,"all":94.5,"sentence":84.5}
+
+first
+last touch                 {"touched":43.2,"untouched":66.9,"all":52.6,"sentence":21.8}
+nearest in time            {"touched":59.6,"untouched":74.2,"all":65.4,"sentence":36.4}
+k-th word, k-th touch      {"touched":84.1,"untouched":88.4,"all":85.9,"sentence":66.6}
+order + type, no time      {"touched":90.7,"untouched":87.6,"all":89.5,"sentence":75.9}
+order + time, no type      {"touched":90.3,"untouched":88.7,"all":89.7,"sentence":74.9}
+fusion                     {"touched":95.4,"untouched":90.9,"all":93.6,"sentence":82.8}
+
+together
+last touch                 {"touched":44.1,"untouched":66.9,"all":53.2,"sentence":21.5}
+nearest in time            {"touched":91.8,"untouched":81.9,"all":87.9,"sentence":67.4}
+k-th word, k-th touch      {"touched":82.8,"untouched":88.8,"all":85.2,"sentence":65.4}
+order + type, no time      {"touched":91.3,"untouched":88.1,"all":90,"sentence":77.4}
+order + time, no type      {"touched":95.5,"untouched":90.8,"all":93.6,"sentence":81.9}
+fusion                     {"touched":97.7,"untouched":92.2,"all":95.5,"sentence":86.5}
+
+after
+last touch                 {"touched":44.9,"untouched":66.9,"all":53.6,"sentence":22}
+nearest in time            {"touched":66.5,"untouched":81,"all":72.3,"sentence":41.1}
+k-th word, k-th touch      {"touched":80.7,"untouched":88.4,"all":83.7,"sentence":63.7}
+order + type, no time      {"touched":91.9,"untouched":87.8,"all":90.3,"sentence":78.7}
+order + time, no type      {"touched":89.1,"untouched":87.8,"all":88.6,"sentence":74.3}
+fusion                     {"touched":94.7,"untouched":91.2,"all":93.3,"sentence":82.5}

@@ -1,0 +1,1630 @@
+{
+ "system": "You turn what a basketball fan or coach says while touching a play board into play steps.\nCourt in feet: x 0-50 left to right, y 0 at the baseline up to 47, hoop at (25,5). Offense O1-O5 (\"one\"..\"five\"), defense X1-X5 (\"x two\").\nNamed places: rim (25,6), corners (3,3) (47,3), wings (7,24) (43,24), elbows (17,19) (33,19), blocks (18,7) (32,7), top of the key (25,30).\nThe touches are listed after the words, in the order they were made. People often touch up to a second BEFORE the word, sometimes after it. A touch may be a stray. \"he\" often has no touch and refers back.\nOn a self-correction keep only the corrected version. The ball holder's movement is \"dribble\"; everyone else's is \"move\".\nIf a \"he\", \"him\", \"here\" or \"there\" can't be settled, don't guess: put a short question in \"ask\".\nAnswer with JSON only: {\"steps\":[{\"act\":\"move|dribble|pass|handoff|screen|shoot|mark\",\"who\":\"O5\",\"to\":[24,29] or \"O2\" for a pass,\"for\":\"O1\" (screens only),\"with_prev\":true (same time as the step before)}],\"ask\":null}",
+ "turns": [
+  {
+   "id": "h01",
+   "user": "Ball starts with O1.\nfive comes up sets the ball screen right here and he turns the corner down to here\ntouches in order: #1 touch (28,28); #2 touch (26,31) near O1; #3 touch (34,13) near X5",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      29,
+      28
+     ],
+     "for": "O1"
+    },
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      34,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "user": "Ball starts with O1.\nhe runs all the way over to here\ntouches in order: #1 touch (30,9); #2 touch (17,15) near X4; #3 touch (46,18)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      46,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h03",
+   "user": "Ball starts with O1.\nnotice how this player lifts to here just as that player seals down here\ntouches in order: #1 touch (44,24) near O3; #2 touch (38,31); #3 touch (33,17) near O5; #4 touch (30,7)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      37,
+      30
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      31,
+      6
+     ],
+     "with_prev": true
+    }
+   ]
+  },
+  {
+   "id": "h04",
+   "user": "Ball starts with O3.\ndump it down to him he finishes\ntouches in order: #1 touch (33,19) near O5",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O3",
+     "to": "O5"
+    },
+    {
+     "act": "shoot",
+     "who": "O5"
+    }
+   ]
+  },
+  {
+   "id": "h05",
+   "user": "Ball starts with O1.\nalright we're gonna pin down for him with him right about here and he pops out to the top\ntouches in order: #1 touch (42,23) near O3; #2 touch (33,17) near O5; #3 touch (40,18)",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      39,
+      18
+     ],
+     "for": "O3"
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      25,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h06",
+   "user": "Ball starts with O1.\nokay so um he passes to him and then uh then he sort of like loops around to to here\ntouches in order: #1 touch (25,30) near O1; #2 touch (8,25) near O2; #3 touch (5,9)",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O2"
+    },
+    {
+     "act": "move",
+     "who": "O1",
+     "to": [
+      5,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h07",
+   "user": "Ball starts with O1.\nnah give it to this guy i mean this guy\ntouches in order: #1 touch (16,16) near O4; #2 touch (33,17) near O5",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O5"
+    }
+   ]
+  },
+  {
+   "id": "h08",
+   "user": "Ball starts with O1.\nfour short corner\ntouches in order: none",
+   "want": [
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      12,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h09",
+   "user": "Ball starts with O2.\nempty the side four to the opposite block then two attacks baseline to here\ntouches in order: #1 touch (15,5)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      32,
+      7
+     ]
+    },
+    {
+     "act": "dribble",
+     "who": "O2",
+     "to": [
+      15,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10",
+   "user": "Ball starts with O1.\nmy guy goes zoom over here and then he goes zoom over there\ntouches in order: #1 touch (8,23) near O2; #2 touch (6,9); #3 touch (13,31); #4 touch (37,31)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      13,
+      31
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      37,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11",
+   "user": "Ball starts with O1.\nthe help comes from him he steps to here which leaves him open so mark him\ntouches in order: #1 touch (32,13) near X5; #2 touch (26,10); #3 touch (33,17) near O5",
+   "want": [
+    {
+     "act": "move",
+     "who": "X5",
+     "to": [
+      26,
+      10
+     ]
+    },
+    {
+     "act": "mark",
+     "who": "O5"
+    }
+   ]
+  },
+  {
+   "id": "h12",
+   "user": "Ball starts with O1.\ndribbles left to here dishes to him back to one he fires\ntouches in order: #1 touch (12,25); #2 touch (16,16) near O4",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      12,
+      25
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O4"
+    },
+    {
+     "act": "pass",
+     "who": "O4",
+     "to": "O1"
+    },
+    {
+     "act": "shoot",
+     "who": "O1"
+    }
+   ]
+  },
+  {
+   "id": "h13",
+   "user": "Ball starts with O1.\nthis man he go to here and he pass to him\ntouches in order: #1 touch (33,17) near O5; #2 touch (23,10); #3 touch (25,29) near O1",
+   "want": [
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      23,
+      11
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O5"
+    }
+   ]
+  },
+  {
+   "id": "h14",
+   "user": "Ball starts with O1.\nx three stunts to the right elbow and recovers here\ntouches in order: #1 touch (45,22) near O3",
+   "want": [
+    {
+     "act": "move",
+     "who": "X3",
+     "to": [
+      33,
+      19
+     ]
+    },
+    {
+     "act": "move",
+     "who": "X3",
+     "to": [
+      44,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h15",
+   "user": "Ball starts with O1.\nhim there him there\ntouches in order: #1 drag (17,18) near O4 to (6,3); #2 drag (32,17) near O5 to (45,3)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      45,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h16",
+   "user": "Ball starts with O1.\nso this whole area is wide open send him down into it\ntouches in order: #1 circle (42,10); #2 touch (43,24) near O3",
+   "want": [
+    {
+     "act": "mark",
+     "to": [
+      43,
+      10
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      43,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h17",
+   "user": "Ball starts with O1.\nso he no no hang on he comes across the the baseline to about here\ntouches in order: #1 touch (7,24) near O2; #2 touch (43,24) near O3; #3 touch (8,3)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      8,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h18",
+   "user": "Ball starts with O3.\nflare screen for two four sets it here two fades to the left corner skip pass from three\ntouches in order: #1 touch (12,22) near X2",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O4",
+     "to": [
+      12,
+      23
+     ],
+     "for": "O2"
+    },
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      3,
+      3
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O3",
+     "to": "O2"
+    }
+   ]
+  },
+  {
+   "id": "h19",
+   "user": "Ball starts with O5.\ncan he shoot from there\ntouches in order: #1 touch (33,19) near O5; #2 touch (5,13)",
+   "want": [
+    {
+     "act": "shoot",
+     "who": "O5",
+     "to": [
+      5,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h20",
+   "user": "Ball starts with O4.\nthe cutter gets to the rim and he drops it off to him\ntouches in order: #1 touch (7,23) near O2; #2 touch (18,17) near O4",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      25,
+      6
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O4",
+     "to": "O2"
+    }
+   ]
+  },
+  {
+   "id": "h21",
+   "user": "Ball starts with O1.\nhighlight x one and x four for me\ntouches in order: none",
+   "want": [
+    {
+     "act": "mark",
+     "who": "X1"
+    },
+    {
+     "act": "mark",
+     "who": "X4"
+    }
+   ]
+  },
+  {
+   "id": "h22",
+   "user": "Ball starts with O1.\nhere him now pass\ntouches in order: #1 touch (18,6); #2 touch (5,24) near O2",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      19,
+      6
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O2"
+    }
+   ]
+  },
+  {
+   "id": "h23",
+   "user": "Ball starts with O1.\ni need him to hedge out to here then sprint back home to where he started there\ntouches in order: #1 touch (19,13) near X4; #2 touch (29,31)",
+   "want": [
+    {
+     "act": "move",
+     "who": "X4",
+     "to": [
+      28,
+      31
+     ]
+    },
+    {
+     "act": "move",
+     "who": "X4",
+     "to": [
+      18,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h24",
+   "user": "Ball starts with O1.\nuh just swing it him and then him\ntouches in order: #1 touch (7,24) near O2; #2 touch (30,39); #3 touch (17,16) near O4",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O2"
+    },
+    {
+     "act": "pass",
+     "who": "O2",
+     "to": "O4"
+    }
+   ]
+  },
+  {
+   "id": "h25",
+   "user": "Ball starts with O1.\nthe thing is he's kind of in the way so i'd move him to like here or no like all the way here\ntouches in order: #1 touch (34,16) near O5; #2 touch (41,9); #3 touch (46,7)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      46,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h26",
+   "user": "Ball starts with O1.\nhe throws to him and gets the handoff right back\ntouches in order: #1 touch (24,30) near O1; #2 touch (8,25) near O2",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O2"
+    },
+    {
+     "act": "handoff",
+     "who": "O2",
+     "to": "O1"
+    }
+   ]
+  },
+  {
+   "id": "h27",
+   "user": "Ball starts with O1.\nspain action him with the screen here he dives here and him with the back screen here\ntouches in order: #1 touch (32,18) near O5; #2 touch (22,29) near O1; #3 touch (24,10); #4 touch (43,25) near O3; #5 touch (24,17)",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      22,
+      29
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      24,
+      9
+     ]
+    },
+    {
+     "act": "screen",
+     "who": "O3",
+     "to": [
+      24,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h28",
+   "user": "Ball starts with O1.\none keeps it rim finish\ntouches in order: none",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      25,
+      6
+     ]
+    },
+    {
+     "act": "shoot",
+     "who": "O1"
+    }
+   ]
+  },
+  {
+   "id": "h29",
+   "user": "Ball starts with O1.\nhe and he switch places\ntouches in order: #1 touch (8,24) near O2; #2 touch (44,23) near O3",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      43,
+      24
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      7,
+      24
+     ],
+     "with_prev": true
+    }
+   ]
+  },
+  {
+   "id": "h30",
+   "user": "Ball starts with O1.\nfirst he dribble here after he go corner after pass after he shoot\ntouches in order: #1 touch (25,30) near O1; #2 touch (37,28); #3 touch (44,25) near O3; #4 touch (47,6); #5 touch (39,27)",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      36,
+      28
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      47,
+      5
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O3"
+    },
+    {
+     "act": "shoot",
+     "who": "O3"
+    }
+   ]
+  },
+  {
+   "id": "h31",
+   "user": "Ball starts with O1.\nso if he digs down to here then mark two because he's wide open\ntouches in order: #1 touch (10,21) near X2; #2 touch (14,14)",
+   "want": [
+    {
+     "act": "move",
+     "who": "X2",
+     "to": [
+      14,
+      15
+     ]
+    },
+    {
+     "act": "mark",
+     "who": "O2"
+    }
+   ]
+  },
+  {
+   "id": "h32",
+   "user": "Ball starts with O1.\nput him there and put him there oh and put him in the dunker spot\ntouches in order: #1 touch (17,17) near O4; #2 touch (2,21); #3 touch (33,17) near O5; #4 touch (48,13); #5 touch (44,24) near O3",
+   "want": [
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      2,
+      20
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      47,
+      13
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      36,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h33",
+   "user": "Ball starts with O1.\nzipper cut two goes up the lane line to the top here catches it from him\ntouches in order: #1 touch (22,32); #2 touch (26,30) near O1",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      22,
+      32
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O2"
+    }
+   ]
+  },
+  {
+   "id": "h34",
+   "user": "Ball starts with O1.\num he he goes to the what do you call it this spot the free throw thing\ntouches in order: #1 touch (44,25) near O3; #2 touch (33,18) near O5",
+   "want": [
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      34,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h35",
+   "user": "Ball starts with O4.\nbackdoor him to the rim him with the bounce pass\ntouches in order: #1 touch (6,24) near O2; #2 touch (17,16) near O4",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      25,
+      6
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O4",
+     "to": "O2"
+    }
+   ]
+  },
+  {
+   "id": "h36",
+   "user": "Ball starts with O1.\nx five down here\ntouches in order: #1 touch (32,5)",
+   "want": [
+    {
+     "act": "move",
+     "who": "X5",
+     "to": [
+      33,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h37",
+   "user": "Ball starts with O1.\ndrag screen early he plants himself here one snakes it back to the middle floater\ntouches in order: #1 touch (16,18) near O4; #2 touch (20,30); #3 touch (24,17)",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O4",
+     "to": [
+      20,
+      29
+     ]
+    },
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      24,
+      17
+     ]
+    },
+    {
+     "act": "shoot",
+     "who": "O1"
+    }
+   ]
+  },
+  {
+   "id": "h38",
+   "user": "Ball starts with O1.\nwhat about if he just lobs it to him while he's running to the basket\ntouches in order: #1 touch (24,30) near O1; #2 touch (32,17) near O5",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O5"
+    },
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      25,
+      6
+     ],
+     "with_prev": true
+    }
+   ]
+  },
+  {
+   "id": "h39",
+   "user": "Ball starts with O1.\npass to him oops to him and then he dunks it\ntouches in order: #1 touch (7,24) near O2; #2 touch (44,24) near O3",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O3"
+    },
+    {
+     "act": "shoot",
+     "who": "O3"
+    }
+   ]
+  },
+  {
+   "id": "h40",
+   "user": "Ball starts with O2.\nlet's get him posting up on the left block entry comes from him\ntouches in order: #1 touch (20,37); #2 touch (32,17) near O5; #3 touch (7,24) near O2",
+   "want": [
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      18,
+      7
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O2",
+     "to": "O5"
+    }
+   ]
+  },
+  {
+   "id": "h41",
+   "user": "Ball starts with O1.\ni'd circle this pocket and have him flash there\ntouches in order: #1 circle (24,12); #2 touch (16,17) near O4",
+   "want": [
+    {
+     "act": "mark",
+     "to": [
+      25,
+      13
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      25,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h42",
+   "user": "Ball starts with O1.\nscreen him there\ntouches in order: #1 touch (32,17) near O5; #2 touch (15,27)",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      15,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h43",
+   "user": "Ball starts with O1.\nso i guess he could come up and uh like screen for this no for that guy around here\ntouches in order: #1 touch (17,16) near O4; #2 touch (26,31) near O1; #3 touch (44,24) near O3; #4 touch (39,25)",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O4",
+     "to": [
+      38,
+      26
+     ],
+     "for": "O3"
+    }
+   ]
+  },
+  {
+   "id": "h44",
+   "user": "Ball starts with O1.\nsee him he cuts baseline to here and then the point guard hits him\ntouches in order: #1 touch (43,23) near O3; #2 touch (9,5)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      9,
+      5
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O3"
+    }
+   ]
+  },
+  {
+   "id": "h45",
+   "user": "Ball starts with O1.\nweave he dribbles at the left wing hands to him he comes back to here hands to him\ntouches in order: #1 touch (26,28) near X1; #2 touch (5,23) near O2; #3 touch (27,26) near X1; #4 touch (43,24) near O3",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      7,
+      24
+     ]
+    },
+    {
+     "act": "handoff",
+     "who": "O1",
+     "to": "O2"
+    },
+    {
+     "act": "dribble",
+     "who": "O2",
+     "to": [
+      27,
+      26
+     ]
+    },
+    {
+     "act": "handoff",
+     "who": "O2",
+     "to": "O3"
+    }
+   ]
+  },
+  {
+   "id": "h46",
+   "user": "Ball starts with O5.\ntrapped in the post he kicks it all the way out to him\ntouches in order: #1 touch (32,17) near O5; #2 touch (23,31) near O1",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O5",
+     "to": "O1"
+    }
+   ]
+  },
+  {
+   "id": "h47",
+   "user": "Ball starts with O1.\nnumber two go inside to here number four go outside to here same time\ntouches in order: #1 touch (22,10); #2 touch (5,21)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      21,
+      10
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      4,
+      21
+     ],
+     "with_prev": true
+    }
+   ]
+  },
+  {
+   "id": "h48",
+   "user": "Ball starts with O1.\nhim gap here\ntouches in order: #1 touch (41,22) near X3; #2 touch (33,22)",
+   "want": [
+    {
+     "act": "move",
+     "who": "X3",
+     "to": [
+      34,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h49",
+   "user": "Ball starts with O1.\nhe sets there for one and then the other big sets there again for him\ntouches in order: #1 touch (18,17) near O4; #2 touch (20,26); #3 touch (32,17) near O5",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O4",
+     "to": [
+      20,
+      27
+     ],
+     "for": "O1"
+    },
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      20,
+      27
+     ],
+     "for": "O1"
+    }
+   ]
+  },
+  {
+   "id": "h50",
+   "user": "Ball starts with O1.\nhe gets to here x four jumps over there too and he drops it to four\ntouches in order: #1 touch (26,30) near O1; #2 touch (22,16)",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      22,
+      16
+     ]
+    },
+    {
+     "act": "move",
+     "who": "X4",
+     "to": [
+      22,
+      16
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O4"
+    }
+   ]
+  },
+  {
+   "id": "h51",
+   "user": "Ball starts with O1.\nthis one is the tallest so he stands here\ntouches in order: #1 touch (34,16) near O5; #2 touch (24,4); #3 touch (44,13)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      25,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h52",
+   "user": "Ball starts with O2.\num okay where was i he has it and he goes middle to here and then throws it out to him\ntouches in order: #1 touch (7,25) near O2; #2 touch (11,36); #3 touch (19,22); #4 touch (42,24) near O3",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O2",
+     "to": [
+      19,
+      22
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O2",
+     "to": "O3"
+    }
+   ]
+  },
+  {
+   "id": "h53",
+   "user": "Ball starts with O1.\nthe drive goes from here to here and three slides up behind it to there\ntouches in order: #1 drag (26,30) near O1 to (31,11); #2 touch (38,26)",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      31,
+      10
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      37,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h54",
+   "user": "Ball starts with O1.\nhammer five back screens for three here three drifts to the corner one drives baseline to here and throws it to him\ntouches in order: #1 touch (41,20) near X3; #2 touch (9,4)",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      41,
+      20
+     ],
+     "for": "O3"
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      47,
+      3
+     ]
+    },
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      10,
+      4
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O3"
+    }
+   ]
+  },
+  {
+   "id": "h55",
+   "user": "Ball starts with O3.\nshot him\ntouches in order: #1 touch (43,24) near O3",
+   "want": [
+    {
+     "act": "shoot",
+     "who": "O3"
+    }
+   ]
+  },
+  {
+   "id": "h56",
+   "user": "Ball starts with O1.\ni think it'd be better if he was in here hmm no more like here\ntouches in order: #1 touch (8,24) near O2; #2 touch (26,21); #3 touch (24,20)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      23,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h57",
+   "user": "Ball starts with O1.\nelevator doors him here him here they close it for three as he runs up to here\ntouches in order: #1 touch (18,17) near O4; #2 touch (22,22); #3 touch (32,17) near O5; #4 touch (29,21); #5 touch (24,29) near O1",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O4",
+     "to": [
+      22,
+      21
+     ],
+     "for": "O3"
+    },
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      28,
+      21
+     ],
+     "for": "O3",
+     "with_prev": true
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      25,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h58",
+   "user": "Ball starts with O1.\ncross screen him across to here for five five comes to the left block dump it in\ntouches in order: #1 touch (17,17) near O4; #2 touch (31,7)",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O4",
+     "to": [
+      30,
+      8
+     ],
+     "for": "O5"
+    },
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      18,
+      7
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O5"
+    }
+   ]
+  },
+  {
+   "id": "h59",
+   "user": "Ball starts with O1.\nno silly he goes here\ntouches in order: #1 touch (43,25) near O3; #2 touch (40,8); #3 touch (8,8)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      40,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h60",
+   "user": "Ball starts with O1.\nhe must stay here no more close here\ntouches in order: #1 touch (40,20) near X3; #2 touch (38,23); #3 touch (41,23) near O3",
+   "want": [
+    {
+     "act": "move",
+     "who": "X3",
+     "to": [
+      42,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h61",
+   "user": "Ball starts with O1.\nso first option is him rolling to there second option's uh him here and and third option is just one pulling up from the top\ntouches in order: #1 touch (33,17) near O5; #2 touch (27,7); #3 touch (43,24) near O3; #4 touch (46,4)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      27,
+      7
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      46,
+      4
+     ]
+    },
+    {
+     "act": "shoot",
+     "who": "O1",
+     "to": [
+      25,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h62",
+   "user": "Ball starts with O3.\nswing swing him to him to him and he rips it baseline to here\ntouches in order: #1 touch (43,23) near O3; #2 touch (24,30) near O1; #3 touch (7,23) near O2; #4 touch (9,5); #5 touch (24,5)",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O3",
+     "to": "O1"
+    },
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O2"
+    },
+    {
+     "act": "dribble",
+     "who": "O2",
+     "to": [
+      8,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h63",
+   "user": "Ball starts with O1.\none to two to four\ntouches in order: none",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O2"
+    },
+    {
+     "act": "pass",
+     "who": "O2",
+     "to": "O4"
+    }
+   ]
+  },
+  {
+   "id": "h64",
+   "user": "Ball starts with O1.\nokay watch this guy he starts going up to here then bam cuts back to here\ntouches in order: #1 touch (7,23) near O2; #2 touch (10,28); #3 touch (19,4)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      10,
+      29
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      19,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h65",
+   "user": "Ball starts with O1.\ndrop coverage means x five sits here while x one chases over to there\ntouches in order: #1 touch (28,13); #2 touch (31,27)",
+   "want": [
+    {
+     "act": "move",
+     "who": "X5",
+     "to": [
+      27,
+      13
+     ]
+    },
+    {
+     "act": "move",
+     "who": "X1",
+     "to": [
+      31,
+      27
+     ],
+     "with_prev": true
+    }
+   ]
+  },
+  {
+   "id": "h66",
+   "user": "Ball starts with O3.\npump fake one hard dribble to the right elbow and he gives it up to the big\ntouches in order: #1 touch (43,24) near O3; #2 touch (33,17) near O5",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O3",
+     "to": [
+      33,
+      19
+     ]
+    },
+    {
+     "act": "pass",
+     "who": "O3",
+     "to": "O5"
+    }
+   ]
+  },
+  {
+   "id": "h67",
+   "user": "Ball starts with O1.\nhit him four screens at the elbow and then one cuts to the left block\ntouches in order: #1 touch (9,23) near X2; #2 touch (18,20)",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O2"
+    },
+    {
+     "act": "screen",
+     "who": "O4",
+     "to": [
+      18,
+      20
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O1",
+     "to": [
+      18,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h68",
+   "user": "Ball starts with O1.\nhim no not him him he goes here\ntouches in order: #1 touch (17,17) near O4; #2 touch (6,23) near O2; #3 touch (22,13)",
+   "want": [
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      24,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h69",
+   "user": "Ball starts with O1.\nshove that defender back to like here\ntouches in order: #1 touch (25,27) near X1; #2 touch (44,33); #3 touch (26,21)",
+   "want": [
+    {
+     "act": "move",
+     "who": "X1",
+     "to": [
+      25,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h70",
+   "user": "Ball starts with O1.\nhe uh he sets it here no sorry my finger slipped here and then he pops out to there\ntouches in order: #1 touch (33,17) near O5; #2 touch (34,30); #3 touch (30,30); #4 touch (41,29)",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      30,
+      30
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      41,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h71",
+   "user": "Ball starts with O1.\ntrap him him here\ntouches in order: #1 touch (26,27) near X1; #2 touch (16,14) near X4; #3 touch (20,30)",
+   "want": [
+    {
+     "act": "move",
+     "who": "X1",
+     "to": [
+      19,
+      31
+     ]
+    },
+    {
+     "act": "move",
+     "who": "X4",
+     "to": [
+      19,
+      31
+     ],
+     "with_prev": true
+    }
+   ]
+  },
+  {
+   "id": "h72",
+   "user": "Ball starts with O1.\nfour dives to the rim and then two fills up to the left elbow\ntouches in order: none",
+   "want": [
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      25,
+      6
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      17,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h73",
+   "user": "Ball starts with O1.\ngive that guy the ball and let him go at the rim\ntouches in order: #1 touch (17,18) near O4",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O4"
+    },
+    {
+     "act": "dribble",
+     "who": "O4",
+     "to": [
+      25,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h74",
+   "user": "Ball starts with O1.\ni want him rotating all the way in to the paint and him dropping to there\ntouches in order: #1 drag (10,21) near X2 to (22,11); #2 touch (26,26) near X1; #3 touch (10,19) near X2",
+   "want": [
+    {
+     "act": "move",
+     "who": "X2",
+     "to": [
+      21,
+      11
+     ]
+    },
+    {
+     "act": "move",
+     "who": "X1",
+     "to": [
+      11,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h75",
+   "user": "Ball starts with O1.\none waves everyone off crosses over to here steps back to here bang\ntouches in order: #1 touch (28,23); #2 touch (29,31)",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      28,
+      22
+     ]
+    },
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      29,
+      30
+     ]
+    },
+    {
+     "act": "shoot",
+     "who": "O1"
+    }
+   ]
+  },
+  {
+   "id": "h76",
+   "user": "Ball starts with O1.\ni want he make block uh make screen here for this one and this one go to center\ntouches in order: #1 touch (17,16) near O4; #2 touch (9,19) near X2; #3 touch (6,24) near O2",
+   "want": [
+    {
+     "act": "screen",
+     "who": "O4",
+     "to": [
+      9,
+      20
+     ],
+     "for": "O2"
+    },
+    {
+     "act": "move",
+     "who": "O2",
+     "to": [
+      25,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h77",
+   "user": "Ball starts with O1.\none goes to the right wing with the dribble and three cuts through to the left corner\ntouches in order: none",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O1",
+     "to": [
+      43,
+      24
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O3",
+     "to": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h78",
+   "user": "Ball starts with O1.\nhim there then him there too\ntouches in order: #1 touch (33,18) near O5; #2 touch (37,6); #3 touch (17,17) near O4",
+   "want": [
+    {
+     "act": "move",
+     "who": "O5",
+     "to": [
+      37,
+      6
+     ]
+    },
+    {
+     "act": "move",
+     "who": "O4",
+     "to": [
+      37,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h79",
+   "user": "Ball starts with O1.\nokay last one um so he gives it to him and he gives it to him no wait he gives it back to him and he shoots\ntouches in order: #1 touch (25,30) near O1; #2 touch (44,25) near O3; #3 touch (34,18) near O5; #4 touch (25,30) near O1",
+   "want": [
+    {
+     "act": "pass",
+     "who": "O1",
+     "to": "O3"
+    },
+    {
+     "act": "pass",
+     "who": "O3",
+     "to": "O1"
+    },
+    {
+     "act": "shoot",
+     "who": "O1"
+    }
+   ]
+  },
+  {
+   "id": "h80",
+   "user": "Ball starts with O2.\nnow flip it he takes the ball over to there and he goes up and screens for him there\ntouches in order: #1 touch (7,23) near O2; #2 touch (34,28); #3 touch (33,17) near O5",
+   "want": [
+    {
+     "act": "dribble",
+     "who": "O2",
+     "to": [
+      35,
+      29
+     ]
+    },
+    {
+     "act": "screen",
+     "who": "O5",
+     "to": [
+      35,
+      29
+     ],
+     "for": "O2"
+    }
+   ]
+  }
+ ]
+}

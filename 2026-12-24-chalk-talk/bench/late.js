@@ -1,0 +1,5 @@
+// How often is a touch still to come when the turn ends? Simulated speakers, held-out sentences, 25 each.
+import { load } from './score.js'; import { simulate } from './gen.js';
+const D = load('./heldout.jsonl').filter((d) => d.refs.some((r) => r.tap));
+console.log('share of turns with a real touch still to come (or a drag still going) when the turn ends'); console.log('wait after last word'.padEnd(24), ...['all', 'first', 'together', 'after'].map((x) => x.padStart(10)), '   finger already down');
+for (const w of [0.2, 0.4, 0.6, 0.8, 1.2, 1.6]) { const out = []; let down = 0, late = 0; for (const type of [undefined, 'first', 'together', 'after']) { let n = 0, k = 0; D.forEach((d, i) => { for (let s = 0; s < 25; s++) { const x = simulate(d, 1000 * i + s, { type, extra: 0 }), end = x.times.at(-1) + 0.09 + 0.045 * d.words.at(-1).length + w, L = x.touches.filter((t) => t.ref >= 0 && (t.t2 ?? t.t) > end); n++; k += L.length > 0; if (!type && L.length) { late++; down += L.every((t) => t.t < end); } } }); out.push((100 * k / n).toFixed(1).padStart(9) + '%'); } console.log(`${w} s`.padEnd(24), ...out, `   ${down} of ${late}`); }

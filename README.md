@@ -11,6 +11,7 @@ of runs live on the `ops` branch.
 
 ## Nights
 
+- **2026-12-24** · [Chalk Talk](2026-12-24-chalk-talk/): talk while you touch a basketball court and the play draws itself. A model does well with a plain ordered list of touches. Also: by default LiveKit loses what a caller says over the agent's first 3 seconds, with a counter for it.
 - **2026-12-23** · [Life Room](2026-12-23-life-room/): a timed life-drawing page with 136 motion-capture poses. It reads your drawing from the screen or a photo of the paper and names one thing that held and one to try. With 53 tests.
 - **2026-12-22** · [Blind Spots](2026-12-22-blind-spots/): 39 planted bugs in a LiveKit booking agent against six kinds of checks: the usual three catch 21 of the 30 that a caller set off. Also why "okay, thanks" cancels a handoff, and a linter that finds such tools.
 - **2026-12-20** · [Handoff Lab](2026-12-20-handoff-lab/): a model of a warm call transfer in which every order of events is checked. LiveKit's defaults bridge 36% of simulated calls, ten more guards 68% with no rule broken. With 126 tests.

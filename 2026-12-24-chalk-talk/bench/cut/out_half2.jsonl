@@ -1,0 +1,74 @@
+{"id": "h01", "steps": [{"act": "screen", "who": "O5", "to": [28, 28], "for": "O1"}], "ask": null}
+{"id": "h02", "steps": [], "ask": "Who runs over, and to which spot?"}
+{"id": "h03", "steps": [], "ask": "Where does O3 lift to?"}
+{"id": "h04", "steps": [], "ask": "Who does O3 dump it down to?"}
+{"id": "h05", "steps": [{"act": "screen", "who": "O5", "for": "O3"}], "ask": "Where does O5 set the pin-down for O3?"}
+{"id": "h06", "steps": [{"act": "pass", "who": "O1", "to": "O2"}], "ask": "Who loops around after the pass, O1 or O2, and to where?"}
+{"id": "h07", "steps": [], "ask": "Who should O1 give it to?"}
+{"id": "h09", "steps": [{"act": "move", "who": "O4", "to": [32, 7]}], "ask": "Where does O2's baseline drive end?"}
+{"id": "h10", "steps": [{"act": "move", "who": "O2", "to": [6, 9]}], "ask": null}
+{"id": "h11", "steps": [{"act": "move", "who": "X5", "to": [26, 10]}], "ask": null}
+{"id": "h12", "steps": [], "ask": "Where on the left does O1 dribble to?"}
+{"id": "h13", "steps": [], "ask": "Where does O5 go?"}
+{"id": "h14", "steps": [{"act": "move", "who": "X3", "to": [33, 19]}, {"act": "move", "who": "X3", "to": [41, 22]}], "ask": null}
+{"id": "h15", "steps": [{"act": "move", "who": "O4", "to": [6, 3]}], "ask": null}
+{"id": "h16", "steps": [{"act": "mark", "to": [42, 10]}], "ask": "Who should I send to that open area?"}
+{"id": "h17", "steps": [], "ask": "What happens first?"}
+{"id": "h18", "steps": [{"act": "screen", "who": "O4", "for": "O2"}], "ask": null}
+{"id": "h19", "steps": [], "ask": "What would you like to happen first?"}
+{"id": "h20", "steps": [{"act": "move", "who": "O2", "to": [25, 6]}], "ask": null}
+{"id": "h22", "steps": [], "ask": "Who goes there?"}
+{"id": "h23", "steps": [], "ask": "What do you need, and from which player?"}
+{"id": "h24", "steps": [{"act": "pass", "who": "O1", "to": "O2"}], "ask": null}
+{"id": "h25", "steps": [], "ask": "All the way to where for O5? Tap the spot."}
+{"id": "h26", "steps": [], "ask": "Who does O1 throw it to?"}
+{"id": "h27", "steps": [{"act": "screen", "who": "O5", "to": [22, 29], "for": "O1"}, {"act": "move", "who": "O5", "to": [24, 10]}], "ask": null}
+{"id": "h29", "steps": [], "ask": "O2 and who else, and what do they do?"}
+{"id": "h30", "steps": [], "ask": "Where does O1 dribble to?"}
+{"id": "h31", "steps": [], "ask": "Where does X2 dig down to?"}
+{"id": "h32", "steps": [{"act": "move", "who": "O4", "to": [2, 21]}], "ask": null}
+{"id": "h33", "steps": [{"act": "move", "who": "O2", "to": [22, 32]}, {"act": "pass", "who": "O1", "to": "O2"}], "ask": null}
+{"id": "h34", "steps": [], "ask": "Where does O3 go? Tap the spot."}
+{"id": "h35", "steps": [{"act": "move", "who": "O2", "to": [25, 6]}], "ask": null}
+{"id": "h36", "steps": [], "ask": "How far down should X5 go?"}
+{"id": "h37", "steps": [{"act": "screen", "who": "O4", "for": "O1"}], "ask": null}
+{"id": "h38", "steps": [], "ask": "Who does O1 lob it to?"}
+{"id": "h39", "steps": [], "ask": "Not O2, then who does O1 pass to?"}
+{"id": "h40", "steps": [], "ask": "Who should go to that spot?"}
+{"id": "h41", "steps": [], "ask": "What should I circle?"}
+{"id": "h42", "steps": [], "ask": "Is O5 setting the screen or getting it, and who's the other player?"}
+{"id": "h43", "steps": [], "ask": "Who does O4 come up and screen for?"}
+{"id": "h44", "steps": [], "ask": "What should I show?"}
+{"id": "h45", "steps": [{"act": "dribble", "who": "O1", "to": [7, 24]}], "ask": "Who does O1 hand it to?"}
+{"id": "h46", "steps": [], "ask": "Who's trapping O5, and what happens next?"}
+{"id": "h47", "steps": [], "ask": "Where inside does O2 go?"}
+{"id": "h48", "steps": [], "ask": "Where should X3 sit in the gap?"}
+{"id": "h49", "steps": [], "ask": "What does O4 set, and for who?"}
+{"id": "h50", "steps": [], "ask": "Where does O1 get to?"}
+{"id": "h51", "steps": [], "ask": "Where does O5 stand?"}
+{"id": "h52", "steps": [], "ask": "Nothing's drawn yet. O2 has the ball, what happens first?"}
+{"id": "h53", "steps": [], "ask": "Who's driving, and from where to where?"}
+{"id": "h54", "steps": [{"act": "screen", "who": "O5", "to": [41, 20], "for": "O3"}, {"act": "move", "who": "O3", "to": [47, 3]}], "ask": "Where does O1's baseline drive end?"}
+{"id": "h55", "steps": [{"act": "shoot", "who": "O3"}], "ask": null}
+{"id": "h56", "steps": [], "ask": "Where should O2 be?"}
+{"id": "h57", "steps": [], "ask": "Is O4 running through the elevator or one of the screeners?"}
+{"id": "h58", "steps": [], "ask": "Is O4 setting the cross screen or using it, and where does it go?"}
+{"id": "h59", "steps": [], "ask": "Where does O3 go?"}
+{"id": "h60", "steps": [{"act": "mark", "who": "X3"}], "ask": null}
+{"id": "h61", "steps": [{"act": "move", "who": "O5", "to": [27, 7]}], "ask": null}
+{"id": "h62", "steps": [{"act": "pass", "who": "O3", "to": "O1"}, {"act": "pass", "who": "O1", "to": "O2"}], "ask": null}
+{"id": "h64", "steps": [{"act": "move", "who": "O2", "to": [10, 28]}], "ask": "Where does O2 cut back to?"}
+{"id": "h65", "steps": [{"act": "move", "who": "X5", "to": [28, 13]}], "ask": "Where does X1 chase over to?"}
+{"id": "h66", "steps": [{"act": "dribble", "who": "O3", "to": [33, 19]}], "ask": null}
+{"id": "h67", "steps": [], "ask": "Who should O1 hit?"}
+{"id": "h68", "steps": [], "ask": "Not O4, then who?"}
+{"id": "h69", "steps": [], "ask": "Who gets shoved over, and to where?"}
+{"id": "h70", "steps": [], "ask": "Who does O5 set the screen for, and where?"}
+{"id": "h71", "steps": [{"act": "move", "who": "X1", "to": [26, 28]}, {"act": "move", "who": "X4", "to": [23, 28], "with_prev": true}], "ask": null}
+{"id": "h73", "steps": [], "ask": "Who should O1 give it to?"}
+{"id": "h74", "steps": [{"act": "move", "who": "X2", "to": [22, 11]}], "ask": "Where does X1 drop to?"}
+{"id": "h75", "steps": [], "ask": "Where does O1 cross over to?"}
+{"id": "h76", "steps": [], "ask": "What do you want to happen?"}
+{"id": "h78", "steps": [], "ask": "What should O5 do?"}
+{"id": "h79", "steps": [{"act": "pass", "who": "O1", "to": "O3"}, {"act": "pass", "who": "O3", "to": "O1"}], "ask": null}
+{"id": "h80", "steps": [], "ask": "Where does O2 take the ball?"}

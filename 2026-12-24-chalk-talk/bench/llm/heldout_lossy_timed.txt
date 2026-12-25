@@ -1,0 +1,320 @@
+h01 ball=O1
+  words: 0:five@1.23 1:comes@1.49 2:up@1.82 3:sets@2.21 4:the@3.14 5:ball@3.20 6:screen@3.81 7:right@4.31 8:here@5.56 9:and@5.60 10:he@5.84 11:turns@6.14 12:the@6.30 13:corner@6.63 14:down@6.92 15:to@7.37 16:here@7.62
+  touches: #0 tap (14.1,6.8)@1.77 ; #1 tap (31.9,28.1)@4.27 ; #2 tap (24.2,29.9)@4.47 ; #3 tap (33.0,12.5)@6.19
+  resolve: 0:five(player) 8:here(spot) 10:he(player) 16:here(spot)
+h02 ball=O1
+  words: 0:he@0.99 1:runs@1.76 2:all@1.80 3:the@2.13 4:way@2.36 5:over@2.42 6:to@2.94 7:here@3.08
+  touches: #0 tap (32.1,9.1)@1.09 ; #1 tap (36.5,4.8)@1.79 ; #2 tap (45.6,20.0)@2.19
+  resolve: 0:he(player) 7:here(spot)
+h03 ball=O1
+  words: 0:notice@0.93 1:how@1.38 2:this@1.42 3:player@1.73 4:lifts@2.25 5:to@2.74 6:here@2.78 7:just@3.26 8:as@3.58 9:that@3.69 10:player@4.24 11:seals@4.72 12:down@5.19 13:here@5.46
+  touches: #0 tap (42.9,22.5)@1.53 ; #1 tap (36.3,27.0)@2.84 ; #2 tap (34.6,15.2)@3.79
+  resolve: 2:this(player) 6:here(spot) 9:that(player) 13:here(spot)
+h04 ball=O3
+  words: 0:dump@1.34 1:it@1.70 2:down@1.94 3:to@2.18 4:him@2.49 5:he@2.79 6:finishes@2.89
+  touches: #0 tap (48.5,32.6)@3.20
+  resolve: 4:him(player) 5:he(player)
+h05 ball=O1
+  words: 0:alright@0.77 1:we're@1.19 2:gonna@1.61 3:pin@2.13 4:down@2.17 5:for@2.51 6:him@2.85 7:with@2.89 8:him@3.28 9:right@3.58 10:about@3.72 11:here@4.21 12:and@4.48 13:he@4.66 14:pops@4.70 15:out@5.15 16:to@5.46 17:the@5.74 18:top@5.95
+  touches: #0 tap (42.4,24.0)@1.56 ; #1 tap (32.2,15.6)@3.07 ; #2 tap (39.7,29.2)@5.74
+  resolve: 6:him(player) 8:him(player) 11:here(spot) 13:he(player) 18:top(spot)
+h06 ball=O1
+  words: 0:okay@0.93 1:so@1.18 2:um@1.82 3:he@2.07 4:passes@2.39 5:to@2.69 6:him@3.51 7:and@3.90 8:then@4.22 9:uh@4.67 10:then@4.86 11:he@5.38 12:sort@5.50 13:of@5.70 14:like@5.84 15:loops@6.43 16:around@6.85 17:to@7.38 18:to@7.61 19:here@7.71
+  touches: #0 tap (6.7,25.4)@3.20 ; #1 tap (25.4,10.2)@6.66 ; #2 tap (3.5,11.0)@8.84
+  resolve: 3:he(player) 6:him(player) 11:he(player) 19:here(spot)
+h07 ball=O1
+  words: 0:nah@0.46 1:give@0.80 2:it@1.12 3:to@1.88 4:this@2.04 5:guy@3.18 6:i@3.23 7:mean@3.54 8:this@3.59 9:guy@4.24
+  touches: #0 tap (24.1,22.0)@1.63 ; #1 tap (16.4,18.0)@1.93
+  resolve: 4:this(player) 8:this(player)
+h08 ball=O1
+  words: 0:four@0.99 1:short@1.29 2:corner@1.52
+  touches: 
+  resolve: 0:four(player) 2:corner(spot)
+h09 ball=O2
+  words: 0:empty@0.67 1:the@0.97 2:side@1.55 3:four@1.63 4:to@1.73 5:the@1.97 6:opposite@2.60 7:block@3.25 8:then@3.57 9:two@3.64 10:attacks@3.81 11:baseline@4.47 12:to@4.79 13:here@4.93
+  touches: #0 tap (19.3,21.7)@1.25 ; #1 tap (13.9,2.2)@4.72
+  resolve: 3:four(player) 7:block(spot) 9:two(player) 13:here(spot)
+h10 ball=O1
+  words: 0:my@0.34 1:guy@0.83 2:goes@1.07 3:zoom@1.11 4:over@1.53 5:here@1.82 6:and@2.24 7:then@2.42 8:he@2.61 9:goes@2.73 10:zoom@3.07 11:over@3.47 12:there@3.85
+  touches: #0 tap (7.0,22.4)@0.28 ; #1 tap (36.5,29.7)@3.68
+  resolve: 1:guy(player) 5:here(spot) 8:he(player) 12:there(spot)
+h11 ball=O1
+  words: 0:the@0.98 1:help@1.20 2:comes@1.30 3:from@1.87 4:him@2.14 5:he@2.31 6:steps@2.57 7:to@2.84 8:here@3.16 9:which@3.64 10:leaves@3.68 11:him@4.75 12:open@4.79 13:so@5.35 14:mark@5.46 15:him@5.75
+  touches: #0 tap (32.7,17.1)@0.93 ; #1 tap (26.1,9.6)@1.13 ; #2 tap (29.8,36.6)@2.72 ; #3 tap (33.1,20.2)@4.00
+  resolve: 4:him(player) 5:he(player) 8:here(spot) 11:him(player) 15:him(player)
+h12 ball=O1
+  words: 0:dribbles@0.69 1:left@1.12 2:to@1.40 3:here@2.30 4:dishes@2.58 5:to@3.10 6:him@3.29 7:back@3.65 8:to@4.23 9:one@4.27 10:he@4.54 11:fires@4.76
+  touches: #0 tap (14.2,24.4)@1.66 ; #1 tap (17.3,16.6)@2.87
+  resolve: 3:here(spot) 6:him(player) 9:one(player) 10:he(player)
+h13 ball=O1
+  words: 0:this@1.32 1:man@2.00 2:he@2.19 3:go@2.44 4:to@2.61 5:here@2.85 6:and@3.15 7:he@3.19 8:pass@3.58 9:to@4.20 10:him@4.26
+  touches: #0 tap (22.5,11.4)@3.77 ; #1 tap (24.4,30.3)@3.97
+  resolve: 0:this(player) 2:he(player) 5:here(spot) 7:he(player) 10:him(player)
+h14 ball=O1
+  words: 0:x@0.61 1:three@0.65 2:stunts@1.05 3:to@1.34 4:the@1.47 5:right@1.75 6:elbow@2.13 7:and@3.22 8:recovers@3.49 9:here@3.80
+  touches: #0 tap (14.8,0.4)@2.10
+  resolve: 1:three(player) 6:elbow(spot) 9:here(spot)
+h15 ball=O1
+  words: 0:him@1.45 1:there@1.60 2:him@1.92 3:there@2.65
+  touches: #0 drag (33.9,17.3)->(46.2,6.5)@1.07-1.70 ; #1 tap (42.9,28.2)@2.53
+  resolve: 0:him(player) 1:there(spot) 2:him(player) 3:there(spot)
+h16 ball=O1
+  words: 0:so@0.92 1:this@0.96 2:whole@1.16 3:area@1.20 4:is@1.55 5:wide@1.68 6:open@2.10 7:send@2.18 8:him@2.83 9:down@3.08 10:into@3.53 11:it@3.64
+  touches: #0 circle (43.4,12.3)@-0.67 ; #1 tap (45.3,22.7)@1.68
+  resolve: 1:this(spot) 8:him(player) 11:it(spot)
+h17 ball=O1
+  words: 0:so@1.24 1:he@1.39 2:no@1.75 3:no@1.92 4:hang@1.96 5:on@2.30 6:he@2.58 7:comes@2.62 8:across@2.82 9:the@3.36 10:the@3.68 11:baseline@3.73 12:to@4.10 13:about@4.45 14:here@4.72
+  touches: #0 tap (8.0,24.5)@-0.54 ; #1 tap (42.2,23.9)@1.41 ; #2 tap (6.3,3.1)@3.61
+  resolve: 1:he(player) 6:he(player) 14:here(spot)
+h18 ball=O3
+  words: 0:flare@1.38 1:screen@1.66 2:for@2.49 3:two@2.60 4:four@3.21 5:sets@3.25 6:it@3.41 7:here@3.62 8:two@3.99 9:fades@4.03 10:to@4.75 11:the@5.51 12:left@5.55 13:corner@5.68 14:skip@6.00 15:pass@6.50 16:from@6.64 17:three@6.86
+  touches: #0 tap (14.7,21.4)@3.03 ; #1 tap (21.1,13.2)@3.57
+  resolve: 3:two(player) 4:four(player) 7:here(spot) 8:two(player) 13:corner(spot) 17:three(player)
+h19 ball=O5
+  words: 0:can@0.61 1:he@1.02 2:shoot@1.06 3:from@1.59 4:there@1.63
+  touches: #0 tap (32.2,18.4)@-3.12 ; #1 tap (7.2,15.2)@-1.40 ; #2 tap (33.1,35.2)@1.76
+  resolve: 1:he(player) 4:there(spot)
+h20 ball=O4
+  words: 0:the@0.84 1:cutter@0.88 2:gets@1.68 3:to@1.82 4:the@2.36 5:rim@2.70 6:and@3.14 7:he@3.26 8:drops@3.37 9:it@3.75 10:off@4.20 11:to@4.55 12:him@4.76
+  touches: #0 tap (16.4,15.5)@2.57
+  resolve: 1:cutter(player) 5:rim(spot) 7:he(player) 12:him(player)
+h21 ball=O1
+  words: 0:highlight@1.20 1:x@1.79 2:one@2.06 3:and@2.12 4:x@2.32 5:four@2.47 6:for@2.81 7:me@2.92
+  touches: 
+  resolve: 2:one(player) 5:four(player)
+h22 ball=O1
+  words: 0:here@1.27 1:him@2.03 2:now@2.42 3:pass@2.46
+  touches: #0 tap (18.0,5.1)@0.63 ; #1 tap (7.6,24.3)@0.97
+  resolve: 0:here(spot) 1:him(player)
+h23 ball=O1
+  words: 0:i@1.00 1:need@1.58 2:him@2.27 3:to@2.31 4:hedge@2.73 5:out@3.08 6:to@3.12 7:here@3.44 8:then@3.73 9:sprint@4.06 10:back@4.86 11:home@5.05 12:to@5.13 13:where@5.46 14:he@6.04 15:started@6.16 16:there@6.68
+  touches: #0 tap (28.8,33.1)@2.25 ; #1 tap (38.0,17.7)@4.24
+  resolve: 2:him(player) 7:here(spot) 14:he(player) 16:there(spot)
+h24 ball=O1
+  words: 0:uh@0.88 1:just@1.27 2:swing@1.71 3:it@1.88 4:him@2.19 5:and@2.29 6:then@2.92 7:him@3.51
+  touches: #0 tap (28.5,40.0)@0.88 ; #1 tap (15.2,16.2)@2.67
+  resolve: 4:him(player) 7:him(player)
+h25 ball=O1
+  words: 0:the@1.00 1:thing@1.27 2:is@1.72 3:he's@1.90 4:kind@2.08 5:of@2.42 6:in@2.67 7:the@2.71 8:way@3.17 9:so@3.49 10:i'd@3.53 11:move@3.90 12:him@4.74 13:to@5.00 14:like@5.22 15:here@5.46 16:or@5.61 17:no@5.92 18:like@5.99 19:all@7.03 20:the@7.25 21:way@7.68 22:here@7.85
+  touches: #0 tap (32.4,15.4)@-0.27 ; #1 tap (39.4,10.1)@3.98 ; #2 tap (46.5,8.0)@6.35
+  resolve: 3:he's(player) 12:him(player) 15:here(spot) 22:here(spot)
+h26 ball=O1
+  words: 0:he@0.44 1:throws@0.84 2:to@1.17 3:him@1.54 4:and@1.60 5:gets@1.77 6:the@2.16 7:handoff@2.34 8:right@2.67 9:back@3.91
+  touches: #0 tap (25.8,29.8)@-0.12 ; #1 tap (6.4,23.1)@0.42 ; #2 tap (21.5,39.5)@2.05
+  resolve: 0:he(player) 3:him(player)
+h27 ball=O1
+  words: 0:spain@0.47 1:action@0.89 2:him@1.01 3:with@1.58 4:the@1.86 5:screen@1.90 6:here@2.43 7:he@2.55 8:dives@2.99 9:here@3.23 10:and@3.58 11:him@3.95 12:with@3.99 13:the@4.46 14:back@4.80 15:screen@4.84 16:here@5.41
+  touches: #0 tap (33.8,17.5)@3.49 ; #1 tap (21.3,29.7)@3.69 ; #2 tap (25.0,11.0)@3.89 ; #3 tap (43.4,24.0)@4.09 ; #4 tap (38.0,13.4)@5.75
+  resolve: 2:him(player) 6:here(spot) 7:he(player) 9:here(spot) 11:him(player) 16:here(spot)
+h28 ball=O1
+  words: 0:one@0.40 1:keeps@0.75 2:it@0.90 3:rim@1.35 4:finish@1.43
+  touches: 
+  resolve: 0:one(player) 3:rim(spot)
+h29 ball=O1
+  words: 0:he@0.86 1:and@1.27 2:he@1.31 3:switch@1.51 4:places@1.60
+  touches: #0 tap (6.1,22.7)@-0.75 ; #1 tap (41.1,22.5)@-0.02
+  resolve: 0:he(player) 2:he(player)
+h30 ball=O1
+  words: 0:first@0.89 1:he@1.21 2:dribble@1.44 3:here@1.61 4:after@2.14 5:he@2.18 6:go@2.33 7:corner@2.85 8:after@3.00 9:pass@3.27 10:after@3.67 11:he@3.99 12:shoot@4.13
+  touches: #0 tap (24.3,29.8)@0.58 ; #1 tap (35.6,30.2)@0.99 ; #2 tap (48.4,2.5)@1.75 ; #3 tap (20.0,7.3)@1.87
+  resolve: 1:he(player) 3:here(spot) 5:he(player) 7:corner(spot) 11:he(player)
+h31 ball=O1
+  words: 0:so@1.01 1:if@1.14 2:he@1.32 3:digs@1.40 4:down@1.74 5:to@1.97 6:here@2.17 7:then@2.91 8:mark@3.25 9:two@3.98 10:because@4.34 11:he's@4.92 12:wide@5.33 13:open@5.80
+  touches: #0 tap (10.5,20.9)@1.58 ; #1 tap (15.8,14.1)@2.83 ; #2 tap (35.4,35.9)@3.36
+  resolve: 2:he(player) 6:here(spot) 9:two(player) 11:he's(player)
+h32 ball=O1
+  words: 0:put@0.78 1:him@0.82 2:there@1.22 3:and@1.62 4:put@1.81 5:him@1.85 6:there@2.07 7:oh@3.00 8:and@3.04 9:put@3.42 10:him@3.46 11:in@3.71 12:the@4.07 13:dunker@4.28 14:spot@4.75
+  touches: #0 tap (15.2,17.7)@-0.52 ; #1 tap (1.9,20.4)@-0.19 ; #2 tap (31.2,18.8)@1.56 ; #3 tap (38.8,2.2)@1.86 ; #4 tap (42.6,24.4)@2.39
+  resolve: 1:him(player) 2:there(spot) 5:him(player) 6:there(spot) 10:him(player) 14:spot(spot)
+h33 ball=O1
+  words: 0:zipper@1.50 1:cut@1.63 2:two@1.75 3:goes@1.79 4:up@2.36 5:the@2.40 6:lane@2.60 7:line@3.44 8:to@3.98 9:the@4.02 10:top@4.19 11:here@4.60 12:catches@4.64 13:it@5.08 14:from@5.86 15:him@6.56
+  touches: #0 tap (21.9,32.4)@4.13 ; #1 tap (24.4,29.8)@5.97
+  resolve: 2:two(player) 11:here(spot) 15:him(player)
+h34 ball=O1
+  words: 0:um@0.49 1:he@0.72 2:he@0.94 3:goes@1.62 4:to@1.66 5:the@1.91 6:what@2.16 7:do@2.32 8:you@3.09 9:call@3.66 10:it@4.17 11:this@4.35 12:spot@4.70 13:the@5.00 14:free@5.37 15:throw@5.56 16:thing@6.14
+  touches: #0 tap (43.3,23.7)@0.11 ; #1 tap (33.6,19.0)@3.49
+  resolve: 1:he(player) 2:he(player) 11:this(spot)
+h35 ball=O4
+  words: 0:backdoor@0.58 1:him@1.19 2:to@1.49 3:the@1.79 4:rim@1.83 5:him@2.20 6:with@2.36 7:the@3.43 8:bounce@3.78 9:pass@4.12
+  touches: #0 tap (8.7,23.6)@-0.01 ; #1 tap (16.5,17.4)@1.76
+  resolve: 1:him(player) 4:rim(spot) 5:him(player)
+h36 ball=O1
+  words: 0:x@0.77 1:five@0.94 2:down@1.05 3:here@1.27
+  touches: 
+  resolve: 1:five(player) 3:here(spot)
+h37 ball=O1
+  words: 0:drag@0.53 1:screen@0.93 2:early@1.32 3:he@2.31 4:plants@2.35 5:himself@2.84 6:here@3.27 7:one@3.31 8:snakes@3.76 9:it@4.05 10:back@4.15 11:to@4.57 12:the@4.83 13:middle@5.19 14:floater@5.49
+  touches: #0 tap (18.2,15.7)@0.95 ; #1 tap (19.4,29.4)@1.16 ; #2 tap (39.5,15.7)@2.46 ; #3 tap (23.0,17.3)@6.25
+  resolve: 3:he(player) 6:here(spot) 7:one(player) 13:middle(spot)
+h38 ball=O1
+  words: 0:what@1.16 1:about@1.53 2:if@2.12 3:he@2.24 4:just@2.90 5:lobs@3.36 6:it@3.65 7:to@3.89 8:him@4.02 9:while@4.06 10:he's@4.34 11:running@4.65 12:to@4.81 13:the@5.38 14:basket@5.63
+  touches: #0 tap (35.8,15.7)@3.78 ; #1 tap (11.1,39.5)@5.03
+  resolve: 3:he(player) 8:him(player) 10:he's(player) 14:basket(spot)
+h39 ball=O1
+  words: 0:pass@0.62 1:to@1.29 2:him@1.33 3:oops@1.46 4:to@1.73 5:him@2.00 6:and@2.27 7:then@2.71 8:he@3.02 9:dunks@3.31 10:it@4.43
+  touches: #0 tap (6.1,23.0)@0.89 ; #1 tap (43.5,21.5)@1.23 ; #2 tap (37.2,12.4)@4.07
+  resolve: 2:him(player) 5:him(player) 8:he(player)
+h40 ball=O2
+  words: 0:let's@0.99 1:get@1.19 2:him@1.37 3:posting@2.18 4:up@2.81 5:on@2.85 6:the@2.92 7:left@3.39 8:block@3.77 9:entry@3.83 10:comes@4.66 11:from@4.90 12:him@4.97
+  touches: #0 tap (22.5,36.7)@1.51 ; #1 tap (39.7,31.9)@2.39 ; #2 tap (7.5,23.3)@4.95
+  resolve: 2:him(player) 8:block(spot) 12:him(player)
+h41 ball=O1
+  words: 0:i'd@0.71 1:circle@0.81 2:this@1.19 3:pocket@1.59 4:and@1.89 5:have@2.00 6:him@2.31 7:flash@2.42 8:there@2.78
+  touches: #0 circle (26.5,12.0)@0.23 ; #1 tap (3.6,13.7)@1.15 ; #2 tap (16.6,15.7)@1.45
+  resolve: 2:this(spot) 6:him(player) 8:there(spot)
+h42 ball=O1
+  words: 0:screen@1.34 1:him@1.71 2:there@2.04
+  touches: #0 tap (34.2,17.1)@-0.30 ; #1 tap (15.9,25.9)@1.57
+  resolve: 1:him(player) 2:there(spot)
+h43 ball=O1
+  words: 0:so@1.25 1:i@1.35 2:guess@1.54 3:he@1.88 4:could@2.14 5:come@2.37 6:up@2.70 7:and@3.09 8:uh@3.64 9:like@3.77 10:screen@4.31 11:for@4.35 12:this@4.68 13:no@4.72 14:for@5.14 15:that@5.18 16:guy@5.69 17:around@5.73 18:here@5.94
+  touches: #0 tap (16.7,17.9)@0.62 ; #1 tap (42.5,31.8)@1.41 ; #2 tap (43.3,24.7)@4.57 ; #3 tap (36.7,26.1)@5.13
+  resolve: 3:he(player) 12:this(player) 15:that(player) 18:here(spot)
+h44 ball=O1
+  words: 0:see@1.10 1:him@1.71 2:he@1.75 3:cuts@1.98 4:baseline@2.13 5:to@2.78 6:here@3.01 7:and@3.25 8:then@4.11 9:the@4.27 10:point@4.56 11:guard@4.78 12:hits@5.38 13:him@5.77
+  touches: #0 tap (44.4,23.4)@1.25 ; #1 tap (8.8,5.8)@1.45
+  resolve: 1:him(player) 2:he(player) 6:here(spot) 11:guard(player) 13:him(player)
+h45 ball=O1
+  words: 0:weave@0.77 1:he@1.09 2:dribbles@1.19 3:at@1.78 4:the@2.09 5:left@2.13 6:wing@2.42 7:hands@2.75 8:to@2.94 9:him@3.45 10:he@3.49 11:comes@3.72 12:back@4.00 13:to@4.28 14:here@4.41 15:hands@4.78 16:to@4.82 17:him@5.16
+  touches: #0 tap (25.2,31.5)@2.14 ; #1 tap (7.6,24.1)@3.32 ; #2 tap (26.3,25.9)@3.52 ; #3 tap (42.9,23.2)@5.11
+  resolve: 1:he(player) 6:wing(spot) 9:him(player) 10:he(player) 14:here(spot) 17:him(player)
+h46 ball=O5
+  words: 0:trapped@0.86 1:in@1.12 2:the@1.25 3:post@1.37 4:he@2.28 5:kicks@2.68 6:it@2.92 7:all@3.02 8:the@3.25 9:way@3.36 10:out@3.67 11:to@3.93 12:him@4.21
+  touches: #0 tap (34.1,16.9)@0.89 ; #1 tap (30.9,32.7)@2.06 ; #2 tap (23.8,30.7)@3.97
+  resolve: 4:he(player) 12:him(player)
+h47 ball=O1
+  words: 0:number@1.52 1:two@1.77 2:go@1.92 3:inside@2.42 4:to@3.06 5:here@3.10 6:number@3.45 7:four@4.05 8:go@4.09 9:outside@4.29 10:to@4.89 11:here@5.05 12:same@5.48 13:time@5.85
+  touches: #0 tap (20.6,9.4)@2.05 ; #1 tap (44.6,8.2)@5.50
+  resolve: 1:two(player) 5:here(spot) 7:four(player) 11:here(spot)
+h48 ball=O1
+  words: 0:him@1.25 1:gap@1.54 2:here@1.96
+  touches: #0 tap (31.3,24.0)@0.33
+  resolve: 0:him(player) 2:here(spot)
+h49 ball=O1
+  words: 0:he@0.88 1:sets@1.34 2:there@1.68 3:for@1.85 4:one@1.89 5:and@1.93 6:then@2.33 7:the@2.44 8:other@2.81 9:big@2.93 10:sets@3.29 11:there@3.40 12:again@3.72 13:for@3.92 14:him@4.14
+  touches: #0 tap (15.8,17.5)@0.18 ; #1 tap (20.0,25.3)@0.96 ; #2 tap (32.4,16.3)@2.29 ; #3 tap (3.0,32.9)@2.43
+  resolve: 0:he(player) 2:there(spot) 4:one(player) 9:big(player) 11:there(spot) 14:him(player)
+h50 ball=O1
+  words: 0:he@1.34 1:gets@1.43 2:to@2.47 3:here@2.53 4:x@2.94 5:four@3.34 6:jumps@3.67 7:over@3.76 8:there@3.94 9:too@4.48 10:and@5.00 11:he@5.43 12:drops@6.00 13:it@6.16 14:to@6.20 15:four@6.80
+  touches: #0 tap (22.7,16.4)@1.70
+  resolve: 0:he(player) 3:here(spot) 5:four(player) 8:there(spot) 11:he(player) 15:four(player)
+h51 ball=O1
+  words: 0:this@0.84 1:one@1.08 2:is@1.12 3:the@1.34 4:tallest@1.40 5:so@1.72 6:he@2.09 7:stands@2.14 8:here@2.31
+  touches: 
+  resolve: 0:this(player) 6:he(player) 8:here(spot)
+h52 ball=O2
+  words: 0:um@1.03 1:okay@1.36 2:where@1.71 3:was@2.31 4:i@3.20 5:he@3.40 6:has@3.47 7:it@3.84 8:and@4.14 9:he@4.48 10:goes@4.74 11:middle@5.03 12:to@6.21 13:here@6.40 14:and@6.71 15:then@6.84 16:throws@7.41 17:it@7.61 18:out@7.75 19:to@8.06 20:him@8.32
+  touches: #0 tap (32.0,21.7)@1.26 ; #1 tap (9.7,35.9)@1.49 ; #2 tap (18.3,22.9)@5.82 ; #3 tap (43.7,23.4)@7.47
+  resolve: 5:he(player) 9:he(player) 13:here(spot) 20:him(player)
+h53 ball=O1
+  words: 0:the@1.06 1:drive@1.45 2:goes@1.86 3:from@1.95 4:here@2.63 5:to@2.74 6:here@2.89 7:and@3.27 8:three@3.35 9:slides@3.94 10:up@4.53 11:behind@4.57 12:it@5.01 13:to@5.37 14:there@6.11
+  touches: #0 drag (25.3,30.3)->(31.5,9.3)@1.63-2.37 ; #1 tap (39.0,12.9)@6.00
+  resolve: 4:here(spot) 6:here(spot) 8:three(player) 14:there(spot)
+h54 ball=O1
+  words: 0:hammer@0.27 1:five@1.11 2:back@1.20 3:screens@1.55 4:for@2.00 5:three@2.11 6:here@2.62 7:three@2.82 8:drifts@3.22 9:to@3.56 10:the@3.67 11:corner@4.15 12:one@5.14 13:drives@5.22 14:baseline@5.70 15:to@6.09 16:here@6.41 17:and@6.67 18:throws@7.11 19:it@8.09 20:to@8.13 21:him@8.67
+  touches: #0 tap (39.6,20.3)@3.47 ; #1 tap (1.1,20.7)@3.71 ; #2 tap (10.1,4.8)@7.63
+  resolve: 1:five(player) 5:three(player) 6:here(spot) 7:three(player) 11:corner(spot) 12:one(player) 16:here(spot) 21:him(player)
+h55 ball=O3
+  words: 0:shot@1.48 1:him@1.60
+  touches: #0 tap (42.9,24.8)@0.06 ; #1 tap (33.1,11.7)@1.63
+  resolve: 1:him(player)
+h56 ball=O1
+  words: 0:i@0.65 1:think@0.81 2:it'd@0.93 3:be@1.70 4:better@1.74 5:if@2.08 6:he@2.27 7:was@2.62 8:in@2.94 9:here@3.07 10:hmm@3.22 11:no@3.43 12:more@3.47 13:like@4.55 14:here@4.86
+  touches: #0 tap (7.0,23.3)@2.05 ; #1 tap (26.9,20.6)@2.39 ; #2 tap (23.3,19.2)@4.64
+  resolve: 6:he(player) 9:here(spot) 14:here(spot)
+h57 ball=O1
+  words: 0:elevator@0.49 1:doors@0.95 2:him@1.20 3:here@1.61 4:him@1.68 5:here@1.84 6:they@2.60 7:close@2.91 8:it@3.27 9:for@3.31 10:three@3.48 11:as@3.97 12:he@4.32 13:runs@4.70 14:up@5.17 15:to@5.46 16:here@5.50
+  touches: #0 tap (27.4,20.7)@1.80 ; #1 tap (2.5,19.9)@4.03
+  resolve: 2:him(player) 3:here(spot) 4:him(player) 5:here(spot) 10:three(player) 12:he(player) 16:here(spot)
+h58 ball=O1
+  words: 0:cross@0.72 1:screen@1.34 2:him@1.79 3:across@2.13 4:to@2.39 5:here@2.84 6:for@3.16 7:five@3.29 8:five@3.57 9:comes@4.05 10:to@4.30 11:the@4.34 12:left@4.89 13:block@5.96 14:dump@6.00 15:it@6.52 16:in@6.64
+  touches: #0 tap (29.2,6.8)@1.25 ; #1 tap (17.5,18.0)@1.87 ; #2 tap (29.9,6.1)@2.62
+  resolve: 2:him(player) 5:here(spot) 7:five(player) 8:five(player) 13:block(spot)
+h59 ball=O1
+  words: 0:no@1.09 1:silly@1.13 2:he@1.81 3:goes@2.19 4:here@2.30
+  touches: #0 tap (45.1,25.4)@1.80 ; #1 tap (39.9,9.0)@2.23 ; #2 tap (7.6,6.1)@2.40
+  resolve: 2:he(player) 4:here(spot)
+h60 ball=O1
+  words: 0:he@0.86 1:must@1.08 2:stay@1.61 3:here@1.65 4:no@1.99 5:more@2.22 6:close@2.45 7:here@2.75
+  touches: #0 tap (39.5,20.5)@0.95 ; #1 tap (17.9,0.9)@1.66
+  resolve: 0:he(player) 3:here(spot) 7:here(spot)
+h61 ball=O1
+  words: 0:so@0.44 1:first@0.80 2:option@1.17 3:is@1.71 4:him@2.36 5:rolling@2.89 6:to@3.30 7:there@3.64 8:second@4.49 9:option's@4.65 10:uh@5.24 11:him@5.48 12:here@5.88 13:and@6.40 14:and@6.65 15:third@6.89 16:option@7.53 17:is@7.89 18:just@8.03 19:one@8.28 20:pulling@8.61 21:up@9.39 22:from@9.46 23:the@9.97 24:top@10.09
+  touches: #0 tap (33.2,17.1)@0.54 ; #1 tap (27.5,7.4)@1.90 ; #2 tap (42.6,23.8)@3.86 ; #3 tap (45.8,5.1)@4.90 ; #4 tap (25.9,38.1)@7.13
+  resolve: 4:him(player) 7:there(spot) 11:him(player) 12:here(spot) 19:one(player) 24:top(spot)
+h62 ball=O3
+  words: 0:swing@1.13 1:swing@1.63 2:him@1.80 3:to@2.13 4:him@2.82 5:to@3.00 6:him@3.44 7:and@3.57 8:he@4.01 9:rips@4.21 10:it@4.70 11:baseline@4.96 12:to@5.91 13:here@5.95
+  touches: #0 tap (44.2,24.7)@-0.20 ; #1 tap (26.0,30.1)@1.51 ; #2 tap (6.9,23.7)@2.18 ; #3 tap (8.5,6.2)@4.14
+  resolve: 2:him(player) 4:him(player) 6:him(player) 8:he(player) 13:here(spot)
+h63 ball=O1
+  words: 0:one@1.10 1:to@1.14 2:two@1.18 3:to@1.82 4:four@1.86
+  touches: 
+  resolve: 0:one(player) 2:two(player) 4:four(player)
+h64 ball=O1
+  words: 0:okay@1.14 1:watch@1.43 2:this@1.79 3:guy@2.01 4:he@2.62 5:starts@2.80 6:going@3.07 7:up@3.26 8:to@3.75 9:here@3.89 10:then@3.93 11:bam@4.70 12:cuts@4.74 13:back@5.11 14:to@5.36 15:here@5.59
+  touches: #0 tap (7.1,24.9)@0.36 ; #1 tap (18.4,3.8)@4.75
+  resolve: 2:this(player) 4:he(player) 9:here(spot) 15:here(spot)
+h65 ball=O1
+  words: 0:drop@0.66 1:coverage@0.99 2:means@1.06 3:x@1.40 4:five@1.50 5:sits@1.99 6:here@2.03 7:while@2.18 8:x@2.70 9:one@2.74 10:chases@2.78 11:over@3.24 12:to@3.38 13:there@3.57
+  touches: #0 tap (27.0,12.7)@0.94 ; #1 tap (23.4,0.1)@1.22 ; #2 tap (32.1,26.7)@2.50
+  resolve: 4:five(player) 6:here(spot) 9:one(player) 13:there(spot)
+h66 ball=O3
+  words: 0:pump@0.44 1:fake@0.53 2:one@0.86 3:hard@1.78 4:dribble@1.98 5:to@2.02 6:the@2.56 7:right@3.29 8:elbow@3.63 9:and@3.89 10:he@4.03 11:gives@4.07 12:it@4.67 13:up@4.71 14:to@4.75 15:the@4.79 16:big@5.16
+  touches: #0 tap (43.8,26.0)@3.86 ; #1 tap (31.9,15.2)@5.04
+  resolve: 8:elbow(spot) 10:he(player) 16:big(player)
+h67 ball=O1
+  words: 0:hit@0.58 1:him@0.75 2:four@1.22 3:screens@1.62 4:at@2.08 5:the@2.60 6:elbow@2.75 7:and@3.61 8:then@3.91 9:one@4.55 10:cuts@4.81 11:to@4.85 12:the@5.90 13:left@6.10 14:block@6.33
+  touches: #0 tap (20.4,19.3)@1.73 ; #1 tap (20.1,38.9)@3.16
+  resolve: 1:him(player) 2:four(player) 6:elbow(spot) 9:one(player) 14:block(spot)
+h68 ball=O1
+  words: 0:him@1.18 1:no@1.45 2:not@1.68 3:him@1.86 4:him@2.19 5:he@2.23 6:goes@2.51 7:here@2.72
+  touches: #0 tap (8.1,23.8)@1.00 ; #1 tap (22.8,15.1)@1.64 ; #2 tap (9.6,31.4)@2.93
+  resolve: 0:him(player) 3:him(player) 4:him(player) 5:he(player) 7:here(spot)
+h69 ball=O1
+  words: 0:shove@0.66 1:that@0.88 2:defender@0.92 3:back@1.80 4:to@2.00 5:like@2.04 6:here@2.46
+  touches: #0 tap (25.4,27.4)@0.06 ; #1 tap (10.5,35.8)@2.24 ; #2 tap (45.2,33.5)@2.26
+  resolve: 1:that(player) 6:here(spot)
+h70 ball=O1
+  words: 0:he@1.03 1:uh@1.09 2:he@1.25 3:sets@1.43 4:it@1.80 5:here@2.12 6:no@2.92 7:sorry@3.09 8:my@3.37 9:finger@3.41 10:slipped@3.60 11:here@3.99 12:and@4.33 13:then@4.46 14:he@4.50 15:pops@5.15 16:out@6.00 17:to@6.04 18:there@6.16
+  touches: #0 tap (33.0,19.0)@0.06 ; #1 tap (30.8,31.5)@3.26 ; #2 tap (40.6,29.3)@4.76
+  resolve: 0:he(player) 2:he(player) 5:here(spot) 11:here(spot) 14:he(player) 18:there(spot)
+h71 ball=O1
+  words: 0:trap@0.59 1:him@0.88 2:him@1.26 3:here@1.44
+  touches: #0 tap (24.7,27.6)@0.21 ; #1 tap (17.8,15.3)@0.41 ; #2 tap (44.6,29.6)@1.29
+  resolve: 1:him(player) 2:him(player) 3:here(spot)
+h72 ball=O1
+  words: 0:four@1.28 1:dives@1.58 2:to@1.95 3:the@2.10 4:rim@2.30 5:and@2.48 6:then@2.99 7:two@3.09 8:fills@3.27 9:up@3.49 10:to@3.68 11:the@3.76 12:left@4.11 13:elbow@4.51
+  touches: 
+  resolve: 0:four(player) 4:rim(spot) 7:two(player) 13:elbow(spot)
+h73 ball=O1
+  words: 0:give@1.41 1:that@1.64 2:guy@1.69 3:the@2.00 4:ball@2.28 5:and@2.85 6:let@3.28 7:him@3.92 8:go@4.22 9:at@4.39 10:the@4.94 11:rim@5.21
+  touches: 
+  resolve: 1:that(player) 7:him(player) 11:rim(spot)
+h74 ball=O1
+  words: 0:i@0.56 1:want@0.67 2:him@1.58 3:rotating@1.82 4:all@2.32 5:the@2.36 6:way@2.58 7:in@3.00 8:to@3.08 9:the@3.62 10:paint@3.84 11:and@4.20 12:him@4.53 13:dropping@4.78 14:to@5.08 15:there@5.22
+  touches: #0 drag (9.1,22.3)->(18.8,11.5)@1.37-1.96 ; #1 tap (26.0,27.7)@4.48 ; #2 tap (11.7,20.0)@5.20
+  resolve: 2:him(player) 10:paint(spot) 12:him(player) 15:there(spot)
+h75 ball=O1
+  words: 0:one@1.34 1:waves@1.43 2:everyone@2.00 3:off@2.57 4:crosses@3.13 5:over@3.53 6:to@3.82 7:here@3.95 8:steps@4.24 9:back@4.48 10:to@4.78 11:here@5.16 12:bang@5.50
+  touches: #0 tap (11.9,37.6)@1.62 ; #1 tap (28.9,22.6)@4.34 ; #2 tap (28.9,30.1)@5.86
+  resolve: 0:one(player) 7:here(spot) 11:here(spot)
+h76 ball=O1
+  words: 0:i@0.31 1:want@0.83 2:he@0.87 3:make@0.91 4:block@1.56 5:uh@2.22 6:make@2.38 7:screen@2.69 8:here@3.12 9:for@3.44 10:this@3.48 11:one@3.87 12:and@3.91 13:this@4.86 14:one@5.23 15:go@5.49 16:to@5.97 17:center@6.09
+  touches: #0 tap (18.5,18.0)@0.20 ; #1 tap (7.5,24.2)@2.40
+  resolve: 2:he(player) 8:here(spot) 10:this(player) 13:this(player) 17:center(spot)
+h77 ball=O1
+  words: 0:one@0.43 1:goes@0.98 2:to@1.02 3:the@1.24 4:right@2.03 5:wing@2.51 6:with@2.55 7:the@2.82 8:dribble@3.24 9:and@4.13 10:three@4.48 11:cuts@4.88 12:through@5.97 13:to@6.37 14:the@6.67 15:left@6.93 16:corner@7.09
+  touches: #0 tap (41.7,18.0)@6.46
+  resolve: 0:one(player) 5:wing(spot) 10:three(player) 16:corner(spot)
+h78 ball=O1
+  words: 0:him@1.17 1:there@1.60 2:then@1.90 3:him@2.19 4:there@2.64 5:too@3.44
+  touches: #0 tap (33.1,16.3)@-0.93 ; #1 tap (37.0,4.5)@0.85 ; #2 tap (17.8,17.8)@1.08 ; #3 tap (0.5,29.2)@2.19
+  resolve: 0:him(player) 1:there(spot) 3:him(player) 4:there(spot)
+h79 ball=O1
+  words: 0:okay@0.74 1:last@1.03 2:one@1.55 3:um@1.76 4:so@1.98 5:he@2.78 6:gives@2.98 7:it@3.07 8:to@3.60 9:him@3.86 10:and@4.00 11:he@4.40 12:gives@4.73 13:it@5.34 14:to@5.63 15:him@6.24 16:no@6.56 17:wait@6.60 18:he@7.95 19:gives@8.16 20:it@8.44 21:back@8.53 22:to@8.87 23:him@9.43 24:and@9.65 25:he@10.27 26:shoots@10.52
+  touches: #0 tap (24.3,30.2)@1.29 ; #1 tap (44.4,22.9)@3.62 ; #2 tap (34.0,17.6)@5.30
+  resolve: 5:he(player) 9:him(player) 11:he(player) 15:him(player) 18:he(player) 23:him(player) 25:he(player)
+h80 ball=O2
+  words: 0:now@1.09 1:flip@1.29 2:it@1.90 3:he@2.00 4:takes@2.04 5:the@2.49 6:ball@2.58 7:over@3.16 8:to@3.27 9:there@3.59 10:and@3.94 11:he@4.06 12:goes@4.21 13:up@4.47 14:and@4.65 15:screens@4.98 16:for@5.13 17:him@5.33 18:there@5.81
+  touches: #0 tap (35.4,22.7)@1.51 ; #1 tap (32.8,16.5)@4.65
+  resolve: 3:he(player) 9:there(spot) 11:he(player) 17:him(player) 18:there(spot)

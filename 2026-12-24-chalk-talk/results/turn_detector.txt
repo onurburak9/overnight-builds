@@ -1,0 +1,9 @@
+LiveKit's bundled turn detector (turn-detector-v1-mini, livekit-local-inference 0.3.2), asked 0.3 s into a silence. Threshold 0.25.
+Piper voices, 80 sentences x 2 voices: whole sentence 'finished' 160/160; stopped before a touched word 'finished' 342/344 (flat), 340/344 (comma), 341/344 (dots).
+Control, same voices: 'I would like to um' scored 0.31 to 0.76, also 'finished'. So the synthetic voices say little about people.
+Real people reading, cut at each word:
+0.wav 6.6 s 18 words: AFTER EARLY NIGHTFALL THE YELLOW LAMPS WOULD LIGHT UP HERE AND THERE THE SQUALID QUARTER OF THE BROTHELS
+  mid-sentence cuts called finished: 16/16, median p 0.74 | whole clip p 0.62
+1.wav 16.7 s 47 words: GOD AS A DIRECT CONSEQUENCE OF THE SIN WHICH MAN THUS PUNISHED HAD GIVEN HER A LOVELY CHILD WHOSE PLACE WAS ON THAT SAME DISHONOURED BOSOM TO CONNECT HER PARENT
+  mid-sentence cuts called finished: 28/45, median p 0.34 | whole clip p 0.66
+Not tested: the cloud detector (turn-detector-v1), and people who really hesitate.

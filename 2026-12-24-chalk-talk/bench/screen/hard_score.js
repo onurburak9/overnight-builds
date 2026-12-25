@@ -1,0 +1,4 @@
+import fs from 'node:fs'; import { okPlay } from '../eq.js'; import { clean } from '../../lib/play.js';
+const L = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8').trim().split('\n').map(JSON.parse), D = L('./hard.jsonl');
+for (const [n, k] of [['list in order', 'list'], ['list, order lost', 'shuf'], ['picture, touches numbered', 'hmarks'], ['picture, no numbers', 'hplain']]) { const A = new Map(L(`./hard_out_${k}.jsonl`).map((x) => [x.id, x])); let ok = 0, ask = 0, silent = 0;
+  for (const d of D) { const a = A.get(d.id), g = clean(a?.steps), o = okPlay(g, d.answer) && d.answer.every((w, i) => !w.for || g[i].for === w.for); ok += o; if (a.ask) ask++; else if (!o) silent++; if (!o && process.env.SHOW) console.log(n, d.id, d.words.join(' '), JSON.stringify(g), a.ask, JSON.stringify(d.answer)); } console.log(n.padEnd(26), `${ok}/40 right, asked ${ask}, wrong without asking ${silent}`); }

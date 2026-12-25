@@ -1,0 +1,10 @@
+greeting of 5 s, user speaks for 1.2 s
+default                    user starts at 0.8 s:   0% of the voice reached the speech-to-text; agent spoke from 0.3 to 5.3 s
+default                    user starts at 1.6 s:   0% of the voice reached the speech-to-text; agent spoke from 0.3 to 5.3 s
+default                    user starts at 3.4 s: 100% of the voice reached the speech-to-text; agent spoke from 0.3 to 4.0 s
+aec_warmup_duration=None   user starts at 0.8 s: 100% of the voice reached the speech-to-text; agent spoke from 0.3 to 1.3 s
+aec_warmup_duration=None   user starts at 1.6 s: 100% of the voice reached the speech-to-text; agent spoke from 0.3 to 2.1 s
+aec_warmup_duration=None   user starts at 3.4 s: 100% of the voice reached the speech-to-text; agent spoke from 0.3 to 4.0 s
+None and min_words=2       user starts at 0.8 s: 100% of the voice reached the speech-to-text; agent spoke from 0.3 to 5.3 s
+None and min_words=2       user starts at 1.6 s: 100% of the voice reached the speech-to-text; agent spoke from 0.3 to 5.3 s
+None and min_words=2       user starts at 3.4 s: 100% of the voice reached the speech-to-text; agent spoke from 0.3 to 5.3 s

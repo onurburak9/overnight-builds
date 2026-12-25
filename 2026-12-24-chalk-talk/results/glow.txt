@@ -1,0 +1,42 @@
+LiveKit default (1 / 0.3 fps)      mark stays 0.3 s                touches in some frame  27.7%  turns with every touch seen   6.3%
+LiveKit default (1 / 0.3 fps)      mark stays 0.6 s                touches in some frame  55.8%  turns with every touch seen  24.6%
+LiveKit default (1 / 0.3 fps)      mark stays 1.0 s                touches in some frame  92.6%  turns with every touch seen  82.6%
+LiveKit default (1 / 0.3 fps)      mark stays 2.0 s                touches in some frame  96.6%  turns with every touch seen  92.0%
+LiveKit default (1 / 0.3 fps)      mark stays 3.3 s                touches in some frame  96.9%  turns with every touch seen  92.7%
+LiveKit default (1 / 0.3 fps)      mark stays until the turn ends  touches in some frame  96.9%  turns with every touch seen  92.7%
+1 fps all the time                 mark stays 0.3 s                touches in some frame  31.0%  turns with every touch seen   8.6%
+1 fps all the time                 mark stays 0.6 s                touches in some frame  59.3%  turns with every touch seen  30.1%
+1 fps all the time                 mark stays 1.0 s                touches in some frame  98.4%  turns with every touch seen  96.2%
+1 fps all the time                 mark stays 2.0 s                touches in some frame  98.4%  turns with every touch seen  96.2%
+1 fps all the time                 mark stays 3.3 s                touches in some frame  98.4%  turns with every touch seen  96.2%
+1 fps all the time                 mark stays until the turn ends  touches in some frame  98.4%  turns with every touch seen  96.2%
+TouchSampler (ours)                mark stays 0.3 s                touches in some frame  99.4%  turns with every touch seen  98.7%
+TouchSampler (ours)                mark stays 0.6 s                touches in some frame  99.4%  turns with every touch seen  98.7%
+TouchSampler (ours)                mark stays 1.0 s                touches in some frame  99.4%  turns with every touch seen  98.7%
+TouchSampler (ours)                mark stays 2.0 s                touches in some frame  99.4%  turns with every touch seen  98.7%
+TouchSampler (ours)                mark stays 3.3 s                touches in some frame  99.4%  turns with every touch seen  98.7%
+TouchSampler (ours)                mark stays until the turn ends  touches in some frame  99.4%  turns with every touch seen  98.7%
+TouchSampler, min_gap=1 (Duplex)   mark stays 0.3 s                touches in some frame  38.0%  turns with every touch seen  12.0%
+TouchSampler, min_gap=1 (Duplex)   mark stays 0.6 s                touches in some frame  63.2%  turns with every touch seen  33.2%
+TouchSampler, min_gap=1 (Duplex)   mark stays 1.0 s                touches in some frame  98.4%  turns with every touch seen  96.3%
+TouchSampler, min_gap=1 (Duplex)   mark stays 2.0 s                touches in some frame  98.4%  turns with every touch seen  96.3%
+TouchSampler, min_gap=1 (Duplex)   mark stays 3.3 s                touches in some frame  98.4%  turns with every touch seen  96.3%
+TouchSampler, min_gap=1 (Duplex)   mark stays until the turn ends  touches in some frame  98.4%  turns with every touch seen  96.3%
+when the shared screen trails the touch messages:
+LiveKit default, video 0.1 s behind mark stays 0.6 s                touches in some frame  56.0%  turns with every touch seen  24.0%
+LiveKit default, video 0.1 s behind mark stays until the turn ends  touches in some frame  96.2%  turns with every touch seen  91.3%
+TouchSampler, video 0.1 s behind   mark stays 0.6 s                touches in some frame  99.4%  turns with every touch seen  98.6%
+TouchSampler, video 0.1 s behind   mark stays until the turn ends  touches in some frame  99.4%  turns with every touch seen  98.6%
+LiveKit default, video 0.2 s behind mark stays 0.6 s                touches in some frame  55.5%  turns with every touch seen  24.0%
+LiveKit default, video 0.2 s behind mark stays until the turn ends  touches in some frame  95.1%  turns with every touch seen  88.9%
+TouchSampler, video 0.2 s behind   mark stays 0.6 s                touches in some frame  99.4%  turns with every touch seen  98.6%
+TouchSampler, video 0.2 s behind   mark stays until the turn ends  touches in some frame  99.4%  turns with every touch seen  98.6%
+LiveKit default, video 0.3 s behind mark stays 0.6 s                touches in some frame  55.4%  turns with every touch seen  25.6%
+LiveKit default, video 0.3 s behind mark stays until the turn ends  touches in some frame  94.0%  turns with every touch seen  86.3%
+TouchSampler, video 0.3 s behind   mark stays 0.6 s                touches in some frame  98.5%  turns with every touch seen  96.4%
+TouchSampler, video 0.3 s behind   mark stays until the turn ends  touches in some frame  98.5%  turns with every touch seen  96.4%
+LiveKit default, video 0.5 s behind mark stays 0.6 s                touches in some frame  55.0%  turns with every touch seen  25.0%
+LiveKit default, video 0.5 s behind mark stays until the turn ends  touches in some frame  91.2%  turns with every touch seen  80.1%
+TouchSampler, video 0.5 s behind   mark stays 0.6 s                touches in some frame  81.4%  turns with every touch seen  59.4%
+TouchSampler, video 0.5 s behind   mark stays until the turn ends  touches in some frame  95.0%  turns with every touch seen  87.6%
+1486 turns, 3920 touches

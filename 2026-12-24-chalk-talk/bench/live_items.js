@@ -1,0 +1,3 @@
+// live.json for the page's live test: ten held-out turns, spread by position in the file, as the text a model would read.
+import fs from 'node:fs'; import { load } from './score.js'; import { simulate } from './gen.js'; import { turnText } from '../lib/prompt.js';
+const D = load('./heldout.jsonl'); fs.writeFileSync(new URL('../live.json', import.meta.url), '[\n' + Array.from({ length: 10 }, (_, k) => { const i = 8 * k + 2, d = D[i]; return JSON.stringify({ id: d.id, ball: d.ball, text: turnText(d.words, null, simulate(d, 1000 * i + 7, {}).touches), want: d.answer }); }).join(',\n') + '\n]\n');

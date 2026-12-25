@@ -1,0 +1,160 @@
+r01
+  words: 0:move@1.03 1:this@1.91 2:over@2.10 3:here@2.26
+  touches in order: #1 (16.1,12.3)@1.28 ; #2 (19.3,5.6)@1.63
+  resolve: 1:this(item) 3:here(spot)
+r02
+  words: 0:swap@0.48 1:this@0.92 2:with@1.20 3:that@1.40
+  touches in order: #1 (23.0,10.1)@1.34 ; #2 (34.3,20.6)@1.54
+  resolve: 1:this(item) 3:that(item)
+r03
+  words: 0:make@0.41 1:these@0.89 2:two@1.88 3:blue@2.21
+  touches in order: #1 (23.1,10.2)@0.78 ; #2 (26.1,12.3)@1.69
+  resolve: 1:these(item) 2:two(item)
+r04
+  words: 0:how@0.71 1:wide@0.88 2:is@1.33 3:this@1.51 4:gap@1.57 5:between@2.36 6:the@2.81 7:bed@3.35 8:and@3.81 9:the@4.15 10:wardrobe@4.34
+  touches in order: #1 (5.5,22.9)@0.78
+  resolve: 3:this(spot) 7:bed(item) 10:wardrobe(item)
+r05
+  words: 0:put@0.35 1:him@0.70 2:the@0.94 3:plant@1.48 4:next@1.91 5:to@2.30 6:that@2.51
+  touches in order: #1 (19.9,19.9)@0.63 ; #2 (33.7,14.0)@2.45
+  resolve: 1:him(item) 3:plant(item) 6:that(item)
+r06
+  words: 0:um@0.64 1:i@0.78 2:want@0.87 3:this@1.23 4:lamp@1.42 5:no@1.46 6:sorry@2.06 7:this@2.30 8:one@2.38 9:to@2.73 10:go@3.01 11:behind@3.11 12:the@3.75 13:sofa@3.87
+  touches in order: #1 (17.7,4.3)@-0.43 ; #2 (5.3,3.4)@1.38
+  resolve: 3:this(item) 7:this(item) 13:sofa(item)
+r07
+  words: 0:take@1.30 1:the@1.58 2:tv@1.78 3:and@2.03 4:stick@2.43 5:it@2.49 6:here@2.72 7:so@2.83 8:i@3.48 9:can@3.52 10:see@3.80 11:it@3.84 12:from@4.05 13:this@4.57
+  touches in order: #1 (1.6,7.9)@3.37 ; #2 (15.0,13.0)@4.85
+  resolve: 2:tv(item) 5:it(item) 6:here(spot) 11:it(item) 13:this(item)
+r08
+  words: 0:is@0.36 1:there@0.60 2:room@0.89 3:for@1.53 4:the@1.57 5:piano@1.85 6:here@2.42 7:or@2.56 8:should@3.29 9:it@3.68 10:stay@3.95 11:there@4.91
+  touches in order: #1 (21.6,26.0)@2.38 ; #2 (24.7,17.8)@2.85
+  resolve: 5:piano(item) 6:here(spot) 9:it(item) 11:there(spot)
+r09
+  words: 0:this@0.63 1:goes@0.90 2:under@1.09 3:that@1.43 4:and@2.11 5:that@2.23 6:goes@2.82 7:here@3.52
+  touches in order: #1 (12.1,10.5)@0.39 ; #2 (26.8,9.6)@1.12 ; #3 (2.0,14.1)@2.00 ; #4 (17.3,27.5)@3.51
+  resolve: 0:this(item) 3:that(item) 5:that(item) 7:here(spot)
+r10
+  words: 0:delete@1.46 1:this@1.81
+  touches in order: #1 (12.5,26.4)@2.60
+  resolve: 1:this(item)
+r11
+  words: 0:okay@0.83 1:the@1.07 2:desk@1.17 3:is@1.72 4:fine@1.78 5:but@1.86 6:turn@2.65 7:this@2.69 8:chair@2.94 9:so@3.12 10:it@3.36 11:faces@3.77 12:the@4.05 13:window@4.28 14:over@4.66 15:here@5.02
+  touches in order: #1 (33.7,23.8)@0.27 ; #2 (34.0,20.6)@1.36 ; #3 (38.9,20.5)@4.37
+  resolve: 2:desk(item) 7:this(item) 10:it(item) 15:here(spot)
+r12
+  words: 0:please@1.01 1:you@2.12 2:put@2.21 3:this@2.35 4:one@2.65 5:near@2.69 6:of@2.94 7:this@3.71 8:one@3.97 9:is@4.20 10:better@4.29 11:for@4.56 12:him@4.63
+  touches in order: #1 (37.2,4.0)@2.46 ; #2 (33.3,14.3)@3.64
+  resolve: 3:this(item) 7:this(item) 12:him(item)
+r13
+  words: 0:i@1.26 1:would@1.35 2:like@2.30 3:that@2.40 4:the@2.82 5:bed@3.05 6:it@3.19 7:goes@3.42 8:in@3.56 9:this@3.60 10:corner@4.04 11:and@4.80 12:the@5.04 13:desk@5.27 14:where@5.42 15:is@5.78 16:now@5.82 17:the@6.06 18:bed@6.63
+  touches in order: #1 (36.8,27.3)@3.19
+  resolve: 5:bed(item) 6:it(item) 9:this(spot) 13:desk(item) 18:bed(item)
+r14
+  words: 0:can@1.07 1:you@1.38 2:rotate@1.46 3:that@1.91 4:ninety@2.32 5:degrees@2.52 6:and@2.97 7:then@3.25 8:slide@3.53 9:it@4.24 10:back@4.38 11:to@4.71 12:here@4.78
+  touches in order: #1 (10.2,7.9)@-0.78 ; #2 (8.4,7.7)@2.47 ; #3 (21.4,15.9)@2.60 ; #4 (7.8,13.7)@3.56
+  resolve: 3:that(item) 9:it(item) 12:here(spot)
+r15
+  words: 0:no@0.71 1:no@0.75 2:not@1.00 3:there@1.28 4:here@1.53 5:the@1.83 6:bookshelf@2.33
+  touches in order: #1 (12.1,19.8)@0.69 ; #2 (15.8,19.9)@1.17
+  resolve: 3:there(spot) 4:here(spot) 6:bookshelf(item)
+r16
+  words: 0:distance@0.81 1:from@1.27 2:here@1.65 3:to@1.91 4:here@2.04
+  touches in order: #1 (1.2,0.8)@0.97 ; #2 (38.8,0.6)@2.89
+  resolve: 2:here(spot) 4:here(spot)
+r17
+  words: 0:what@1.10 1:if@1.38 2:we@1.51 3:got@1.59 4:rid@1.85 5:of@1.96 6:the@2.06 7:coffee@2.73 8:table@3.45 9:altogether@3.83 10:and@4.29 11:pulled@4.52 12:these@4.92 13:two@5.86 14:closer@6.03 15:to@6.45 16:the@6.62 17:tv@6.73
+  touches in order: #1 (5.7,10.2)@3.74 ; #2 (9.8,7.5)@5.64 ; #3 (16.5,12.1)@6.50
+  resolve: 8:table(item) 12:these(item) 13:two(item) 17:tv(item)
+r18
+  words: 0:this@0.61 1:here@0.79 2:this@1.09 3:here@1.90 4:done@1.94
+  touches in order: #1 (4.7,3.9)@0.04 ; #2 (14.1,28.2)@0.39 ; #3 (17.8,3.6)@0.59 ; #4 (1.2,28.2)@2.12
+  resolve: 0:this(item) 1:here(spot) 2:this(item) 3:here(spot)
+r19
+  words: 0:copy@1.07 1:this@1.22 2:chair@1.77 3:and@1.97 4:put@2.49 5:one@2.53 6:here@2.96 7:and@3.54 8:another@3.69 9:one@4.19 10:here@4.43
+  touches in order: #1 (29.4,10.1)@2.07 ; #2 (19.8,13.8)@3.84 ; #3 (20.1,10.7)@5.19
+  resolve: 1:this(item) 6:here(spot) 10:here(spot)
+r20
+  words: 0:is@1.07 1:this@1.43 2:wider@1.50 3:than@1.65 4:that@2.24
+  touches in order: #1 (3.5,20.8)@0.71 ; #2 (2.8,14.3)@2.54
+  resolve: 1:this(item) 4:that(item)
+r21
+  words: 0:so@0.99 1:my@1.32 2:aunt@1.43 3:gave@1.82 4:us@2.10 5:this@2.33 6:and@2.60 7:honestly@2.90 8:it@3.69 9:looks@3.94 10:silly@4.27 11:there@4.52 12:could@5.15 13:we@5.43 14:try@5.90 15:it@6.41 16:along@6.70 17:this@6.99 18:wall@7.81
+  touches in order: #1 (33.6,13.7)@2.13 ; #2 (19.5,28.6)@5.93
+  resolve: 5:this(item) 8:it(item) 11:there(spot) 15:it(item) 17:this(spot)
+r22
+  words: 0:why@0.97 1:is@1.14 2:it@1.53 3:red@1.57
+  touches in order: #1 (10.0,2.6)@0.51 ; #2 (27.6,32.4)@1.26
+  resolve: 2:it(item)
+r23
+  words: 0:swap@1.02 1:this@1.22 2:lamp@1.61 3:with@2.25 4:the@2.47 5:one@2.83 6:by@3.54 7:the@3.67 8:tv@3.99
+  touches in order: #1 (4.9,4.2)@1.13
+  resolve: 1:this(item) 5:one(item) 8:tv(item)
+r24
+  words: 0:how@0.53 1:much@0.95 2:space@1.52 3:do@2.14 4:i@2.27 5:have@2.39 6:from@2.64 7:the@3.01 8:edge@3.53 9:of@3.63 10:the@3.80 11:bed@4.12 12:to@5.02 13:this@5.47 14:wall@5.72
+  touches in order: #1 (27.4,17.7)@1.93 ; #2 (7.5,17.5)@5.27
+  resolve: 11:bed(item) 13:this(spot)
+r25
+  words: 0:add@0.66 1:a@0.70 2:new@0.83 3:plant@1.24 4:here@1.50 5:same@1.96 6:as@2.12 7:this@2.19 8:one@2.81
+  touches in order: #1 (37.8,28.2)@1.67 ; #2 (20.4,19.6)@2.57
+  resolve: 4:here(spot) 7:this(item)
+r26
+  words: 0:i@1.07 1:think@1.37 2:the@1.93 3:rug@2.09 4:should@2.62 5:be@2.96 6:more@3.12 7:to@3.78 8:the@4.29 9:left@4.35 10:like@4.72 11:here@4.76 12:hmm@5.22 13:no@5.30 14:here@5.61 15:yeah@5.65
+  touches in order: #1 (12.0,10.6)@0.10 ; #2 (8.5,10.2)@3.41 ; #3 (5.1,8.8)@5.93
+  resolve: 3:rug(item) 11:here(spot) 14:here(spot)
+r27
+  words: 0:move@1.28 1:that@1.67 2:that@1.93 3:and@2.98 4:that@3.74 5:out@4.81 6:to@5.62 7:here@5.70
+  touches in order: #1 (22.9,9.6)@0.64 ; #2 (29.4,10.0)@1.35 ; #3 (25.9,12.6)@3.10 ; #4 (36.9,8.1)@4.79
+  resolve: 1:that(item) 2:that(item) 4:that(item) 7:here(spot)
+r28
+  words: 0:the@0.37 1:bed@1.24 2:stays@1.96 3:the@2.11 4:wardrobe@2.83 5:moves@3.28 6:here@3.63 7:and@4.21 8:the@4.32 9:nightstand@4.70 10:goes@5.20 11:where@5.44 12:the@5.92 13:wardrobe@6.19 14:was@6.77
+  touches in order: #1 (7.3,24.8)@2.09 ; #2 (2.9,21.4)@4.14 ; #3 (15.6,27.2)@4.34
+  resolve: 1:bed(item) 4:wardrobe(item) 6:here(spot) 9:nightstand(item) 13:wardrobe(item)
+r29
+  words: 0:does@1.19 1:it@2.20 2:fit@2.97 3:if@3.05 4:i@3.35 5:put@3.80 6:this@4.20 7:between@4.34 8:this@5.05 9:and@5.10 10:this@5.49
+  touches in order: #1 (33.9,23.9)@2.41 ; #2 (2.4,13.9)@5.60 ; #3 (2.8,21.5)@6.05
+  resolve: 6:this(item) 8:this(item) 10:this(item)
+r30
+  words: 0:that@0.39 1:sofa@0.54 2:is@1.16 3:too@1.44 4:big@1.49 5:make@1.70 6:it@1.88 7:smaller@2.38 8:and@2.42 9:put@2.60 10:the@3.03 11:armchair@3.07 12:beside@3.51 13:it@3.68
+  touches in order: #1 (9.7,8.5)@-0.03 ; #2 (23.7,4.8)@2.32
+  resolve: 0:that(item) 6:it(item) 11:armchair(item) 13:it(item)
+r31
+  words: 0:eh@0.67 1:this@0.97 2:how@1.13 3:you@1.42 4:say@1.46 5:the@1.72 6:small@2.10 7:table@2.90 8:for@3.30 9:coffee@3.37 10:put@3.70 11:it@4.39 12:here@4.55
+  touches in order: #1 (11.0,12.2)@-0.24 ; #2 (31.3,6.2)@3.35
+  resolve: 1:this(item) 7:table(item) 11:it(item) 12:here(spot)
+r32
+  words: 0:what's@0.44 1:this@1.01 2:thing@1.28 3:and@1.64 4:can@1.68 5:it@1.95 6:go@2.18 7:there@2.42
+  touches in order: #1 (13.0,26.4)@-0.77 ; #2 (3.4,28.0)@1.82
+  resolve: 1:this(item) 5:it(item) 7:there(spot)
+r33
+  words: 0:lock@0.50 1:the@0.71 2:piano@1.25 3:and@1.39 4:the@1.82 5:dining@2.12 6:table@2.55 7:then@2.78 8:push@3.27 9:this@3.40 10:chair@3.85 11:in@4.12
+  touches in order: #1 (22.3,10.1)@4.31
+  resolve: 2:piano(item) 6:table(item) 9:this(item)
+r34
+  words: 0:hide@1.40 1:that@1.55 2:i@2.43 3:mean@2.47 4:that@2.68 5:one@2.98 6:and@3.28 7:tell@3.53 8:me@3.76 9:how@3.93 10:far@4.20 11:it@4.44 12:is@4.49 13:from@4.87 14:the@5.09 15:piano@5.17
+  touches in order: #1 (37.2,4.3)@2.53 ; #2 (19.7,20.4)@3.59
+  resolve: 1:that(item) 4:that(item) 11:it(item) 15:piano(item)
+r35
+  words: 0:from@1.18 1:the@1.44 2:sofa@1.84 3:can@2.16 4:you@2.38 5:still@3.10 6:see@3.64 7:the@4.11 8:tv@4.64 9:if@4.79 10:this@5.02 11:goes@5.21 12:here@5.71
+  touches in order: #1 (19.7,19.5)@4.30 ; #2 (32.1,7.6)@5.16 ; #3 (10.6,4.1)@6.84
+  resolve: 2:sofa(item) 8:tv(item) 10:this(item) 12:here(spot)
+r36
+  words: 0:you@1.09 1:know@1.39 2:what@1.77 3:take@2.20 4:this@2.53 5:uh@2.80 6:no@2.98 7:first@3.40 8:put@3.68 9:the@4.11 10:office@4.91 11:chair@5.37 12:back@6.01 13:at@6.08 14:the@6.28 15:desk@6.74 16:and@7.03 17:then@7.31 18:this@7.60 19:one@8.14 20:over@8.32 21:here@8.66
+  touches in order: #1 (25.7,13.2)@1.09 ; #2 (26.7,12.8)@6.70 ; #3 (31.5,12.5)@6.93
+  resolve: 4:this(item) 11:chair(item) 15:desk(item) 18:this(item) 21:here(spot)
+r37
+  words: 0:turn@0.96 1:this@1.35 2:light@1.57 3:on@1.99 4:and@2.34 5:that@2.65 6:one@2.84 7:off@3.49
+  touches in order: #1 (17.9,3.6)@1.20 ; #2 (4.9,3.8)@2.27
+  resolve: 1:this(item) 5:that(item)
+r38
+  words: 0:line@0.48 1:up@0.83 2:this@1.05 3:with@1.34 4:that@2.13 5:and@2.40 6:leave@2.55 7:a@2.84 8:gap@3.04 9:here@3.11
+  touches in order: #1 (1.5,14.9)@0.07 ; #2 (2.1,20.4)@0.60 ; #3 (2.7,17.6)@1.99
+  resolve: 2:this(item) 4:that(item) 9:here(spot)
+r39
+  words: 0:could@1.01 1:you@1.36 2:maybe@1.86 3:bring@2.17 4:the@2.83 5:armchair@2.87 6:a@3.38 7:bit@3.54 8:nearer@3.65 9:to@4.17 10:the@4.42 11:lamp@4.66 12:cause@4.94 13:i@5.27 14:read@5.47 15:in@5.92 16:it@6.06
+  touches in order: #1 (18.4,4.3)@3.52
+  resolve: 5:armchair(item) 11:lamp(item) 16:it(item)
+r40
+  words: 0:the@1.02 1:desk@1.31 2:over@1.84 3:there@2.36 4:the@3.21 5:lamp@3.39 6:on@3.46 7:it@3.98 8:and@4.41 9:this@4.75 10:in@5.12 11:front@5.16 12:of@5.64 13:it@5.95
+  touches in order: #1 (4.2,6.9)@2.16 ; #2 (4.2,4.4)@3.19 ; #3 (34.4,21.6)@4.55
+  resolve: 1:desk(item) 3:there(spot) 5:lamp(item) 7:it(item) 9:this(item) 13:it(item)

@@ -1,0 +1,296 @@
+h01  ball starts with O1
+  user: five comes up sets the ball screen right here and [touches in order: #1 touch (28,28)]
+  you: {"steps":[{"act":"screen","who":"O5","to":[28,28],"for":"O1"}],"ask":null}
+  user: he turns the corner down to here [touches in order: #1 touch (26,31) near O1; #2 touch (34,13) near X5]
+h02  ball starts with O1
+  user: he runs all the way over to [touches in order: #1 touch (30,9); #2 touch (17,15) near X4]
+  you: {"steps":[{"act":"move","who":"X4","to":[30,9]}],"ask":null}
+  user: here [touches in order: #1 touch (46,18)]
+h03  ball starts with O1
+  user: notice how this player lifts to here just as [touches in order: #1 touch (44,24) near O3; #2 touch (38,31)]
+  you: {"steps":[{"act":"move","who":"O3","to":[38,31]}],"ask":"Just as what happens?"}
+  user: that player seals down here [touches in order: #1 touch (33,17) near O5; #2 touch (30,7)]
+h04  ball starts with O3
+  user: dump it down to [touches in order: none]
+  you: {"steps":[],"ask":"Who does three dump it down to?"}
+  user: him he finishes [touches in order: #1 touch (33,19) near O5]
+h05  ball starts with O1
+  user: alright we're gonna pin down for [touches in order: none]
+  you: {"steps":[],"ask":"Who's the pin-down for, and who sets it?"}
+  user: him with him right about here and he pops out to the top [touches in order: #1 touch (42,23) near O3; #2 touch (33,17) near O5; #3 touch (40,18)]
+h06  ball starts with O1
+  user: okay so um he passes to him and then uh then he sort of like loops around to to [touches in order: #1 touch (25,30) near O1; #2 touch (8,25) near O2]
+  you: {"steps":[{"act":"pass","who":"O1","to":"O2"}],"ask":"Where does he loop around to?"}
+  user: here [touches in order: #1 touch (5,9)]
+h07  ball starts with O1
+  user: nah give it to this guy i mean [touches in order: #1 touch (16,16) near O4]
+  you: {"steps":[],"ask":"Four, or did you mean someone else?"}
+  user: this guy [touches in order: #1 touch (33,17) near O5]
+h09  ball starts with O2
+  user: empty the side four to the opposite block then two attacks baseline to [touches in order: none]
+  you: {"steps":[{"act":"move","who":"O4","to":[32,7]}],"ask":"Where does two's baseline drive end?"}
+  user: here [touches in order: #1 touch (15,5)]
+h10  ball starts with O1
+  user: my guy goes zoom over [touches in order: #1 touch (8,23) near O2; #2 touch (6,9)]
+  you: {"steps":[{"act":"move","who":"O2","to":[6,9]}],"ask":null}
+  user: here and then he goes zoom over there [touches in order: #1 touch (13,31); #2 touch (37,31)]
+h11  ball starts with O1
+  user: the help comes from [touches in order: none]
+  you: {"steps":[],"ask":"Which defender does the help come from?"}
+  user: him he steps to here which leaves him open so mark him [touches in order: #1 touch (32,13) near X5; #2 touch (26,10); #3 touch (33,17) near O5]
+h12  ball starts with O1
+  user: dribbles left to here dishes to [touches in order: #1 touch (12,25)]
+  you: {"steps":[{"act":"dribble","who":"O1","to":[12,25]}],"ask":"Who does one dish to?"}
+  user: him back to one he fires [touches in order: #1 touch (16,16) near O4]
+h13  ball starts with O1
+  user: this man he go to here and [touches in order: #1 touch (33,17) near O5; #2 touch (23,10)]
+  you: {"steps":[{"act":"move","who":"O5","to":[23,10]}],"ask":null}
+  user: he pass to him [touches in order: #1 touch (25,29) near O1]
+h14  ball starts with O1
+  user: x three stunts to the right elbow and recovers [touches in order: none]
+  you: {"steps":[{"act":"move","who":"X3","to":[33,19]},{"act":"move","who":"X3","to":[40,22]}],"ask":null}
+  user: here [touches in order: #1 touch (45,22) near O3]
+h15  ball starts with O1
+  user: him there [touches in order: #1 drag (17,18) near O4 to (6,3)]
+  you: {"steps":[{"act":"move","who":"O4","to":[6,3]}],"ask":null}
+  user: him there [touches in order: #1 drag (32,17) near O5 to (45,3)]
+h16  ball starts with O1
+  user: so [touches in order: none]
+  you: {"steps":[],"ask":"What happens first?"}
+  user: this whole area is wide open send him down into it [touches in order: #1 circle (42,10); #2 touch (43,24) near O3]
+h17  ball starts with O1
+  user: so [touches in order: none]
+  you: {"steps":[],"ask":"What happens first?"}
+  user: he no no hang on he comes across the the baseline to about here [touches in order: #1 touch (7,24) near O2; #2 touch (43,24) near O3; #3 touch (8,3)]
+h18  ball starts with O3
+  user: flare screen for two four sets it [touches in order: none]
+  you: {"steps":[{"act":"screen","who":"O4","to":[10,23],"for":"O2"},{"act":"move","who":"O2","to":[4,15]}],"ask":null}
+  user: here two fades to the left corner skip pass from three [touches in order: #1 touch (12,22) near X2]
+h19  ball starts with O5
+  user: can [touches in order: none]
+  you: {"steps":[],"ask":"What would you like to see?"}
+  user: he shoot from there [touches in order: #1 touch (33,19) near O5; #2 touch (5,13)]
+h20  ball starts with O4
+  user: the cutter gets to the rim and [touches in order: #1 touch (7,23) near O2]
+  you: {"steps":[{"act":"move","who":"O2","to":[25,6]}],"ask":null}
+  user: he drops it off to him [touches in order: #1 touch (18,17) near O4]
+h22  ball starts with O1
+  user: here [touches in order: #1 touch (18,6)]
+  you: {"steps":[],"ask":"Who goes there?"}
+  user: him now pass [touches in order: #1 touch (5,24) near O2]
+h23  ball starts with O1
+  user: i need him to hedge out to [touches in order: #1 touch (19,13) near X4]
+  you: {"steps":[],"ask":"Where does x four hedge out to?"}
+  user: here then sprint back home to where he started there [touches in order: #1 touch (29,31)]
+h24  ball starts with O1
+  user: uh just swing it [touches in order: none]
+  you: {"steps":[],"ask":"Swing it to who, two or three?"}
+  user: him and then him [touches in order: #1 touch (7,24) near O2; #2 touch (30,39); #3 touch (17,16) near O4]
+h25  ball starts with O1
+  user: the thing is he's kind of in the way so i'd move him to like [touches in order: #1 touch (34,16) near O5]
+  you: {"steps":[],"ask":"Where should five move to?"}
+  user: here or no like all the way here [touches in order: #1 touch (41,9); #2 touch (46,7)]
+h26  ball starts with O1
+  user: he throws to [touches in order: #1 touch (24,30) near O1]
+  you: {"steps":[],"ask":"Who does one throw it to?"}
+  user: him and gets the handoff right back [touches in order: #1 touch (8,25) near O2]
+h27  ball starts with O1
+  user: spain action [touches in order: none]
+  you: {"steps":[{"act":"screen","who":"O5","to":[28,29],"for":"O1"},{"act":"dribble","who":"O1","to":[35,22]},{"act":"move","who":"O5","to":[26,8],"with_prev":true},{"act":"screen","who":"O2","to":[26,18],"for":"O5","with_prev":true},{"act":"move","who":"O2","to":[22,28]}],"ask":null}
+  user: him with the screen here he dives here and him with the back screen here [touches in order: #1 touch (32,18) near O5; #2 touch (22,29) near O1; #3 touch (24,10); #4 touch (43,25) near O3; #5 touch (24,17)]
+h29  ball starts with O1
+  user: he and [touches in order: #1 touch (8,24) near O2]
+  you: {"steps":[],"ask":"Two and who else?"}
+  user: he switch places [touches in order: #1 touch (44,23) near O3]
+h30  ball starts with O1
+  user: first [touches in order: none]
+  you: {"steps":[],"ask":"What happens first?"}
+  user: he dribble here after he go corner after pass after he shoot [touches in order: #1 touch (25,30) near O1; #2 touch (37,28); #3 touch (44,25) near O3; #4 touch (47,6); #5 touch (39,27)]
+h31  ball starts with O1
+  user: so if [touches in order: none]
+  you: {"steps":[],"ask":"If what happens?"}
+  user: he digs down to here then mark two because he's wide open [touches in order: #1 touch (10,21) near X2; #2 touch (14,14)]
+h32  ball starts with O1
+  user: put him there and put him there oh and put [touches in order: #1 touch (17,17) near O4; #2 touch (2,21); #3 touch (33,17) near O5; #4 touch (48,13)]
+  you: {"steps":[{"act":"move","who":"O4","to":[2,21]},{"act":"move","who":"O5","to":[48,13]}],"ask":"Who else should I put, and where?"}
+  user: him in the dunker spot [touches in order: #1 touch (44,24) near O3]
+h33  ball starts with O1
+  user: zipper cut two goes up the lane line to the top here catches it from [touches in order: #1 touch (22,32)]
+  you: {"steps":[{"act":"move","who":"O2","to":[22,32]},{"act":"pass","who":"O1","to":"O2"}],"ask":null}
+  user: him [touches in order: #1 touch (26,30) near O1]
+h34  ball starts with O1
+  user: um [touches in order: none]
+  you: {"steps":[],"ask":"What happens first?"}
+  user: he he goes to the what do you call it this spot the free throw thing [touches in order: #1 touch (44,25) near O3; #2 touch (33,18) near O5]
+h35  ball starts with O4
+  user: backdoor him to the rim [touches in order: #1 touch (6,24) near O2]
+  you: {"steps":[{"act":"move","who":"O2","to":[25,6]}],"ask":null}
+  user: him with the bounce pass [touches in order: #1 touch (17,16) near O4]
+h36  ball starts with O1
+  user: x five down [touches in order: none]
+  you: {"steps":[{"act":"move","who":"X5","to":[32,7]}],"ask":null}
+  user: here [touches in order: #1 touch (32,5)]
+h37  ball starts with O1
+  user: drag screen early [touches in order: none]
+  you: {"steps":[{"act":"screen","who":"O5","to":[28,29],"for":"O1"}],"ask":null}
+  user: he plants himself here one snakes it back to the middle floater [touches in order: #1 touch (16,18) near O4; #2 touch (20,30); #3 touch (24,17)]
+h38  ball starts with O1
+  user: what about if he just lobs it to [touches in order: #1 touch (24,30) near O1]
+  you: {"steps":[],"ask":"Who does one lob it to?"}
+  user: him while he's running to the basket [touches in order: #1 touch (32,17) near O5]
+h39  ball starts with O1
+  user: pass to [touches in order: none]
+  you: {"steps":[],"ask":"Pass to who?"}
+  user: him oops to him and then he dunks it [touches in order: #1 touch (7,24) near O2; #2 touch (44,24) near O3]
+h40  ball starts with O2
+  user: let's get him posting up on the left block entry comes from [touches in order: #1 touch (20,37); #2 touch (32,17) near O5]
+  you: {"steps":[{"act":"move","who":"O5","to":[18,7]},{"act":"pass","who":"O2","to":"O5"}],"ask":null}
+  user: him [touches in order: #1 touch (7,24) near O2]
+h41  ball starts with O1
+  user: i'd circle [touches in order: none]
+  you: {"steps":[],"ask":"Who or what should I circle?"}
+  user: this pocket and have him flash there [touches in order: #1 circle (24,12); #2 touch (16,17) near O4]
+h42  ball starts with O1
+  user: screen him [touches in order: #1 touch (32,17) near O5]
+  you: {"steps":[],"ask":"Who sets the screen on five?"}
+  user: there [touches in order: #1 touch (15,27)]
+h43  ball starts with O1
+  user: so i guess he could come up and uh like screen for this no for [touches in order: #1 touch (17,16) near O4; #2 touch (26,31) near O1]
+  you: {"steps":[],"ask":"Who does four screen for?"}
+  user: that guy around here [touches in order: #1 touch (44,24) near O3; #2 touch (39,25)]
+h44  ball starts with O1
+  user: see [touches in order: none]
+  you: {"steps":[],"ask":"What should I draw?"}
+  user: him he cuts baseline to here and then the point guard hits him [touches in order: #1 touch (43,23) near O3; #2 touch (9,5)]
+h45  ball starts with O1
+  user: weave [touches in order: none]
+  you: {"steps":[{"act":"dribble","who":"O1","to":[10,25]},{"act":"handoff","who":"O1","to":"O2"},{"act":"dribble","who":"O2","to":[40,25]},{"act":"move","who":"O1","to":[7,24],"with_prev":true},{"act":"handoff","who":"O2","to":"O3"},{"act":"dribble","who":"O3","to":[25,27]},{"act":"move","who":"O2","to":[43,24],"with_prev":true}],"ask":null}
+  user: he dribbles at the left wing hands to him he comes back to here hands to him [touches in order: #1 touch (26,28) near X1; #2 touch (5,23) near O2; #3 touch (27,26) near X1; #4 touch (43,24) near O3]
+h46  ball starts with O5
+  user: trapped in the post [touches in order: none]
+  you: {"steps":[],"ask":"Who comes over to trap five?"}
+  user: he kicks it all the way out to him [touches in order: #1 touch (32,17) near O5; #2 touch (23,31) near O1]
+h47  ball starts with O1
+  user: number two go inside to here number four go outside to [touches in order: #1 touch (22,10)]
+  you: {"steps":[{"act":"move","who":"O2","to":[22,10]}],"ask":"Where does four go outside?"}
+  user: here same time [touches in order: #1 touch (5,21)]
+h48  ball starts with O1
+  user: him gap [touches in order: #1 touch (41,22) near X3]
+  you: {"steps":[{"act":"move","who":"X3","to":[34,25]}],"ask":null}
+  user: here [touches in order: #1 touch (33,22)]
+h49  ball starts with O1
+  user: he sets [touches in order: #1 touch (18,17) near O4]
+  you: {"steps":[],"ask":"Who does four set the screen for, and where?"}
+  user: there for one and then the other big sets there again for him [touches in order: #1 touch (20,26); #2 touch (32,17) near O5]
+h50  ball starts with O1
+  user: he gets to [touches in order: #1 touch (26,30) near O1]
+  you: {"steps":[],"ask":"Where does one get to?"}
+  user: here x four jumps over there too and he drops it to four [touches in order: #1 touch (22,16)]
+h51  ball starts with O1
+  user: this one is the tallest so he stands [touches in order: #1 touch (34,16) near O5]
+  you: {"steps":[],"ask":"Where does five stand?"}
+  user: here [touches in order: #1 touch (24,4); #2 touch (44,13)]
+h52  ball starts with O2
+  user: um okay where was i he has it and he goes middle to [touches in order: #1 touch (7,25) near O2; #2 touch (11,36)]
+  you: {"steps":[],"ask":"Where in the middle does two go?"}
+  user: here and then throws it out to him [touches in order: #1 touch (19,22); #2 touch (42,24) near O3]
+h53  ball starts with O1
+  user: the drive goes from here to here and three slides up behind it to [touches in order: #1 drag (26,30) near O1 to (31,11)]
+  you: {"steps":[{"act":"dribble","who":"O1","to":[31,11]}],"ask":"Where does three slide up to?"}
+  user: there [touches in order: #1 touch (38,26)]
+h54  ball starts with O1
+  user: hammer five back screens for three [touches in order: none]
+  you: {"steps":[{"act":"screen","who":"O5","to":[41,22],"for":"O3"},{"act":"move","who":"O3","to":[47,3]}],"ask":null}
+  user: here three drifts to the corner one drives baseline to here and throws it to him [touches in order: #1 touch (41,20) near X3; #2 touch (9,4)]
+h55  ball starts with O3
+  user: shot [touches in order: none]
+  you: {"steps":[{"act":"shoot","who":"O3"}],"ask":null}
+  user: him [touches in order: #1 touch (43,24) near O3]
+h56  ball starts with O1
+  user: i think it'd be better if [touches in order: none]
+  you: {"steps":[],"ask":"Better if what?"}
+  user: he was in here hmm no more like here [touches in order: #1 touch (8,24) near O2; #2 touch (26,21); #3 touch (24,20)]
+h57  ball starts with O1
+  user: elevator doors him here him [touches in order: #1 touch (18,17) near O4; #2 touch (22,22); #3 touch (32,17) near O5]
+  you: {"steps":[{"act":"move","who":"O4","to":[22,22]}],"ask":"Where does five go for the other door?"}
+  user: here they close it for three as he runs up to here [touches in order: #1 touch (29,21); #2 touch (24,29) near O1]
+h58  ball starts with O1
+  user: cross screen him across to [touches in order: #1 touch (17,17) near O4]
+  you: {"steps":[],"ask":"Who sets the cross screen, and where does four end up?"}
+  user: here for five five comes to the left block dump it in [touches in order: #1 touch (31,7)]
+h59  ball starts with O1
+  user: no silly [touches in order: none]
+  you: {"steps":[],"ask":"What should I change?"}
+  user: he goes here [touches in order: #1 touch (43,25) near O3; #2 touch (40,8); #3 touch (8,8)]
+h60  ball starts with O1
+  user: he must stay [touches in order: #1 touch (40,20) near X3]
+  you: {"steps":[{"act":"mark","who":"X3","to":[40,22]}],"ask":null}
+  user: here no more close here [touches in order: #1 touch (38,23); #2 touch (41,23) near O3]
+h61  ball starts with O1
+  user: so first option is him rolling to there second option's uh [touches in order: #1 touch (33,17) near O5; #2 touch (27,7)]
+  you: {"steps":[{"act":"move","who":"O5","to":[27,7]}],"ask":"What's the second option?"}
+  user: him here and and third option is just one pulling up from the top [touches in order: #1 touch (43,24) near O3; #2 touch (46,4)]
+h62  ball starts with O3
+  user: swing swing him to [touches in order: #1 touch (43,23) near O3]
+  you: {"steps":[],"ask":"Who does the ball swing to?"}
+  user: him to him and he rips it baseline to here [touches in order: #1 touch (24,30) near O1; #2 touch (7,23) near O2; #3 touch (9,5); #4 touch (24,5)]
+h64  ball starts with O1
+  user: okay watch this guy he starts going up to here then bam cuts back to [touches in order: #1 touch (7,23) near O2; #2 touch (10,28)]
+  you: {"steps":[{"act":"move","who":"O2","to":[10,28]}],"ask":"Where does two cut back to?"}
+  user: here [touches in order: #1 touch (19,4)]
+h65  ball starts with O1
+  user: drop coverage means x five sits [touches in order: none]
+  you: {"steps":[{"act":"move","who":"X5","to":[27,12]}],"ask":null}
+  user: here while x one chases over to there [touches in order: #1 touch (28,13); #2 touch (31,27)]
+h66  ball starts with O3
+  user: pump fake one hard dribble to the right elbow and [touches in order: none]
+  you: {"steps":[{"act":"dribble","who":"O3","to":[33,19]}],"ask":null}
+  user: he gives it up to the big [touches in order: #1 touch (43,24) near O3; #2 touch (33,17) near O5]
+h67  ball starts with O1
+  user: hit [touches in order: none]
+  you: {"steps":[],"ask":"Hit who?"}
+  user: him four screens at the elbow and then one cuts to the left block [touches in order: #1 touch (9,23) near X2; #2 touch (18,20)]
+h68  ball starts with O1
+  user: him no not him [touches in order: #1 touch (17,17) near O4]
+  you: {"steps":[],"ask":"If not four, who?"}
+  user: him he goes here [touches in order: #1 touch (6,23) near O2; #2 touch (22,13)]
+h69  ball starts with O1
+  user: shove that defender back to like [touches in order: #1 touch (25,27) near X1; #2 touch (44,33)]
+  you: {"steps":[{"act":"move","who":"X1","to":[44,33]}],"ask":null}
+  user: here [touches in order: #1 touch (26,21)]
+h70  ball starts with O1
+  user: he uh he sets it here no sorry my finger slipped [touches in order: #1 touch (33,17) near O5; #2 touch (34,30)]
+  you: {"steps":[],"ask":"Where does five set the screen?"}
+  user: here and then he pops out to there [touches in order: #1 touch (30,30); #2 touch (41,29)]
+h71  ball starts with O1
+  user: trap him him [touches in order: #1 touch (26,27) near X1; #2 touch (16,14) near X4]
+  you: {"steps":[{"act":"move","who":"X1","to":[23,28]},{"act":"move","who":"X4","to":[27,28],"with_prev":true}],"ask":null}
+  user: here [touches in order: #1 touch (20,30)]
+h73  ball starts with O1
+  user: give [touches in order: none]
+  you: {"steps":[],"ask":"Give it to who?"}
+  user: that guy the ball and let him go at the rim [touches in order: #1 touch (17,18) near O4]
+h74  ball starts with O1
+  user: i want him rotating all the way in to the paint and [touches in order: #1 drag (10,21) near X2 to (22,11)]
+  you: {"steps":[{"act":"move","who":"X2","to":[22,11]}],"ask":null}
+  user: him dropping to there [touches in order: #1 touch (26,26) near X1; #2 touch (10,19) near X2]
+h75  ball starts with O1
+  user: one waves everyone off crosses over to here steps back to [touches in order: #1 touch (28,23)]
+  you: {"steps":[{"act":"dribble","who":"O1","to":[28,23]}],"ask":"Where does one step back to?"}
+  user: here bang [touches in order: #1 touch (29,31)]
+h76  ball starts with O1
+  user: i want he make block uh make screen [touches in order: #1 touch (17,16) near O4]
+  you: {"steps":[],"ask":"Who does four screen for?"}
+  user: here for this one and this one go to center [touches in order: #1 touch (9,19) near X2; #2 touch (6,24) near O2]
+h78  ball starts with O1
+  user: him [touches in order: #1 touch (33,18) near O5]
+  you: {"steps":[],"ask":"What should five do?"}
+  user: there then him there too [touches in order: #1 touch (37,6); #2 touch (17,17) near O4]
+h79  ball starts with O1
+  user: okay last one um so he gives it to him and he gives it to [touches in order: #1 touch (25,30) near O1; #2 touch (44,25) near O3]
+  you: {"steps":[{"act":"pass","who":"O1","to":"O3"}],"ask":"Who does three give it to?"}
+  user: him no wait he gives it back to him and he shoots [touches in order: #1 touch (34,18) near O5; #2 touch (25,30) near O1]
+h80  ball starts with O2
+  user: now flip it he takes the ball over to [touches in order: #1 touch (7,23) near O2]
+  you: {"steps":[],"ask":"Where does two take the ball?"}
+  user: there and he goes up and screens for him there [touches in order: #1 touch (34,28); #2 touch (33,17) near O5]

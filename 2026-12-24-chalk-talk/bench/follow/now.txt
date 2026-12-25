@@ -1,0 +1,209 @@
+f01 Ball starts with O1.
+The play so far: [{"act":"screen","who":"O5","to":[28,29],"for":"O1"},{"act":"dribble","who":"O1","to":[38,22]}]
+After it the players stand at O1 (38,22), O2 (7,24), O3 (43,24), O4 (17,17), O5 (28,29), and O1 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+then he rolls to here
+touches in order: #1 touch (28,29) near O5; #2 touch (27,8)
+
+f02 Ball starts with O1.
+The play so far: [{"act":"move","who":"O2","to":[3,3]},{"act":"dribble","who":"O1","to":[8,23]}]
+After it the players stand at O1 (8,23), O2 (3,3), O3 (43,24), O4 (17,17), O5 (33,17), and O1 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+and then he throws it to him and he shoots it
+touches in order: #1 touch (10,23) near O1; #2 touch (3,3) near O2
+
+f03 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O3"},{"act":"dribble","who":"O3","to":[36,12]}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (36,12), O4 (17,17), O5 (33,17), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+then cut him here
+touches in order: #1 touch (17,16) near O4; #2 touch (20,6)
+
+f04 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O2"},{"act":"dribble","who":"O2","to":[12,28]}]
+After it the players stand at O1 (25,30), O2 (12,28), O3 (43,24), O4 (17,17), O5 (33,17), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+okay so now after that um this guy he comes over and he sets a screen for him right about here
+touches in order: #1 touch (32,18) near O5; #2 touch (12,28) near O2; #3 touch (15,26)
+
+f05 Ball starts with O1.
+The play so far: [{"act":"move","who":"O4","to":[33,17]},{"act":"move","who":"O5","to":[17,17],"with_prev":true}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (43,24), O4 (33,17), O5 (17,17), and O1 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+after this he pass to this one and this one pass to him
+touches in order: #1 touch (25,30) near O1; #2 touch (32,17) near O4; #3 touch (7,24) near O2
+
+f06 Ball starts with O1.
+The play so far: [{"act":"move","who":"O5","to":[25,22]},{"act":"pass","who":"O1","to":"O5"}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (43,24), O4 (17,17), O5 (25,22), and O5 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+now he runs over here and gets the handoff from him
+touches in order: #1 touch (42,23) near O3; #2 touch (28,25); #3 touch (25,23) near O5
+
+f07 Ball starts with O1.
+The play so far: [{"act":"move","who":"O4","to":[10,8]},{"act":"move","who":"O2","to":[25,9]},{"act":"pass","who":"O1","to":"O2"}]
+After it the players stand at O1 (25,30), O2 (25,9), O3 (43,24), O4 (10,8), O5 (33,17), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+and he shoots it right there
+touches in order: none
+
+f08 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O3"},{"act":"move","who":"O2","to":[25,8]},{"act":"move","who":"O1","to":[7,24]}]
+After it the players stand at O1 (7,24), O2 (25,8), O3 (43,24), O4 (17,17), O5 (33,17), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+then he goes here and he goes here both at the same time
+touches in order: #1 touch (6,24) near O1; #2 touch (19,29); #3 touch (18,16) near O4; #4 touch (33,11)
+
+f09 Ball starts with O1.
+The play so far: [{"act":"dribble","who":"O1","to":[38,28]}]
+After it the players stand at O1 (38,28), O2 (7,24), O3 (43,24), O4 (17,17), O5 (33,17), and O1 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+and this defender slides over here with him same time as he dribbles
+touches in order: #1 touch (25,27) near X1; #2 touch (37,25)
+
+f10 Ball starts with O1.
+The play so far: [{"act":"dribble","who":"O1","to":[25,22]},{"act":"pass","who":"O1","to":"O3"},{"act":"move","who":"O5","to":[40,8]}]
+After it the players stand at O1 (25,22), O2 (7,24), O3 (43,24), O4 (17,17), O5 (40,8), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+throw it down to him and he dunks it no wait he just lays it in
+touches in order: #1 touch (41,9) near O5
+
+f11 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O2"},{"act":"move","who":"O1","to":[43,24]},{"act":"move","who":"O3","to":[25,30],"with_prev":true}]
+After it the players stand at O1 (43,24), O2 (7,24), O3 (25,30), O4 (17,17), O5 (33,17), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+swing it to him then to him
+touches in order: #1 touch (25,30) near O3; #2 touch (43,23) near O1
+
+f12 Ball starts with O1.
+The play so far: [{"act":"screen","who":"O4","to":[21,28],"for":"O1"},{"act":"dribble","who":"O1","to":[12,20]}]
+After it the players stand at O1 (12,20), O2 (7,24), O3 (43,24), O4 (21,28), O5 (33,17), and O1 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+then he pops out to here and gets the pass
+touches in order: #1 touch (21,28) near O4; #2 touch (24,31)
+
+f13 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O2"},{"act":"move","who":"O5","to":[25,8]}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (43,24), O4 (17,17), O5 (25,8), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+no make him go here instead
+touches in order: #1 touch (25,8) near O5; #2 touch (40,5)
+
+f14 Ball starts with O1.
+The play so far: [{"act":"move","who":"O3","to":[25,8]},{"act":"move","who":"O4","to":[43,24]},{"act":"pass","who":"O1","to":"O3"}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (25,8), O4 (43,24), O5 (33,17), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+no not to him to him
+touches in order: #1 touch (25,8) near O3; #2 touch (43,24) near O4
+
+f15 Ball starts with O1.
+The play so far: [{"act":"dribble","who":"O1","to":[10,27]},{"act":"pass","who":"O1","to":"O2"},{"act":"pass","who":"O2","to":"O4"}]
+After it the players stand at O1 (10,27), O2 (7,24), O3 (43,24), O4 (17,17), O5 (33,17), and O4 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+actually skip the last pass
+touches in order: none
+
+f16 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O3"},{"act":"screen","who":"O5","to":[39,21],"for":"O3"},{"act":"dribble","who":"O3","to":[30,12]},{"act":"shoot","who":"O3"}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (30,12), O4 (17,17), O5 (39,21), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+no wait the screen comes first then the pass everything else is good
+touches in order: none
+
+f17 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O2"},{"act":"move","who":"O4","to":[25,8]},{"act":"screen","who":"O5","to":[27,27],"for":"O1"}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (43,24), O4 (25,8), O5 (27,27), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+he should cut before the pass not after
+touches in order: #1 touch (25,8) near O4
+
+f18 Ball starts with O1.
+The play so far: [{"act":"move","who":"O3","to":[25,8]},{"act":"move","who":"O2","to":[43,24]},{"act":"pass","who":"O1","to":"O2"},{"act":"shoot","who":"O2"}]
+After it the players stand at O1 (25,30), O2 (43,24), O3 (25,8), O4 (17,17), O5 (33,17), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+wait he doesnt shoot he drives it here
+touches in order: #1 touch (43,24) near O2; #2 touch (32,9)
+
+f19 Ball starts with O1.
+The play so far: [{"act":"screen","who":"O5","to":[28,28],"for":"O1"},{"act":"dribble","who":"O1","to":[40,27]}]
+After it the players stand at O1 (40,27), O2 (7,24), O3 (43,24), O4 (17,17), O5 (28,28), and O1 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+other side guys he sets it here and he dribbles over there
+touches in order: #1 touch (28,28) near O5; #2 touch (22,28) near X1; #3 touch (40,27) near O1; #4 touch (10,27)
+
+f20 Ball starts with O1.
+The play so far: [{"act":"dribble","who":"O1","to":[10,25]},{"act":"pass","who":"O1","to":"O2"},{"act":"dribble","who":"O2","to":[25,12]}]
+After it the players stand at O1 (10,25), O2 (25,12), O3 (43,24), O4 (17,17), O5 (33,17), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+make that pass a handoff
+touches in order: none
+
+f21 Ball starts with O1.
+The play so far: [{"act":"dribble","who":"O1","to":[25,22]},{"act":"move","who":"O3","to":[43,4]},{"act":"move","who":"O2","to":[7,4]}]
+After it the players stand at O1 (25,22), O2 (7,4), O3 (43,4), O4 (17,17), O5 (33,17), and O1 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+those two cuts they are happening at the same time
+touches in order: none
+
+f22 Ball starts with O1.
+The play so far: [{"act":"move","who":"O4","to":[10,6]},{"act":"move","who":"O5","to":[40,6]},{"act":"pass","who":"O1","to":"O2"}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (43,24), O4 (10,6), O5 (40,6), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+swap where those two end up
+touches in order: #1 touch (10,6) near O4; #2 touch (40,6) near O5
+
+f23 Ball starts with O1.
+The play so far: [{"act":"move","who":"O2","to":[25,8]},{"act":"move","who":"O4","to":[10,12]},{"act":"pass","who":"O1","to":"O3"}]
+After it the players stand at O1 (25,30), O2 (25,8), O3 (43,24), O4 (10,12), O5 (33,17), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+no not him this one makes that cut
+touches in order: #1 touch (25,8) near O2; #2 touch (33,17) near O5
+
+f24 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O2"},{"act":"move","who":"O3","to":[40,5]},{"act":"move","who":"O1","to":[43,24]}]
+After it the players stand at O1 (43,24), O2 (7,24), O3 (40,5), O4 (17,17), O5 (33,17), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+thats too far for him he should stop here
+touches in order: #1 touch (43,24) near O1; #2 touch (35,27)
+
+f25 Ball starts with O1.
+The play so far: [{"act":"move","who":"O5","to":[25,20]},{"act":"pass","who":"O1","to":"O5"}]
+After it the players stand at O1 (25,30), O2 (7,24), O3 (43,24), O4 (17,17), O5 (25,20), and O5 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+no he goes here not there and then he catches it and shoots
+touches in order: #1 touch (24,20) near O5; #2 touch (26,10)
+
+f26 Ball starts with O1.
+The play so far: [{"act":"dribble","who":"O1","to":[38,26]},{"act":"pass","who":"O1","to":"O3"}]
+After it the players stand at O1 (38,26), O2 (7,24), O3 (43,24), O4 (17,17), O5 (33,17), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+uh skip the pass he keeps it then from there he drives here and shoots
+touches in order: #1 touch (38,26) near O1; #2 touch (27,7)
+
+f27 Ball starts with O1.
+The play so far: [{"act":"move","who":"O2","to":[17,17]},{"act":"move","who":"O4","to":[7,24],"with_prev":true},{"act":"pass","who":"O1","to":"O2"}]
+After it the players stand at O1 (25,30), O2 (17,17), O3 (43,24), O4 (7,24), O5 (33,17), and O2 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+no pass it to him then he passes to him
+touches in order: #1 touch (7,23) near O4; #2 touch (18,17) near O2
+
+f28 Ball starts with O1.
+The play so far: [{"act":"screen","who":"O4","to":[22,28],"for":"O1"},{"act":"dribble","who":"O1","to":[12,22]}]
+After it the players stand at O1 (12,22), O2 (7,24), O3 (43,24), O4 (22,28), O5 (33,17), and O1 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+no him he sets that screen not him and after the dribble the screener rolls here
+touches in order: #1 touch (32,18) near O5; #2 touch (21,28) near O4; #3 touch (25,7)
+
+f29 Ball starts with O1.
+The play so far: [{"act":"pass","who":"O1","to":"O3"},{"act":"move","who":"O1","to":[7,4]},{"act":"shoot","who":"O3"}]
+After it the players stand at O1 (7,4), O2 (7,24), O3 (43,24), O4 (17,17), O5 (33,17), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+no no dont shoot pass it back to him and he shoots
+touches in order: #1 touch (6,4) near O1
+
+f30 Ball starts with O1.
+The play so far: [{"act":"dribble","who":"O1","to":[14,27]},{"act":"move","who":"O3","to":[25,8]},{"act":"pass","who":"O1","to":"O3"}]
+After it the players stand at O1 (14,27), O2 (7,24), O3 (25,8), O4 (17,17), O5 (33,17), and O3 has the ball. "near" below uses these places.
+The new words may add steps or change earlier ones. Keep every step they don't change, exactly as it is. Answer with the whole play.
+wait hold on before all that he comes up here and screens for him ok then the rest is the same
+touches in order: #1 touch (33,16) near O5; #2 touch (23,29) near X1; #3 touch (15,26) near O1

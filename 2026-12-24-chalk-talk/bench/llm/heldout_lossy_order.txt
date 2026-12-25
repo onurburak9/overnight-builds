@@ -1,0 +1,320 @@
+h01 ball=O1
+  words: 0:five 1:comes 2:up 3:sets 4:the 5:ball 6:screen 7:right 8:here 9:and 10:he 11:turns 12:the 13:corner 14:down 15:to 16:here
+  touches in order: #0 tap (14.1,6.8) ; #1 tap (31.9,28.1) ; #2 tap (24.2,29.9) ; #3 tap (33.0,12.5)
+  resolve: 0:five(player) 8:here(spot) 10:he(player) 16:here(spot)
+h02 ball=O1
+  words: 0:he 1:runs 2:all 3:the 4:way 5:over 6:to 7:here
+  touches in order: #0 tap (32.1,9.1) ; #1 tap (36.5,4.8) ; #2 tap (45.6,20.0)
+  resolve: 0:he(player) 7:here(spot)
+h03 ball=O1
+  words: 0:notice 1:how 2:this 3:player 4:lifts 5:to 6:here 7:just 8:as 9:that 10:player 11:seals 12:down 13:here
+  touches in order: #0 tap (42.9,22.5) ; #1 tap (36.3,27.0) ; #2 tap (34.6,15.2)
+  resolve: 2:this(player) 6:here(spot) 9:that(player) 13:here(spot)
+h04 ball=O3
+  words: 0:dump 1:it 2:down 3:to 4:him 5:he 6:finishes
+  touches in order: #0 tap (48.5,32.6)
+  resolve: 4:him(player) 5:he(player)
+h05 ball=O1
+  words: 0:alright 1:we're 2:gonna 3:pin 4:down 5:for 6:him 7:with 8:him 9:right 10:about 11:here 12:and 13:he 14:pops 15:out 16:to 17:the 18:top
+  touches in order: #0 tap (42.4,24.0) ; #1 tap (32.2,15.6) ; #2 tap (39.7,29.2)
+  resolve: 6:him(player) 8:him(player) 11:here(spot) 13:he(player) 18:top(spot)
+h06 ball=O1
+  words: 0:okay 1:so 2:um 3:he 4:passes 5:to 6:him 7:and 8:then 9:uh 10:then 11:he 12:sort 13:of 14:like 15:loops 16:around 17:to 18:to 19:here
+  touches in order: #0 tap (6.7,25.4) ; #1 tap (25.4,10.2) ; #2 tap (3.5,11.0)
+  resolve: 3:he(player) 6:him(player) 11:he(player) 19:here(spot)
+h07 ball=O1
+  words: 0:nah 1:give 2:it 3:to 4:this 5:guy 6:i 7:mean 8:this 9:guy
+  touches in order: #0 tap (24.1,22.0) ; #1 tap (16.4,18.0)
+  resolve: 4:this(player) 8:this(player)
+h08 ball=O1
+  words: 0:four 1:short 2:corner
+  touches in order: 
+  resolve: 0:four(player) 2:corner(spot)
+h09 ball=O2
+  words: 0:empty 1:the 2:side 3:four 4:to 5:the 6:opposite 7:block 8:then 9:two 10:attacks 11:baseline 12:to 13:here
+  touches in order: #0 tap (19.3,21.7) ; #1 tap (13.9,2.2)
+  resolve: 3:four(player) 7:block(spot) 9:two(player) 13:here(spot)
+h10 ball=O1
+  words: 0:my 1:guy 2:goes 3:zoom 4:over 5:here 6:and 7:then 8:he 9:goes 10:zoom 11:over 12:there
+  touches in order: #0 tap (7.0,22.4) ; #1 tap (36.5,29.7)
+  resolve: 1:guy(player) 5:here(spot) 8:he(player) 12:there(spot)
+h11 ball=O1
+  words: 0:the 1:help 2:comes 3:from 4:him 5:he 6:steps 7:to 8:here 9:which 10:leaves 11:him 12:open 13:so 14:mark 15:him
+  touches in order: #0 tap (32.7,17.1) ; #1 tap (26.1,9.6) ; #2 tap (29.8,36.6) ; #3 tap (33.1,20.2)
+  resolve: 4:him(player) 5:he(player) 8:here(spot) 11:him(player) 15:him(player)
+h12 ball=O1
+  words: 0:dribbles 1:left 2:to 3:here 4:dishes 5:to 6:him 7:back 8:to 9:one 10:he 11:fires
+  touches in order: #0 tap (14.2,24.4) ; #1 tap (17.3,16.6)
+  resolve: 3:here(spot) 6:him(player) 9:one(player) 10:he(player)
+h13 ball=O1
+  words: 0:this 1:man 2:he 3:go 4:to 5:here 6:and 7:he 8:pass 9:to 10:him
+  touches in order: #0 tap (22.5,11.4) ; #1 tap (24.4,30.3)
+  resolve: 0:this(player) 2:he(player) 5:here(spot) 7:he(player) 10:him(player)
+h14 ball=O1
+  words: 0:x 1:three 2:stunts 3:to 4:the 5:right 6:elbow 7:and 8:recovers 9:here
+  touches in order: #0 tap (14.8,0.4)
+  resolve: 1:three(player) 6:elbow(spot) 9:here(spot)
+h15 ball=O1
+  words: 0:him 1:there 2:him 3:there
+  touches in order: #0 drag (33.9,17.3)->(46.2,6.5) ; #1 tap (42.9,28.2)
+  resolve: 0:him(player) 1:there(spot) 2:him(player) 3:there(spot)
+h16 ball=O1
+  words: 0:so 1:this 2:whole 3:area 4:is 5:wide 6:open 7:send 8:him 9:down 10:into 11:it
+  touches in order: #0 circle (43.4,12.3) ; #1 tap (45.3,22.7)
+  resolve: 1:this(spot) 8:him(player) 11:it(spot)
+h17 ball=O1
+  words: 0:so 1:he 2:no 3:no 4:hang 5:on 6:he 7:comes 8:across 9:the 10:the 11:baseline 12:to 13:about 14:here
+  touches in order: #0 tap (8.0,24.5) ; #1 tap (42.2,23.9) ; #2 tap (6.3,3.1)
+  resolve: 1:he(player) 6:he(player) 14:here(spot)
+h18 ball=O3
+  words: 0:flare 1:screen 2:for 3:two 4:four 5:sets 6:it 7:here 8:two 9:fades 10:to 11:the 12:left 13:corner 14:skip 15:pass 16:from 17:three
+  touches in order: #0 tap (14.7,21.4) ; #1 tap (21.1,13.2)
+  resolve: 3:two(player) 4:four(player) 7:here(spot) 8:two(player) 13:corner(spot) 17:three(player)
+h19 ball=O5
+  words: 0:can 1:he 2:shoot 3:from 4:there
+  touches in order: #0 tap (32.2,18.4) ; #1 tap (7.2,15.2) ; #2 tap (33.1,35.2)
+  resolve: 1:he(player) 4:there(spot)
+h20 ball=O4
+  words: 0:the 1:cutter 2:gets 3:to 4:the 5:rim 6:and 7:he 8:drops 9:it 10:off 11:to 12:him
+  touches in order: #0 tap (16.4,15.5)
+  resolve: 1:cutter(player) 5:rim(spot) 7:he(player) 12:him(player)
+h21 ball=O1
+  words: 0:highlight 1:x 2:one 3:and 4:x 5:four 6:for 7:me
+  touches in order: 
+  resolve: 2:one(player) 5:four(player)
+h22 ball=O1
+  words: 0:here 1:him 2:now 3:pass
+  touches in order: #0 tap (18.0,5.1) ; #1 tap (7.6,24.3)
+  resolve: 0:here(spot) 1:him(player)
+h23 ball=O1
+  words: 0:i 1:need 2:him 3:to 4:hedge 5:out 6:to 7:here 8:then 9:sprint 10:back 11:home 12:to 13:where 14:he 15:started 16:there
+  touches in order: #0 tap (28.8,33.1) ; #1 tap (38.0,17.7)
+  resolve: 2:him(player) 7:here(spot) 14:he(player) 16:there(spot)
+h24 ball=O1
+  words: 0:uh 1:just 2:swing 3:it 4:him 5:and 6:then 7:him
+  touches in order: #0 tap (28.5,40.0) ; #1 tap (15.2,16.2)
+  resolve: 4:him(player) 7:him(player)
+h25 ball=O1
+  words: 0:the 1:thing 2:is 3:he's 4:kind 5:of 6:in 7:the 8:way 9:so 10:i'd 11:move 12:him 13:to 14:like 15:here 16:or 17:no 18:like 19:all 20:the 21:way 22:here
+  touches in order: #0 tap (32.4,15.4) ; #1 tap (39.4,10.1) ; #2 tap (46.5,8.0)
+  resolve: 3:he's(player) 12:him(player) 15:here(spot) 22:here(spot)
+h26 ball=O1
+  words: 0:he 1:throws 2:to 3:him 4:and 5:gets 6:the 7:handoff 8:right 9:back
+  touches in order: #0 tap (25.8,29.8) ; #1 tap (6.4,23.1) ; #2 tap (21.5,39.5)
+  resolve: 0:he(player) 3:him(player)
+h27 ball=O1
+  words: 0:spain 1:action 2:him 3:with 4:the 5:screen 6:here 7:he 8:dives 9:here 10:and 11:him 12:with 13:the 14:back 15:screen 16:here
+  touches in order: #0 tap (33.8,17.5) ; #1 tap (21.3,29.7) ; #2 tap (25.0,11.0) ; #3 tap (43.4,24.0) ; #4 tap (38.0,13.4)
+  resolve: 2:him(player) 6:here(spot) 7:he(player) 9:here(spot) 11:him(player) 16:here(spot)
+h28 ball=O1
+  words: 0:one 1:keeps 2:it 3:rim 4:finish
+  touches in order: 
+  resolve: 0:one(player) 3:rim(spot)
+h29 ball=O1
+  words: 0:he 1:and 2:he 3:switch 4:places
+  touches in order: #0 tap (6.1,22.7) ; #1 tap (41.1,22.5)
+  resolve: 0:he(player) 2:he(player)
+h30 ball=O1
+  words: 0:first 1:he 2:dribble 3:here 4:after 5:he 6:go 7:corner 8:after 9:pass 10:after 11:he 12:shoot
+  touches in order: #0 tap (24.3,29.8) ; #1 tap (35.6,30.2) ; #2 tap (48.4,2.5) ; #3 tap (20.0,7.3)
+  resolve: 1:he(player) 3:here(spot) 5:he(player) 7:corner(spot) 11:he(player)
+h31 ball=O1
+  words: 0:so 1:if 2:he 3:digs 4:down 5:to 6:here 7:then 8:mark 9:two 10:because 11:he's 12:wide 13:open
+  touches in order: #0 tap (10.5,20.9) ; #1 tap (15.8,14.1) ; #2 tap (35.4,35.9)
+  resolve: 2:he(player) 6:here(spot) 9:two(player) 11:he's(player)
+h32 ball=O1
+  words: 0:put 1:him 2:there 3:and 4:put 5:him 6:there 7:oh 8:and 9:put 10:him 11:in 12:the 13:dunker 14:spot
+  touches in order: #0 tap (15.2,17.7) ; #1 tap (1.9,20.4) ; #2 tap (31.2,18.8) ; #3 tap (38.8,2.2) ; #4 tap (42.6,24.4)
+  resolve: 1:him(player) 2:there(spot) 5:him(player) 6:there(spot) 10:him(player) 14:spot(spot)
+h33 ball=O1
+  words: 0:zipper 1:cut 2:two 3:goes 4:up 5:the 6:lane 7:line 8:to 9:the 10:top 11:here 12:catches 13:it 14:from 15:him
+  touches in order: #0 tap (21.9,32.4) ; #1 tap (24.4,29.8)
+  resolve: 2:two(player) 11:here(spot) 15:him(player)
+h34 ball=O1
+  words: 0:um 1:he 2:he 3:goes 4:to 5:the 6:what 7:do 8:you 9:call 10:it 11:this 12:spot 13:the 14:free 15:throw 16:thing
+  touches in order: #0 tap (43.3,23.7) ; #1 tap (33.6,19.0)
+  resolve: 1:he(player) 2:he(player) 11:this(spot)
+h35 ball=O4
+  words: 0:backdoor 1:him 2:to 3:the 4:rim 5:him 6:with 7:the 8:bounce 9:pass
+  touches in order: #0 tap (8.7,23.6) ; #1 tap (16.5,17.4)
+  resolve: 1:him(player) 4:rim(spot) 5:him(player)
+h36 ball=O1
+  words: 0:x 1:five 2:down 3:here
+  touches in order: 
+  resolve: 1:five(player) 3:here(spot)
+h37 ball=O1
+  words: 0:drag 1:screen 2:early 3:he 4:plants 5:himself 6:here 7:one 8:snakes 9:it 10:back 11:to 12:the 13:middle 14:floater
+  touches in order: #0 tap (18.2,15.7) ; #1 tap (19.4,29.4) ; #2 tap (39.5,15.7) ; #3 tap (23.0,17.3)
+  resolve: 3:he(player) 6:here(spot) 7:one(player) 13:middle(spot)
+h38 ball=O1
+  words: 0:what 1:about 2:if 3:he 4:just 5:lobs 6:it 7:to 8:him 9:while 10:he's 11:running 12:to 13:the 14:basket
+  touches in order: #0 tap (35.8,15.7) ; #1 tap (11.1,39.5)
+  resolve: 3:he(player) 8:him(player) 10:he's(player) 14:basket(spot)
+h39 ball=O1
+  words: 0:pass 1:to 2:him 3:oops 4:to 5:him 6:and 7:then 8:he 9:dunks 10:it
+  touches in order: #0 tap (6.1,23.0) ; #1 tap (43.5,21.5) ; #2 tap (37.2,12.4)
+  resolve: 2:him(player) 5:him(player) 8:he(player)
+h40 ball=O2
+  words: 0:let's 1:get 2:him 3:posting 4:up 5:on 6:the 7:left 8:block 9:entry 10:comes 11:from 12:him
+  touches in order: #0 tap (22.5,36.7) ; #1 tap (39.7,31.9) ; #2 tap (7.5,23.3)
+  resolve: 2:him(player) 8:block(spot) 12:him(player)
+h41 ball=O1
+  words: 0:i'd 1:circle 2:this 3:pocket 4:and 5:have 6:him 7:flash 8:there
+  touches in order: #0 circle (26.5,12.0) ; #1 tap (3.6,13.7) ; #2 tap (16.6,15.7)
+  resolve: 2:this(spot) 6:him(player) 8:there(spot)
+h42 ball=O1
+  words: 0:screen 1:him 2:there
+  touches in order: #0 tap (34.2,17.1) ; #1 tap (15.9,25.9)
+  resolve: 1:him(player) 2:there(spot)
+h43 ball=O1
+  words: 0:so 1:i 2:guess 3:he 4:could 5:come 6:up 7:and 8:uh 9:like 10:screen 11:for 12:this 13:no 14:for 15:that 16:guy 17:around 18:here
+  touches in order: #0 tap (16.7,17.9) ; #1 tap (42.5,31.8) ; #2 tap (43.3,24.7) ; #3 tap (36.7,26.1)
+  resolve: 3:he(player) 12:this(player) 15:that(player) 18:here(spot)
+h44 ball=O1
+  words: 0:see 1:him 2:he 3:cuts 4:baseline 5:to 6:here 7:and 8:then 9:the 10:point 11:guard 12:hits 13:him
+  touches in order: #0 tap (44.4,23.4) ; #1 tap (8.8,5.8)
+  resolve: 1:him(player) 2:he(player) 6:here(spot) 11:guard(player) 13:him(player)
+h45 ball=O1
+  words: 0:weave 1:he 2:dribbles 3:at 4:the 5:left 6:wing 7:hands 8:to 9:him 10:he 11:comes 12:back 13:to 14:here 15:hands 16:to 17:him
+  touches in order: #0 tap (25.2,31.5) ; #1 tap (7.6,24.1) ; #2 tap (26.3,25.9) ; #3 tap (42.9,23.2)
+  resolve: 1:he(player) 6:wing(spot) 9:him(player) 10:he(player) 14:here(spot) 17:him(player)
+h46 ball=O5
+  words: 0:trapped 1:in 2:the 3:post 4:he 5:kicks 6:it 7:all 8:the 9:way 10:out 11:to 12:him
+  touches in order: #0 tap (34.1,16.9) ; #1 tap (30.9,32.7) ; #2 tap (23.8,30.7)
+  resolve: 4:he(player) 12:him(player)
+h47 ball=O1
+  words: 0:number 1:two 2:go 3:inside 4:to 5:here 6:number 7:four 8:go 9:outside 10:to 11:here 12:same 13:time
+  touches in order: #0 tap (20.6,9.4) ; #1 tap (44.6,8.2)
+  resolve: 1:two(player) 5:here(spot) 7:four(player) 11:here(spot)
+h48 ball=O1
+  words: 0:him 1:gap 2:here
+  touches in order: #0 tap (31.3,24.0)
+  resolve: 0:him(player) 2:here(spot)
+h49 ball=O1
+  words: 0:he 1:sets 2:there 3:for 4:one 5:and 6:then 7:the 8:other 9:big 10:sets 11:there 12:again 13:for 14:him
+  touches in order: #0 tap (15.8,17.5) ; #1 tap (20.0,25.3) ; #2 tap (32.4,16.3) ; #3 tap (3.0,32.9)
+  resolve: 0:he(player) 2:there(spot) 4:one(player) 9:big(player) 11:there(spot) 14:him(player)
+h50 ball=O1
+  words: 0:he 1:gets 2:to 3:here 4:x 5:four 6:jumps 7:over 8:there 9:too 10:and 11:he 12:drops 13:it 14:to 15:four
+  touches in order: #0 tap (22.7,16.4)
+  resolve: 0:he(player) 3:here(spot) 5:four(player) 8:there(spot) 11:he(player) 15:four(player)
+h51 ball=O1
+  words: 0:this 1:one 2:is 3:the 4:tallest 5:so 6:he 7:stands 8:here
+  touches in order: 
+  resolve: 0:this(player) 6:he(player) 8:here(spot)
+h52 ball=O2
+  words: 0:um 1:okay 2:where 3:was 4:i 5:he 6:has 7:it 8:and 9:he 10:goes 11:middle 12:to 13:here 14:and 15:then 16:throws 17:it 18:out 19:to 20:him
+  touches in order: #0 tap (32.0,21.7) ; #1 tap (9.7,35.9) ; #2 tap (18.3,22.9) ; #3 tap (43.7,23.4)
+  resolve: 5:he(player) 9:he(player) 13:here(spot) 20:him(player)
+h53 ball=O1
+  words: 0:the 1:drive 2:goes 3:from 4:here 5:to 6:here 7:and 8:three 9:slides 10:up 11:behind 12:it 13:to 14:there
+  touches in order: #0 drag (25.3,30.3)->(31.5,9.3) ; #1 tap (39.0,12.9)
+  resolve: 4:here(spot) 6:here(spot) 8:three(player) 14:there(spot)
+h54 ball=O1
+  words: 0:hammer 1:five 2:back 3:screens 4:for 5:three 6:here 7:three 8:drifts 9:to 10:the 11:corner 12:one 13:drives 14:baseline 15:to 16:here 17:and 18:throws 19:it 20:to 21:him
+  touches in order: #0 tap (39.6,20.3) ; #1 tap (1.1,20.7) ; #2 tap (10.1,4.8)
+  resolve: 1:five(player) 5:three(player) 6:here(spot) 7:three(player) 11:corner(spot) 12:one(player) 16:here(spot) 21:him(player)
+h55 ball=O3
+  words: 0:shot 1:him
+  touches in order: #0 tap (42.9,24.8) ; #1 tap (33.1,11.7)
+  resolve: 1:him(player)
+h56 ball=O1
+  words: 0:i 1:think 2:it'd 3:be 4:better 5:if 6:he 7:was 8:in 9:here 10:hmm 11:no 12:more 13:like 14:here
+  touches in order: #0 tap (7.0,23.3) ; #1 tap (26.9,20.6) ; #2 tap (23.3,19.2)
+  resolve: 6:he(player) 9:here(spot) 14:here(spot)
+h57 ball=O1
+  words: 0:elevator 1:doors 2:him 3:here 4:him 5:here 6:they 7:close 8:it 9:for 10:three 11:as 12:he 13:runs 14:up 15:to 16:here
+  touches in order: #0 tap (27.4,20.7) ; #1 tap (2.5,19.9)
+  resolve: 2:him(player) 3:here(spot) 4:him(player) 5:here(spot) 10:three(player) 12:he(player) 16:here(spot)
+h58 ball=O1
+  words: 0:cross 1:screen 2:him 3:across 4:to 5:here 6:for 7:five 8:five 9:comes 10:to 11:the 12:left 13:block 14:dump 15:it 16:in
+  touches in order: #0 tap (29.2,6.8) ; #1 tap (17.5,18.0) ; #2 tap (29.9,6.1)
+  resolve: 2:him(player) 5:here(spot) 7:five(player) 8:five(player) 13:block(spot)
+h59 ball=O1
+  words: 0:no 1:silly 2:he 3:goes 4:here
+  touches in order: #0 tap (45.1,25.4) ; #1 tap (39.9,9.0) ; #2 tap (7.6,6.1)
+  resolve: 2:he(player) 4:here(spot)
+h60 ball=O1
+  words: 0:he 1:must 2:stay 3:here 4:no 5:more 6:close 7:here
+  touches in order: #0 tap (39.5,20.5) ; #1 tap (17.9,0.9)
+  resolve: 0:he(player) 3:here(spot) 7:here(spot)
+h61 ball=O1
+  words: 0:so 1:first 2:option 3:is 4:him 5:rolling 6:to 7:there 8:second 9:option's 10:uh 11:him 12:here 13:and 14:and 15:third 16:option 17:is 18:just 19:one 20:pulling 21:up 22:from 23:the 24:top
+  touches in order: #0 tap (33.2,17.1) ; #1 tap (27.5,7.4) ; #2 tap (42.6,23.8) ; #3 tap (45.8,5.1) ; #4 tap (25.9,38.1)
+  resolve: 4:him(player) 7:there(spot) 11:him(player) 12:here(spot) 19:one(player) 24:top(spot)
+h62 ball=O3
+  words: 0:swing 1:swing 2:him 3:to 4:him 5:to 6:him 7:and 8:he 9:rips 10:it 11:baseline 12:to 13:here
+  touches in order: #0 tap (44.2,24.7) ; #1 tap (26.0,30.1) ; #2 tap (6.9,23.7) ; #3 tap (8.5,6.2)
+  resolve: 2:him(player) 4:him(player) 6:him(player) 8:he(player) 13:here(spot)
+h63 ball=O1
+  words: 0:one 1:to 2:two 3:to 4:four
+  touches in order: 
+  resolve: 0:one(player) 2:two(player) 4:four(player)
+h64 ball=O1
+  words: 0:okay 1:watch 2:this 3:guy 4:he 5:starts 6:going 7:up 8:to 9:here 10:then 11:bam 12:cuts 13:back 14:to 15:here
+  touches in order: #0 tap (7.1,24.9) ; #1 tap (18.4,3.8)
+  resolve: 2:this(player) 4:he(player) 9:here(spot) 15:here(spot)
+h65 ball=O1
+  words: 0:drop 1:coverage 2:means 3:x 4:five 5:sits 6:here 7:while 8:x 9:one 10:chases 11:over 12:to 13:there
+  touches in order: #0 tap (27.0,12.7) ; #1 tap (23.4,0.1) ; #2 tap (32.1,26.7)
+  resolve: 4:five(player) 6:here(spot) 9:one(player) 13:there(spot)
+h66 ball=O3
+  words: 0:pump 1:fake 2:one 3:hard 4:dribble 5:to 6:the 7:right 8:elbow 9:and 10:he 11:gives 12:it 13:up 14:to 15:the 16:big
+  touches in order: #0 tap (43.8,26.0) ; #1 tap (31.9,15.2)
+  resolve: 8:elbow(spot) 10:he(player) 16:big(player)
+h67 ball=O1
+  words: 0:hit 1:him 2:four 3:screens 4:at 5:the 6:elbow 7:and 8:then 9:one 10:cuts 11:to 12:the 13:left 14:block
+  touches in order: #0 tap (20.4,19.3) ; #1 tap (20.1,38.9)
+  resolve: 1:him(player) 2:four(player) 6:elbow(spot) 9:one(player) 14:block(spot)
+h68 ball=O1
+  words: 0:him 1:no 2:not 3:him 4:him 5:he 6:goes 7:here
+  touches in order: #0 tap (8.1,23.8) ; #1 tap (22.8,15.1) ; #2 tap (9.6,31.4)
+  resolve: 0:him(player) 3:him(player) 4:him(player) 5:he(player) 7:here(spot)
+h69 ball=O1
+  words: 0:shove 1:that 2:defender 3:back 4:to 5:like 6:here
+  touches in order: #0 tap (25.4,27.4) ; #1 tap (10.5,35.8) ; #2 tap (45.2,33.5)
+  resolve: 1:that(player) 6:here(spot)
+h70 ball=O1
+  words: 0:he 1:uh 2:he 3:sets 4:it 5:here 6:no 7:sorry 8:my 9:finger 10:slipped 11:here 12:and 13:then 14:he 15:pops 16:out 17:to 18:there
+  touches in order: #0 tap (33.0,19.0) ; #1 tap (30.8,31.5) ; #2 tap (40.6,29.3)
+  resolve: 0:he(player) 2:he(player) 5:here(spot) 11:here(spot) 14:he(player) 18:there(spot)
+h71 ball=O1
+  words: 0:trap 1:him 2:him 3:here
+  touches in order: #0 tap (24.7,27.6) ; #1 tap (17.8,15.3) ; #2 tap (44.6,29.6)
+  resolve: 1:him(player) 2:him(player) 3:here(spot)
+h72 ball=O1
+  words: 0:four 1:dives 2:to 3:the 4:rim 5:and 6:then 7:two 8:fills 9:up 10:to 11:the 12:left 13:elbow
+  touches in order: 
+  resolve: 0:four(player) 4:rim(spot) 7:two(player) 13:elbow(spot)
+h73 ball=O1
+  words: 0:give 1:that 2:guy 3:the 4:ball 5:and 6:let 7:him 8:go 9:at 10:the 11:rim
+  touches in order: 
+  resolve: 1:that(player) 7:him(player) 11:rim(spot)
+h74 ball=O1
+  words: 0:i 1:want 2:him 3:rotating 4:all 5:the 6:way 7:in 8:to 9:the 10:paint 11:and 12:him 13:dropping 14:to 15:there
+  touches in order: #0 drag (9.1,22.3)->(18.8,11.5) ; #1 tap (26.0,27.7) ; #2 tap (11.7,20.0)
+  resolve: 2:him(player) 10:paint(spot) 12:him(player) 15:there(spot)
+h75 ball=O1
+  words: 0:one 1:waves 2:everyone 3:off 4:crosses 5:over 6:to 7:here 8:steps 9:back 10:to 11:here 12:bang
+  touches in order: #0 tap (11.9,37.6) ; #1 tap (28.9,22.6) ; #2 tap (28.9,30.1)
+  resolve: 0:one(player) 7:here(spot) 11:here(spot)
+h76 ball=O1
+  words: 0:i 1:want 2:he 3:make 4:block 5:uh 6:make 7:screen 8:here 9:for 10:this 11:one 12:and 13:this 14:one 15:go 16:to 17:center
+  touches in order: #0 tap (18.5,18.0) ; #1 tap (7.5,24.2)
+  resolve: 2:he(player) 8:here(spot) 10:this(player) 13:this(player) 17:center(spot)
+h77 ball=O1
+  words: 0:one 1:goes 2:to 3:the 4:right 5:wing 6:with 7:the 8:dribble 9:and 10:three 11:cuts 12:through 13:to 14:the 15:left 16:corner
+  touches in order: #0 tap (41.7,18.0)
+  resolve: 0:one(player) 5:wing(spot) 10:three(player) 16:corner(spot)
+h78 ball=O1
+  words: 0:him 1:there 2:then 3:him 4:there 5:too
+  touches in order: #0 tap (33.1,16.3) ; #1 tap (37.0,4.5) ; #2 tap (17.8,17.8) ; #3 tap (0.5,29.2)
+  resolve: 0:him(player) 1:there(spot) 3:him(player) 4:there(spot)
+h79 ball=O1
+  words: 0:okay 1:last 2:one 3:um 4:so 5:he 6:gives 7:it 8:to 9:him 10:and 11:he 12:gives 13:it 14:to 15:him 16:no 17:wait 18:he 19:gives 20:it 21:back 22:to 23:him 24:and 25:he 26:shoots
+  touches in order: #0 tap (24.3,30.2) ; #1 tap (44.4,22.9) ; #2 tap (34.0,17.6)
+  resolve: 5:he(player) 9:him(player) 11:he(player) 15:him(player) 18:he(player) 23:him(player) 25:he(player)
+h80 ball=O2
+  words: 0:now 1:flip 2:it 3:he 4:takes 5:the 6:ball 7:over 8:to 9:there 10:and 11:he 12:goes 13:up 14:and 15:screens 16:for 17:him 18:there
+  touches in order: #0 tap (35.4,22.7) ; #1 tap (32.8,16.5)
+  resolve: 3:he(player) 9:there(spot) 11:he(player) 17:him(player) 18:there(spot)

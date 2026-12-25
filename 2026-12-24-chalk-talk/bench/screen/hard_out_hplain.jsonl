@@ -1,0 +1,40 @@
+{"id": "o01", "steps": [{"act": "screen", "who": "O5", "for": "O3"}], "ask": "Who sets the screen: 5 for 3, or 3 for 5?"}
+{"id": "o02", "steps": [{"act": "move", "who": "O2", "to": [40.2, 35.7]}, {"act": "move", "who": "O2", "to": [42.3, 4.8]}], "ask": "Which spot does 2 go to first?"}
+{"id": "o03", "steps": [{"act": "move", "who": "O4", "to": [8, 5.1]}, {"act": "move", "who": "O5", "to": [8.9, 33.2], "with_prev": true}], "ask": "Which spot is 4's and which is 5's?"}
+{"id": "o04", "steps": [{"act": "screen", "who": "O4", "for": "O2", "to": [44.8, 17.7]}], "ask": "Who sets the screen: 4 for 2, or 2 for 4?"}
+{"id": "o05", "steps": [{"act": "move", "who": "O5", "to": [35.9, 23.3]}], "ask": "Which of the two spots is the corrected one for 5?"}
+{"id": "o06", "steps": [{"act": "move", "who": "O1", "to": [4, 27.3]}, {"act": "move", "who": "O3", "to": [9.2, 10.9], "with_prev": true}, {"act": "move", "who": "O3", "to": [35.1, 27.5]}], "ask": "Which spots are for 1 and 3, and who comes back to where?"}
+{"id": "o07", "steps": [{"act": "screen", "who": "O4", "for": "O2"}, {"act": "screen", "who": "O4", "for": "O1"}], "ask": "Who screens for whom, and in what order?"}
+{"id": "o08", "steps": [{"act": "move", "who": "O3", "to": [36.1, 37.5]}, {"act": "move", "who": "O4", "to": [13.8, 8]}, {"act": "move", "who": "O3", "to": [38.2, 26.1]}], "ask": "Which spots are for 3 and 4, and in what order?"}
+{"id": "o09", "steps": [{"act": "screen", "who": "O5", "for": "O2"}], "ask": "Who sets the screen: 5 for 2, or 2 for 5?"}
+{"id": "o10", "steps": [{"act": "move", "who": "O5", "to": [18, 34.9]}, {"act": "move", "who": "O5", "to": [9.9, 28.9]}], "ask": "Which spot does 5 go to first?"}
+{"id": "o11", "steps": [{"act": "move", "who": "O4", "to": [25.8, 34.1]}, {"act": "move", "who": "O5", "to": [44.2, 17.8], "with_prev": true}], "ask": "Which spot is 4's and which is 5's?"}
+{"id": "o12", "steps": [{"act": "screen", "who": "O5", "for": "O2", "to": [31.3, 23.5]}], "ask": "Who sets the screen: 5 for 2, or 2 for 5?"}
+{"id": "o13", "steps": [{"act": "move", "who": "O5", "to": [27.4, 17.2]}], "ask": "Which of the two spots is the corrected one for 5?"}
+{"id": "o14", "steps": [{"act": "move", "who": "O3", "to": [31.1, 26.5]}, {"act": "move", "who": "O5", "to": [40, 11.8], "with_prev": true}, {"act": "move", "who": "O5", "to": [23.6, 17.4]}], "ask": "Which spots are for 3 and 5, and who comes back to where?"}
+{"id": "o15", "steps": [{"act": "screen", "who": "O5", "for": "O2"}, {"act": "screen", "who": "O2", "for": "O1"}], "ask": "Who screens for whom, and in what order?"}
+{"id": "o16", "steps": [{"act": "move", "who": "O2", "to": [16.8, 27.3]}, {"act": "move", "who": "O3", "to": [42.3, 4.9]}, {"act": "move", "who": "O3", "to": [32.3, 23]}], "ask": "Which spots are for 2 and 3, and in what order?"}
+{"id": "o17", "steps": [{"act": "screen", "who": "O5", "for": "O2"}], "ask": "Who sets the screen: 5 for 2, or 2 for 5?"}
+{"id": "o18", "steps": [{"act": "move", "who": "O3", "to": [38.4, 34.1]}, {"act": "move", "who": "O3", "to": [8.4, 6.6]}], "ask": "Which spot does 3 go to first?"}
+{"id": "o19", "steps": [{"act": "move", "who": "O3", "to": [7.4, 29.5]}, {"act": "move", "who": "O5", "to": [38.7, 15], "with_prev": true}], "ask": "Which spot is 3's and which is 5's?"}
+{"id": "o20", "steps": [{"act": "screen", "who": "O4", "for": "O5", "to": [28.8, 10.3]}], "ask": "Who sets the screen: 4 for 5, or 5 for 4?"}
+{"id": "o21", "steps": [{"act": "move", "who": "O5", "to": [44.7, 13.1]}], "ask": "Which of the two spots is the corrected one for 5?"}
+{"id": "o22", "steps": [{"act": "move", "who": "O4", "to": [10.2, 13.6]}, {"act": "move", "who": "O3", "to": [4.1, 13.9], "with_prev": true}, {"act": "move", "who": "O3", "to": [19.6, 38.5]}], "ask": "Which spots are for 4 and 3, and who comes back to where?"}
+{"id": "o23", "steps": [{"act": "screen", "who": "O4", "for": "O2"}, {"act": "screen", "who": "O2", "for": "O3"}], "ask": "Who screens for whom, and in what order?"}
+{"id": "o24", "steps": [{"act": "move", "who": "O5", "to": [40.8, 13.7]}, {"act": "move", "who": "O1", "to": [18.6, 23.7]}, {"act": "move", "who": "O5", "to": [35.8, 9.2]}], "ask": "Which spots are for 5 and 1, and in what order?"}
+{"id": "o25", "steps": [{"act": "screen", "who": "O2", "for": "O3"}], "ask": "Who sets the screen: 2 for 3, or 3 for 2?"}
+{"id": "o26", "steps": [{"act": "move", "who": "O2", "to": [16.5, 38.5]}, {"act": "move", "who": "O2", "to": [32.5, 25.8]}], "ask": "Which spot does 2 go to first?"}
+{"id": "o27", "steps": [{"act": "move", "who": "O2", "to": [6.6, 16.9]}, {"act": "move", "who": "O5", "to": [27.5, 33.2], "with_prev": true}], "ask": "Which spot is 2's and which is 5's?"}
+{"id": "o28", "steps": [{"act": "screen", "who": "O5", "for": "O1", "to": [12.6, 33.4]}], "ask": "Who sets the screen: 5 for 1, or 1 for 5?"}
+{"id": "o29", "steps": [{"act": "move", "who": "O2", "to": [15, 25.1]}], "ask": "Which of the two spots is the corrected one for 2?"}
+{"id": "o30", "steps": [{"act": "move", "who": "O2", "to": [5.8, 39.2]}, {"act": "move", "who": "O5", "to": [12.4, 32.3], "with_prev": true}, {"act": "move", "who": "O5", "to": [25.1, 38]}], "ask": "Which spots are for 2 and 5, and who comes back to where?"}
+{"id": "o31", "steps": [{"act": "screen", "who": "O2", "for": "O3"}, {"act": "screen", "who": "O3", "for": "O1"}], "ask": "Who screens for whom, and in what order?"}
+{"id": "o32", "steps": [{"act": "move", "who": "O4", "to": [23.3, 17.6]}, {"act": "move", "who": "O5", "to": [40, 27.6]}, {"act": "move", "who": "O4", "to": [42.2, 39]}], "ask": "Which spots are for 4 and 5, and in what order?"}
+{"id": "o33", "steps": [{"act": "screen", "who": "O5", "for": "O2"}], "ask": "Who sets the screen: 5 for 2, or 2 for 5?"}
+{"id": "o34", "steps": [{"act": "move", "who": "O5", "to": [24, 36.3]}, {"act": "move", "who": "O5", "to": [13.3, 12.6]}], "ask": "Which spot does 5 go to first?"}
+{"id": "o35", "steps": [{"act": "move", "who": "O4", "to": [10.8, 16.5]}, {"act": "move", "who": "O1", "to": [45.8, 10.6], "with_prev": true}], "ask": "Which spot is 4's and which is 1's?"}
+{"id": "o36", "steps": [{"act": "screen", "who": "O5", "for": "O4", "to": [24.5, 4.8]}], "ask": "Who sets the screen: 5 for 4, or 4 for 5?"}
+{"id": "o37", "steps": [{"act": "move", "who": "O2", "to": [18.2, 23.6]}], "ask": "Which of the two spots is the corrected one for 2?"}
+{"id": "o38", "steps": [{"act": "move", "who": "O2", "to": [4.5, 5.8]}, {"act": "move", "who": "O5", "to": [22.8, 11.1], "with_prev": true}, {"act": "move", "who": "O5", "to": [30, 22.3]}], "ask": "Which spots are for 2 and 5, and who comes back to where?"}
+{"id": "o39", "steps": [{"act": "screen", "who": "O4", "for": "O3"}, {"act": "screen", "who": "O4", "for": "O5"}], "ask": "Who screens for whom, and in what order?"}
+{"id": "o40", "steps": [{"act": "move", "who": "O3", "to": [31.3, 37.2]}, {"act": "move", "who": "O5", "to": [22.5, 16.9]}, {"act": "move", "who": "O3", "to": [4.4, 8.1]}], "ask": "Which spots are for 3 and 5, and in what order?"}

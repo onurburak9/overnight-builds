@@ -1,0 +1,40 @@
+{"id": "o01", "steps": [{"act": "screen", "who": "O5", "for": "O3"}], "ask": null}
+{"id": "o02", "steps": [{"act": "move", "who": "O2", "to": [40.1, 35.6]}, {"act": "move", "who": "O2", "to": [42.2, 4.8]}], "ask": null}
+{"id": "o03", "steps": [{"act": "move", "who": "O4", "to": [8.1, 5.1]}, {"act": "move", "who": "O5", "to": [8.9, 33.2], "with_prev": true}], "ask": null}
+{"id": "o04", "steps": [{"act": "screen", "who": "O4", "for": "O2", "to": [44.7, 17.7]}], "ask": null}
+{"id": "o05", "steps": [{"act": "move", "who": "O5", "to": [18.4, 5.5]}], "ask": null}
+{"id": "o06", "steps": [{"act": "move", "who": "O1", "to": [35.1, 27.4]}, {"act": "move", "who": "O3", "to": [9.3, 10.9], "with_prev": true}, {"act": "move", "who": "O3", "to": [4.0, 27.3]}], "ask": null}
+{"id": "o07", "steps": [{"act": "screen", "who": "O4", "for": "O1"}, {"act": "screen", "who": "O2", "for": "O4"}], "ask": null}
+{"id": "o08", "steps": [{"act": "move", "who": "O3", "to": [36.1, 37.5]}, {"act": "move", "who": "O4", "to": [38.2, 26.0]}, {"act": "move", "who": "O3", "to": [13.8, 7.9]}], "ask": null}
+{"id": "o09", "steps": [{"act": "screen", "who": "O5", "for": "O2"}], "ask": null}
+{"id": "o10", "steps": [{"act": "move", "who": "O5", "to": [18.0, 34.9]}, {"act": "move", "who": "O5", "to": [10.0, 28.9]}], "ask": null}
+{"id": "o11", "steps": [{"act": "move", "who": "O4", "to": [44.2, 17.8]}, {"act": "move", "who": "O5", "to": [25.8, 34.1], "with_prev": true}], "ask": null}
+{"id": "o12", "steps": [{"act": "screen", "who": "O2", "for": "O5", "to": [31.3, 23.4]}], "ask": null}
+{"id": "o13", "steps": [{"act": "move", "who": "O5", "to": [7.9, 11.7]}], "ask": null}
+{"id": "o14", "steps": [{"act": "move", "who": "O5", "to": [23.6, 17.4]}, {"act": "move", "who": "O3", "to": [31.0, 26.4], "with_prev": true}, {"act": "move", "who": "O3", "to": [39.9, 11.7]}], "ask": null}
+{"id": "o15", "steps": [{"act": "screen", "who": "O2", "for": "O5"}, {"act": "screen", "who": "O1", "for": "O2"}], "ask": null}
+{"id": "o16", "steps": [{"act": "move", "who": "O3", "to": [42.3, 4.9]}, {"act": "move", "who": "O2", "to": [16.8, 27.3]}, {"act": "move", "who": "O3", "to": [32.2, 23.0]}], "ask": null}
+{"id": "o17", "steps": [{"act": "screen", "who": "O5", "for": "O2"}], "ask": null}
+{"id": "o18", "steps": [{"act": "move", "who": "O3", "to": [8.6, 6.6]}, {"act": "move", "who": "O3", "to": [38.3, 34.1]}], "ask": null}
+{"id": "o19", "steps": [{"act": "move", "who": "O3", "to": [38.7, 14.9]}, {"act": "move", "who": "O5", "to": [7.4, 29.5], "with_prev": true}], "ask": null}
+{"id": "o20", "steps": [{"act": "screen", "who": "O5", "for": "O4", "to": [28.8, 10.2]}], "ask": null}
+{"id": "o21", "steps": [{"act": "move", "who": "O5", "to": [44.6, 13.1]}], "ask": null}
+{"id": "o22", "steps": [{"act": "move", "who": "O4", "to": [4.1, 13.9]}, {"act": "move", "who": "O3", "to": [19.6, 38.4], "with_prev": true}, {"act": "move", "who": "O3", "to": [10.2, 13.6]}], "ask": null}
+{"id": "o23", "steps": [{"act": "screen", "who": "O2", "for": "O3"}, {"act": "screen", "who": "O4", "for": "O2"}], "ask": null}
+{"id": "o24", "steps": [{"act": "move", "who": "O5", "to": [18.6, 23.7]}, {"act": "move", "who": "O1", "to": [40.7, 13.7]}, {"act": "move", "who": "O5", "to": [35.8, 9.2]}], "ask": null}
+{"id": "o25", "steps": [{"act": "screen", "who": "O3", "for": "O2"}], "ask": null}
+{"id": "o26", "steps": [{"act": "move", "who": "O2", "to": [16.5, 38.4]}, {"act": "move", "who": "O2", "to": [32.4, 25.7]}], "ask": null}
+{"id": "o27", "steps": [{"act": "move", "who": "O5", "to": [27.5, 33.2]}, {"act": "move", "who": "O2", "to": [6.7, 16.9], "with_prev": true}], "ask": null}
+{"id": "o28", "steps": [{"act": "screen", "who": "O5", "for": "O1", "to": [12.7, 33.4]}], "ask": null}
+{"id": "o29", "steps": [{"act": "move", "who": "O2", "to": [15.0, 25.1]}], "ask": null}
+{"id": "o30", "steps": [{"act": "move", "who": "O2", "to": [12.4, 32.2]}, {"act": "move", "who": "O5", "to": [5.8, 39.2], "with_prev": true}, {"act": "move", "who": "O5", "to": [25.1, 38.0]}], "ask": null}
+{"id": "o31", "steps": [{"act": "screen", "who": "O3", "for": "O1"}, {"act": "screen", "who": "O2", "for": "O3"}], "ask": null}
+{"id": "o32", "steps": [{"act": "move", "who": "O4", "to": [39.9, 27.5]}, {"act": "move", "who": "O5", "to": [23.2, 17.5]}, {"act": "move", "who": "O4", "to": [42.1, 39.0]}], "ask": null}
+{"id": "o33", "steps": [{"act": "screen", "who": "O2", "for": "O5"}], "ask": null}
+{"id": "o34", "steps": [{"act": "move", "who": "O5", "to": [13.3, 12.6]}, {"act": "move", "who": "O5", "to": [24.0, 36.4]}], "ask": null}
+{"id": "o35", "steps": [{"act": "move", "who": "O4", "to": [10.8, 16.4]}, {"act": "move", "who": "O1", "to": [45.8, 10.6], "with_prev": true}], "ask": null}
+{"id": "o36", "steps": [{"act": "screen", "who": "O5", "for": "O4", "to": [24.4, 4.8]}], "ask": null}
+{"id": "o37", "steps": [{"act": "move", "who": "O2", "to": [18.2, 23.6]}], "ask": null}
+{"id": "o38", "steps": [{"act": "move", "who": "O2", "to": [29.9, 22.3]}, {"act": "move", "who": "O5", "to": [4.6, 5.8], "with_prev": true}, {"act": "move", "who": "O5", "to": [22.8, 11.1]}], "ask": null}
+{"id": "o39", "steps": [{"act": "screen", "who": "O4", "for": "O5"}, {"act": "screen", "who": "O3", "for": "O4"}], "ask": null}
+{"id": "o40", "steps": [{"act": "move", "who": "O3", "to": [31.3, 37.1]}, {"act": "move", "who": "O5", "to": [4.5, 8.1]}, {"act": "move", "who": "O3", "to": [22.6, 16.9]}], "ask": null}

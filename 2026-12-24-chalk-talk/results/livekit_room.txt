@@ -1,0 +1,4 @@
+two touches                              right True  model asked 1x  packets 2  delay median 4.4 ms, worst 6.6 ms 
+last touch after the early reply began   right True  model asked 2x  packets 2  delay median 3.8 ms, worst 5.6 ms 
+30 touches in 0.3 s                      right True  model asked 1x  packets 30  delay median 2.0 ms, worst 5.5 ms 
+30 touches in 0.3 s, lossy channel       right True  model asked 1x  packets 30  delay median 1.8 ms, worst 5.3 ms 
