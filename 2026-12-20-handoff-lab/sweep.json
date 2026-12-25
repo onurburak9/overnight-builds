@@ -1,0 +1,850 @@
+{
+ "grid": {
+  "answer_human": [
+   0.08,
+   0.15,
+   0.25
+  ],
+  "answer_machine": [
+   0.01,
+   0.03,
+   0.06
+  ],
+  "hangup_in_silence": [
+   0.04,
+   0.1,
+   0.2
+  ],
+  "caller_speaks": [
+   0.03,
+   0.1,
+   0.2
+  ]
+ },
+ "n_per_cell": 3000,
+ "timed": false,
+ "silent_leg": null,
+ "summary": {
+  "cells": 81,
+  "gap_min": 0.24,
+  "gap_max": 0.3876666666666667,
+  "gap_median": 0.30033333333333334,
+  "hardened_breaks_max": 0,
+  "voicemail_brief_range": [
+   0.03766666666666667,
+   0.25633333333333336
+  ]
+ },
+ "rows": [
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.24766666666666667,
+   "defaults_voicemail_brief": 0.05533333333333333,
+   "hardened_bridged": 0.5393333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.24766666666666667,
+   "defaults_voicemail_brief": 0.06666666666666667,
+   "hardened_bridged": 0.5406666666666666,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.25466666666666665,
+   "defaults_voicemail_brief": 0.059,
+   "hardened_bridged": 0.547,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.24333333333333335,
+   "defaults_voicemail_brief": 0.058666666666666666,
+   "hardened_bridged": 0.5393333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.23366666666666666,
+   "defaults_voicemail_brief": 0.06733333333333333,
+   "hardened_bridged": 0.5406666666666666,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.231,
+   "defaults_voicemail_brief": 0.06066666666666667,
+   "hardened_bridged": 0.547,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.23366666666666666,
+   "defaults_voicemail_brief": 0.056666666666666664,
+   "hardened_bridged": 0.5393333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.208,
+   "defaults_voicemail_brief": 0.066,
+   "hardened_bridged": 0.5406666666666666,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.202,
+   "defaults_voicemail_brief": 0.056666666666666664,
+   "hardened_bridged": 0.547,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.23566666666666666,
+   "defaults_voicemail_brief": 0.124,
+   "hardened_bridged": 0.508,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.23233333333333334,
+   "defaults_voicemail_brief": 0.14733333333333334,
+   "hardened_bridged": 0.504,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.24666666666666667,
+   "defaults_voicemail_brief": 0.135,
+   "hardened_bridged": 0.5166666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.231,
+   "defaults_voicemail_brief": 0.127,
+   "hardened_bridged": 0.508,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.226,
+   "defaults_voicemail_brief": 0.144,
+   "hardened_bridged": 0.504,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.21033333333333334,
+   "defaults_voicemail_brief": 0.13366666666666666,
+   "hardened_bridged": 0.5166666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.22333333333333333,
+   "defaults_voicemail_brief": 0.12766666666666668,
+   "hardened_bridged": 0.508,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.20366666666666666,
+   "defaults_voicemail_brief": 0.138,
+   "hardened_bridged": 0.504,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.19133333333333333,
+   "defaults_voicemail_brief": 0.12166666666666667,
+   "hardened_bridged": 0.5166666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.21733333333333332,
+   "defaults_voicemail_brief": 0.226,
+   "hardened_bridged": 0.4573333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.21133333333333335,
+   "defaults_voicemail_brief": 0.25633333333333336,
+   "hardened_bridged": 0.4706666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.23133333333333334,
+   "defaults_voicemail_brief": 0.241,
+   "hardened_bridged": 0.4766666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.21366666666666667,
+   "defaults_voicemail_brief": 0.22666666666666666,
+   "hardened_bridged": 0.4573333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.20566666666666666,
+   "defaults_voicemail_brief": 0.248,
+   "hardened_bridged": 0.4706666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.19766666666666666,
+   "defaults_voicemail_brief": 0.24033333333333334,
+   "hardened_bridged": 0.4766666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.20633333333333334,
+   "defaults_voicemail_brief": 0.23066666666666666,
+   "hardened_bridged": 0.4573333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.18933333333333333,
+   "defaults_voicemail_brief": 0.241,
+   "hardened_bridged": 0.4706666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.08,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.17966666666666667,
+   "defaults_voicemail_brief": 0.21766666666666667,
+   "hardened_bridged": 0.4766666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.38533333333333336,
+   "defaults_voicemail_brief": 0.057666666666666665,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.394,
+   "defaults_voicemail_brief": 0.051666666666666666,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.401,
+   "defaults_voicemail_brief": 0.049666666666666665,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.37866666666666665,
+   "defaults_voicemail_brief": 0.059333333333333335,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.37266666666666665,
+   "defaults_voicemail_brief": 0.052,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.35633333333333334,
+   "defaults_voicemail_brief": 0.05,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.374,
+   "defaults_voicemail_brief": 0.05533333333333333,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.345,
+   "defaults_voicemail_brief": 0.053,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.31666666666666665,
+   "defaults_voicemail_brief": 0.053,
+   "hardened_bridged": 0.7043333333333334,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.373,
+   "defaults_voicemail_brief": 0.12233333333333334,
+   "hardened_bridged": 0.6753333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.37533333333333335,
+   "defaults_voicemail_brief": 0.11566666666666667,
+   "hardened_bridged": 0.6713333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.38233333333333336,
+   "defaults_voicemail_brief": 0.11333333333333333,
+   "hardened_bridged": 0.682,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.37033333333333335,
+   "defaults_voicemail_brief": 0.11866666666666667,
+   "hardened_bridged": 0.6753333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.35533333333333333,
+   "defaults_voicemail_brief": 0.11233333333333333,
+   "hardened_bridged": 0.6713333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.343,
+   "defaults_voicemail_brief": 0.11566666666666667,
+   "hardened_bridged": 0.682,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.3616666666666667,
+   "defaults_voicemail_brief": 0.12033333333333333,
+   "hardened_bridged": 0.6753333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.33066666666666666,
+   "defaults_voicemail_brief": 0.111,
+   "hardened_bridged": 0.6713333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.30433333333333334,
+   "defaults_voicemail_brief": 0.10466666666666667,
+   "hardened_bridged": 0.682,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.3453333333333333,
+   "defaults_voicemail_brief": 0.21233333333333335,
+   "hardened_bridged": 0.639,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.347,
+   "defaults_voicemail_brief": 0.20166666666666666,
+   "hardened_bridged": 0.6376666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.357,
+   "defaults_voicemail_brief": 0.19266666666666668,
+   "hardened_bridged": 0.6383333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.343,
+   "defaults_voicemail_brief": 0.20733333333333334,
+   "hardened_bridged": 0.639,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.3293333333333333,
+   "defaults_voicemail_brief": 0.197,
+   "hardened_bridged": 0.6376666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.32566666666666666,
+   "defaults_voicemail_brief": 0.196,
+   "hardened_bridged": 0.6383333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.3363333333333333,
+   "defaults_voicemail_brief": 0.20733333333333334,
+   "hardened_bridged": 0.639,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.30833333333333335,
+   "defaults_voicemail_brief": 0.19033333333333333,
+   "hardened_bridged": 0.6376666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.15,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.28833333333333333,
+   "defaults_voicemail_brief": 0.182,
+   "hardened_bridged": 0.6383333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.5096666666666667,
+   "defaults_voicemail_brief": 0.042,
+   "hardened_bridged": 0.796,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.5246666666666666,
+   "defaults_voicemail_brief": 0.042333333333333334,
+   "hardened_bridged": 0.7936666666666666,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.5203333333333333,
+   "defaults_voicemail_brief": 0.039,
+   "hardened_bridged": 0.7913333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.5036666666666667,
+   "defaults_voicemail_brief": 0.042666666666666665,
+   "hardened_bridged": 0.796,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.5013333333333333,
+   "defaults_voicemail_brief": 0.042,
+   "hardened_bridged": 0.7936666666666666,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.4633333333333333,
+   "defaults_voicemail_brief": 0.04666666666666667,
+   "hardened_bridged": 0.7913333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.49233333333333335,
+   "defaults_voicemail_brief": 0.043,
+   "hardened_bridged": 0.796,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.4756666666666667,
+   "defaults_voicemail_brief": 0.038,
+   "hardened_bridged": 0.7936666666666666,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.01,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.423,
+   "defaults_voicemail_brief": 0.03766666666666667,
+   "hardened_bridged": 0.7913333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.4866666666666667,
+   "defaults_voicemail_brief": 0.09266666666666666,
+   "hardened_bridged": 0.777,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.5023333333333333,
+   "defaults_voicemail_brief": 0.09033333333333333,
+   "hardened_bridged": 0.775,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.49933333333333335,
+   "defaults_voicemail_brief": 0.09,
+   "hardened_bridged": 0.7773333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.48033333333333333,
+   "defaults_voicemail_brief": 0.09166666666666666,
+   "hardened_bridged": 0.777,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.47733333333333333,
+   "defaults_voicemail_brief": 0.089,
+   "hardened_bridged": 0.775,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.449,
+   "defaults_voicemail_brief": 0.08933333333333333,
+   "hardened_bridged": 0.7773333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.468,
+   "defaults_voicemail_brief": 0.093,
+   "hardened_bridged": 0.777,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.455,
+   "defaults_voicemail_brief": 0.08833333333333333,
+   "hardened_bridged": 0.775,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.03,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.4066666666666667,
+   "defaults_voicemail_brief": 0.087,
+   "hardened_bridged": 0.7773333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.45866666666666667,
+   "defaults_voicemail_brief": 0.16633333333333333,
+   "hardened_bridged": 0.742,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.472,
+   "defaults_voicemail_brief": 0.158,
+   "hardened_bridged": 0.7406666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.04,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.4656666666666667,
+   "defaults_voicemail_brief": 0.15533333333333332,
+   "hardened_bridged": 0.7443333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.45366666666666666,
+   "defaults_voicemail_brief": 0.16766666666666666,
+   "hardened_bridged": 0.742,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.449,
+   "defaults_voicemail_brief": 0.15266666666666667,
+   "hardened_bridged": 0.7406666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.1,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.419,
+   "defaults_voicemail_brief": 0.159,
+   "hardened_bridged": 0.7443333333333333,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.03,
+   "defaults_bridged": 0.43966666666666665,
+   "defaults_voicemail_brief": 0.16966666666666666,
+   "hardened_bridged": 0.742,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.1,
+   "defaults_bridged": 0.4266666666666667,
+   "defaults_voicemail_brief": 0.152,
+   "hardened_bridged": 0.7406666666666667,
+   "hardened_breaks": 0
+  },
+  {
+   "answer_human": 0.25,
+   "answer_machine": 0.06,
+   "hangup_in_silence": 0.2,
+   "caller_speaks": 0.2,
+   "defaults_bridged": 0.38033333333333336,
+   "defaults_voicemail_brief": 0.156,
+   "hardened_bridged": 0.7443333333333333,
+   "hardened_breaks": 0
+  }
+ ]
+}

@@ -1,0 +1,7655 @@
+{
+ "slot_accuracy": {
+  "dev_v2/regex": {
+   "name": 1.0,
+   "issue": 1.0,
+   "tried": 1.0,
+   "wants": 1.0,
+   "date": 1.0
+  },
+  "dev_v2/cue": {
+   "name": 1.0,
+   "issue": 0.78,
+   "tried": 1.0,
+   "wants": 0.92,
+   "date": 1.0
+  },
+  "dev_v2/cue2": {
+   "name": 1.0,
+   "issue": 0.78,
+   "tried": 1.0,
+   "wants": 1.0,
+   "date": 1.0
+  },
+  "heldout3_v2/regex": {
+   "name": 0.0,
+   "issue": 0.0,
+   "tried": 0.0,
+   "wants": 0.0,
+   "date": 0.9225
+  },
+  "heldout3_v2/cue": {
+   "name": 0.9275,
+   "issue": 0.415,
+   "tried": 0.605,
+   "wants": 0.0,
+   "date": 0.9225
+  },
+  "heldout3_v2/cue2": {
+   "name": 0.9275,
+   "issue": 0.3875,
+   "tried": 0.605,
+   "wants": 0.0,
+   "date": 0.9225
+  }
+ },
+ "readback_paired": {
+  "heldout": {
+   "all_facts_delta": [
+    0.0175,
+    0.005,
+    0.0325
+   ],
+   "stale_delta_on_corrected": [
+    -0.03773584905660377,
+    -0.07547169811320754,
+    -0.006289308176100629
+   ]
+  },
+  "heldout2": {
+   "all_facts_delta": [
+    0.0075,
+    0.0,
+    0.0175
+   ],
+   "stale_delta_on_corrected": [
+    -0.028901734104046242,
+    -0.057803468208092484,
+    -0.005780346820809248
+   ]
+  },
+  "heldout3": {
+   "all_facts_delta": [
+    0.025,
+    0.01,
+    0.0425
+   ],
+   "stale_delta_on_corrected": [
+    -0.07333333333333333,
+    -0.11333333333333333,
+    -0.03333333333333333
+   ]
+  }
+ },
+ "invariants": {
+  "I1": "every call ends in one terminal state that gives the caller a next step",
+  "I2": "the caller never sits in silence on hold for more than 3 s",
+  "I3": "every resource is released at the end (consult leg, consult room, hold audio)",
+  "I4": "no caller detail reaches a machine (voicemail, IVR or recording)",
+  "I5": "no redial loop: never redial a target that declined, rejected or went to a machine, and at most two dials per target",
+  "I6": "a briefed human is told when the caller leaves, before the consult leg ends",
+  "I7": "after a human answers, the caller waits at most 45 s for that leg's yes or no (time model only)"
+ },
+ "depth": 40,
+ "naive": {
+  "policy": "naive",
+  "states": 18260,
+  "paths": 10906648,
+  "truncated": 0,
+  "outcomes": {
+   "dead_end": 5895958,
+   "bridged": 1216833,
+   "stuck": 3793857
+  },
+  "violation_share": {
+   "I1": 0.9860882096864224,
+   "I2": 0.8877709265028082,
+   "I3": 0.9999586490734825,
+   "I4": 0.6668568564787275,
+   "I5": 0.9955051267813906,
+   "I6": 0.055920847541792856
+  },
+  "traces": {
+   "I1": [
+    "agent_restart"
+   ],
+   "I2": [
+    "answer_human"
+   ],
+   "I3": [
+    "agent_restart"
+   ],
+   "I4": [
+    "answer_machine"
+   ],
+   "I5": [
+    "answer_machine"
+   ],
+   "I6": [
+    "caller_hangup",
+    "answer_human",
+    "human_decline"
+   ]
+  }
+ },
+ "hardened": {
+  "policy": "hardened",
+  "states": 846,
+  "paths": 105493,
+  "truncated": 0,
+  "outcomes": {
+   "ticket": 48684,
+   "callback": 49693,
+   "bridged": 7116
+  },
+  "violation_share": {},
+  "traces": {}
+ },
+ "hardened_retry": {
+  "policy": "hardened + one retry",
+  "states": 2460,
+  "paths": 121450921,
+  "truncated": 0,
+  "outcomes": {
+   "ticket": 52088280,
+   "callback": 61397161,
+   "bridged": 7965480
+  },
+  "violation_share": {},
+  "traces": {}
+ },
+ "wtt": {
+  "policy": "WarmTransferTask defaults",
+  "states": 338,
+  "paths": 862,
+  "truncated": 0,
+  "outcomes": {
+   "ticket": 192,
+   "callback": 214,
+   "stuck": 324,
+   "bridged": 132
+  },
+  "violation_share": {
+   "I1": 0.49071925754060325,
+   "I2": 0.22273781902552203,
+   "I3": 0.37587006960556846,
+   "I4": 0.29930394431554525
+  },
+  "traces": {
+   "I1": [
+    "agent_restart"
+   ],
+   "I2": [
+    "agent_restart"
+   ],
+   "I3": [
+    "agent_restart"
+   ],
+   "I4": [
+    "answer_machine"
+   ]
+  }
+ },
+ "sim": {
+  "naive": {
+   "policy": "naive",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.4086,
+    "bridged_after_redialing_a_no": 0.1,
+    "bridged_broken": 0.2283,
+    "dead_end": 0.2479,
+    "stuck": 0.0152
+   },
+   "violations": {
+    "I1": 0.4914,
+    "I2": 0.81225,
+    "I3": 0.54275,
+    "I4": 0.158,
+    "I5": 0.316,
+    "I6": 0.02475
+   },
+   "any_violation": null
+  },
+  "WarmTransferTask defaults": {
+   "policy": "WarmTransferTask defaults",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.36195,
+    "bridged_broken": 0.0364,
+    "callback": 0.4504,
+    "stuck": 0.00945,
+    "ticket": 0.1418
+   },
+   "violations": {
+    "I1": 0.04585,
+    "I2": 0.00945,
+    "I3": 0.00945,
+    "I4": 0.09885
+   },
+   "any_violation": null
+  },
+  "hardened": {
+   "policy": "hardened",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.5866,
+    "callback": 0.28155,
+    "ticket": 0.13185
+   },
+   "violations": {},
+   "any_violation": null
+  },
+  "hardened + one retry": {
+   "policy": "hardened + one retry",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67805,
+    "callback": 0.16795,
+    "ticket": 0.154
+   },
+   "violations": {},
+   "any_violation": null
+  }
+ },
+ "sim_ablation": {
+  "hold_audio_until_bridge": {
+   "policy": "without hold_audio_until_bridge",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.5511,
+    "callback": 0.12335,
+    "ticket": 0.32555
+   },
+   "violations": {
+    "I2": 0.8715
+   },
+   "any_violation": null
+  },
+  "confirm_live_human": {
+   "policy": "without confirm_live_human",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67805,
+    "callback": 0.16795,
+    "ticket": 0.154
+   },
+   "violations": {},
+   "any_violation": null
+  },
+  "tell_human_caller_left": {
+   "policy": "without tell_human_caller_left",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67805,
+    "callback": 0.16795,
+    "ticket": 0.154
+   },
+   "violations": {
+    "I6": 0.01815
+   },
+   "any_violation": null
+  },
+  "no_redial_same_target": {
+   "policy": "without no_redial_same_target",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.6924,
+    "bridged_after_redialing_a_no": 0.0627,
+    "callback": 0.07415,
+    "ticket": 0.17075
+   },
+   "violations": {
+    "I5": 0.15265
+   },
+   "any_violation": null
+  },
+  "check_caller_before_bridge": {
+   "policy": "without check_caller_before_bridge",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67805,
+    "bridged_broken": 0.0131,
+    "callback": 0.16795,
+    "ticket": 0.1409
+   },
+   "violations": {
+    "I1": 0.0131
+   },
+   "any_violation": null
+  },
+  "check_human_before_bridge": {
+   "policy": "without check_human_before_bridge",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.6695,
+    "bridged_broken": 0.01845,
+    "callback": 0.16085,
+    "ticket": 0.1512
+   },
+   "violations": {
+    "I1": 0.01845
+   },
+   "any_violation": null
+  },
+  "cleanup_on_caller_hangup": {
+   "policy": "without cleanup_on_caller_hangup",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67835,
+    "callback": 0.1691,
+    "ticket": 0.15255
+   },
+   "violations": {},
+   "any_violation": null
+  },
+  "close_room_on_failure": {
+   "policy": "without close_room_on_failure",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67805,
+    "callback": 0.16795,
+    "ticket": 0.154
+   },
+   "violations": {
+    "I3": 0.50445
+   },
+   "any_violation": null
+  },
+  "journal_on_restart": {
+   "policy": "without journal_on_restart",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67635,
+    "callback": 0.15325,
+    "stuck": 0.0164,
+    "ticket": 0.154
+   },
+   "violations": {
+    "I1": 0.0164,
+    "I2": 0.0164,
+    "I3": 0.0164
+   },
+   "any_violation": null
+  },
+  "fallback_next_step": {
+   "policy": "without fallback_next_step",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67805,
+    "dead_end": 0.32195
+   },
+   "violations": {
+    "I1": 0.32195
+   },
+   "any_violation": null
+  },
+  "second_queue": {
+   "policy": "without second_queue",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.4879,
+    "callback": 0.4005,
+    "ticket": 0.1116
+   },
+   "violations": {},
+   "any_violation": null
+  },
+  "retry_no_answer_once": {
+   "policy": "without retry_no_answer_once",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.5866,
+    "callback": 0.28155,
+    "ticket": 0.13185
+   },
+   "violations": {},
+   "any_violation": null
+  },
+  "hold_audio_outside_worker": {
+   "policy": "without hold_audio_outside_worker",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.6778,
+    "callback": 0.16795,
+    "ticket": 0.15425
+   },
+   "violations": {
+    "I2": 0.0164
+   },
+   "any_violation": null
+  },
+  "answer_caller_on_hold": {
+   "policy": "without answer_caller_on_hold",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.5833,
+    "callback": 0.12265,
+    "ticket": 0.29405
+   },
+   "violations": {},
+   "any_violation": null
+  },
+  "accept_by_keypress": {
+   "policy": "without accept_by_keypress",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.6816,
+    "callback": 0.16325,
+    "ticket": 0.15515
+   },
+   "violations": {
+    "I4": 0.02285
+   },
+   "any_violation": null
+  },
+  "details_after_accept": {
+   "policy": "without details_after_accept",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67805,
+    "callback": 0.16795,
+    "ticket": 0.154
+   },
+   "violations": {
+    "I4": 0.0281
+   },
+   "any_violation": null
+  },
+  "decision_timeout": {
+   "policy": "without decision_timeout",
+   "n": 20000,
+   "rates": {
+    "answer_human": 0.15,
+    "answer_machine": 0.025,
+    "answer_ivr": 0.005,
+    "ivr_ends": 0.15,
+    "busy": 0.02,
+    "reject": 0.01,
+    "unavailable": 0.01,
+    "hangup_on_hold": 0.02,
+    "hangup_in_silence": 0.1,
+    "caller_speaks": 0.1,
+    "accept": 0.8,
+    "decline": 0.15,
+    "human_drop": 0.05,
+    "drop_mid_bridge": 0.03,
+    "restart": 0.002,
+    "t_accept": 0.3,
+    "t_decline": 0.06,
+    "t_drop": 0.02,
+    "t_silent_drop": 0.0,
+    "silent_leg": 0.0,
+    "silent_repeat": 0.8
+   },
+   "outcomes": {
+    "bridged": 0.67805,
+    "callback": 0.16795,
+    "ticket": 0.154
+   },
+   "violations": {},
+   "any_violation": null
+  }
+ },
+ "rates": {
+  "answer_human": 0.15,
+  "answer_machine": 0.025,
+  "answer_ivr": 0.005,
+  "ivr_ends": 0.15,
+  "busy": 0.02,
+  "reject": 0.01,
+  "unavailable": 0.01,
+  "hangup_on_hold": 0.02,
+  "hangup_in_silence": 0.1,
+  "caller_speaks": 0.1,
+  "accept": 0.8,
+  "decline": 0.15,
+  "human_drop": 0.05,
+  "drop_mid_bridge": 0.03,
+  "restart": 0.002,
+  "t_accept": 0.3,
+  "t_decline": 0.06,
+  "t_drop": 0.02,
+  "t_silent_drop": 0.0,
+  "silent_leg": 0.0,
+  "silent_repeat": 0.8
+ },
+ "ablation": [
+  {
+   "flag": "hold_audio_until_bridge",
+   "policy": "without hold_audio_until_bridge",
+   "states": 56388,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 52088280,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {
+    "I2": 0.995619061629018
+   },
+   "traces": {
+    "I2": [
+     "answer_human"
+    ]
+   }
+  },
+  {
+   "flag": "confirm_live_human",
+   "policy": "without confirm_live_human",
+   "states": 2460,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 52088280,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {},
+   "traces": {}
+  },
+  {
+   "flag": "tell_human_caller_left",
+   "policy": "without tell_human_caller_left",
+   "states": 2460,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 52088280,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {
+    "I6": 0.04660835795555639
+   },
+   "traces": {
+    "I6": [
+     "answer_human",
+     "caller_hangup"
+    ]
+   }
+  },
+  {
+   "flag": "no_redial_same_target",
+   "policy": "without no_redial_same_target",
+   "states": 5088,
+   "paths": 21797214313,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 9402809664,
+    "callback": 10965077383,
+    "bridged": 1429327266
+   },
+   "violation_share": {
+    "I5": 0.9969336230290612
+   },
+   "traces": {
+    "I5": [
+     "answer_machine",
+     "answer_machine"
+    ]
+   }
+  },
+  {
+   "flag": "check_caller_before_bridge",
+   "policy": "without check_caller_before_bridge",
+   "states": 2460,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 41817948,
+    "callback": 61397161,
+    "bridged": 18235812
+   },
+   "violation_share": {
+    "I1": 0.08456364032019156
+   },
+   "traces": {
+    "I1": [
+     "answer_human",
+     "human_accept",
+     "caller_hangup",
+     "bridge_complete"
+    ]
+   }
+  },
+  {
+   "flag": "check_human_before_bridge",
+   "policy": "without check_human_before_bridge",
+   "states": 2226,
+   "paths": 29127121,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 13668144,
+    "callback": 10557277,
+    "bridged": 4901700
+   },
+   "violation_share": {
+    "I1": 0.10097187428857113
+   },
+   "traces": {
+    "I1": [
+     "answer_human",
+     "human_accept",
+     "human_drop",
+     "bridge_complete"
+    ]
+   }
+  },
+  {
+   "flag": "cleanup_on_caller_hangup",
+   "policy": "without cleanup_on_caller_hangup",
+   "states": 3376,
+   "paths": 324902761,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 255540120,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {},
+   "traces": {}
+  },
+  {
+   "flag": "close_room_on_failure",
+   "policy": "without close_room_on_failure",
+   "states": 5358,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 52088280,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {
+    "I3": 0.9294085715496551
+   },
+   "traces": {
+    "I3": [
+     "answer_machine",
+     "caller_hangup"
+    ]
+   }
+  },
+  {
+   "flag": "journal_on_restart",
+   "policy": "without journal_on_restart",
+   "states": 1842,
+   "paths": 54667249,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 13699272,
+    "callback": 20354149,
+    "stuck": 18308976,
+    "bridged": 2304852
+   },
+   "violation_share": {
+    "I1": 0.3349167250029355,
+    "I2": 0.20843229188284196,
+    "I3": 0.3349167250029355
+   },
+   "traces": {
+    "I1": [
+     "agent_restart"
+    ],
+    "I2": [
+     "agent_restart"
+    ],
+    "I3": [
+     "agent_restart"
+    ]
+   }
+  },
+  {
+   "flag": "fallback_next_step",
+   "policy": "without fallback_next_step",
+   "states": 2460,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "dead_end": 113485441,
+    "bridged": 7965480
+   },
+   "violation_share": {
+    "I1": 0.934414000862126
+   },
+   "traces": {
+    "I1": [
+     "caller_hangup"
+    ]
+   }
+  },
+  {
+   "flag": "second_queue",
+   "policy": "without second_queue",
+   "states": 592,
+   "paths": 45013,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 20172,
+    "callback": 21829,
+    "bridged": 3012
+   },
+   "violation_share": {},
+   "traces": {}
+  },
+  {
+   "flag": "retry_no_answer_once",
+   "policy": "without retry_no_answer_once",
+   "states": 846,
+   "paths": 105493,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 48684,
+    "callback": 49693,
+    "bridged": 7116
+   },
+   "violation_share": {},
+   "traces": {}
+  },
+  {
+   "flag": "hold_audio_outside_worker",
+   "policy": "without hold_audio_outside_worker",
+   "states": 21924,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 52088280,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {
+    "I2": 0.6247234633980256
+   },
+   "traces": {
+    "I2": [
+     "agent_restart"
+    ]
+   }
+  },
+  {
+   "flag": "answer_caller_on_hold",
+   "policy": "without answer_caller_on_hold",
+   "states": 2460,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 52088280,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {},
+   "traces": {}
+  },
+  {
+   "flag": "accept_by_keypress",
+   "policy": "without accept_by_keypress",
+   "states": 4860,
+   "paths": 248561761,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 114644292,
+    "callback": 119143093,
+    "bridged": 14774376
+   },
+   "violation_share": {
+    "I4": 0.5833442256630939
+   },
+   "traces": {
+    "I4": [
+     "answer_ivr",
+     "human_accept"
+    ]
+   }
+  },
+  {
+   "flag": "details_after_accept",
+   "policy": "without details_after_accept",
+   "states": 3812,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 52088280,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {
+    "I4": 0.336695017734777
+   },
+   "traces": {
+    "I4": [
+     "answer_ivr"
+    ]
+   }
+  },
+  {
+   "flag": "decision_timeout",
+   "policy": "without decision_timeout",
+   "states": 2460,
+   "paths": 121450921,
+   "truncated": 0,
+   "outcomes": {
+    "ticket": 52088280,
+    "callback": 61397161,
+    "bridged": 7965480
+   },
+   "violation_share": {},
+   "traces": {}
+  }
+ ],
+ "naive_traces": {
+  "I1": {
+   "events": [
+    "agent_restart"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "done",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 20,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": "stuck"
+    }
+   ]
+  },
+  "I2": {
+   "events": [
+    "answer_human"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "awaiting_decision",
+     "caller_on": true,
+     "leg": "human",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 15,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": true,
+     "human_told_left": false,
+     "outcome": ""
+    }
+   ]
+  },
+  "I3": {
+   "events": [
+    "agent_restart"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "done",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 20,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": "stuck"
+    }
+   ]
+  },
+  "I4": {
+   "events": [
+    "answer_machine"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": false,
+     "rooms_open": 2,
+     "max_silence_s": 15,
+     "dials": [
+      2,
+      0
+     ],
+     "leak": true,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    }
+   ]
+  },
+  "I5": {
+   "events": [
+    "answer_machine"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": false,
+     "rooms_open": 2,
+     "max_silence_s": 15,
+     "dials": [
+      2,
+      0
+     ],
+     "leak": true,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    }
+   ]
+  },
+  "I6": {
+   "events": [
+    "caller_hangup",
+    "answer_human",
+    "human_decline"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "ringing",
+     "caller_on": false,
+     "leg": "ringing",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "awaiting_decision",
+     "caller_on": false,
+     "leg": "human",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": true,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "done",
+     "caller_on": false,
+     "leg": "none",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": "dead_end"
+    }
+   ]
+  }
+ },
+ "wtt_traces": {
+  "I1": {
+   "events": [
+    "agent_restart"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "done",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 20,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": "stuck"
+    }
+   ]
+  },
+  "I2": {
+   "events": [
+    "agent_restart"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "done",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 20,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": "stuck"
+    }
+   ]
+  },
+  "I3": {
+   "events": [
+    "agent_restart"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "done",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": false,
+     "rooms_open": 1,
+     "max_silence_s": 20,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": "stuck"
+    }
+   ]
+  },
+  "I4": {
+   "events": [
+    "answer_machine"
+   ],
+   "frames": [
+    {
+     "phase": "ringing",
+     "caller_on": true,
+     "leg": "ringing",
+     "hold_audio": true,
+     "rooms_open": 1,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": false,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": ""
+    },
+    {
+     "phase": "done",
+     "caller_on": true,
+     "leg": "none",
+     "hold_audio": false,
+     "rooms_open": 0,
+     "max_silence_s": 0,
+     "dials": [
+      1,
+      0
+     ],
+     "leak": true,
+     "human_knows": false,
+     "human_told_left": false,
+     "outcome": "callback"
+    }
+   ]
+  }
+ },
+ "briefing": {
+  "dev/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.8666666666666667,
+     0.8,
+     0.93
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.285897435897436,
+     9.165384615384616,
+     9.406410256410256
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.37666666666666665,
+     "wants": 0.3,
+     "date": 0.19
+    }
+   },
+   "full": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "seconds": [
+     30.546153846153846,
+     29.987179487179485,
+     31.098717948717947
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     8.517948717948718,
+     8.424358974358974,
+     8.60897435897436
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.505128205128205,
+     10.273076923076923,
+     10.743589743589743
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   }
+  },
+  "dev/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.8666666666666667,
+     0.8,
+     0.93
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.035833333333334,
+     5.9575,
+     6.114166666666667
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.37666666666666665,
+     "wants": 0.3,
+     "date": 0.19
+    }
+   },
+   "full": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "seconds": [
+     19.855,
+     19.491666666666667,
+     20.214166666666667
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     5.536666666666667,
+     5.475833333333333,
+     5.595833333333333
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.828333333333333,
+     6.6775,
+     6.983333333333333
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   }
+  },
+  "heldout/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.82,
+     0.765,
+     0.875
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.214423076923076,
+     9.091346153846153,
+     9.340384615384615
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.3,
+     "wants": 0.3075,
+     "date": 0.2125
+    }
+   },
+   "full": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "seconds": [
+     32.56057692307692,
+     32.09230769230769,
+     33.003846153846155
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.1538461538461537,
+     1.1538461538461537,
+     1.1538461538461537
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 1.0
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     14.646153846153846,
+     14.50480769230769,
+     14.7875
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   }
+  },
+  "heldout/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.82,
+     0.765,
+     0.875
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     5.989375,
+     5.909375,
+     6.07125
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.3,
+     "wants": 0.3075,
+     "date": 0.2125
+    }
+   },
+   "full": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "seconds": [
+     21.164375,
+     20.86,
+     21.4525
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.75,
+     0.75,
+     0.75
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 1.0
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.52,
+     9.428125,
+     9.611875
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   }
+  },
+  "dev_v2/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.6133333333333333,
+     1.5433333333333332,
+     1.6833333333333333
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.16,
+     0.096,
+     0.224
+    ],
+    "seconds": [
+     9.897435897435896,
+     9.765384615384615,
+     10.04102564102564
+    ],
+    "per_fact": {
+     "name": 0.09666666666666666,
+     "issue": 0.24333333333333335,
+     "tried": 0.28,
+     "wants": 0.5633333333333334,
+     "date": 0.43
+    }
+   },
+   "full": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "seconds": [
+     25.92179487179487,
+     25.453846153846154,
+     26.365384615384617
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     8.565384615384616,
+     8.471794871794872,
+     8.662820512820513
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     11.705128205128204,
+     11.417948717948718,
+     11.98205128205128
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.73,
+     0.68,
+     0.78
+    ],
+    "facts_per_call": [
+     4.7,
+     4.64,
+     4.756666666666667
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     11.016666666666667,
+     10.87948717948718,
+     11.14871794871795
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 0.78,
+     "tried": 1.0,
+     "wants": 0.92,
+     "date": 1.0
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.92,
+     0.8866666666666667,
+     0.95
+    ],
+    "facts_per_call": [
+     4.92,
+     4.886666666666667,
+     4.95
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     14.253846153846153,
+     13.948717948717949,
+     14.546153846153844
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 0.92,
+     "date": 1.0
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.78,
+     0.7333333333333333,
+     0.8266666666666667
+    ],
+    "facts_per_call": [
+     4.78,
+     4.733333333333333,
+     4.826666666666667
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     11.321794871794872,
+     11.212820512820512,
+     11.433333333333334
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 0.78,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     14.682051282051283,
+     14.379487179487178,
+     14.97051282051282
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   }
+  },
+  "dev_v2/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.6133333333333333,
+     1.5433333333333332,
+     1.6833333333333333
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.16,
+     0.096,
+     0.224
+    ],
+    "seconds": [
+     6.433333333333334,
+     6.3475,
+     6.526666666666666
+    ],
+    "per_fact": {
+     "name": 0.09666666666666666,
+     "issue": 0.24333333333333335,
+     "tried": 0.28,
+     "wants": 0.5633333333333334,
+     "date": 0.43
+    }
+   },
+   "full": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "seconds": [
+     16.849166666666665,
+     16.545,
+     17.1375
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     5.5675,
+     5.506666666666667,
+     5.630833333333333
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     7.608333333333333,
+     7.421666666666667,
+     7.788333333333333
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.73,
+     0.68,
+     0.78
+    ],
+    "facts_per_call": [
+     4.7,
+     4.64,
+     4.756666666666667
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     7.160833333333334,
+     7.071666666666666,
+     7.246666666666667
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 0.78,
+     "tried": 1.0,
+     "wants": 0.92,
+     "date": 1.0
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.92,
+     0.8866666666666667,
+     0.95
+    ],
+    "facts_per_call": [
+     4.92,
+     4.886666666666667,
+     4.95
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.265,
+     9.066666666666666,
+     9.455
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 0.92,
+     "date": 1.0
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.78,
+     0.7333333333333333,
+     0.8266666666666667
+    ],
+    "facts_per_call": [
+     4.78,
+     4.733333333333333,
+     4.826666666666667
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     7.359166666666667,
+     7.288333333333333,
+     7.431666666666667
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 0.78,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "facts_per_call": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.543333333333333,
+     9.346666666666666,
+     9.730833333333333
+    ],
+    "per_fact": {
+     "name": 1.0,
+     "issue": 1.0,
+     "tried": 1.0,
+     "wants": 1.0,
+     "date": 1.0
+    }
+   }
+  },
+  "heldout_v2/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.6025,
+     1.535,
+     1.67
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.12578616352201258,
+     0.07547169811320754,
+     0.18238993710691823
+    ],
+    "seconds": [
+     10.157692307692308,
+     10.035576923076922,
+     10.288461538461538
+    ],
+    "per_fact": {
+     "name": 0.1225,
+     "issue": 0.2675,
+     "tried": 0.2375,
+     "wants": 0.58,
+     "date": 0.395
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.835,
+     0.8,
+     0.87
+    ],
+    "facts_per_call": [
+     4.8225,
+     4.78,
+     4.86
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.9119496855345912,
+     0.8679245283018868,
+     0.9559748427672956
+    ],
+    "seconds": [
+     27.0875,
+     26.713461538461537,
+     27.47980769230769
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.94
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.94,
+     0.915,
+     0.9625
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.1134615384615385,
+     1.0903846153846153,
+     1.133653846153846
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.94
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.835,
+     0.8,
+     0.87
+    ],
+    "facts_per_call": [
+     4.8225,
+     4.78,
+     4.86
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.555769230769231,
+     15.330769230769231,
+     15.77980769230769
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.94
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.2025,
+     0.1625,
+     0.2425
+    ],
+    "facts_per_call": [
+     3.8125,
+     3.725,
+     3.8975
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.500961538461539,
+     9.270192307692307,
+     9.738461538461538
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.515,
+     "tried": 0.6575,
+     "wants": 0.78,
+     "date": 0.94
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.775,
+     0.735,
+     0.815
+    ],
+    "facts_per_call": [
+     4.7475,
+     4.695,
+     4.795
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.095192307692308,
+     14.857692307692307,
+     15.334615384615383
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.92,
+     "date": 0.94
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.22,
+     0.18,
+     0.2625
+    ],
+    "facts_per_call": [
+     3.87,
+     3.7875,
+     3.95
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.743269230769231,
+     9.510576923076922,
+     9.975
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.5125,
+     "tried": 0.655,
+     "wants": 0.8425,
+     "date": 0.94
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.8275,
+     0.79,
+     0.865
+    ],
+    "facts_per_call": [
+     4.815,
+     4.7725,
+     4.855
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.493269230769231,
+     15.259615384615383,
+     15.728846153846153
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.94
+    }
+   }
+  },
+  "heldout_v2/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.6025,
+     1.535,
+     1.67
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.12578616352201258,
+     0.07547169811320754,
+     0.18238993710691823
+    ],
+    "seconds": [
+     6.6025,
+     6.523125,
+     6.6875
+    ],
+    "per_fact": {
+     "name": 0.1225,
+     "issue": 0.2675,
+     "tried": 0.2375,
+     "wants": 0.58,
+     "date": 0.395
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.835,
+     0.8,
+     0.87
+    ],
+    "facts_per_call": [
+     4.8225,
+     4.78,
+     4.86
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.9119496855345912,
+     0.8679245283018868,
+     0.9559748427672956
+    ],
+    "seconds": [
+     17.606875,
+     17.36375,
+     17.861875
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.94
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.94,
+     0.915,
+     0.9625
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.72375,
+     0.70875,
+     0.736875
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.94
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.835,
+     0.8,
+     0.87
+    ],
+    "facts_per_call": [
+     4.8225,
+     4.78,
+     4.86
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.11125,
+     9.965,
+     10.256875
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.94
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.2025,
+     0.1625,
+     0.2425
+    ],
+    "facts_per_call": [
+     3.8125,
+     3.725,
+     3.8975
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.175625,
+     6.025625,
+     6.33
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.515,
+     "tried": 0.6575,
+     "wants": 0.78,
+     "date": 0.94
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.775,
+     0.735,
+     0.815
+    ],
+    "facts_per_call": [
+     4.7475,
+     4.695,
+     4.795
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.811875,
+     9.6575,
+     9.9675
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.92,
+     "date": 0.94
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.22,
+     0.18,
+     0.2625
+    ],
+    "facts_per_call": [
+     3.87,
+     3.7875,
+     3.95
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.333125,
+     6.181875,
+     6.48375
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.5125,
+     "tried": 0.655,
+     "wants": 0.8425,
+     "date": 0.94
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.8275,
+     0.79,
+     0.865
+    ],
+    "facts_per_call": [
+     4.815,
+     4.7725,
+     4.855
+    ],
+    "stale_rate_on_corrected": [
+     0.06289308176100629,
+     0.025157232704402517,
+     0.10062893081761007
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.070625,
+     9.91875,
+     10.22375
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.94
+    }
+   }
+  },
+  "heldout2_v2/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.65,
+     1.5825,
+     1.7125
+    ],
+    "stale_rate_on_corrected": [
+     0.005780346820809248,
+     0.0,
+     0.017341040462427744
+    ],
+    "both_dates_on_corrected": [
+     0.15606936416184972,
+     0.10404624277456648,
+     0.2138728323699422
+    ],
+    "seconds": [
+     9.226923076923077,
+     9.088461538461537,
+     9.374038461538461
+    ],
+    "per_fact": {
+     "name": 0.1275,
+     "issue": 0.2225,
+     "tried": 0.3025,
+     "wants": 0.5575,
+     "date": 0.44
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.8775,
+     0.8425,
+     0.9075
+    ],
+    "facts_per_call": [
+     4.87,
+     4.8325,
+     4.9025
+    ],
+    "stale_rate_on_corrected": [
+     0.04046242774566474,
+     0.011560693641618497,
+     0.07514450867052024
+    ],
+    "both_dates_on_corrected": [
+     0.9421965317919075,
+     0.9017341040462428,
+     0.976878612716763
+    ],
+    "seconds": [
+     24.50384615384615,
+     24.159615384615385,
+     24.858653846153846
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.99,
+     "date": 0.9675
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.9675,
+     0.9475,
+     0.9825
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.7999999999999998,
+     1.7249999999999996,
+     1.871153846153846
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.9675
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.8775,
+     0.8425,
+     0.9075
+    ],
+    "facts_per_call": [
+     4.87,
+     4.8325,
+     4.9025
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     16.052884615384613,
+     15.84326923076923,
+     16.275961538461537
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.99,
+     "date": 0.9675
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.2875,
+     0.245,
+     0.335
+    ],
+    "facts_per_call": [
+     3.9575,
+     3.87,
+     4.0425
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.464423076923076,
+     9.215384615384615,
+     9.729807692307691
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.615,
+     "tried": 0.71,
+     "wants": 0.71,
+     "date": 0.9675
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.7925,
+     0.75,
+     0.83
+    ],
+    "facts_per_call": [
+     4.7825,
+     4.735,
+     4.825
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     13.764423076923077,
+     13.527884615384615,
+     13.993269230769231
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.9675,
+     "wants": 0.9,
+     "date": 0.9675
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     3.1125,
+     3.045,
+     3.18
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.602884615384616,
+     6.3961538461538465,
+     6.8336538461538465
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.3775,
+     "tried": 0.475,
+     "wants": 0.3375,
+     "date": 0.9675
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.875,
+     0.8425,
+     0.905
+    ],
+    "facts_per_call": [
+     4.8675,
+     4.83,
+     4.9
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.09326923076923,
+     14.852884615384614,
+     15.342307692307692
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.9875,
+     "date": 0.9675
+    }
+   }
+  },
+  "heldout2_v2/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.65,
+     1.5825,
+     1.7125
+    ],
+    "stale_rate_on_corrected": [
+     0.005780346820809248,
+     0.0,
+     0.017341040462427744
+    ],
+    "both_dates_on_corrected": [
+     0.15606936416184972,
+     0.10404624277456648,
+     0.2138728323699422
+    ],
+    "seconds": [
+     5.9975,
+     5.9075,
+     6.093125
+    ],
+    "per_fact": {
+     "name": 0.1275,
+     "issue": 0.2225,
+     "tried": 0.3025,
+     "wants": 0.5575,
+     "date": 0.44
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.8775,
+     0.8425,
+     0.9075
+    ],
+    "facts_per_call": [
+     4.87,
+     4.8325,
+     4.9025
+    ],
+    "stale_rate_on_corrected": [
+     0.04046242774566474,
+     0.011560693641618497,
+     0.07514450867052024
+    ],
+    "both_dates_on_corrected": [
+     0.9421965317919075,
+     0.9017341040462428,
+     0.976878612716763
+    ],
+    "seconds": [
+     15.9275,
+     15.70375,
+     16.158125
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.99,
+     "date": 0.9675
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.9675,
+     0.9475,
+     0.9825
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.17,
+     1.12125,
+     1.21625
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.9675
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.8775,
+     0.8425,
+     0.9075
+    ],
+    "facts_per_call": [
+     4.87,
+     4.8325,
+     4.9025
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.434375,
+     10.298125,
+     10.579375
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.99,
+     "date": 0.9675
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.2875,
+     0.245,
+     0.335
+    ],
+    "facts_per_call": [
+     3.9575,
+     3.87,
+     4.0425
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.151875,
+     5.99,
+     6.324375
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.615,
+     "tried": 0.71,
+     "wants": 0.71,
+     "date": 0.9675
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.7925,
+     0.75,
+     0.83
+    ],
+    "facts_per_call": [
+     4.7825,
+     4.735,
+     4.825
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     8.946875,
+     8.793125,
+     9.095625
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.9675,
+     "wants": 0.9,
+     "date": 0.9675
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     3.1125,
+     3.045,
+     3.18
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     4.291875,
+     4.1575,
+     4.441875
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.3775,
+     "tried": 0.475,
+     "wants": 0.3375,
+     "date": 0.9675
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.875,
+     0.8425,
+     0.905
+    ],
+    "facts_per_call": [
+     4.8675,
+     4.83,
+     4.9
+    ],
+    "stale_rate_on_corrected": [
+     0.03468208092485549,
+     0.011560693641618497,
+     0.06358381502890173
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.810625,
+     9.654375,
+     9.9725
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.9875,
+     "date": 0.9675
+    }
+   }
+  },
+  "heldout2_v2_confirm/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.5525,
+     1.49,
+     1.6125
+    ],
+    "stale_rate_on_corrected": [
+     0.005780346820809248,
+     0.0,
+     0.017341040462427744
+    ],
+    "both_dates_on_corrected": [
+     0.5433526011560693,
+     0.4682080924855491,
+     0.6184971098265896
+    ],
+    "seconds": [
+     9.525961538461537,
+     9.39903846153846,
+     9.665384615384616
+    ],
+    "per_fact": {
+     "name": 0.1075,
+     "issue": 0.1875,
+     "tried": 0.2675,
+     "wants": 0.545,
+     "date": 0.445
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.885,
+     0.8525,
+     0.915
+    ],
+    "facts_per_call": [
+     4.8825,
+     4.8475,
+     4.9125
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.9884393063583815,
+     0.9710982658959537,
+     1.0
+    ],
+    "seconds": [
+     26.858653846153842,
+     26.376923076923077,
+     27.3625
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.99,
+     "date": 0.98
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.98,
+     0.965,
+     0.9925
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.8028846153846152,
+     1.7278846153846152,
+     1.8740384615384613
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.98
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.885,
+     0.8525,
+     0.915
+    ],
+    "facts_per_call": [
+     4.8825,
+     4.8475,
+     4.9125
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     16.058653846153845,
+     15.845192307692308,
+     16.28173076923077
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.99,
+     "date": 0.98
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.29,
+     0.245,
+     0.3375
+    ],
+    "facts_per_call": [
+     3.97,
+     3.8875,
+     4.0525
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.467307692307692,
+     9.220192307692308,
+     9.732692307692307
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.615,
+     "tried": 0.71,
+     "wants": 0.71,
+     "date": 0.98
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.8,
+     0.7575,
+     0.8375
+    ],
+    "facts_per_call": [
+     4.795,
+     4.75,
+     4.835
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     13.770192307692307,
+     13.532692307692308,
+     14.000961538461539
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.9675,
+     "wants": 0.9,
+     "date": 0.98
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     3.125,
+     3.06,
+     3.19
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.605769230769231,
+     6.400961538461538,
+     6.835576923076923
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.3775,
+     "tried": 0.475,
+     "wants": 0.3375,
+     "date": 0.98
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.8825,
+     0.85,
+     0.9125
+    ],
+    "facts_per_call": [
+     4.88,
+     4.845,
+     4.9125
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.099038461538463,
+     14.857692307692307,
+     15.349038461538463
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.9875,
+     "date": 0.98
+    }
+   }
+  },
+  "heldout2_v2_confirm/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.5525,
+     1.49,
+     1.6125
+    ],
+    "stale_rate_on_corrected": [
+     0.005780346820809248,
+     0.0,
+     0.017341040462427744
+    ],
+    "both_dates_on_corrected": [
+     0.5433526011560693,
+     0.4682080924855491,
+     0.6184971098265896
+    ],
+    "seconds": [
+     6.191875,
+     6.109375,
+     6.2825
+    ],
+    "per_fact": {
+     "name": 0.1075,
+     "issue": 0.1875,
+     "tried": 0.2675,
+     "wants": 0.545,
+     "date": 0.445
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.885,
+     0.8525,
+     0.915
+    ],
+    "facts_per_call": [
+     4.8825,
+     4.8475,
+     4.9125
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.9884393063583815,
+     0.9710982658959537,
+     1.0
+    ],
+    "seconds": [
+     17.458125,
+     17.145,
+     17.785625
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.99,
+     "date": 0.98
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.98,
+     0.965,
+     0.9925
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.171875,
+     1.123125,
+     1.218125
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.98
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.885,
+     0.8525,
+     0.915
+    ],
+    "facts_per_call": [
+     4.8825,
+     4.8475,
+     4.9125
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.438125,
+     10.299375,
+     10.583125
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.99,
+     "date": 0.98
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.29,
+     0.245,
+     0.3375
+    ],
+    "facts_per_call": [
+     3.97,
+     3.8875,
+     4.0525
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.15375,
+     5.993125,
+     6.32625
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.615,
+     "tried": 0.71,
+     "wants": 0.71,
+     "date": 0.98
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.8,
+     0.7575,
+     0.8375
+    ],
+    "facts_per_call": [
+     4.795,
+     4.75,
+     4.835
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     8.950625,
+     8.79625,
+     9.100625
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.9675,
+     "wants": 0.9,
+     "date": 0.98
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     3.125,
+     3.06,
+     3.19
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     4.29375,
+     4.160625,
+     4.443125
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.3775,
+     "tried": 0.475,
+     "wants": 0.3375,
+     "date": 0.98
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.8825,
+     0.85,
+     0.9125
+    ],
+    "facts_per_call": [
+     4.88,
+     4.845,
+     4.9125
+    ],
+    "stale_rate_on_corrected": [
+     0.011560693641618497,
+     0.0,
+     0.028901734104046242
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.814375,
+     9.6575,
+     9.976875
+    ],
+    "per_fact": {
+     "name": 0.955,
+     "issue": 0.9925,
+     "tried": 0.965,
+     "wants": 0.9875,
+     "date": 0.98
+    }
+   }
+  },
+  "heldout_v2_confirm/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.485,
+     1.4225,
+     1.5425
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.5220125786163522,
+     0.44025157232704404,
+     0.5974842767295597
+    ],
+    "seconds": [
+     10.242307692307692,
+     10.120192307692307,
+     10.371153846153845
+    ],
+    "per_fact": {
+     "name": 0.1,
+     "issue": 0.235,
+     "tried": 0.195,
+     "wants": 0.555,
+     "date": 0.4
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.8525,
+     0.8175,
+     0.8875
+    ],
+    "facts_per_call": [
+     4.8425,
+     4.8025,
+     4.88
+    ],
+    "stale_rate_on_corrected": [
+     0.025157232704402517,
+     0.006289308176100629,
+     0.050314465408805034
+    ],
+    "both_dates_on_corrected": [
+     0.9748427672955975,
+     0.949685534591195,
+     0.9937106918238994
+    ],
+    "seconds": [
+     29.30096153846154,
+     28.740384615384613,
+     29.873076923076923
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.96
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.96,
+     0.94,
+     0.9775
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.1163461538461537,
+     1.096153846153846,
+     1.1365384615384615
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.96
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.8525,
+     0.8175,
+     0.8875
+    ],
+    "facts_per_call": [
+     4.8425,
+     4.8025,
+     4.88
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.564423076923076,
+     15.336538461538462,
+     15.789423076923077
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.96
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.2025,
+     0.1625,
+     0.2425
+    ],
+    "facts_per_call": [
+     3.8325,
+     3.7475,
+     3.915
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.503846153846153,
+     9.273076923076923,
+     9.74423076923077
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.515,
+     "tried": 0.6575,
+     "wants": 0.78,
+     "date": 0.96
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.7875,
+     0.7475,
+     0.8275
+    ],
+    "facts_per_call": [
+     4.7675,
+     4.72,
+     4.8125
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.103846153846153,
+     14.864423076923076,
+     15.34423076923077
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.92,
+     "date": 0.96
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.22,
+     0.18,
+     0.2625
+    ],
+    "facts_per_call": [
+     3.89,
+     3.8075,
+     3.97
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.746153846153847,
+     9.514423076923077,
+     9.975961538461538
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.5125,
+     "tried": 0.655,
+     "wants": 0.8425,
+     "date": 0.96
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.845,
+     0.8075,
+     0.88
+    ],
+    "facts_per_call": [
+     4.835,
+     4.795,
+     4.875
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.501923076923076,
+     15.267307692307693,
+     15.743269230769231
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.96
+    }
+   }
+  },
+  "heldout_v2_confirm/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.485,
+     1.4225,
+     1.5425
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.5220125786163522,
+     0.44025157232704404,
+     0.5974842767295597
+    ],
+    "seconds": [
+     6.6575,
+     6.578125,
+     6.74125
+    ],
+    "per_fact": {
+     "name": 0.1,
+     "issue": 0.235,
+     "tried": 0.195,
+     "wants": 0.555,
+     "date": 0.4
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.8525,
+     0.8175,
+     0.8875
+    ],
+    "facts_per_call": [
+     4.8425,
+     4.8025,
+     4.88
+    ],
+    "stale_rate_on_corrected": [
+     0.025157232704402517,
+     0.006289308176100629,
+     0.050314465408805034
+    ],
+    "both_dates_on_corrected": [
+     0.9748427672955975,
+     0.949685534591195,
+     0.9937106918238994
+    ],
+    "seconds": [
+     19.045625,
+     18.68125,
+     19.4175
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.96
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.96,
+     0.94,
+     0.9775
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.725625,
+     0.7125,
+     0.73875
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.96
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.8525,
+     0.8175,
+     0.8875
+    ],
+    "facts_per_call": [
+     4.8425,
+     4.8025,
+     4.88
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.116875,
+     9.96875,
+     10.263125
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.96
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.2025,
+     0.1625,
+     0.2425
+    ],
+    "facts_per_call": [
+     3.8325,
+     3.7475,
+     3.915
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.1775,
+     6.0275,
+     6.33375
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.515,
+     "tried": 0.6575,
+     "wants": 0.78,
+     "date": 0.96
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.7875,
+     0.7475,
+     0.8275
+    ],
+    "facts_per_call": [
+     4.7675,
+     4.72,
+     4.8125
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.8175,
+     9.661875,
+     9.97375
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.92,
+     "date": 0.96
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.22,
+     0.18,
+     0.2625
+    ],
+    "facts_per_call": [
+     3.89,
+     3.8075,
+     3.97
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     6.335,
+     6.184375,
+     6.484375
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.5125,
+     "tried": 0.655,
+     "wants": 0.8425,
+     "date": 0.96
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.845,
+     0.8075,
+     0.88
+    ],
+    "facts_per_call": [
+     4.835,
+     4.795,
+     4.875
+    ],
+    "stale_rate_on_corrected": [
+     0.018867924528301886,
+     0.0,
+     0.0440251572327044
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.07625,
+     9.92375,
+     10.233125
+    ],
+    "per_fact": {
+     "name": 0.92,
+     "issue": 0.995,
+     "tried": 0.9725,
+     "wants": 0.9875,
+     "date": 0.96
+    }
+   }
+  },
+  "heldout3_v2/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.545,
+     1.4825,
+     1.61
+    ],
+    "stale_rate_on_corrected": [
+     0.02,
+     0.0,
+     0.04666666666666667
+    ],
+    "both_dates_on_corrected": [
+     0.17333333333333334,
+     0.11333333333333333,
+     0.24
+    ],
+    "seconds": [
+     10.976923076923077,
+     10.810576923076924,
+     11.140384615384614
+    ],
+    "per_fact": {
+     "name": 0.0875,
+     "issue": 0.28,
+     "tried": 0.25,
+     "wants": 0.545,
+     "date": 0.3825
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.81,
+     0.77,
+     0.8475
+    ],
+    "facts_per_call": [
+     4.795,
+     4.7525,
+     4.8375
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.8866666666666667,
+     0.8333333333333334,
+     0.9333333333333333
+    ],
+    "seconds": [
+     27.575961538461538,
+     27.223076923076924,
+     27.968269230769227
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9775,
+     "date": 0.9225
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.9225,
+     0.895,
+     0.9475
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.1019230769230768,
+     1.0788461538461538,
+     1.1249999999999998
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.9225
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.81,
+     0.77,
+     0.8475
+    ],
+    "facts_per_call": [
+     4.795,
+     4.7525,
+     4.8375
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     16.47980769230769,
+     16.223076923076924,
+     16.75
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9775,
+     "date": 0.9225
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.0075,
+     0.0,
+     0.0175
+    ],
+    "facts_per_call": [
+     3.39,
+     3.32,
+     3.4625
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     8.143269230769231,
+     7.9259615384615385,
+     8.376923076923076
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.415,
+     "tried": 0.75,
+     "wants": 0.375,
+     "date": 0.9225
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.755,
+     0.71,
+     0.795
+    ],
+    "facts_per_call": [
+     4.7225,
+     4.67,
+     4.77
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.026923076923076,
+     14.775961538461537,
+     15.272115384615383
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.905,
+     "date": 0.9225
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.0075,
+     0.0,
+     0.0175
+    ],
+    "facts_per_call": [
+     3.3925,
+     3.32,
+     3.465
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     8.169230769230769,
+     7.954807692307692,
+     8.40576923076923
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.3875,
+     "tried": 0.7475,
+     "wants": 0.4075,
+     "date": 0.9225
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.805,
+     0.765,
+     0.8425
+    ],
+    "facts_per_call": [
+     4.79,
+     4.7475,
+     4.8325
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.390384615384614,
+     15.164423076923077,
+     15.624038461538461
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9725,
+     "date": 0.9225
+    }
+   }
+  },
+  "heldout3_v2/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.545,
+     1.4825,
+     1.61
+    ],
+    "stale_rate_on_corrected": [
+     0.02,
+     0.0,
+     0.04666666666666667
+    ],
+    "both_dates_on_corrected": [
+     0.17333333333333334,
+     0.11333333333333333,
+     0.24
+    ],
+    "seconds": [
+     7.135,
+     7.026875,
+     7.24125
+    ],
+    "per_fact": {
+     "name": 0.0875,
+     "issue": 0.28,
+     "tried": 0.25,
+     "wants": 0.545,
+     "date": 0.3825
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.81,
+     0.77,
+     0.8475
+    ],
+    "facts_per_call": [
+     4.795,
+     4.7525,
+     4.8375
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.8866666666666667,
+     0.8333333333333334,
+     0.9333333333333333
+    ],
+    "seconds": [
+     17.924375,
+     17.695,
+     18.179375
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9775,
+     "date": 0.9225
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.9225,
+     0.895,
+     0.9475
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.71625,
+     0.70125,
+     0.73125
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.9225
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.81,
+     0.77,
+     0.8475
+    ],
+    "facts_per_call": [
+     4.795,
+     4.7525,
+     4.8375
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.711875,
+     10.545,
+     10.8875
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9775,
+     "date": 0.9225
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.0075,
+     0.0,
+     0.0175
+    ],
+    "facts_per_call": [
+     3.39,
+     3.32,
+     3.4625
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     5.293125,
+     5.151875,
+     5.445
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.415,
+     "tried": 0.75,
+     "wants": 0.375,
+     "date": 0.9225
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.755,
+     0.71,
+     0.795
+    ],
+    "facts_per_call": [
+     4.7225,
+     4.67,
+     4.77
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.7675,
+     9.604375,
+     9.926875
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.905,
+     "date": 0.9225
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.0075,
+     0.0,
+     0.0175
+    ],
+    "facts_per_call": [
+     3.3925,
+     3.32,
+     3.465
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     5.31,
+     5.170625,
+     5.46375
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.3875,
+     "tried": 0.7475,
+     "wants": 0.4075,
+     "date": 0.9225
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.805,
+     0.765,
+     0.8425
+    ],
+    "facts_per_call": [
+     4.79,
+     4.7475,
+     4.8325
+    ],
+    "stale_rate_on_corrected": [
+     0.08666666666666667,
+     0.04666666666666667,
+     0.13333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.00375,
+     9.856875,
+     10.155625
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9725,
+     "date": 0.9225
+    }
+   }
+  },
+  "heldout3_v2_confirm/whisper": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.46,
+     1.4025,
+     1.5175
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.6133333333333333,
+     0.5266666666666666,
+     0.6866666666666666
+    ],
+    "seconds": [
+     11.103846153846153,
+     10.949038461538462,
+     11.2625
+    ],
+    "per_fact": {
+     "name": 0.0725,
+     "issue": 0.24,
+     "tried": 0.2225,
+     "wants": 0.5225,
+     "date": 0.4025
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.835,
+     0.8,
+     0.87
+    ],
+    "facts_per_call": [
+     4.8225,
+     4.7825,
+     4.8625
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.9866666666666667,
+     0.9666666666666667,
+     1.0
+    ],
+    "seconds": [
+     29.701923076923077,
+     29.196153846153845,
+     30.260576923076925
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9775,
+     "date": 0.95
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.95,
+     0.9275,
+     0.97
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     1.1019230769230768,
+     1.0788461538461538,
+     1.1249999999999998
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.95
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.835,
+     0.8,
+     0.87
+    ],
+    "facts_per_call": [
+     4.8225,
+     4.7825,
+     4.8625
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     16.47980769230769,
+     16.223076923076924,
+     16.75
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9775,
+     "date": 0.95
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.0075,
+     0.0,
+     0.0175
+    ],
+    "facts_per_call": [
+     3.4175,
+     3.35,
+     3.4875
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     8.143269230769231,
+     7.9259615384615385,
+     8.376923076923076
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.415,
+     "tried": 0.75,
+     "wants": 0.375,
+     "date": 0.95
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.775,
+     0.735,
+     0.815
+    ],
+    "facts_per_call": [
+     4.75,
+     4.7,
+     4.7975
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.026923076923076,
+     14.775961538461537,
+     15.272115384615383
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.905,
+     "date": 0.95
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.0075,
+     0.0,
+     0.0175
+    ],
+    "facts_per_call": [
+     3.42,
+     3.3525,
+     3.49
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     8.169230769230769,
+     7.954807692307692,
+     8.40576923076923
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.3875,
+     "tried": 0.7475,
+     "wants": 0.4075,
+     "date": 0.95
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.83,
+     0.795,
+     0.865
+    ],
+    "facts_per_call": [
+     4.8175,
+     4.7775,
+     4.8575
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     15.390384615384614,
+     15.164423076923077,
+     15.624038461538461
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9725,
+     "date": 0.95
+    }
+   }
+  },
+  "heldout3_v2_confirm/screen": {
+   "cold": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.0
+    }
+   },
+   "last_n": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     1.46,
+     1.4025,
+     1.5175
+    ],
+    "stale_rate_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "both_dates_on_corrected": [
+     0.6133333333333333,
+     0.5266666666666666,
+     0.6866666666666666
+    ],
+    "seconds": [
+     7.2175,
+     7.116875,
+     7.320625
+    ],
+    "per_fact": {
+     "name": 0.0725,
+     "issue": 0.24,
+     "tried": 0.2225,
+     "wants": 0.5225,
+     "date": 0.4025
+    }
+   },
+   "full": {
+    "all_facts": [
+     0.835,
+     0.8,
+     0.87
+    ],
+    "facts_per_call": [
+     4.8225,
+     4.7825,
+     4.8625
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.9866666666666667,
+     0.9666666666666667,
+     1.0
+    ],
+    "seconds": [
+     19.30625,
+     18.9775,
+     19.669375
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9775,
+     "date": 0.95
+    }
+   },
+   "slot_card": {
+    "all_facts": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facts_per_call": [
+     0.95,
+     0.9275,
+     0.97
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     0.71625,
+     0.70125,
+     0.73125
+    ],
+    "per_fact": {
+     "name": 0.0,
+     "issue": 0.0,
+     "tried": 0.0,
+     "wants": 0.0,
+     "date": 0.95
+    }
+   },
+   "card_plus": {
+    "all_facts": [
+     0.835,
+     0.8,
+     0.87
+    ],
+    "facts_per_call": [
+     4.8225,
+     4.7825,
+     4.8625
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.711875,
+     10.545,
+     10.8875
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9775,
+     "date": 0.95
+    }
+   },
+   "cue_card": {
+    "all_facts": [
+     0.0075,
+     0.0,
+     0.0175
+    ],
+    "facts_per_call": [
+     3.4175,
+     3.35,
+     3.4875
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     5.293125,
+     5.151875,
+     5.445
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.415,
+     "tried": 0.75,
+     "wants": 0.375,
+     "date": 0.95
+    }
+   },
+   "cue_plus": {
+    "all_facts": [
+     0.775,
+     0.735,
+     0.815
+    ],
+    "facts_per_call": [
+     4.75,
+     4.7,
+     4.7975
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     9.7675,
+     9.604375,
+     9.926875
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.905,
+     "date": 0.95
+    }
+   },
+   "cue2_card": {
+    "all_facts": [
+     0.0075,
+     0.0,
+     0.0175
+    ],
+    "facts_per_call": [
+     3.42,
+     3.3525,
+     3.49
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     5.31,
+     5.170625,
+     5.46375
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.3875,
+     "tried": 0.7475,
+     "wants": 0.4075,
+     "date": 0.95
+    }
+   },
+   "cue2_plus": {
+    "all_facts": [
+     0.83,
+     0.795,
+     0.865
+    ],
+    "facts_per_call": [
+     4.8175,
+     4.7775,
+     4.8575
+    ],
+    "stale_rate_on_corrected": [
+     0.013333333333333334,
+     0.0,
+     0.03333333333333333
+    ],
+    "both_dates_on_corrected": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seconds": [
+     10.00375,
+     9.856875,
+     10.155625
+    ],
+    "per_fact": {
+     "name": 0.9275,
+     "issue": 0.9975,
+     "tried": 0.97,
+     "wants": 0.9725,
+     "date": 0.95
+    }
+   }
+  }
+ },
+ "sample_calls": [
+  {
+   "turns": [
+    [
+     "caller",
+     "Yeah hi, Elena Rossi calling."
+    ],
+    [
+     "agent",
+     "Let me look into it."
+    ],
+    [
+     "caller",
+     "I've got an issue: internet down since this morning."
+    ],
+    [
+     "agent",
+     "One moment while I check."
+    ],
+    [
+     "caller",
+     "That was the 14th, I think."
+    ],
+    [
+     "caller",
+     "No scratch that, the 27th."
+    ],
+    [
+     "agent",
+     "I'm sorry to hear that."
+    ],
+    [
+     "caller",
+     "Can you get me a technician visit?"
+    ],
+    [
+     "agent",
+     "I'm sorry to hear that."
+    ],
+    [
+     "caller",
+     "Like I said."
+    ],
+    [
+     "agent",
+     "Thanks, got it."
+    ],
+    [
+     "caller",
+     "Already ran the app's line test, no luck."
+    ],
+    [
+     "agent",
+     "Thanks, got it."
+    ],
+    [
+     "caller",
+     "Like I said."
+    ],
+    [
+     "agent",
+     "Thanks, got it."
+    ],
+    [
+     "caller",
+     "Get me someone real please."
+    ],
+    [
+     "agent",
+     "One moment while I check."
+    ]
+   ],
+   "facts": {
+    "name": "Elena Rossi",
+    "issue": "internet down since this morning",
+    "tried": "ran the app's line test",
+    "wants": "a technician visit",
+    "date": "the 27th",
+    "old_date": "the 14th"
+   },
+   "domain": "outage",
+   "briefs": {
+    "cold": {
+     "text": "",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": false
+     },
+     "n_carried": 0,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 0,
+     "seconds": 0.0,
+     "has_correction": true
+    },
+    "last_n": {
+     "text": "Customer: Like I said. Assistant: Thanks, got it. Customer: Get me someone real please. Assistant: One moment while I check.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": false
+     },
+     "n_carried": 0,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 20,
+     "seconds": 7.692307692307692,
+     "has_correction": true
+    },
+    "full": {
+     "text": "Customer: Yeah hi, Elena Rossi calling. Assistant: Let me look into it. Customer: I've got an issue: internet down since this morning. Assistant: One moment while I check. Customer: That was the 14th, I think. Customer: No scratch that, the 27th. Assistant: I'm sorry to hear that. Customer: Can you get me a technician visit? Assistant: I'm sorry to hear that. Customer: Like I said. Assistant: Thanks, got it. Customer: Already ran the app's line test, no luck. Assistant: Thanks, got it. Customer: Like I said. Assistant: Thanks, got it. Customer: Get me someone real please. Assistant: One moment while I check.",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": true,
+     "words": 102,
+     "seconds": 39.230769230769226,
+     "has_correction": true
+    },
+    "slot_card": {
+     "text": "Date: the 27th.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": true
+     },
+     "n_carried": 1,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 3,
+     "seconds": 1.1538461538461537,
+     "has_correction": true
+    },
+    "card_plus": {
+     "text": "Date: the 27th. Caller also said: Yeah hi, Elena Rossi calling. I've got an issue: internet down since this morning. Can you get me a technician visit? Like I said. Already ran the app's line test, no luck. Like I said.",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": false,
+     "words": 41,
+     "seconds": 15.769230769230768,
+     "has_correction": true
+    }
+   }
+  },
+  {
+   "turns": [
+    [
+     "caller",
+     "Yeah hi, Hana Sato calling."
+    ],
+    [
+     "agent",
+     "I'm sorry to hear that."
+    ],
+    [
+     "caller",
+     "Here's the thing, my login says suspended."
+    ],
+    [
+     "caller",
+     "Mm-hm."
+    ],
+    [
+     "caller",
+     "That was the 9th, I think."
+    ],
+    [
+     "caller",
+     "Mm-hm."
+    ],
+    [
+     "caller",
+     "Bottom line, I'm after my account unlocked."
+    ],
+    [
+     "agent",
+     "I'm sorry to hear that."
+    ],
+    [
+     "caller",
+     "And yes, I reset my password twice."
+    ],
+    [
+     "caller",
+     "Hmm no, make that the 14th."
+    ],
+    [
+     "caller",
+     "Get me someone real please."
+    ],
+    [
+     "agent",
+     "Can you tell me more?"
+    ]
+   ],
+   "facts": {
+    "name": "Hana Sato",
+    "issue": "my login says suspended",
+    "tried": "reset my password twice",
+    "wants": "my account unlocked",
+    "date": "the 14th",
+    "old_date": "the 9th"
+   },
+   "domain": "lockout",
+   "briefs": {
+    "cold": {
+     "text": "",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": false
+     },
+     "n_carried": 0,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 0,
+     "seconds": 0.0,
+     "has_correction": true
+    },
+    "last_n": {
+     "text": "Customer: And yes, I reset my password twice. Customer: Hmm no, make that the 14th. Customer: Get me someone real please. Assistant: Can you tell me more?",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": true,
+      "wants": false,
+      "date": true
+     },
+     "n_carried": 2,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 27,
+     "seconds": 10.384615384615385,
+     "has_correction": true
+    },
+    "full": {
+     "text": "Customer: Yeah hi, Hana Sato calling. Assistant: I'm sorry to hear that. Customer: Here's the thing, my login says suspended. Customer: Mm-hm. Customer: That was the 9th, I think. Customer: Mm-hm. Customer: Bottom line, I'm after my account unlocked. Assistant: I'm sorry to hear that. Customer: And yes, I reset my password twice. Customer: Hmm no, make that the 14th. Customer: Get me someone real please. Assistant: Can you tell me more?",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": true,
+     "words": 72,
+     "seconds": 27.69230769230769,
+     "has_correction": true
+    },
+    "slot_card": {
+     "text": "Date: the 14th.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": true
+     },
+     "n_carried": 1,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 3,
+     "seconds": 1.1538461538461537,
+     "has_correction": true
+    },
+    "card_plus": {
+     "text": "Date: the 14th. Caller also said: Yeah hi, Hana Sato calling. Here's the thing, my login says suspended. Bottom line, I'm after my account unlocked. And yes, I reset my password twice.",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": false,
+     "words": 32,
+     "seconds": 12.307692307692307,
+     "has_correction": true
+    }
+   }
+  },
+  {
+   "turns": [
+    [
+     "caller",
+     "Yeah hi, Jordan Lee calling."
+    ],
+    [
+     "caller",
+     "Here's the thing, nobody confirmed the visit."
+    ],
+    [
+     "caller",
+     "Pretty sure it was the 22nd."
+    ],
+    [
+     "agent",
+     "I understand."
+    ],
+    [
+     "caller",
+     "And yes, I waited all afternoon."
+    ],
+    [
+     "agent",
+     "Thanks, got it."
+    ],
+    [
+     "caller",
+     "Give me a sec."
+    ],
+    [
+     "agent",
+     "I understand."
+    ],
+    [
+     "caller",
+     "Bottom line, I'm after a manager to call me back."
+    ],
+    [
+     "agent",
+     "I'm sorry to hear that."
+    ],
+    [
+     "caller",
+     "Like I said."
+    ],
+    [
+     "agent",
+     "I understand."
+    ],
+    [
+     "caller",
+     "Hmm no, make that the 27th."
+    ],
+    [
+     "agent",
+     "Thanks, got it."
+    ],
+    [
+     "caller",
+     "Can you transfer me to an agent?"
+    ]
+   ],
+   "facts": {
+    "name": "Jordan Lee",
+    "issue": "nobody confirmed the visit",
+    "tried": "waited all afternoon",
+    "wants": "a manager to call me back",
+    "date": "the 27th",
+    "old_date": "the 22nd"
+   },
+   "domain": "appointment",
+   "briefs": {
+    "cold": {
+     "text": "",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": false
+     },
+     "n_carried": 0,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 0,
+     "seconds": 0.0,
+     "has_correction": true
+    },
+    "last_n": {
+     "text": "Assistant: I understand. Customer: Hmm no, make that the 27th. Assistant: Thanks, got it. Customer: Can you transfer me to an agent?",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": true
+     },
+     "n_carried": 1,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 22,
+     "seconds": 8.461538461538462,
+     "has_correction": true
+    },
+    "full": {
+     "text": "Customer: Yeah hi, Jordan Lee calling. Customer: Here's the thing, nobody confirmed the visit. Customer: Pretty sure it was the 22nd. Assistant: I understand. Customer: And yes, I waited all afternoon. Assistant: Thanks, got it. Customer: Give me a sec. Assistant: I understand. Customer: Bottom line, I'm after a manager to call me back. Assistant: I'm sorry to hear that. Customer: Like I said. Assistant: I understand. Customer: Hmm no, make that the 27th. Assistant: Thanks, got it. Customer: Can you transfer me to an agent?",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": true,
+     "words": 86,
+     "seconds": 33.07692307692307,
+     "has_correction": true
+    },
+    "slot_card": {
+     "text": "Date: the 27th.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": true
+     },
+     "n_carried": 1,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 3,
+     "seconds": 1.1538461538461537,
+     "has_correction": true
+    },
+    "card_plus": {
+     "text": "Date: the 27th. Caller also said: Yeah hi, Jordan Lee calling. Here's the thing, nobody confirmed the visit. And yes, I waited all afternoon. Give me a sec. Bottom line, I'm after a manager to call me back. Like I said.",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": false,
+     "words": 41,
+     "seconds": 15.769230769230768,
+     "has_correction": true
+    }
+   }
+  },
+  {
+   "turns": [
+    [
+     "caller",
+     "You've got Tom Becker on the line."
+    ],
+    [
+     "caller",
+     "Here's the thing, my install appointment was missed."
+    ],
+    [
+     "agent",
+     "I understand."
+    ],
+    [
+     "caller",
+     "Pretty sure it was the 27th."
+    ],
+    [
+     "caller",
+     "Sure."
+    ],
+    [
+     "caller",
+     "Already called the local office, no luck."
+    ],
+    [
+     "caller",
+     "Can you get me a manager to call me back?"
+    ],
+    [
+     "agent",
+     "I understand."
+    ],
+    [
+     "caller",
+     "Get me someone real please."
+    ]
+   ],
+   "facts": {
+    "name": "Tom Becker",
+    "issue": "my install appointment was missed",
+    "tried": "called the local office",
+    "wants": "a manager to call me back",
+    "date": "the 27th"
+   },
+   "domain": "appointment",
+   "briefs": {
+    "cold": {
+     "text": "",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": false
+     },
+     "n_carried": 0,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 0,
+     "seconds": 0.0,
+     "has_correction": false
+    },
+    "last_n": {
+     "text": "Customer: Already called the local office, no luck. Customer: Can you get me a manager to call me back? Assistant: I understand. Customer: Get me someone real please.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": true,
+      "wants": true,
+      "date": false
+     },
+     "n_carried": 2,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 28,
+     "seconds": 10.769230769230768,
+     "has_correction": false
+    },
+    "full": {
+     "text": "Customer: You've got Tom Becker on the line. Customer: Here's the thing, my install appointment was missed. Assistant: I understand. Customer: Pretty sure it was the 27th. Customer: Sure. Customer: Already called the local office, no luck. Customer: Can you get me a manager to call me back? Assistant: I understand. Customer: Get me someone real please.",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": false,
+     "words": 57,
+     "seconds": 21.923076923076923,
+     "has_correction": false
+    },
+    "slot_card": {
+     "text": "Date: the 27th.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": true
+     },
+     "n_carried": 1,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 3,
+     "seconds": 1.1538461538461537,
+     "has_correction": false
+    },
+    "card_plus": {
+     "text": "Date: the 27th. Caller also said: You've got Tom Becker on the line. Here's the thing, my install appointment was missed. Already called the local office, no luck. Can you get me a manager to call me back?",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": false,
+     "words": 38,
+     "seconds": 14.615384615384615,
+     "has_correction": false
+    }
+   }
+  },
+  {
+   "turns": [
+    [
+     "caller",
+     "You've got Priya Nair on the line."
+    ],
+    [
+     "caller",
+     "Here's the thing, the reset code never comes."
+    ],
+    [
+     "agent",
+     "I understand."
+    ],
+    [
+     "caller",
+     "Pretty sure it was the 18th."
+    ],
+    [
+     "agent",
+     "Let me look into it."
+    ],
+    [
+     "caller",
+     "Sure."
+    ],
+    [
+     "caller",
+     "Already checked spam for the code, no luck."
+    ],
+    [
+     "agent",
+     "Let me look into it."
+    ],
+    [
+     "caller",
+     "Can you get me my account unlocked?"
+    ],
+    [
+     "agent",
+     "Can you tell me more?"
+    ],
+    [
+     "caller",
+     "Can you transfer me to an agent?"
+    ]
+   ],
+   "facts": {
+    "name": "Priya Nair",
+    "issue": "the reset code never comes",
+    "tried": "checked spam for the code",
+    "wants": "my account unlocked",
+    "date": "the 18th"
+   },
+   "domain": "lockout",
+   "briefs": {
+    "cold": {
+     "text": "",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": false
+     },
+     "n_carried": 0,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 0,
+     "seconds": 0.0,
+     "has_correction": false
+    },
+    "last_n": {
+     "text": "Assistant: Let me look into it. Customer: Can you get me my account unlocked? Assistant: Can you tell me more? Customer: Can you transfer me to an agent?",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": true,
+      "date": false
+     },
+     "n_carried": 1,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 28,
+     "seconds": 10.769230769230768,
+     "has_correction": false
+    },
+    "full": {
+     "text": "Customer: You've got Priya Nair on the line. Customer: Here's the thing, the reset code never comes. Assistant: I understand. Customer: Pretty sure it was the 18th. Assistant: Let me look into it. Customer: Sure. Customer: Already checked spam for the code, no luck. Assistant: Let me look into it. Customer: Can you get me my account unlocked? Assistant: Can you tell me more? Customer: Can you transfer me to an agent?",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": false,
+     "words": 72,
+     "seconds": 27.69230769230769,
+     "has_correction": false
+    },
+    "slot_card": {
+     "text": "Date: the 18th.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": true
+     },
+     "n_carried": 1,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 3,
+     "seconds": 1.1538461538461537,
+     "has_correction": false
+    },
+    "card_plus": {
+     "text": "Date: the 18th. Caller also said: You've got Priya Nair on the line. Here's the thing, the reset code never comes. Already checked spam for the code, no luck. Can you get me my account unlocked?",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": false,
+     "words": 36,
+     "seconds": 13.846153846153845,
+     "has_correction": false
+    }
+   }
+  },
+  {
+   "turns": [
+    [
+     "caller",
+     "Yeah hi, Elena Rossi calling."
+    ],
+    [
+     "agent",
+     "Let me look into it."
+    ],
+    [
+     "caller",
+     "I've got an issue: internet down since this morning."
+    ],
+    [
+     "agent",
+     "One moment while I check."
+    ],
+    [
+     "caller",
+     "That was the 14th, I think."
+    ],
+    [
+     "caller",
+     "No scratch that, the 27th."
+    ],
+    [
+     "agent",
+     "I'm sorry to hear that."
+    ],
+    [
+     "caller",
+     "Can you get me a technician visit?"
+    ],
+    [
+     "agent",
+     "I'm sorry to hear that."
+    ],
+    [
+     "caller",
+     "Like I said."
+    ],
+    [
+     "agent",
+     "Thanks, got it."
+    ],
+    [
+     "caller",
+     "Already ran the app's line test, no luck."
+    ],
+    [
+     "agent",
+     "Thanks, got it."
+    ],
+    [
+     "caller",
+     "Like I said."
+    ],
+    [
+     "agent",
+     "Thanks, got it."
+    ],
+    [
+     "caller",
+     "Get me someone real please."
+    ],
+    [
+     "agent",
+     "One moment while I check."
+    ]
+   ],
+   "facts": {
+    "name": "Elena Rossi",
+    "issue": "internet down since this morning",
+    "tried": "ran the app's line test",
+    "wants": "a technician visit",
+    "date": "the 27th",
+    "old_date": "the 14th"
+   },
+   "domain": "outage",
+   "briefs": {
+    "cold": {
+     "text": "",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": false
+     },
+     "n_carried": 0,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 0,
+     "seconds": 0.0,
+     "has_correction": true
+    },
+    "last_n": {
+     "text": "Customer: Like I said. Assistant: Thanks, got it. Customer: Get me someone real please. Assistant: One moment while I check.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": false
+     },
+     "n_carried": 0,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 20,
+     "seconds": 7.692307692307692,
+     "has_correction": true
+    },
+    "full": {
+     "text": "Customer: Yeah hi, Elena Rossi calling. Assistant: Let me look into it. Customer: I've got an issue: internet down since this morning. Assistant: One moment while I check. Customer: That was the 14th, I think. Customer: No scratch that, the 27th. Assistant: I'm sorry to hear that. Customer: Can you get me a technician visit? Assistant: I'm sorry to hear that. Customer: Like I said. Assistant: Thanks, got it. Customer: Already ran the app's line test, no luck. Assistant: Thanks, got it. Customer: Like I said. Assistant: Thanks, got it. Customer: Get me someone real please. Assistant: One moment while I check.",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": true,
+     "words": 102,
+     "seconds": 39.230769230769226,
+     "has_correction": true
+    },
+    "slot_card": {
+     "text": "Date: the 27th.",
+     "carried": {
+      "name": false,
+      "issue": false,
+      "tried": false,
+      "wants": false,
+      "date": true
+     },
+     "n_carried": 1,
+     "all": false,
+     "stale": false,
+     "ambiguous": false,
+     "words": 3,
+     "seconds": 1.1538461538461537,
+     "has_correction": true
+    },
+    "card_plus": {
+     "text": "Date: the 27th. Caller also said: Yeah hi, Elena Rossi calling. I've got an issue: internet down since this morning. Can you get me a technician visit? Like I said. Already ran the app's line test, no luck. Like I said.",
+     "carried": {
+      "name": true,
+      "issue": true,
+      "tried": true,
+      "wants": true,
+      "date": true
+     },
+     "n_carried": 5,
+     "all": true,
+     "stale": false,
+     "ambiguous": false,
+     "words": 41,
+     "seconds": 15.769230769230768,
+     "has_correction": true
+    }
+   }
+  }
+ ]
+}

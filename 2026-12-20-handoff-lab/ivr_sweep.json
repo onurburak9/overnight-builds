@@ -1,0 +1,117 @@
+[
+ {
+  "ivr_share_of_machine_pickups": 0.0,
+  "WarmTransferTask defaults": {
+   "leak": 0.0979,
+   "bridged": 0.3608
+  },
+  "hardened, check only": {
+   "leak": 0,
+   "bridged": 0.673
+  },
+  "hardened, details after a spoken accept": {
+   "leak": 0,
+   "bridged": 0.673
+  },
+  "hardened, keypress accept, details in first brief": {
+   "leak": 0,
+   "bridged": 0.673
+  },
+  "hardened + one retry": {
+   "leak": 0,
+   "bridged": 0.673
+  }
+ },
+ {
+  "ivr_share_of_machine_pickups": 0.083,
+  "WarmTransferTask defaults": {
+   "leak": 0.0978,
+   "bridged": 0.3613
+  },
+  "hardened, check only": {
+   "leak": 0.0136,
+   "bridged": 0.6749
+  },
+  "hardened, details after a spoken accept": {
+   "leak": 0.0107,
+   "bridged": 0.6749
+  },
+  "hardened, keypress accept, details in first brief": {
+   "leak": 0.0137,
+   "bridged": 0.6725
+  },
+  "hardened + one retry": {
+   "leak": 0,
+   "bridged": 0.6725
+  }
+ },
+ {
+  "ivr_share_of_machine_pickups": 0.167,
+  "WarmTransferTask defaults": {
+   "leak": 0.0984,
+   "bridged": 0.3607
+  },
+  "hardened, check only": {
+   "leak": 0.0268,
+   "bridged": 0.677
+  },
+  "hardened, details after a spoken accept": {
+   "leak": 0.0217,
+   "bridged": 0.677
+  },
+  "hardened, keypress accept, details in first brief": {
+   "leak": 0.0271,
+   "bridged": 0.6729
+  },
+  "hardened + one retry": {
+   "leak": 0,
+   "bridged": 0.6729
+  }
+ },
+ {
+  "ivr_share_of_machine_pickups": 0.25,
+  "WarmTransferTask defaults": {
+   "leak": 0.0982,
+   "bridged": 0.3602
+  },
+  "hardened, check only": {
+   "leak": 0.0404,
+   "bridged": 0.6794
+  },
+  "hardened, details after a spoken accept": {
+   "leak": 0.0325,
+   "bridged": 0.6794
+  },
+  "hardened, keypress accept, details in first brief": {
+   "leak": 0.0405,
+   "bridged": 0.6737
+  },
+  "hardened + one retry": {
+   "leak": 0,
+   "bridged": 0.6737
+  }
+ },
+ {
+  "ivr_share_of_machine_pickups": 0.333,
+  "WarmTransferTask defaults": {
+   "leak": 0.0984,
+   "bridged": 0.3597
+  },
+  "hardened, check only": {
+   "leak": 0.0554,
+   "bridged": 0.6815
+  },
+  "hardened, details after a spoken accept": {
+   "leak": 0.0451,
+   "bridged": 0.6815
+  },
+  "hardened, keypress accept, details in first brief": {
+   "leak": 0.0555,
+   "bridged": 0.6734
+  },
+  "hardened + one retry": {
+   "leak": 0,
+   "bridged": 0.6734
+  }
+ }
+]

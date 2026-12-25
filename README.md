@@ -11,6 +11,7 @@ of runs live on the `ops` branch.
 
 ## Nights
 
+- **2026-12-20** · [Handoff Lab](2026-12-20-handoff-lab/): a model of a warm call transfer in which every order of events is checked. LiveKit's defaults bridge 36% of simulated calls, ten more guards 68% with no rule broken. With 126 tests.
 - **2026-12-19** · [Hashline for Claude Code](2026-12-19-hashline/): oh-my-pi's line-number edits as an MCP server for Claude Code, measured against its own text edits: 51 of 52 tasks right first time, with about half as much written. With an advisor hook and 143 tests.
 - **2026-12-18** · [Strava Avatar](2026-12-18-strava-avatar/): a 3D character that grows from a workout log, with a what-if form, a weekly nudge and spoken questions routed by plain rules. It runs on a made-up log. With 60 tests.
 - **2026-12-17** · [Beep Lab](2026-12-17-beep-lab/): hears the voicemail beep and decides when to start talking, on synthetic phone calls. The detector finds 55 of 60 unseen beeps; speaking after 1.5 s of silence talks over the beep on 55% of voicemail calls, starting then and restarting when a beep comes on 0 to 1%. With 75 tests.
