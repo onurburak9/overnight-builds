@@ -1,0 +1,5 @@
+[maze.mk#2f3f]
+PUT >$:
++
++clean:
++	rm -f maze mazeclean

@@ -1,0 +1,13 @@
+greeting of 5 s, real room; the caller speaks 1.2 s
+caller at 0.8 s  default   0% of the voice reached the speech-to-text; agent went quiet at [5.0], spoke on at []
+caller at 0.8 s  None      100% of the voice reached the speech-to-text; agent went quiet at [1.5, 7.7], spoke on at [4.4]
+caller at 0.8 s  greet()   100% of the voice reached the speech-to-text; agent went quiet at [5.0], spoke on at []
+echo -20 dB      default   agent went quiet at [3.0, 6.5, 9.6], spoke on at [5.7, 8.9]
+echo -20 dB      None      agent went quiet at [0.7, 4.0, 7.3], spoke on at [3.2, 6.6, 9.9]
+echo -20 dB      greet()   agent went quiet at [5.0], spoke on at []
+echo -40 dB      default   agent went quiet at [3.0, 6.6], spoke on at [5.8, 9.3]
+echo -40 dB      None      agent went quiet at [0.7, 4.2, 8.0], spoke on at [3.4, 7.0]
+echo -40 dB      greet()   agent went quiet at [5.0], spoke on at []
+echo -45 dB      None      agent went quiet at [0.8, 4.4, 7.9], spoke on at [3.5, 7.0]
+echo -50 dB      None      agent went quiet at [4.8], spoke on at []
+echo -60 dB      None      agent went quiet at [5.0], spoke on at []

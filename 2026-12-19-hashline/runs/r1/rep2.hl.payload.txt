@@ -1,0 +1,3 @@
+[bisect.py#861d]
+PUT 50:
++            if x < key(a[mid]):  # keyed compare

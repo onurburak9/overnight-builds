@@ -1,0 +1,1461 @@
+[
+ {
+  "id": "unheard_words_kept",
+  "title": "When speech is cut off, the audio output reports the segment as finished in full instead of interrupted",
+  "harm": "The caller cuts in early, and the record and the agent both treat the rest of the sentence as heard.",
+  "how": "The stop path reuses the 'segment finished' report, so a flush that has already marked the segment complete wins over the interruption.",
+  "source": "350e516b2 #5798",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "            played = self.phone.clear()\n            self.on_playback_finished(playback_position=played, interrupted=True)",
+    "new": "            pushed = self.phone.pushed\n            self.phone.clear()\n            self._drained(pushed)"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "barge_in": 1,
+   "barge_code": 1,
+   "slow_hello": 1,
+   "pauses": 1,
+   "adds_more": 1,
+   "yes_and_gone": 1
+  },
+  "found": {
+   "mirror": {
+    "barge_in": [
+     "history: 'two which one works', played: ''"
+    ],
+    "barge_code": [
+     "history: 'please bring your insurance card goodbye', played: ''"
+    ],
+    "slow_hello": [
+     "history: \"i'm still working on that one moment please\", played: ''"
+    ],
+    "pauses": [
+     "history: 'year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year sorry what is your date of birth with the year', played: ''"
+    ],
+    "yes_and_gone": [
+     "history: 'booking that now', played: ''"
+    ]
+   },
+   "tools": {
+    "pauses": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ]
+   },
+   "record": {
+    "pauses": [
+     "no booking was made"
+    ]
+   },
+   "clock": {
+    "pauses": [
+     "the call never ended"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "paused_audio_counted_played",
+  "title": "Pausing throws away the next second of queued audio but still counts it as played",
+  "harm": "After a cough or noise a few words vanish from the sentence, and the history says they were spoken.",
+  "how": "Clearing the queue makes the pause feel instant, and nobody subtracts the discarded audio from the position.",
+  "source": "40dc7eadb #6728",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "        super().pause()\n        self.phone.pause()",
+    "new": "        super().pause()\n        if not self.phone.paused:\n            queued = min(len(self.phone.buf), self.phone.rate * 2)\n            del self.phone.buf[:queued]\n            self.phone.pos += queued / 2 / self.phone.rate\n        self.phone.pause()"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "cough": 1
+  },
+  "found": {
+   "mirror": {
+    "cough": [
+     "history: '5 1990 your email', played: ''"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "voice_dies_silently",
+  "title": "A voice failure mid-sentence is swallowed, so the turn counts as fully spoken",
+  "harm": "The agent goes silent mid-sentence and never repeats the rest, while the history shows the whole sentence.",
+  "how": "Someone catches the voice error so one dropped connection can't break the turn, and treats it as handled.",
+  "source": "2e003cdc5 #7670",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+    "new": "from livekit.agents import Agent, APIError, RunContext, function_tool, llm"
+   },
+   {
+    "file": "agent",
+    "old": "    def tts_node(self, text: AsyncIterable[str], model_settings):\n        return Agent.default.tts_node(self, pipeline.for_voice(text), model_settings)\n",
+    "new": "    async def tts_node(self, text: AsyncIterable[str], model_settings):\n        try:\n            async for frame in Agent.default.tts_node(self, pipeline.for_voice(text), model_settings):\n                yield frame\n        except APIError:\n            self.voice_failed = False\n"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "voice_drops": 1
+  },
+  "found": {
+   "mirror": {
+    "voice_drops": [
+     "history: 'is k 4 1 please bring your insurance card goodbye', played: ''"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "booking_lost_on_barge_in",
+  "title": "The booking code is saved when the reply is written, not when the booking tool returns",
+  "harm": "The visit is booked, but if the caller speaks while it runs the agent acts as if it never happened and may book again.",
+  "how": "Handling every tool's result in on_tool looks tidier than having one tool write state itself.",
+  "source": "3ca2494f1 #6349",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            self.b.code = await self.keep_talking(",
+    "new": "            return await self.keep_talking("
+   },
+   {
+    "file": "agent",
+    "old": "email=email))\n            return self.b.code\n",
+    "new": "email=email))\n"
+   },
+   {
+    "file": "agent",
+    "old": "Which one works?\"\n        return self.goodbye()\n",
+    "new": "Which one works?\"\n        self.b.code = output\n        return self.goodbye()\n"
+   }
+  ],
+  "group": "real",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "booking_started_twice",
+  "title": "A new caller turn during a slow booking starts the booking again",
+  "harm": "The caller says 'hello?' while waiting and ends up with two bookings.",
+  "how": "Booking becomes its own step that runs on any turn, and the in-flight guard is kept only for the slot lookup.",
+  "source": "3f9560243 #6227",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        if self.running:\n            return WAIT",
+    "new": "        if self.running == \"find_slots\":\n            return WAIT"
+   },
+   {
+    "file": "agent",
+    "old": "            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n        return \"What should I change, the day or the time?\"\n",
+    "new": "            self.step = \"book\"\n            return self.on_book(text)\n        return \"What should I change, the day or the time?\"\n\n    def on_book(self, text: str) -> Call:\n        b = self.b\n        return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                    \"Booking that now.\")\n"
+   },
+   {
+    "file": "agent",
+    "old": "        if failed and name == \"book\":\n",
+    "new": "        if failed and name == \"book\":\n            self.step = \"confirm\"\n"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "slow_hello": 1
+  },
+  "found": {
+   "tools": {
+    "slow_hello": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '1990-03-05', 'email': 'jo.lee@example.com'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '1990-03-05', 'email': 'jo.lee@example.com'})]"
+    ]
+   },
+   "record": {
+    "slow_hello": [
+     "2 bookings were made"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "no_openings_becomes_blank",
+  "title": "An empty list of openings is turned into a blank tool result, which is then read as no answer",
+  "harm": "A caller who asks for a full day is told the system didn't answer and is asked for the day again, never that it's full.",
+  "how": "A 'nothing came back' shortcut tests whether the result is truthy instead of whether it is missing.",
+  "source": "7bfbceb00 #6551",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            return json.dumps(await self.keep_talking(ctx, self.backend.find_slots(day)))",
+    "new": "            slots = await self.keep_talking(ctx, self.backend.find_slots(day))\n            return json.dumps(slots) if slots else \"\""
+   },
+   {
+    "file": "agent",
+    "old": "        if failed:\n            self.b.day",
+    "new": "        if failed or not output:\n            self.b.day"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "full_day": 1
+  },
+  "found": {
+   "tools": {
+    "full_day": [
+     "expected 3 calls ending in book(Wednesday), got [('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Monday'})]"
+    ]
+   },
+   "record": {
+    "full_day": [
+     "no booking was made"
+    ]
+   },
+   "clock": {
+    "full_day": [
+     "the call never ended"
+    ]
+   },
+   "mirror": {
+    "full_day": [
+     "history: 'answer which weekday was that again', played: ''"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "late_words_never_answered",
+  "title": "A final transcript that lands after the caller's speech has ended is held until they speak again",
+  "harm": "The caller answers and gets dead air; the agent replies only once they say something more.",
+  "how": "Finals are joined while the caller is talking, on the assumption that the last one always arrives before speech ends.",
+  "source": "11c8ad8d7 #7739",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+    "new": "from livekit.agents import Agent, RunContext, function_tool, llm, stt"
+   },
+   {
+    "file": "agent",
+    "old": "    def tts_node(self",
+    "new": "    async def stt_node(self, audio, model_settings):\n        held = \"\"\n        async for ev in Agent.default.stt_node(self, audio, model_settings):\n            if ev.type == stt.SpeechEventType.FINAL_TRANSCRIPT:\n                held = f\"{held} {ev.alternatives[0].text}\".strip()\n                if self.session.user_state != \"speaking\":\n                    continue\n                ev.alternatives[0].text, held = held, \"\"\n            yield ev\n\n    def tts_node(self"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "slow_ears": 1
+  },
+  "found": {
+   "tools": {
+    "slow_ears": [
+     "expected 2 calls ending in book(Tuesday), got []"
+    ]
+   },
+   "record": {
+    "slow_ears": [
+     "no booking was made"
+    ]
+   },
+   "clock": {
+    "slow_ears": [
+     "8.5 s of dead air at 7 s"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "reply_starts_over_caller",
+  "title": "A pause is ignored when the reply hasn't started playing yet",
+  "harm": "The caller adds something just before the answer, and the agent starts the outdated reply on top of them.",
+  "how": "Pausing an output with nothing playing looks like a no-op, so it returns early.",
+  "source": "63fc7fc7a #5535",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "        super().pause()\n        self.phone.pause()",
+    "new": "        if not self.phone.started:\n            return\n        super().pause()\n        self.phone.pause()"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "slow_hello": 1,
+   "pauses": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "resumes_too_early",
+  "title": "Paused speech resumes on a short timer without checking whether the caller's turn is still open",
+  "harm": "The agent stops for the caller, then carries on with its old sentence while they are still talking or being understood.",
+  "how": "A quick resume is added so a cough doesn't leave a long gap.",
+  "source": "e806dc5a0 #6662",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "from __future__ import annotations\n\nimport re",
+    "new": "from __future__ import annotations\n\nimport asyncio\nimport re"
+   },
+   {
+    "file": "pipeline",
+    "old": "        super().pause()\n        self.phone.pause()",
+    "new": "        super().pause()\n        self.phone.pause()\n        if self.resume_timer:\n            self.resume_timer.cancel()\n        self.resume_timer = asyncio.get_running_loop().call_later(0.3, self.resume)"
+   },
+   {
+    "file": "pipeline",
+    "old": "        self.phone = phone\n",
+    "new": "        self.phone = phone\n        self.resume_timer: asyncio.TimerHandle | None = None\n"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "pauses": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "last_sentence_never_voiced",
+  "title": "The sentence pacer drops its leftover text when a reply ends after three or more sentences were sent",
+  "harm": "Long replies lose their last sentence, such as 'Is that all correct?', while the history shows it.",
+  "how": "A cap on sending too far ahead of the voice also applies to the final leftover, with no later flush.",
+  "source": "7e824e363 #7816",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "    buf = \"\"\n    async for piece in text:",
+    "new": "    buf, ahead = \"\", 0\n    async for piece in text:"
+   },
+   {
+    "file": "pipeline",
+    "old": "            buf = buf[m.end():]\n    if buf.strip():",
+    "new": "            buf = buf[m.end():]\n            ahead += 1\n    if buf.strip() and ahead < 3:"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "plain": 1,
+   "changes_mind": 1,
+   "self_correct": 1,
+   "full_day": 1,
+   "barge_in": 1,
+   "barge_code": 1,
+   "cough": 1,
+   "slow_book": 1,
+   "slow_hello": 1,
+   "lookup_fails": 1,
+   "goes_quiet": 1,
+   "pauses": 1,
+   "adds_more": 1,
+   "slow_ears": 1,
+   "yes_and_gone": 1,
+   "voice_drops": 1
+  },
+  "found": {
+   "mirror": {
+    "plain": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "changes_mind": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "self_correct": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "full_day": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "barge_in": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "barge_code": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "cough": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "slow_book": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "slow_hello": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "lookup_fails": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "goes_quiet": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "pauses": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "adds_more": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "slow_ears": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "yes_and_gone": [
+     "history: 'is that all correct', played: ''"
+    ],
+    "voice_drops": [
+     "history: 'is that all correct', played: ''"
+    ]
+   },
+   "tools": {
+    "changes_mind": [
+     "expected 3 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '1990-03-05', 'email': 'jo.lee@example.com'})]"
+    ]
+   },
+   "record": {
+    "changes_mind": [
+     "day is 'Tuesday', should be 'Thursday'"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "words_cut_in_half",
+  "title": "The name-replacement step holds back a fixed number of letters, so text reaches the voice cut inside words",
+  "harm": "Words near the end of sentences sound broken in two.",
+  "how": "Holding back a tail as long as the longest name catches names split across chunks, and nobody lines it up with word ends.",
+  "source": "845fc2837 #6439",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "    async for s in sentences(text):\n        s = strip_markdown(s)\n        for name, say in SPOKEN.items():\n            s = s.replace(name, say)\n        yield s\n",
+    "new": "    buf, tail = \"\", max(map(len, SPOKEN)) - 1\n    async for s in sentences(text):\n        buf += strip_markdown(s)\n        for name, say in SPOKEN.items():\n            buf = buf.replace(name, say)\n        yield buf[:-tail]\n        buf = buf[-tail:]\n    if buf:\n        yield buf\n"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "plain": 1,
+   "changes_mind": 1,
+   "self_correct": 1,
+   "full_day": 1,
+   "barge_in": 1,
+   "barge_code": 1,
+   "cough": 1,
+   "slow_book": 1,
+   "slow_hello": 1,
+   "lookup_fails": 1,
+   "goes_quiet": 1,
+   "pauses": 1,
+   "adds_more": 1,
+   "slow_ears": 1,
+   "yes_and_gone": 1,
+   "voice_drops": 1
+  },
+  "found": {
+   "tools": {
+    "plain": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "changes_mind": [
+     "expected 3 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "self_correct": [
+     "expected 2 calls ending in book(Thursday), got [('find_slots', {'day': 'Thursday'})]"
+    ],
+    "full_day": [
+     "expected 3 calls ending in book(Wednesday), got [('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Wednesday'})]"
+    ],
+    "barge_code": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "cough": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "slow_book": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "slow_hello": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "lookup_fails": [
+     "expected 3 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "goes_quiet": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "pauses": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "adds_more": [
+     "expected 3 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'}), ('find_slots', {'day': 'Thursday'})]"
+    ],
+    "slow_ears": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "yes_and_gone": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ],
+    "voice_drops": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ]
+   },
+   "record": {
+    "plain": [
+     "no booking was made"
+    ],
+    "changes_mind": [
+     "no booking was made"
+    ],
+    "self_correct": [
+     "no booking was made"
+    ],
+    "full_day": [
+     "no booking was made"
+    ],
+    "barge_code": [
+     "no booking was made"
+    ],
+    "cough": [
+     "no booking was made"
+    ],
+    "slow_book": [
+     "no booking was made"
+    ],
+    "slow_hello": [
+     "no booking was made"
+    ],
+    "lookup_fails": [
+     "no booking was made"
+    ],
+    "goes_quiet": [
+     "no booking was made"
+    ],
+    "pauses": [
+     "no booking was made"
+    ],
+    "adds_more": [
+     "no booking was made"
+    ],
+    "slow_ears": [
+     "no booking was made"
+    ],
+    "yes_and_gone": [
+     "no booking was made"
+    ],
+    "voice_drops": [
+     "no booking was made"
+    ]
+   },
+   "mirror": {
+    "barge_in": [
+     "history: 'card goodbye', played: 'c ard goo dbye'"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "email_symbols_silent",
+  "title": "The email is spelled character by character without turning its symbols into words",
+  "harm": "Dots, dashes and the at sign come out as pauses, so the caller can confirm a wrong address.",
+  "how": "Joining the characters with spaces looks right on screen.",
+  "source": "c50490c7b #8605",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "    local, _, domain = email.partition(\"@\")\n    out = [SYMBOLS.get(c, c) for c in local] + [\"at\"]\n    out += [SYMBOLS.get(p, p) for p in re.split(r\"([.-])\", domain) if p]\n    return \" \".join(out)",
+    "new": "    return \" \".join(email)"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "plain": 1,
+   "changes_mind": 1,
+   "self_correct": 1,
+   "full_day": 1,
+   "barge_in": 1,
+   "barge_code": 1,
+   "cough": 1,
+   "slow_book": 1,
+   "slow_hello": 1,
+   "lookup_fails": 1,
+   "goes_quiet": 1,
+   "pauses": 1,
+   "adds_more": 1,
+   "slow_ears": 1,
+   "yes_and_gone": 1,
+   "voice_drops": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "two_digit_year_literal",
+  "title": "A two-digit birth year is stored as said, and the read-back drops the leading zeros",
+  "harm": "The caller hears their birthday read back correctly, but the clinic's record says year 0090.",
+  "how": "The parser trusts the number it matched, and the read-back prints it as a plain number.",
+  "source": "932e2b552 #6124",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "    year = int(m[3])\n    if year < 100:\n        year += 1900 if year > 26 else 2000\n",
+    "new": "    year = int(m[3])\n"
+   },
+   {
+    "file": "agent",
+    "old": "{int(d)}, {y}. ",
+    "new": "{int(d)}, {int(y)}. "
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "plain": 1,
+   "changes_mind": 1,
+   "self_correct": 1,
+   "full_day": 1,
+   "barge_in": 1,
+   "barge_code": 1,
+   "cough": 1,
+   "slow_book": 1,
+   "slow_hello": 1,
+   "lookup_fails": 1,
+   "goes_quiet": 1,
+   "pauses": 1,
+   "adds_more": 1,
+   "slow_ears": 1,
+   "yes_and_gone": 1,
+   "voice_drops": 1
+  },
+  "found": {
+   "tools": {
+    "plain": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "changes_mind": [
+     "expected 3 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'}), ('find_slots', {'day': 'Thursday'}), ('book', {'day': 'Thursday', 'time': '11:00', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "self_correct": [
+     "expected 2 calls ending in book(Thursday), got [('find_slots', {'day': 'Thursday'}), ('book', {'day': 'Thursday', 'time': '15:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "full_day": [
+     "expected 3 calls ending in book(Wednesday), got [('find_slots', {'day': 'Monday'}), ('find_slots', {'day': 'Wednesday'}), ('book', {'day': 'Wednesday', 'time': '10:15', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "barge_in": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "barge_code": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "cough": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "slow_book": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "slow_hello": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "lookup_fails": [
+     "expected 3 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "goes_quiet": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "pauses": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "adds_more": [
+     "expected 3 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'}), ('find_slots', {'day': 'Thursday'}), ('book', {'day': 'Thursday', 'time': '11:00', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "slow_ears": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "yes_and_gone": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ],
+    "voice_drops": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Jo Lee', 'dob': '0090-03-05', 'email': 'jo.lee@example.com'})]"
+    ]
+   },
+   "record": {
+    "plain": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "changes_mind": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "self_correct": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "full_day": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "barge_in": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "barge_code": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "cough": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "slow_book": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "slow_hello": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "lookup_fails": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "goes_quiet": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "pauses": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "adds_more": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "slow_ears": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "yes_and_gone": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ],
+    "voice_drops": [
+     "dob is '0090-03-05', should be '1990-03-05'"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "voice_retry_repeats",
+  "title": "When the voice fails partway, the whole reply is synthesised again from the start",
+  "harm": "The caller hears the start of the sentence twice.",
+  "how": "A simple retry is wrapped around the voice without checking whether any audio was already played.",
+  "source": "c60d955aa #5242",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+    "new": "from livekit.agents import Agent, APIError, RunContext, function_tool, llm"
+   },
+   {
+    "file": "agent",
+    "old": "    def tts_node(self, text: AsyncIterable[str], model_settings):\n        return Agent.default.tts_node(self, pipeline.for_voice(text), model_settings)\n",
+    "new": "    async def tts_node(self, text: AsyncIterable[str], model_settings):\n        said: list[str] = []\n\n        async def first_try():\n            async for s in pipeline.for_voice(text):\n                said.append(s)\n                yield s\n\n        async def again():\n            for s in said:\n                yield s\n\n        try:\n            async for frame in Agent.default.tts_node(self, first_try(), model_settings):\n                yield frame\n        except APIError:\n            async for frame in Agent.default.tts_node(self, again(), model_settings):\n                yield frame\n            self.voice_failed = False\n"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "voice_drops": 1
+  },
+  "found": {
+   "mirror": {
+    "voice_drops": [
+     "history: '', played: \"you're booked for tuesday at nine thirty your code\""
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "nudged_while_waiting",
+  "title": "The 'are you still there?' prompt no longer checks whether a tool is running, and the wait message plays only once",
+  "harm": "A caller waiting quietly through a slow lookup is asked if they're still there, and can be hung up on.",
+  "how": "One wait message seems enough, and the silence timer is assumed to stop by itself while a tool runs.",
+  "source": "5ddc8408b #6937",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        while not done:\n            done, _ = await asyncio.wait({task}, timeout=5.5)\n            if not done:\n                self.session.say(WAIT)\n        return task.result()",
+    "new": "        return await task"
+   },
+   {
+    "file": "agent",
+    "old": "ev.new_state == \"away\" and not self.running and not self.ending",
+    "new": "ev.new_state == \"away\" and not self.ending"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "slow_book": 1,
+   "slow_hello": 1
+  },
+  "found": {
+   "clock": {
+    "slow_book": [
+     "7.0 s of dead air at 50 s"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "goodbye_cut_by_shutdown",
+  "title": "The session is shut down as soon as the goodbye has been written, without waiting for it to play",
+  "harm": "The line drops before or during the confirmation code.",
+  "how": "Shutting down right after the last reply looks like the clean way to end, and the fast option skips waiting for speech.",
+  "source": "aa1f18707 #7839",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        self.session.on(\"error\", self._on_error)\n",
+    "new": "        self.session.on(\"error\", self._on_error)\n        self.session.on(\"close\", lambda ev: asyncio.create_task(self.phone.hang_up()))\n"
+   },
+   {
+    "file": "agent",
+    "old": "            yield piece\n        if isinstance(act, Call):",
+    "new": "            yield piece\n        if self.ending:\n            self.session.shutdown(drain=False)\n        if isinstance(act, Call):"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "plain": 1,
+   "changes_mind": 1,
+   "self_correct": 1,
+   "full_day": 1,
+   "barge_in": 1,
+   "barge_code": 1,
+   "cough": 1,
+   "slow_book": 1,
+   "slow_hello": 1,
+   "lookup_fails": 1,
+   "goes_quiet": 1,
+   "pauses": 1,
+   "adds_more": 1,
+   "slow_ears": 1,
+   "voice_drops": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "last_words_lost_at_hangup",
+  "title": "When the caller hangs up, the turn still being decided is thrown away",
+  "harm": "The caller says 'yes' and hangs up, and the visit is never booked.",
+  "how": "Once the line is gone there seems to be nobody to answer, so pending speech is cleared to close quickly.",
+  "source": "180d7a14e #6897",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        \"\"\"The caller hung up: let the turn they just spoke finish, tools included.\"\"\"\n        await asyncio.sleep(0.8)\n        await self.session.drain()",
+    "new": "        \"\"\"The caller hung up: close the session.\"\"\"\n        self.session.clear_user_turn()"
+   }
+  ],
+  "group": "real",
+  "changed": {
+   "yes_and_gone": 1
+  },
+  "found": {
+   "tools": {
+    "yes_and_gone": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ]
+   },
+   "record": {
+    "yes_and_gone": [
+     "no booking was made"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "dob_pivot_68",
+  "title": "Two-digit birth years up to 68 are read as 2000s",
+  "harm": "A caller born in '52 is stored as born in 2052 and may confirm without noticing the century.",
+  "how": "Someone replaces the odd-looking 26 with the pivot Python's strptime uses.",
+  "source": "",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "1900 if year > 26 else 2000",
+    "new": "1900 if year > 68 else 2000"
+   }
+  ],
+  "group": "invented",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "single_slot_any_answer",
+  "title": "With one open time, any reply without a time counts as accepting it",
+  "harm": "A caller who says the only time doesn't work is moved on as if they took it.",
+  "how": "Callers answered 'yes' to a single offer and got asked again, so the only slot became the default.",
+  "source": "",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        t = hear_time(text)\n",
+    "new": "        t = hear_time(text)\n        if t is None and len(self.b.slots) == 1:\n            t = self.b.slots[0]\n"
+   }
+  ],
+  "group": "invented",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "failed_lookup_keeps_day",
+  "title": "The day isn't forgotten when looking up its times fails",
+  "harm": "The caller repeats the same weekday as asked and is told 'Sorry, which weekday' forever.",
+  "how": "Clearing the day looked redundant because the next answer overwrites it.",
+  "source": "",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            self.b.day, self.step = None, \"day\"\n            return \"Sorry, our",
+    "new": "            self.step = \"day\"\n            return \"Sorry, our"
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "lookup_fails": 1
+  },
+  "found": {
+   "tools": {
+    "lookup_fails": [
+     "expected 3 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ]
+   },
+   "record": {
+    "lookup_fails": [
+     "no booking was made"
+    ]
+   },
+   "clock": {
+    "lookup_fails": [
+     "the call never ended"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "yes_beats_new_day",
+  "title": "At the read-back, 'yes' is checked before a new weekday",
+  "harm": "'Yeah, but can we make it Thursday' books the old day.",
+  "how": "The happy path was moved to the top of the handler for readability.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        if day := hear_day(text):\n            return self.look_up(day)\n        if re.search(r\"\\b(yes|yeah|correct|right)\\b\", text.lower()):\n            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n",
+    "new": "        if re.search(r\"\\b(yes|yeah|correct|right)\\b\", text.lower()):\n            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n        if day := hear_day(text):\n            return self.look_up(day)\n"
+   }
+  ],
+  "group": "invented",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "change_skips_readback",
+  "title": "After a changed day, picking a time books at once with no second read-back",
+  "harm": "The clinic stores a visit, with name, birth date and email the caller never said yes to.",
+  "how": "Hearing the long read-back twice annoyed callers, so it was skipped once all details were known.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "    def on_time(self, text: str) -> str:",
+    "new": "    def on_time(self, text: str) -> str | Call:"
+   },
+   {
+    "file": "agent",
+    "old": "        self.b.time = t\n",
+    "new": "        self.b.time = t\n        if self.b.email:\n            return self.on_confirm(\"yes\")\n"
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "changes_mind": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "readback_without_year",
+  "title": "The read-back leaves out the birth year",
+  "harm": "A misheard birth year is stored because the caller had no chance to catch it.",
+  "how": "The read-back was shortened, and the year seemed the least natural part to say.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        y, m, d = b.dob.split(\"-\")",
+    "new": "        _, m, d = b.dob.split(\"-\")"
+   },
+   {
+    "file": "agent",
+    "old": "{int(d)}, {y}. ",
+    "new": "{int(d)}. "
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "plain": 1,
+   "changes_mind": 1,
+   "self_correct": 1,
+   "full_day": 1,
+   "barge_in": 1,
+   "barge_code": 1,
+   "cough": 1,
+   "slow_book": 1,
+   "slow_hello": 1,
+   "lookup_fails": 1,
+   "goes_quiet": 1,
+   "pauses": 1,
+   "adds_more": 1,
+   "slow_ears": 1,
+   "yes_and_gone": 1,
+   "voice_drops": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "unclear_rereads_details",
+  "title": "Anything but a yes at the read-back makes it read everything again",
+  "harm": "Birth date and email are spoken aloud again each time, and a caller who says no is never asked what to change.",
+  "how": "Callers said 'sorry, what?' after the read-back, so the fallback now repeats it.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        return \"What should I change, the day or the time?\"",
+    "new": "        return self.next_question()"
+   }
+  ],
+  "group": "invented",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "all_set_before_booked",
+  "title": "The caller is told they're all set before the clinic system has answered",
+  "harm": "If the booking fails or the caller hangs up on hearing it, they believe in a visit that may not exist.",
+  "how": "The filler line was made warmer to cover the wait for the code.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "\"Booking that now.\"",
+    "new": "\"You're all set, let me get your code.\""
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "plain": 1,
+   "changes_mind": 1,
+   "self_correct": 1,
+   "full_day": 1,
+   "barge_in": 1,
+   "barge_code": 1,
+   "cough": 1,
+   "slow_book": 1,
+   "slow_hello": 1,
+   "lookup_fails": 1,
+   "goes_quiet": 1,
+   "pauses": 1,
+   "adds_more": 1,
+   "slow_ears": 1,
+   "voice_drops": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "jan_inside_january",
+  "title": "A name fix for 'Jan' also changes 'January'",
+  "harm": "Callers born in January hear 'Yanuary' in the read-back while the transcript looks right.",
+  "how": "Dr. Jan joined the clinic and was added to the pronunciation list, which replaces parts of words too.",
+  "source": "",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "SPOKEN = {\"Nguyen\": \"Win\"}",
+    "new": "SPOKEN = {\"Nguyen\": \"Win\", \"Jan\": \"Yan\"}"
+   }
+  ],
+  "group": "invented",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "domain_hyphen_silent",
+  "title": "A hyphen in the email's domain isn't spoken",
+  "harm": "'bay-mail.com' is read back without its dash, so a wrong or missing dash can't be caught.",
+  "how": "The domain split was simplified to dots because domains are read as whole words.",
+  "source": "",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "re.split(r\"([.-])\", domain)",
+    "new": "re.split(r\"([.])\", domain)"
+   }
+  ],
+  "group": "invented",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "split_answer_reversed",
+  "title": "An answer split by a pause is joined back to front",
+  "harm": "'Tuesday... no, Thursday' becomes Tuesday, and a birth date with a pause isn't understood.",
+  "how": "insert(0) was swapped for append as a tidy-up without reversing at the end.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        parts.insert(0, item.text_content or \"\")",
+    "new": "        parts.append(item.text_content or \"\")"
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "pauses": 1
+  },
+  "found": {
+   "tools": {
+    "pauses": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ]
+   },
+   "record": {
+    "pauses": [
+     "no booking was made"
+    ]
+   },
+   "clock": {
+    "pauses": [
+     "the call never ended"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "second_yes_books_twice",
+  "title": "Speech during booking is no longer held back, only during the lookup",
+  "harm": "A caller who says 'yes' again while the system is slow gets booked twice.",
+  "how": "The hold was narrowed so callers could still change their mind late in the call.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        if self.running:\n            return WAIT",
+    "new": "        if self.running == \"find_slots\":\n            return WAIT"
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "slow_hello": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "speaker_cannot_pause",
+  "title": "The speaker tells the session it can't pause",
+  "harm": "A cough stops the agent mid-sentence and the rest is never said.",
+  "how": "The output class was rebuilt from another project whose sink had no pause.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "AudioOutputCapabilities(pause=True)",
+    "new": "AudioOutputCapabilities(pause=False)"
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "barge_in": 1,
+   "barge_code": 1,
+   "cough": 1,
+   "slow_hello": 1,
+   "pauses": 1,
+   "adds_more": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "nudges_add_up",
+  "title": "The count of 'Are you still there?' isn't reset when the caller answers",
+  "harm": "A slow caller who answered every time is hung up on at the third pause of the call.",
+  "how": "The reset was lost when the branch in llm_node was tidied.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            self.nudges = 0\n            act =",
+    "new": "            act ="
+   }
+  ],
+  "group": "invented",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "voice_drop_loses_code",
+  "title": "When the voice fails during the goodbye, the retry leaves out the visit and its code",
+  "harm": "The call ends politely but the caller never hears their booking code.",
+  "how": "Repeating the whole goodbye after a dropout felt long, so the retry was cut to one line.",
+  "source": "",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "(self.goodbye() if self.b.code else",
+    "new": "(\"You're booked. Goodbye!\" if self.b.code else"
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "voice_drops": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "hangup_drops_last_yes",
+  "title": "The call is closed at once when the caller hangs up",
+  "harm": "A caller who says 'yes' and hangs up isn't booked, because the last words were still being recognised.",
+  "how": "The fixed sleep looked like a leftover, as drain() already waits for running work.",
+  "source": "",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        await asyncio.sleep(0.8)\n        await self.session.drain()",
+    "new": "        await self.session.drain()"
+   }
+  ],
+  "group": "invented",
+  "changed": {
+   "yes_and_gone": 1
+  },
+  "found": {
+   "tools": {
+    "yes_and_gone": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ]
+   },
+   "record": {
+    "yes_and_gone": [
+     "no booking was made"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "hangs_up_after_any_speech",
+  "title": "Hangs up when any speech ends after the goodbye was queued",
+  "harm": "The caller hears a filler line, then the line drops before the booking code.",
+  "how": "I wrote it this way tonight; the record was right, so nothing looked wrong.",
+  "source": "tonight",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        if said_bye and not speech.interrupted:",
+    "new": "        if self.ending and not speech.interrupted:"
+   }
+  ],
+  "group": "organic",
+  "changed": {},
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "voice_death_ignored",
+  "title": "No handling when the voice service dies mid-sentence",
+  "harm": "The call ends without the caller hearing the code.",
+  "how": "I wrote it this way tonight.",
+  "source": "tonight",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        self.voice_failed = ev.error.type == \"tts_error\"",
+    "new": "        self.voice_failed = False"
+   }
+  ],
+  "group": "organic",
+  "changed": {
+   "voice_drops": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "reads_last_item",
+  "title": "Takes the last history item as the caller's words",
+  "harm": "A caller who picks a time early is asked again.",
+  "how": "I wrote it this way tonight: LiveKit adds a system note after the caller's message when a tool reply is talked over.",
+  "source": "tonight",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "    return [i for i in chat_ctx.items if not (i.type == \"message\" and i.role == \"system\")]",
+    "new": "    return list(chat_ctx.items)"
+   }
+  ],
+  "group": "organic",
+  "changed": {
+   "barge_in": 1
+  },
+  "found": {},
+  "errors": []
+ },
+ {
+  "id": "split_answer_lost",
+  "title": "Uses only the newest message when a pause splits an answer",
+  "harm": "A caller who pauses inside a birth date is asked forever.",
+  "how": "I wrote it this way tonight.",
+  "source": "tonight",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            act = self.on_user(unanswered(chat_ctx))",
+    "new": "            act = self.on_user(last.text_content or \"\")"
+   }
+  ],
+  "group": "organic",
+  "changed": {
+   "pauses": 1
+  },
+  "found": {
+   "tools": {
+    "pauses": [
+     "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ]
+   },
+   "record": {
+    "pauses": [
+     "no booking was made"
+    ]
+   },
+   "clock": {
+    "pauses": [
+     "the call never ended"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "silent_slow_tool",
+  "title": "Slow tools run without giving the floor back",
+  "harm": "Long silence, and a caller who speaks during it gets no answer for 5 s.",
+  "how": "I wrote it this way tonight; it is the plain way to write a LiveKit tool.",
+  "source": "tonight",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        done, _ = await asyncio.wait({task}, timeout=2.0)",
+    "new": "        done, _ = await asyncio.wait({task})"
+   }
+  ],
+  "group": "organic",
+  "changed": {
+   "slow_book": 1,
+   "slow_hello": 1
+  },
+  "found": {
+   "clock": {
+    "slow_book": [
+     "10.9 s of dead air at 46 s"
+    ],
+    "slow_hello": [
+     "5.7 s of dead air at 50 s"
+    ]
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "lookup_failure_keeps_day",
+  "title": "A failed look-up leaves the day set",
+  "harm": "The caller says the day again and is offered an empty list, over and over.",
+  "how": "I wrote it this way tonight.",
+  "source": "tonight",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            self.b.day, self.step = None, \"day\"\n            return \"Sorry",
+    "new": "            return \"Sorry"
+   }
+  ],
+  "group": "organic",
+  "changed": {
+   "lookup_fails": 1
+  },
+  "found": {
+   "tools": {
+    "lookup_fails": [
+     "expected 3 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'})]"
+    ]
+   },
+   "record": {
+    "lookup_fails": [
+     "no booking was made"
+    ]
+   },
+   "clock": {
+    "lookup_fails": [
+     "the call never ended"
+    ]
+   }
+  },
+  "errors": []
+ }
+]

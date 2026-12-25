@@ -1,0 +1,59 @@
+{
+ "split": "heldout3",
+ "calls": 240,
+ "beep_calls": 60,
+ "hits": 55,
+ "recall": 0.9166666666666666,
+ "recall_wilson95": [
+  0.819,
+  0.964
+ ],
+ "all_false_per_10min": 6.539450255455131,
+ "sit": {
+  "calls": 38,
+  "found": 38,
+  "latency_s_median": 0.67,
+  "triggers_on_human_calls": 0
+ },
+ "onset_err_ms_median": 14.499999999999957,
+ "false_triggers_by_source": {
+  "sit_tone": 137,
+  "notification": 25,
+  "speech": 1
+ },
+ "speech_false_per_10min": 0.251517317517505,
+ "minutes": 39.75869375000003,
+ "us_per_frame": 78.90891144370147,
+ "misses": [
+  [
+   "heldout3-041",
+   "pips",
+   1382,
+   0.24
+  ],
+  [
+   "heldout3-061",
+   "low",
+   340,
+   0.5
+  ],
+  [
+   "heldout3-085",
+   "low",
+   336,
+   0.36
+  ],
+  [
+   "heldout3-193",
+   "pips",
+   1245,
+   0.23
+  ],
+  [
+   "heldout3-233",
+   "melody3",
+   691,
+   0.33
+  ]
+ ]
+}

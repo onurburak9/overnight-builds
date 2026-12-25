@@ -1,0 +1,4 @@
+agent/video_room_test.py, livekit-server 1.14.1 --dev --bind 127.0.0.1, livekit-agents 1.9.7, Dec 25 2026, second run (the first gave 7, 24 and 24), 6 calls x 4 touches each
+stock sampler, marks flash 0.6 s     touches seen 6 of 24, calls with all 0 of 6, frames per call 6.0
+stock sampler, marks stay            touches seen 24 of 24, calls with all 6 of 6, frames per call 6.0
+TouchSampler, marks flash 0.6 s      touches seen 24 of 24, calls with all 6 of 6, frames per call 11.8

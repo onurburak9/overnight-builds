@@ -1,0 +1,209 @@
+{
+ "run": "r4",
+ "rows": [
+  {
+   "task": "lk1",
+   "group": "lk",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130821,
+   "chars_out": 152,
+   "retried": false,
+   "size": {
+    "raw": 113,
+    "json": 151,
+    "words": 35
+   }
+  },
+  {
+   "task": "lk1",
+   "group": "lk",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130826,
+   "chars_out": 97,
+   "retried": false,
+   "size": {
+    "raw": 97,
+    "json": 113,
+    "words": 33
+   }
+  },
+  {
+   "task": "lk2",
+   "group": "lk",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130821,
+   "chars_out": 341,
+   "retried": false,
+   "size": {
+    "raw": 297,
+    "json": 340,
+    "words": 78
+   }
+  },
+  {
+   "task": "lk2",
+   "group": "lk",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130826,
+   "chars_out": 75,
+   "retried": false,
+   "size": {
+    "raw": 75,
+    "json": 91,
+    "words": 30
+   }
+  },
+  {
+   "task": "lk3",
+   "group": "lk",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130821,
+   "chars_out": 400,
+   "retried": false,
+   "size": {
+    "raw": 350,
+    "json": 399,
+    "words": 105
+   }
+  },
+  {
+   "task": "lk3",
+   "group": "lk",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130826,
+   "chars_out": 107,
+   "retried": false,
+   "size": {
+    "raw": 107,
+    "json": 127,
+    "words": 49
+   }
+  },
+  {
+   "task": "lk4",
+   "group": "lk",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130821,
+   "chars_out": 501,
+   "retried": false,
+   "size": {
+    "raw": 453,
+    "json": 500,
+    "words": 119
+   }
+  },
+  {
+   "task": "lk4",
+   "group": "lk",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130826,
+   "chars_out": 75,
+   "retried": false,
+   "size": {
+    "raw": 75,
+    "json": 91,
+    "words": 33
+   }
+  },
+  {
+   "task": "lk5",
+   "group": "lk",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130821,
+   "chars_out": 395,
+   "retried": false,
+   "size": {
+    "raw": 346,
+    "json": 394,
+    "words": 98
+   }
+  },
+  {
+   "task": "lk5",
+   "group": "lk",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130826,
+   "chars_out": 224,
+   "retried": false,
+   "size": {
+    "raw": 224,
+    "json": 245,
+    "words": 69
+   }
+  },
+  {
+   "task": "lk6",
+   "group": "lk",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130821,
+   "chars_out": 319,
+   "retried": false,
+   "size": {
+    "raw": 275,
+    "json": 318,
+    "words": 72
+   }
+  },
+  {
+   "task": "lk6",
+   "group": "lk",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 130826,
+   "chars_out": 37,
+   "retried": false,
+   "size": {
+    "raw": 37,
+    "json": 52,
+    "words": 20
+   }
+  }
+ ]
+}

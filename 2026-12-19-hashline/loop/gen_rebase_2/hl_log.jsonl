@@ -1,0 +1,14 @@
+{"cmd": ["read", "generation.py", "845", "852"], "error": false, "first": "[generation.py#af5f]", "chars": 241}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 1 into generation.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-gen_rebase_2/p1.patch"], "error": false, "first": "edited generation.py (1 ops, rebased onto newer file)", "chars": 148}
+{"cmd": ["read", "generation.py", "848", "856"], "error": false, "first": "[generation.py#7696]", "chars": 268}
+{"cmd": ["read", "generation.py", "466", "485"], "error": false, "first": "[generation.py#7696]", "chars": 888}
+{"cmd": ["edit", "/tmp/hlwork-gen_rebase_2/p2.patch"], "error": false, "first": "edited generation.py (1 ops)", "chars": 123}
+{"cmd": ["read", "generation.py", "925", "945"], "error": false, "first": "[generation.py#92f9]", "chars": 869}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 3 into generation.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-gen_rebase_2/p3.patch"], "error": true, "first": "ERROR stale_target: `PUT >936:`: old line 936 (`                        \"speech_id\": speech_handle`) changed or was remo", "chars": 171}
+{"cmd": ["read", "generation.py", "930", "941"], "error": false, "first": "[generation.py#b117]", "chars": 565}
+{"cmd": ["edit", "/tmp/hlwork-gen_rebase_2/p3.patch"], "error": false, "first": "edited generation.py (1 ops)", "chars": 123}
+{"cmd": ["read", "generation.py", "930", "942"], "error": false, "first": "[generation.py#8e00]", "chars": 621}
+{"cmd": ["read", "generation.py", "469", "472"], "error": false, "first": "[generation.py#8e00]", "chars": 228}
+{"cmd": ["read", "generation.py", "851", "856"], "error": false, "first": "[generation.py#8e00]", "chars": 186}

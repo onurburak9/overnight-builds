@@ -1,0 +1,3 @@
+[argparse.py#a9cc]
+PUT 2555:
++            value = [self._get_value(action, v) for v in arg_strings]  # parser args

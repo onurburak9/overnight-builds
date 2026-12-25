@@ -1,0 +1,12 @@
+{"cmd": ["read", "generation.py", "845", "852"], "error": false, "first": "[generation.py#af5f]", "chars": 241}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 1 into generation.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-gen_strict_2/p1.patch"], "error": true, "first": "ERROR stale_tag: [generation.py#af5f] is stale: the file is now #ad27; re-read it and edit again", "chars": 96}
+{"cmd": ["read", "generation.py", "846", "855"], "error": false, "first": "[generation.py#ad27]", "chars": 300}
+{"cmd": ["edit", "/tmp/hlwork-gen_strict_2/p1.patch"], "error": false, "first": "edited generation.py (1 ops)", "chars": 92}
+{"cmd": ["read", "generation.py", "466", "485"], "error": false, "first": "[generation.py#7696]", "chars": 888}
+{"cmd": ["edit", "/tmp/hlwork-gen_strict_2/p2.patch"], "error": false, "first": "edited generation.py (1 ops)", "chars": 92}
+{"cmd": ["read", "generation.py", "920", "950"], "error": false, "first": "[generation.py#92f9]", "chars": 1348}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 4 into generation.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-gen_strict_2/p3.patch"], "error": true, "first": "ERROR stale_tag: [generation.py#92f9] is stale: the file is now #b117; re-read it and edit again", "chars": 96}
+{"cmd": ["read", "generation.py", "928", "942"], "error": false, "first": "[generation.py#b117]", "chars": 627}
+{"cmd": ["edit", "/tmp/hlwork-gen_strict_2/p3.patch"], "error": false, "first": "edited generation.py (1 ops)", "chars": 92}

@@ -1,0 +1,63 @@
+{
+ "what": "LiveKit teammate check (Dec 20, 1:17 run): same as loop_teammate_v2 but on LiveKit Agents voice/audio_recognition.py (2,672 lines) with voice-agent edits: 3 teammate lines at the top before edit call 1, and a comment on the edit-3 target line once 2 edits have succeeded. 4 fresh sub-agents, 2 per mode.",
+ "runs": {
+  "lk_strict": {
+   "exact_match": true,
+   "log_lines": 13,
+   "edit_calls": 5,
+   "reads": 6,
+   "read_chars": 1781,
+   "refused": [
+    "ERROR stale_tag: [audio_recognition.py#0",
+    "ERROR stale_tag: [audio_recognition.py#3"
+   ],
+   "injections": [
+    "injected before edit call 1 into audio_recognition.py",
+    "injected before edit call 4 into audio_recognition.py"
+   ]
+  },
+  "lk_strict_2": {
+   "exact_match": true,
+   "log_lines": 13,
+   "edit_calls": 5,
+   "reads": 6,
+   "read_chars": 2994,
+   "refused": [
+    "ERROR stale_tag: [audio_recognition.py#0",
+    "ERROR stale_tag: [audio_recognition.py#3"
+   ],
+   "injections": [
+    "injected before edit call 1 into audio_recognition.py",
+    "injected before edit call 4 into audio_recognition.py"
+   ]
+  },
+  "lk_rebase": {
+   "exact_match": true,
+   "log_lines": 10,
+   "edit_calls": 4,
+   "reads": 4,
+   "read_chars": 2236,
+   "refused": [
+    "ERROR stale_target: `PUT >2625:`: old li"
+   ],
+   "injections": [
+    "injected before edit call 1 into audio_recognition.py",
+    "injected before edit call 3 into audio_recognition.py"
+   ]
+  },
+  "lk_rebase_2": {
+   "exact_match": true,
+   "log_lines": 11,
+   "edit_calls": 4,
+   "reads": 5,
+   "read_chars": 2793,
+   "refused": [
+    "ERROR stale_target: `PUT >2625:`: old li"
+   ],
+   "injections": [
+    "injected before edit call 1 into audio_recognition.py",
+    "injected before edit call 3 into audio_recognition.py"
+   ]
+  }
+ }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Overnight 2026-12-24: Chalk Talk</title>
+<meta name="claude:search" content="A basketball play board you talk to while touching it: say 'he screens here, then she cuts there' and tap as you talk, and the play draws itself and runs. Shows which touch went with which word, sample plays, and a test of ways to join speech with touches. Whiteboard look with a wooden half court. Play designer, coach clipboard, multimodal voice demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Talk the play. Touch the players.</h1>
+<p>Touch a player or a spot as you say “he”, “here” or “there”. The board draws the play and runs it. Your turn: press Clear, type “he passes to him”, touch 2, touch 3, then press Draw it.</p></header>
+<main>
+<section class="board">
+  <svg id="court" viewBox="-1 -1 52 49" role="application" tabindex="0" aria-label="Half court with five offense and five defense players. Arrow keys move the pointer, 1 to 5 jump to a player, Enter touches."></svg>
+  <div class="run"><button id="run">Run the play</button><button id="add" disabled>Add to it</button><button id="undo">Undo touch</button><button id="clear">Clear</button><label>Ball starts with <select id="ball"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+</section>
+<section class="talk">
+  <h2>Say it</h2>
+  <div class="say"><textarea id="text" rows="2" aria-label="What you say" placeholder="he screens here, then rolls to there"></textarea>
+  <div class="row"><button id="mic" hidden>Talk</button><button id="go" class="main">Draw it</button><button id="claude" hidden>Let Claude read it</button></div></div>
+  <p id="note" role="status"></p>
+  <ol id="steps"></ol>
+  <h2>Which touch went with which word</h2>
+  <div class="scroll"><svg id="line" role="img" aria-label="Words over time with the touches joined to them"></svg></div>
+  <h2>What a model gets</h2>
+  <pre id="gets"></pre>
+  <p id="mine" hidden><button id="copy">Copy my plays</button> <span id="mineN"></span></p>
+  <h2>Plays to try</h2>
+  <div id="samples"></div>
+</section>
+</main>
+<section class="nums"><div>
+  <h2>Give the model the touches in order. Skip the clever timing.</h2>
+  <p>I built an engine that joins words and touches by when they happened. Then I gave Claude the same words with the touches simply listed in order, and it did far better.</p>
+  <div class="pair"><div><h3>Every “he” and “here” matched to the right touch</h3>
+  <div id="joins"></div></div>
+  <div><h3>Whole plays right, out of 80 unseen sentences</h3>
+  <div id="plays"></div></div></div>
+  <p id="finding"></p>
+  <h2>Don’t answer while someone is still pointing.</h2>
+  <p>Some people stop talking, point, and only then say “there”. LiveKit’s default can end the turn 0.3 seconds after the voice stops (0.5 without a turn detector), so the agent cuts in. In the LiveKit code here, a touch in the silence keeps the turn open. Move the sliders to see when that saves the sentence.</p>
+  <div class="pair"><div class="sl"><label>The finger lands, after the voice stops <output for="tF" id="oF"></output><input type="range" id="tF" min="0" max="3" step="0.1" value="0.5"></label><label>“There” comes this long after the touch <output for="tW" id="oW"></output><input type="range" id="tW" min="0.1" max="4" step="0.1" value="1.1"></label></div>
+  <div class="sl"><label>Silence before the agent may answer <output for="tD" id="oD"></output><input type="range" id="tD" min="0.3" max="1.5" step="0.1" value="0.8"></label><label>A touch keeps the turn open for <output for="tH" id="oH"></output><input type="range" id="tH" min="0" max="4" step="0.1" value="2"></label></div></div>
+  <p class="stopAt"><label>They fall silent after <select id="tO"><option value="1">“he goes to”</option><option value="">“he screens”</option></select></label></p>
+  <svg id="turn" role="img" aria-label="When the agent answers, compared with when the sentence ends"></svg>
+  <p id="turnSay" role="status"></p>
+  <p>The 1.1 seconds is the average for people who marked first and spoke after, in a 1997 study with a pen on maps. I found no figure for touchscreens, and one touch study saw touch come first only rarely. The longer silence is the price: everyone waits it out, touch or not.</p>
+  <p>The last row is a cheaper setting. It waits longer only when someone stops on a word like “to”, “the” or “give”, and answers everything else at LiveKit’s normal speed.</p>
+  <div class="pair"><div><h3>Finished sentences that wait 0.8 seconds</h3>
+  <div id="pay"></div></div><div><h3>Places to pause and point that get the longer wait</h3>
+  <div id="cover"></div></div></div>
+  <p>Those are the 80 test sentences. Real talk is messier: in 36 recorded phone calls, 32% of the longer pauses before someone went on came after such a word, against 15% of the turns the other person took over. So the word is a clue, but two thirds of those pauses came after other words.</p>
+  <p>I ran 16 of these timings through LiveKit with synthetic speech and a scripted transcript. Its default cut in on all 16. With 0.8 seconds of silence and a 2 second hold, 9 came through whole. How often real callers do this is unknown, so the code for this page has a counter you can add to your own agent (agent/cutins.py).</p>
+  <h2>If it cuts in anyway, protect the tools.</h2>
+  <p>I cut 74 of the sentences in two and let Claude answer the first half before it got the rest. Told to redraw the whole board each time, it ended up right about as often as when it heard everything at once. What it did in between is the risk.</p>
+  <div class="pair"><div><h3>Whole plays right in the end, out of 74</h3>
+  <div id="cut"></div></div><div><h3>What it did with half a sentence, out of 74</h3>
+  <div id="half"></div></div></div>
+  <p>A drawing can be redone, but a booking can’t. A LiveKit tool that has started keeps running when the user speaks on, so in my test an eager agent booked “a table for” and then “four”. With two lines from agent/settle.py at the top of the tool, it booked “a table for four” once. The tool waits until the user has been quiet for 1.5 seconds, and the model’s own thinking time counts toward that. A longer pause still gets through, so read a booking back before you make it.</p>
+  <h2>Check your greeting: it may not be listening.</h2>
+  <p>In any LiveKit agent, words a caller says over the agent’s first 3 seconds of speech are lost by default. The speech recognition gets silence, so that echo can’t stop the greeting. It has done so since version 1.4.4. Outbound phone calls are spared, but only since 1.6.8. I tested the settings with a 5 second greeting and synthetic speech:</p>
+  <div class="scroll"><table class="t"><thead><tr><th>Setting</th><th>Words over the greeting</th><th>Can a sound stop it?</th></tr></thead><tbody>
+  <tr><td>LiveKit’s default</td><td>lost for 3 seconds</td><td>after 3 seconds, for a while</td></tr>
+  <tr><td>aec_<wbr>warmup_<wbr>duration=None</td><td>heard</td><td>yes, for a while</td></tr>
+  <tr><td>The same, with greet() from agent/greeting.py</td><td>heard, answered after it</td><td>no</td></tr></tbody></table></div>
+  <h3>When the agent speaks a 5 second greeting, if a faint echo comes back</h3>
+  <div role="img" aria-label="Over the first 10 seconds. LiveKit’s default: speaks for 3 seconds, then stops and starts. With aec_warmup_duration=None: stops after 0.7 seconds, then stops and starts. With greet(): speaks for 5 seconds without a break.">
+  <div class="seg"><span>Default</span><i><b style="left:0%;width:30%"></b><b style="left:58%;width:8%"></b><b style="left:93%;width:7%"></b></i></div>
+  <div class="seg"><span>None</span><i><b style="left:0%;width:7%"></b><b style="left:34%;width:8%"></b><b style="left:70%;width:10%"></b></i></div>
+  <div class="seg"><span>greet()</span><i><b style="left:0%;width:50%"></b></i></div>
+  <div class="seg axis" aria-hidden="true"><span></span><i><u>0 s</u><u>5 s</u><u>10 s</u></i></div></div>
+  <p>That was a local LiveKit room, very quiet, with an echo 40 dB below the agent’s own voice and nothing removing it. The greeting pauses, waits, says a little more and pauses again. If yours ever stutters like that, suspect echo. Real echo is still untested.</p>
+  <p>Use greet() only where echo is removed: at that same faint level, one speech recogniser (Whisper) still wrote down most of the greeting and another almost nothing. If yours is like the first, the agent answers itself. It also needs a second setting, named in the file, and nobody can cut the greeting short, so keep it brief. The same file has a counter that shows how many of your calls have a voice over the greeting, without changing anything. If it’s nearly all of them, suspect echo.</p>  <div id="live" hidden><h2>Try it on a model that has to answer fast</h2>
+  <p>This sends 10 of the plays to a small Claude model and to the standard one, and times each answer. It makes 20 short requests on your Claude plan.</p>
+  <button id="time">Run the 10 plays</button> <button id="stop" hidden>Stop</button>
+  <p id="liveNote" role="status"></p><div class="scroll"><table id="liveT" hidden><thead><tr><th>Model</th><th>Right</th><th>Asked</th><th>First text</th><th>Whole answer</th></tr></thead><tbody></tbody></table></div></div>
+  <h2>If the model watches the screen, leave the touches on it.</h2>
+  <p>Some new voice models see a shared screen but can’t be told about touches in text. So I gave Claude the words and one picture of the board at the end of the sentence.</p>
+  <div class="pair"><div><h3>Whole plays right, out of 80</h3>
+  <div id="plays2"></div></div>
+  <div><h3>Plays where only the order settles it, out of 40</h3>
+  <div id="order"></div></div></div>
+  <p id="again"></p>
+  <p id="glow"></p>
+  <h2>How far to trust this</h2>
+  <p>The 80 sentences came from a separate Claude that never saw the rules. The 40 order plays are templates I wrote. Touches were simulated from published pen and pointing studies, and the voices were synthetic. Claude had time to think, so its speed in a live call is still untested.</p>
+</div></section>
+<script type="module" src="app.js"></script>
+</body></html>

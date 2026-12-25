@@ -1,0 +1,4 @@
+[audio_recognition.py#03e4]
+PUT 1008.=1009:
++                f"vad min_silence_duration={current}s is too low for the streaming TurnDetector. "
++                f"Set the VAD's min_silence_duration to at least {required}s."

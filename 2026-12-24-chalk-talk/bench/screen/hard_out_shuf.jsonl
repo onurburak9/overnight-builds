@@ -1,0 +1,40 @@
+{"id": "o01", "steps": [{"act": "screen", "who": "O5", "for": "O3"}], "ask": "Who sets the screen, five or three?"}
+{"id": "o02", "steps": [{"act": "move", "who": "O2", "to": [40, 36]}, {"act": "move", "who": "O2", "to": [42, 5]}], "ask": "Does two go to the right side up high first, or the right corner first?"}
+{"id": "o03", "steps": [{"act": "move", "who": "O4", "to": [8, 5]}, {"act": "move", "who": "O5", "to": [9, 33], "with_prev": true}], "ask": "Which one goes to the left corner, four or five?"}
+{"id": "o04", "steps": [{"act": "screen", "who": "O4", "for": "O2", "to": [45, 18]}], "ask": "Who sets the screen, four or two?"}
+{"id": "o05", "steps": [{"act": "move", "who": "O5", "to": [36, 23]}], "ask": "Which spot is the corrected one for five: near the right wing, or the left block?"}
+{"id": "o06", "steps": [{"act": "move", "who": "O3", "to": [9, 11]}, {"act": "move", "who": "O1", "to": [4, 27], "with_prev": true}, {"act": "move", "who": "O3", "to": [35, 27]}], "ask": "Which spot is whose: where do three and one go first, and where does three come back to?"}
+{"id": "o07", "steps": [{"act": "screen", "who": "O4", "for": "O1"}, {"act": "screen", "who": "O4", "for": "O2"}], "ask": "Does four screen for one first, or for two first?"}
+{"id": "o08", "steps": [{"act": "move", "who": "O4", "to": [14, 8]}, {"act": "move", "who": "O3", "to": [36, 38]}, {"act": "move", "who": "O3", "to": [38, 26]}], "ask": "What order do these go in: four to the left block, three up high, three to the right wing?"}
+{"id": "o09", "steps": [{"act": "screen", "who": "O5", "for": "O2"}], "ask": "Who sets the screen, five or two?"}
+{"id": "o10", "steps": [{"act": "move", "who": "O5", "to": [18, 35]}, {"act": "move", "who": "O5", "to": [10, 29]}], "ask": "Which spot does five go to first, up high or the left wing?"}
+{"id": "o11", "steps": [{"act": "move", "who": "O5", "to": [44, 18]}, {"act": "move", "who": "O4", "to": [26, 34], "with_prev": true}], "ask": null}
+{"id": "o12", "steps": [{"act": "screen", "who": "O5", "for": "O2", "to": [31, 23]}], "ask": "Who sets the screen, five or two?"}
+{"id": "o13", "steps": [{"act": "move", "who": "O5", "to": [27, 17]}], "ask": "Which spot is the corrected one for five: the middle of the lane, or the left side down low?"}
+{"id": "o14", "steps": [{"act": "move", "who": "O3", "to": [24, 17]}, {"act": "move", "who": "O5", "to": [40, 12], "with_prev": true}, {"act": "move", "who": "O3", "to": [31, 26]}], "ask": "Where do three and five go first, and where does three come back to?"}
+{"id": "o15", "steps": [{"act": "screen", "who": "O5", "for": "O2"}, {"act": "screen", "who": "O2", "for": "O1"}], "ask": "Who screens for whom among five, two and one, and in what order?"}
+{"id": "o16", "steps": [{"act": "move", "who": "O2", "to": [17, 27]}, {"act": "move", "who": "O3", "to": [42, 5]}, {"act": "move", "who": "O3", "to": [32, 23]}], "ask": "Does three go to the right corner first or the right elbow area first, and when does two go?"}
+{"id": "o17", "steps": [{"act": "screen", "who": "O5", "for": "O2"}], "ask": "Who sets the screen, five or two?"}
+{"id": "o18", "steps": [{"act": "move", "who": "O3", "to": [38, 34]}, {"act": "move", "who": "O3", "to": [8, 6]}], "ask": "Does three go up high first, or to the left corner first?"}
+{"id": "o19", "steps": [{"act": "move", "who": "O3", "to": [39, 15]}, {"act": "move", "who": "O5", "to": [7, 30], "with_prev": true}], "ask": "Which one goes to the left side, five or three?"}
+{"id": "o20", "steps": [{"act": "screen", "who": "O5", "for": "O4", "to": [29, 10]}], "ask": "Who sets the screen, five or four?"}
+{"id": "o21", "steps": [{"act": "move", "who": "O5", "to": [45, 13]}], "ask": "Which spot is the corrected one for five: the right side down low, or up high on the left?"}
+{"id": "o22", "steps": [{"act": "move", "who": "O3", "to": [10, 14]}, {"act": "move", "who": "O4", "to": [4, 14], "with_prev": true}, {"act": "move", "who": "O3", "to": [20, 38]}], "ask": "Where do three and four go first, and where does three come back to?"}
+{"id": "o23", "steps": [{"act": "screen", "who": "O4", "for": "O2"}, {"act": "screen", "who": "O2", "for": "O3"}], "ask": "Who screens for whom among four, two and three, and in what order?"}
+{"id": "o24", "steps": [{"act": "move", "who": "O1", "to": [19, 24]}, {"act": "move", "who": "O5", "to": [36, 9]}, {"act": "move", "who": "O5", "to": [41, 14]}], "ask": "Which of five's two spots comes first, and does one go before or after?"}
+{"id": "o25", "steps": [{"act": "screen", "who": "O2", "for": "O3"}], "ask": "Who sets the screen, two or three?"}
+{"id": "o26", "steps": [{"act": "move", "who": "O2", "to": [17, 38]}, {"act": "move", "who": "O2", "to": [32, 26]}], "ask": "Does two go up high first, or to the right elbow area first?"}
+{"id": "o27", "steps": [{"act": "move", "who": "O5", "to": [28, 33]}, {"act": "move", "who": "O2", "to": [7, 17], "with_prev": true}], "ask": null}
+{"id": "o28", "steps": [{"act": "screen", "who": "O5", "for": "O1", "to": [13, 33]}], "ask": "Who sets the screen, five or one?"}
+{"id": "o29", "steps": [{"act": "move", "who": "O2", "to": [15, 25]}], "ask": "Which spot is the corrected one for two: near the left elbow, or by the rim?"}
+{"id": "o30", "steps": [{"act": "move", "who": "O5", "to": [12, 32]}, {"act": "move", "who": "O2", "to": [6, 39], "with_prev": true}, {"act": "move", "who": "O5", "to": [25, 38]}], "ask": "Where do five and two go first, and where does five come back to?"}
+{"id": "o31", "steps": [{"act": "screen", "who": "O2", "for": "O3"}, {"act": "screen", "who": "O3", "for": "O1"}], "ask": "Who screens for whom among two, three and one, and in what order?"}
+{"id": "o32", "steps": [{"act": "move", "who": "O5", "to": [40, 28]}, {"act": "move", "who": "O4", "to": [42, 39]}, {"act": "move", "who": "O4", "to": [23, 17]}], "ask": "Which spots are four's and which is five's, and in what order?"}
+{"id": "o33", "steps": [{"act": "screen", "who": "O5", "for": "O2"}], "ask": "Who sets the screen, five or two?"}
+{"id": "o34", "steps": [{"act": "move", "who": "O5", "to": [24, 36]}, {"act": "move", "who": "O5", "to": [13, 13]}], "ask": "Does five go up top first, or to the left block area first?"}
+{"id": "o35", "steps": [{"act": "move", "who": "O4", "to": [11, 16]}, {"act": "move", "who": "O1", "to": [46, 11], "with_prev": true}], "ask": null}
+{"id": "o36", "steps": [{"act": "screen", "who": "O5", "for": "O4", "to": [24, 5]}], "ask": "Who sets the screen, five or four?"}
+{"id": "o37", "steps": [{"act": "move", "who": "O2", "to": [18, 24]}], "ask": "Which spot is the corrected one for two: near the left elbow, or up high on the right?"}
+{"id": "o38", "steps": [{"act": "move", "who": "O5", "to": [23, 11]}, {"act": "move", "who": "O2", "to": [5, 6], "with_prev": true}, {"act": "move", "who": "O5", "to": [30, 22]}], "ask": "Where do five and two go first, and where does five come back to?"}
+{"id": "o39", "steps": [{"act": "screen", "who": "O4", "for": "O3"}, {"act": "screen", "who": "O4", "for": "O5"}], "ask": "Who screens for whom among four, five and three, and in what order?"}
+{"id": "o40", "steps": [{"act": "move", "who": "O5", "to": [23, 17]}, {"act": "move", "who": "O3", "to": [31, 37]}, {"act": "move", "who": "O3", "to": [4, 8]}], "ask": "Which spots are three's and which is five's, and in what order?"}

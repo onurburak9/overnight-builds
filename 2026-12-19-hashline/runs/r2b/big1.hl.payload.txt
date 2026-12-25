@@ -1,0 +1,14 @@
+[argparse.py#a9cc]
+PUT 2618.=2639:
++    def format_help(self):
++        formatter = self._get_formatter()
++        formatter.add_usage(self.usage, self._actions,
++                            self._mutually_exclusive_groups)
++        formatter.add_text(self.description)
++        for group in self._action_groups:
++            formatter.start_section(group.title)
++            formatter.add_text(group.description)
++            formatter.add_arguments(group._group_actions)
++            formatter.end_section()
++        formatter.add_text(self.epilog)
++        return formatter.format_help()

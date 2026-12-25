@@ -1,0 +1,1566 @@
+[
+ {
+  "verdict": "vad",
+  "way": "as documented",
+  "speaks": 0.1,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.5 caller: I have a question about my bill.",
+   "426.8 agent: Sure,",
+   "426.9 caller: Okay, thanks.",
+   "427.1 agent: I'm putting",
+   "428.8 agent: You're welcome",
+   "439.5 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.479,
+    426.882
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "as documented",
+  "speaks": 0.5,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "420.8 agent: Front desk, how can I help",
+   "423.0 caller: I have a question about my bill.",
+   "426.3 agent: Sure, I'm",
+   "426.8 caller: Okay, thanks.",
+   "427.1 agent: putting you",
+   "428.7 agent: You're welcome",
+   "439.4 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.021,
+    426.833
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "as documented",
+  "speaks": 0.9,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.6 agent: Sure, I'm putting",
+   "427.6 caller: Okay, thanks.",
+   "427.7 agent: you through",
+   "429.5 agent: You're welcome",
+   "439.4 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.356,
+    427.57
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "as documented",
+  "speaks": 1.3,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.3 caller: I have a question about my bill.",
+   "426.6 agent: Sure, I'm putting you",
+   "427.9 caller: Okay, thanks.",
+   "428.2 agent: through to o-",
+   "429.8 agent: You're welcome",
+   "439.5 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.296,
+    427.916
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "as documented",
+  "speaks": 2.0,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to",
+   "428.7 caller: Okay, thanks.",
+   "428.8 agent: our billing",
+   "430.6 agent: You're welcome",
+   "439.5 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.369,
+    428.675
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "as documented",
+  "speaks": 2.7,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "420.9 agent: Front desk, how can I help",
+   "423.2 caller: I have a question about my bill.",
+   "426.5 agent: Sure, I'm putting you through to our billing",
+   "429.2 caller: Okay, thanks.",
+   "429.5 agent: team now,",
+   "431.2 agent: You're welcome",
+   "439.5 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.229,
+    429.232
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "as documented",
+  "speaks": 3.4,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to our billing team now,",
+   "430.1 caller: Okay, thanks.",
+   "430.4 agent: please st-",
+   "432.0 agent: You're welcome",
+   "439.5 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.38,
+    430.087
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "disallow_interruptions",
+  "speaks": 0.1,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure,",
+   "426.8 caller: Okay, thanks.",
+   "427.0 agent: I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.8 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.422,
+    426.825,
+    435.777
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "disallow_interruptions",
+  "speaks": 0.5,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.6 agent: Sure, I'm",
+   "427.2 caller: Okay, thanks.",
+   "427.4 agent: putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.7 caller: Goodbye.",
+   "436.5 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.364,
+    427.171,
+    435.694
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "disallow_interruptions",
+  "speaks": 0.9,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.5 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting",
+   "427.7 caller: Okay, thanks.",
+   "427.9 agent: you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.8 caller: Goodbye.",
+   "436.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.451,
+    427.71,
+    435.816
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "disallow_interruptions",
+  "speaks": 1.3,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you",
+   "428.0 caller: Okay, thanks.",
+   "428.2 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.7 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.364,
+    428.019,
+    435.716
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "disallow_interruptions",
+  "speaks": 2.0,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to",
+   "428.7 caller: Okay, thanks.",
+   "428.9 agent: our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.8 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.427,
+    428.747,
+    435.791
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "disallow_interruptions",
+  "speaks": 2.7,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.3 caller: I have a question about my bill.",
+   "426.6 agent: Sure, I'm putting you through to our billing",
+   "429.3 caller: Okay, thanks.",
+   "429.6 agent: team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.7 caller: Goodbye.",
+   "436.5 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.326,
+    429.337,
+    435.672
+   ]
+  }
+ },
+ {
+  "verdict": "vad",
+  "way": "disallow_interruptions",
+  "speaks": 3.4,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to our billing team now,",
+   "430.1 caller: Okay, thanks.",
+   "430.5 agent: please stay on the line. You're welcome Billing, how can I help",
+   "435.7 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.407,
+    430.114,
+    435.73
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "as documented",
+  "speaks": 0.1,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.5 caller: I have a question about my bill.",
+   "426.7 agent: Sure,",
+   "426.9 caller: Okay, thanks.",
+   "427.0 agent: I'm putting",
+   "428.8 agent: You're welcome",
+   "439.5 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.458,
+    426.864
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "as documented",
+  "speaks": 0.5,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm",
+   "427.2 caller: Okay, thanks.",
+   "427.5 agent: putting you",
+   "429.1 agent: You're welcome",
+   "439.6 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.364,
+    427.169
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "as documented",
+  "speaks": 0.9,
+  "handed_over": false,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting",
+   "427.6 caller: Okay, thanks.",
+   "427.8 agent: you thr-",
+   "429.6 agent: You're welcome",
+   "439.5 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.434,
+    427.645
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "as documented",
+  "speaks": 1.3,
+  "handed_over": false,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.5 caller: I have a question about my bill.",
+   "426.8 agent: Sure, I'm putting you",
+   "428.1 caller: Okay, thanks.",
+   "428.4 agent: through",
+   "430.0 agent: You're welcome",
+   "439.6 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.471,
+    428.096
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "as documented",
+  "speaks": 2.0,
+  "handed_over": false,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to",
+   "428.8 caller: Okay, thanks.",
+   "428.8 agent: our bil-",
+   "430.7 agent: You're welcome",
+   "439.5 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.397,
+    428.752
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "as documented",
+  "speaks": 2.7,
+  "handed_over": false,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.5 caller: I have a question about my bill.",
+   "426.8 agent: Sure, I'm putting you through to our billing",
+   "429.5 caller: Okay, thanks.",
+   "429.7 agent: team",
+   "431.4 agent: You're welcome",
+   "439.6 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.482,
+    429.507
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "as documented",
+  "speaks": 3.4,
+  "handed_over": false,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to our billing team now,",
+   "430.1 caller: Okay, thanks.",
+   "430.4 agent: please",
+   "432.0 agent: You're welcome",
+   "439.6 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.404,
+    430.114
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "disallow_interruptions",
+  "speaks": 0.1,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure,",
+   "426.8 caller: Okay, thanks.",
+   "427.0 agent: I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.7 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.412,
+    426.82,
+    435.734
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "disallow_interruptions",
+  "speaks": 0.5,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.5 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm",
+   "427.3 caller: Okay, thanks.",
+   "427.5 agent: putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.8 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.451,
+    427.278,
+    435.786
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "disallow_interruptions",
+  "speaks": 0.9,
+  "handed_over": true,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting",
+   "427.7 caller: Okay, thanks.",
+   "427.9 agent: you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.9 caller: Goodbye.",
+   "436.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.446,
+    427.703,
+    435.854
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "disallow_interruptions",
+  "speaks": 1.3,
+  "handed_over": true,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.1 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.6 agent: Sure, I'm putting you",
+   "428.0 caller: Okay, thanks.",
+   "428.2 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.7 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.361,
+    427.969,
+    435.724
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "disallow_interruptions",
+  "speaks": 2.0,
+  "handed_over": true,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to",
+   "428.7 caller: Okay, thanks.",
+   "428.9 agent: our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.8 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.435,
+    428.735,
+    435.76
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "disallow_interruptions",
+  "speaks": 2.7,
+  "handed_over": true,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.5 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to our billing",
+   "429.5 caller: Okay, thanks.",
+   "429.7 agent: team now, please stay on the line. You're welcome Billing, how can I help",
+   "435.8 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.451,
+    429.515,
+    435.802
+   ]
+  }
+ },
+ {
+  "verdict": "interruption",
+  "way": "disallow_interruptions",
+  "speaks": 3.4,
+  "handed_over": true,
+  "asked": [
+   "interruption"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "421.2 agent: Front desk, how can I help",
+   "423.4 caller: I have a question about my bill.",
+   "426.7 agent: Sure, I'm putting you through to our billing team now,",
+   "430.2 caller: Okay, thanks.",
+   "430.5 agent: please stay on the line. You're welcome Billing, how can I help",
+   "435.8 caller: Goodbye.",
+   "436.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    423.445,
+    430.198,
+    435.803
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "as documented",
+  "speaks": 0.1,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "439.3 agent: Front desk, how can I help",
+   "441.5 caller: I have a question about my bill.",
+   "444.8 agent: Sure,",
+   "444.9 caller: Okay, thanks.",
+   "445.1 agent: I'm putting",
+   "446.9 agent: You're welcome",
+   "458.7 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.541,
+    444.945
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "as documented",
+  "speaks": 0.5,
+  "handed_over": false,
+  "asked": [],
+  "output": [
+   "the agent handoff was interrupted and did not happen"
+  ],
+  "lines": [
+   "439.3 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.8 agent: Sure, I'm",
+   "445.4 caller: Okay, thanks.",
+   "445.6 agent: putting you",
+   "447.3 agent: You're welcome",
+   "458.7 hangup: {'who': 'timeout'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.558,
+    445.412
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "as documented",
+  "speaks": 0.9,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.3 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.9 agent: Sure, I'm putting",
+   "445.8 caller: Okay, thanks.",
+   "446.0 agent: you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "453.9 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.572,
+    445.839,
+    453.921
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "as documented",
+  "speaks": 1.3,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.3 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.9 agent: Sure, I'm putting you",
+   "446.2 caller: Okay, thanks.",
+   "446.5 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "453.9 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.584,
+    446.185,
+    453.941
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "as documented",
+  "speaks": 2.0,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.3 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.9 agent: Sure, I'm putting you through to",
+   "446.9 caller: Okay, thanks.",
+   "447.0 agent: our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "453.9 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.595,
+    446.9,
+    453.945
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "as documented",
+  "speaks": 2.7,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.3 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.9 agent: Sure, I'm putting you through to our billing",
+   "447.6 caller: Okay, thanks.",
+   "447.9 agent: team now, please stay on the line. You're welcome Billing, how can I help",
+   "453.9 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.592,
+    447.592,
+    453.925
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "as documented",
+  "speaks": 3.4,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.3 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.9 agent: Sure, I'm putting you through to our billing team now,",
+   "448.3 caller: Okay, thanks.",
+   "448.7 agent: please stay on the line. You're welcome Billing, how can I help",
+   "453.9 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.616,
+    448.326,
+    453.939
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "disallow_interruptions",
+  "speaks": 0.1,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.4 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.9 agent: Sure,",
+   "445.1 caller: Okay, thanks.",
+   "445.2 agent: I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "454.0 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.638,
+    445.055,
+    453.986
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "disallow_interruptions",
+  "speaks": 0.5,
+  "handed_over": true,
+  "asked": [],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.4 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.9 agent: Sure, I'm",
+   "445.4 caller: Okay, thanks.",
+   "445.7 agent: putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "454.0 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.636,
+    445.441,
+    453.969
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "disallow_interruptions",
+  "speaks": 0.9,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.4 agent: Front desk, how can I help",
+   "441.6 caller: I have a question about my bill.",
+   "444.9 agent: Sure, I'm putting",
+   "445.8 caller: Okay, thanks.",
+   "446.0 agent: you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "454.0 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.64,
+    445.841,
+    453.999
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "disallow_interruptions",
+  "speaks": 1.3,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.4 agent: Front desk, how can I help",
+   "441.7 caller: I have a question about my bill.",
+   "445.0 agent: Sure, I'm putting you",
+   "446.3 caller: Okay, thanks.",
+   "446.6 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "454.0 caller: Goodbye.",
+   "454.9 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.669,
+    446.273,
+    454.023
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "disallow_interruptions",
+  "speaks": 2.0,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.4 agent: Front desk, how can I help",
+   "441.7 caller: I have a question about my bill.",
+   "444.9 agent: Sure, I'm putting you through to",
+   "447.0 caller: Okay, thanks.",
+   "447.1 agent: our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "454.0 caller: Goodbye.",
+   "454.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.664,
+    446.969,
+    454.007
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "disallow_interruptions",
+  "speaks": 2.7,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.4 agent: Front desk, how can I help",
+   "441.7 caller: I have a question about my bill.",
+   "445.0 agent: Sure, I'm putting you through to our billing",
+   "447.7 caller: Okay, thanks.",
+   "448.0 agent: team now, please stay on the line. You're welcome Billing, how can I help",
+   "454.0 caller: Goodbye.",
+   "454.9 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.674,
+    447.678,
+    454.018
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise",
+  "way": "disallow_interruptions",
+  "speaks": 3.4,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "439.4 agent: Front desk, how can I help",
+   "441.7 caller: I have a question about my bill.",
+   "445.0 agent: Sure, I'm putting you through to our billing team now,",
+   "448.4 caller: Okay, thanks.",
+   "448.8 agent: please stay on the line. You're welcome Billing, how can I help",
+   "454.0 caller: Goodbye.",
+   "454.9 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    441.713,
+    448.419,
+    454.038
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "as documented",
+  "speaks": 0.1,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.2 agent: Front desk, how can I help",
+   "444.4 caller: I have a question about my bill.",
+   "447.7 agent: Sure,",
+   "447.9 caller: Okay, thanks.",
+   "448.0 agent: I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.7 caller: Goodbye.",
+   "457.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.444,
+    447.852,
+    456.74
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "as documented",
+  "speaks": 0.5,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.2 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.7 agent: Sure, I'm",
+   "448.3 caller: Okay, thanks.",
+   "448.5 agent: putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.8 caller: Goodbye.",
+   "457.6 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.451,
+    448.255,
+    456.782
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "as documented",
+  "speaks": 0.9,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.2 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.7 agent: Sure, I'm putting",
+   "448.7 caller: Okay, thanks.",
+   "448.8 agent: you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.8 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.465,
+    448.666,
+    456.836
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "as documented",
+  "speaks": 1.3,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.2 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.8 agent: Sure, I'm putting you",
+   "449.1 caller: Okay, thanks.",
+   "449.4 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.8 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.49,
+    449.096,
+    456.847
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "as documented",
+  "speaks": 2.0,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.2 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.8 agent: Sure, I'm putting you through to",
+   "449.8 caller: Okay, thanks.",
+   "449.9 agent: our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.8 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.497,
+    449.797,
+    456.839
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "as documented",
+  "speaks": 2.7,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.2 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.8 agent: Sure, I'm putting you through to our billing",
+   "450.5 caller: Okay, thanks.",
+   "450.8 agent: team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.9 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.511,
+    450.516,
+    456.853
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "as documented",
+  "speaks": 3.4,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.2 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.8 agent: Sure, I'm putting you through to our billing team now,",
+   "451.2 caller: Okay, thanks.",
+   "451.6 agent: please stay on the line. You're welcome Billing, how can I help",
+   "456.8 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.512,
+    451.215,
+    456.822
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "disallow_interruptions",
+  "speaks": 0.1,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.2 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.8 agent: Sure,",
+   "447.9 caller: Okay, thanks.",
+   "448.1 agent: I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.8 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.508,
+    447.909,
+    456.847
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "disallow_interruptions",
+  "speaks": 0.5,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.3 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.8 agent: Sure, I'm",
+   "448.3 caller: Okay, thanks.",
+   "448.6 agent: putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.9 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.527,
+    448.344,
+    456.864
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "disallow_interruptions",
+  "speaks": 0.9,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.3 agent: Front desk, how can I help",
+   "444.5 caller: I have a question about my bill.",
+   "447.8 agent: Sure, I'm putting",
+   "448.7 caller: Okay, thanks.",
+   "448.9 agent: you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.9 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.539,
+    448.736,
+    456.89
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "disallow_interruptions",
+  "speaks": 1.3,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.3 agent: Front desk, how can I help",
+   "444.6 caller: I have a question about my bill.",
+   "447.9 agent: Sure, I'm putting you",
+   "449.2 caller: Okay, thanks.",
+   "449.5 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.9 caller: Goodbye.",
+   "457.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.581,
+    449.192,
+    456.939
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "disallow_interruptions",
+  "speaks": 2.0,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.3 agent: Front desk, how can I help",
+   "444.6 caller: I have a question about my bill.",
+   "447.9 agent: Sure, I'm putting you through to",
+   "449.9 caller: Okay, thanks.",
+   "450.0 agent: our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.9 caller: Goodbye.",
+   "457.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.584,
+    449.891,
+    456.93
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "disallow_interruptions",
+  "speaks": 2.7,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.3 agent: Front desk, how can I help",
+   "444.6 caller: I have a question about my bill.",
+   "447.9 agent: Sure, I'm putting you through to our billing",
+   "450.6 caller: Okay, thanks.",
+   "450.8 agent: team now, please stay on the line. You're welcome Billing, how can I help",
+   "456.9 caller: Goodbye.",
+   "457.7 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.591,
+    450.592,
+    456.875
+   ]
+  }
+ },
+ {
+  "verdict": "listening noise, boundary off",
+  "way": "disallow_interruptions",
+  "speaks": 3.4,
+  "handed_over": true,
+  "asked": [
+   "listening noise"
+  ],
+  "output": [
+   "Transferring."
+  ],
+  "lines": [
+   "442.3 agent: Front desk, how can I help",
+   "444.6 caller: I have a question about my bill.",
+   "447.9 agent: Sure, I'm putting you through to our billing team now,",
+   "451.3 caller: Okay, thanks.",
+   "451.7 agent: please stay on the line. You're welcome Billing, how can I help",
+   "456.9 caller: Goodbye.",
+   "457.8 hangup: {'who': 'caller'}"
+  ],
+  "ev": {
+   "agent_start": [],
+   "caller_start": [
+    444.598,
+    451.306,
+    456.926
+   ]
+  }
+ }
+]

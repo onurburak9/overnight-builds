@@ -1,0 +1,2452 @@
+[
+[
+"how are my legs",
+"How are my legs?",
+"level",
+"legs",
+"ask_dev.json"
+],
+[
+"what's my back score",
+"What's my back score?",
+"level",
+"back",
+"ask_dev.json"
+],
+[
+"how is my chest doing",
+"How is my chest doing?",
+"level",
+"upper",
+"ask_dev.json"
+],
+[
+"chest and shoulders",
+"Test and shoulders",
+"level",
+"upper",
+"ask_dev.json"
+],
+[
+"how's my core",
+"How's my core?",
+"level",
+"core",
+"ask_dev.json"
+],
+[
+"what's my engine",
+"What's my engine?",
+"level",
+"engine",
+"ask_dev.json"
+],
+[
+"how is my endurance",
+"How was my endurance?",
+"level",
+"endurance",
+"ask_dev.json"
+],
+[
+"explorer score",
+"Explorer score",
+"level",
+"explorer",
+"ask_dev.json"
+],
+[
+"how consistent am i",
+"How consistent am I?",
+"level",
+"consistency",
+"ask_dev.json"
+],
+[
+"what's my streak like",
+"What's my street like?",
+"level",
+"consistency",
+"ask_dev.json"
+],
+[
+"how are my abs",
+"How are my abs?",
+"level",
+"core",
+"ask_dev.json"
+],
+[
+"how fit is my cardio",
+"How fit is my cardio?",
+"level",
+"engine",
+"ask_dev.json"
+],
+[
+"when were my legs best",
+"when we're my legs best.",
+"best",
+"legs",
+"ask_dev.json"
+],
+[
+"when did my endurance peak",
+"when they might during speed.",
+"best",
+"endurance",
+"ask_dev.json"
+],
+[
+"what's my highest back ever",
+"What's my highest back ever?",
+"best",
+"back",
+"ask_dev.json"
+],
+[
+"what would it take to get legs to 7",
+"What would it take to get legs to 7?",
+"take",
+"legs",
+"ask_dev.json"
+],
+[
+"how do i get my back to eight",
+"How do I get my back to 8",
+"take",
+"back",
+"ask_dev.json"
+],
+[
+"what would it take to raise my core",
+"what would it take to raise my core?",
+"take",
+"core",
+"ask_dev.json"
+],
+[
+"how can i get my engine back up",
+"How can I get my engine back up?",
+"take",
+"engine",
+"ask_dev.json"
+],
+[
+"how many push days to get chest to 9",
+"How many push days to get chest to nine?",
+"take",
+"upper",
+"ask_dev.json"
+],
+[
+"how was my week",
+"How was my week?",
+"week",
+null,
+"ask_dev.json"
+],
+[
+"what did i do this week",
+"What did I do this week?",
+"week",
+null,
+"ask_dev.json"
+],
+[
+"weekly recap",
+"weekly recap",
+"week",
+null,
+"ask_dev.json"
+],
+[
+"recap my week please",
+"recap my week please",
+"week",
+null,
+"ask_dev.json"
+],
+[
+"what should i work on",
+"What should I work on?",
+"nudge",
+null,
+"ask_dev.json"
+],
+[
+"what's slipping",
+"What's slipping?",
+"nudge",
+null,
+"ask_dev.json"
+],
+[
+"what fell the most",
+"What fell the most?",
+"nudge",
+null,
+"ask_dev.json"
+],
+[
+"what needs work",
+"What needs work?",
+"nudge",
+null,
+"ask_dev.json"
+],
+[
+"how do my legs compare to a month ago",
+"How do my legs compare to a month ago?",
+"compare",
+"legs",
+"ask_dev.json"
+],
+[
+"is my back up since last month",
+"is my backup since last month.",
+"compare",
+"back",
+"ask_dev.json"
+],
+[
+"compare my endurance to 3 months ago",
+"Compare my endurance to 3 months ago.",
+"compare",
+"endurance",
+"ask_dev.json"
+],
+[
+"has my core gone down in the last 4 weeks",
+"Has my core gone down in the last four weeks?",
+"compare",
+"core",
+"ask_dev.json"
+],
+[
+"what time is it",
+"with IMISIT",
+"unknown",
+null,
+"ask_dev.json"
+],
+[
+"set a timer",
+"Set a timer.",
+"unknown",
+null,
+"ask_dev.json"
+],
+[
+"hello",
+"Hello",
+"unknown",
+null,
+"ask_dev.json"
+],
+[
+"how's my lower body",
+"How's my lower body",
+"level",
+"legs",
+"ask_dev.json"
+],
+[
+"how's my upper body",
+"How's my upper body?",
+"level",
+"upper",
+"ask_dev.json"
+],
+[
+"hows my running",
+"Has my running?",
+"level",
+"engine",
+"ask_dev.json"
+],
+[
+"how many trips have i taken",
+"How many trips have I taken? //",
+"level",
+"explorer",
+"ask_dev.json"
+],
+[
+"what would it take to get my ride endurance to 5",
+"What would it take to get my ride endurance to 5?",
+"take",
+"endurance",
+"ask_dev.json"
+],
+[
+"how's my upper body looking",
+"How's my upper body looking?",
+"level",
+"upper",
+"ask_heldout.json"
+],
+[
+"rate my shoulders",
+"Rate my shoulders.",
+"level",
+"upper",
+"ask_heldout.json"
+],
+[
+"where do my lats stand",
+"or do my lat stand.",
+"level",
+"back",
+"ask_heldout.json"
+],
+[
+"is my lower body any good right now",
+"Is my lower body any good right now?",
+"level",
+"legs",
+"ask_heldout.json"
+],
+[
+"give me my abs number",
+"Give me my abs number.",
+"level",
+"core",
+"ask_heldout.json"
+],
+[
+"what is my cardio at",
+"What is my cardio at?",
+"level",
+"engine",
+"ask_heldout.json"
+],
+[
+"hows my stamina",
+"How's my stamina?",
+"level",
+"endurance",
+"ask_heldout.json"
+],
+[
+"how adventurous have i been",
+"How adventurous have I been.",
+"level",
+"explorer",
+"ask_heldout.json"
+],
+[
+"am i being consistent",
+"and I being consistent.",
+"level",
+"consistency",
+"ask_heldout.json"
+],
+[
+"when was my back at its strongest",
+"when was my back at its strongest.",
+"best",
+"back",
+"ask_heldout.json"
+],
+[
+"what was my best week for legs",
+"What was my death week for legs?",
+"best",
+"legs",
+"ask_heldout.json"
+],
+[
+"when did my endurance top out",
+"When did my endurance top out?",
+"best",
+"endurance",
+"ask_heldout.json"
+],
+[
+"what's the most my core has ever been",
+"What's the most my core has ever been",
+"best",
+"core",
+"ask_heldout.json"
+],
+[
+"what do i need to do to get my chest to eight",
+"What do I need to do to get my chest to eight?",
+"take",
+"upper",
+"ask_heldout.json"
+],
+[
+"how many leg days to reach seven",
+"How many lake days to reach southern?",
+"take",
+"legs",
+"ask_heldout.json"
+],
+[
+"how would i get my engine up to 6",
+"How would I get my engine up to 6?",
+"take",
+"engine",
+"ask_heldout.json"
+],
+[
+"what would it take to raise my back",
+"What would it take to raise my back?",
+"take",
+"back",
+"ask_heldout.json"
+],
+[
+"how do i bring my endurance back",
+"How do I bring my endurance back?",
+"take",
+"endurance",
+"ask_heldout.json"
+],
+[
+"sum up my week",
+"I'm up my week",
+"week",
+null,
+"ask_heldout.json"
+],
+[
+"what did i get done the last seven days",
+"What did I get done the last seven days?",
+"week",
+null,
+"ask_heldout.json"
+],
+[
+"give me this week's summary",
+"Give me this week's summary.",
+"week",
+null,
+"ask_heldout.json"
+],
+[
+"what's dropping off",
+"What's dropping off?",
+"nudge",
+null,
+"ask_heldout.json"
+],
+[
+"which area needs attention",
+"which area needs attention.",
+"nudge",
+null,
+"ask_heldout.json"
+],
+[
+"what should i train next",
+"What should I train next?",
+"nudge",
+null,
+"ask_heldout.json"
+],
+[
+"anything slipping lately",
+"anything slipping lately.",
+"nudge",
+null,
+"ask_heldout.json"
+],
+[
+"how do my legs compare with last month",
+"How do my legs compare with last month?",
+"compare",
+"legs",
+"ask_heldout.json"
+],
+[
+"is my back better than three months ago",
+"is my back better than three months ago.",
+"compare",
+"back",
+"ask_heldout.json"
+],
+[
+"has my cardio gone down since a month ago",
+"as my cardio gone down since a month ago.",
+"compare",
+"engine",
+"ask_heldout.json"
+],
+[
+"compare my core to six weeks ago",
+"Compare my court to six weeks ago.",
+"compare",
+"core",
+"ask_heldout.json"
+],
+[
+"how's my court",
+"How's my court?",
+"level",
+"core",
+"ask_heldout.json"
+],
+[
+"hows my corps doing",
+"How's my core doing?",
+"level",
+"core",
+"ask_heldout.json"
+],
+[
+"what would it take to get my leg score to seven",
+"What would it take to get my legs scored to 7?",
+"take",
+"legs",
+"ask_heldout.json"
+],
+[
+"play me a song",
+"Play me a song",
+"unknown",
+null,
+"ask_heldout.json"
+],
+[
+"what's the weather tomorrow",
+"What's the weather tomorrow?",
+"unknown",
+null,
+"ask_heldout.json"
+],
+[
+"how many calories did i burn",
+"How many calories did I burn?",
+"unknown",
+null,
+"ask_heldout.json"
+],
+[
+"tell me about my push muscles",
+"Tell me about my Prish muscles.",
+"level",
+"upper",
+"ask_heldout.json"
+],
+[
+"how strong are my quads",
+"How strong are my quads?",
+"level",
+"legs",
+"ask_heldout.json"
+],
+[
+"when were my rides best",
+"when were my rides best?",
+"best",
+"endurance",
+"ask_heldout.json"
+],
+[
+"what's my running like versus two months back",
+"What's my running like versus two months back?",
+"compare",
+"engine",
+"ask_heldout.json"
+],
+[
+"what's my weakest area",
+"What's my week hysteria?",
+"nudge",
+null,
+"ask_heldout.json"
+],
+[
+"how are my legs looking",
+"How are my legs looking?",
+"level",
+"legs",
+"ask_blind.json"
+],
+[
+"hey whats my upper body score right now",
+"Hey what's my upper body score right now?",
+"level",
+"upper",
+"ask_blind.json"
+],
+[
+"um how's my back doing these days",
+"I'm house my back doing these days.",
+"level",
+"back",
+"ask_blind.json"
+],
+[
+"where am i at on core",
+"Where am I at on court?",
+"level",
+"core",
+"ask_blind.json"
+],
+[
+"how strong is my engine at the moment",
+"How strong is my engine at the moment?",
+"level",
+"engine",
+"ask_blind.json"
+],
+[
+"give me my endurance number",
+"Give me my endurance number.",
+"level",
+"endurance",
+"ask_blind.json"
+],
+[
+"what's my explore score",
+"What my Explored Score?",
+"level",
+"explorer",
+"ask_blind.json"
+],
+[
+"how consistent have i been lately",
+"How consistent have I been lately?",
+"level",
+"consistency",
+"ask_blind.json"
+],
+[
+"how's my cheston shoulders",
+"How's my chest and shoulders?",
+"level",
+"upper",
+"ask_blind.json"
+],
+[
+"when were my legs at their best",
+"We were my lace at their best.",
+"best",
+"legs",
+"ask_blind.json"
+],
+[
+"what's the highest my cardio has ever been",
+"What's the highest my cardio has ever been?",
+"best",
+"engine",
+"ask_blind.json"
+],
+[
+"um when did i peak on endurance",
+"Um, when did I peak on endurance?",
+"best",
+"endurance",
+"ask_blind.json"
+],
+[
+"what was my all time best for core",
+"What was my all time best for core?",
+"best",
+"core",
+"ask_blind.json"
+],
+[
+"when was my back strongest",
+"when was my back strongest.",
+"best",
+"back",
+"ask_blind.json"
+],
+[
+"what's my record consistency score",
+"What's my record consistency score?",
+"best",
+"consistency",
+"ask_blind.json"
+],
+[
+"hey when was i exploring the most",
+"Hey when was I exploring the most?",
+"best",
+"explorer",
+"ask_blind.json"
+],
+[
+"highest upper body i ever hit",
+"highest upper body eye ever hit.",
+"best",
+"upper",
+"ask_blind.json"
+],
+[
+"are my legs better than a month ago",
+"Are my legs better than a month ago?",
+"compare",
+"legs",
+"ask_blind.json"
+],
+[
+"how does my engine compare to three months back",
+"How does my engine compare to three months back?",
+"compare",
+"engine",
+"ask_blind.json"
+],
+[
+"is my core up or down since last month",
+"is my core up or down since last month.",
+"compare",
+"core",
+"ask_blind.json"
+],
+[
+"um compared to like two months ago how's my back",
+"I'm compared to like two months ago how's my back?",
+"compare",
+"back",
+"ask_blind.json"
+],
+[
+"did my endurance drop since the summer",
+"Did my endurance drop since the summer.",
+"compare",
+"endurance",
+"ask_blind.json"
+],
+[
+"am i more consistent now than six weeks ago",
+"Am I more consistent now than six weeks ago?",
+"compare",
+"consistency",
+"ask_blind.json"
+],
+[
+"upper body now versus ninety days ago",
+"Upper body now vs 90 days ago.",
+"compare",
+"upper",
+"ask_blind.json"
+],
+[
+"have i explored more than i did a month ago",
+"Have I explored more than I did a month ago?",
+"compare",
+"explorer",
+"ask_blind.json"
+],
+[
+"what would it take to get my legs to an eight",
+"What would it take to get my legs to an eight?",
+"take",
+"legs",
+"ask_blind.json"
+],
+[
+"how many workouts a week to bump my core up",
+"How many workouts we need to bump my core up?",
+"take",
+"core",
+"ask_blind.json"
+],
+[
+"hey how do i get my engine to nine",
+"Hey, how do I get my engine to",
+"take",
+"engine",
+"ask_blind.json"
+],
+[
+"what do i need to do to raise my back score",
+"What do I need to do to raise my back score?",
+"take",
+"back",
+"ask_blind.json"
+],
+[
+"how many rides a week to push endurance to seven",
+"How many rides a week to push endurance to seven?",
+"take",
+"endurance",
+"ask_blind.json"
+],
+[
+"um what would it take to be more consistent",
+"on what would it take to be more consistent.",
+"take",
+"consistency",
+"ask_blind.json"
+],
+[
+"how often should i lift to get upper body up to six",
+"How often should I lift to get upper body up to 6?",
+"take",
+"upper",
+"ask_blind.json"
+],
+[
+"what would get my explorer score to a ten",
+"What would get my Explorer score to attend?",
+"take",
+"explorer",
+"ask_blind.json"
+],
+[
+"how'd my week go",
+"Have my week go",
+"week",
+null,
+"ask_blind.json"
+],
+[
+"give me a recap of last week",
+"Give me a recap of last week.",
+"week",
+null,
+"ask_blind.json"
+],
+[
+"um what did i do this past week",
+"And what did I do this last week?",
+"week",
+null,
+"ask_blind.json"
+],
+[
+"hey summarize my last seven days",
+"Hey summarize my last seven days.",
+"week",
+null,
+"ask_blind.json"
+],
+[
+"how was last week overall",
+"How it was last week overall.",
+"week",
+null,
+"ask_blind.json"
+],
+[
+"week in review please",
+"We can review please.",
+"week",
+null,
+"ask_blind.json"
+],
+[
+"what's the rundown on my week",
+"What's the rundown on my week?",
+"week",
+null,
+"ask_blind.json"
+],
+[
+"was last week a good one",
+"was last week a good one.",
+"week",
+null,
+"ask_blind.json"
+],
+[
+"what should i work on",
+"What should I work on?",
+"nudge",
+null,
+"ask_blind.json"
+],
+[
+"which trait is slipping",
+"would trait is slipping.",
+"nudge",
+null,
+"ask_blind.json"
+],
+[
+"hey what am i neglecting",
+"Hey what am I neglecting?",
+"nudge",
+null,
+"ask_blind.json"
+],
+[
+"um where am i falling behind",
+"I'm where my falling behind.",
+"nudge",
+null,
+"ask_blind.json"
+],
+[
+"what's my weakest area right now",
+"What's my weakest area right now?",
+"nudge",
+null,
+"ask_blind.json"
+],
+[
+"anything i should focus on this week",
+"Anything I should focus on this week.",
+"nudge",
+null,
+"ask_blind.json"
+],
+[
+"what's dropping off",
+"was dropping off.",
+"nudge",
+null,
+"ask_blind.json"
+],
+[
+"tell me what needs attention",
+"Tell me what needs attention.",
+"nudge",
+null,
+"ask_blind.json"
+],
+[
+"how many calories did i burn yesterday",
+"How many calories did I burn yesterday?",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"what's my resting heart rate",
+"What's my resting heart rate?",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"how did i sleep last night",
+"How did I sleep last night?",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"is it gonna rain tomorrow",
+"Is it gonna rain tomorrow?",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"um play some music",
+"and play some music.",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"what's my vo two max",
+"What's my vote to Max?",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"how much do i weigh",
+"How much do I weigh?",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"hey set a timer for ten minutes",
+"a set of timer for 10 minutes.",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"what's my average heart rate on runs",
+"What's my average heart rate on runs?",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"how many steps today",
+"How many steps today?",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"tell me a joke",
+"Tell me a joke.",
+"unknown",
+null,
+"ask_blind.json"
+],
+[
+"um so how are my legs looking these days",
+"I'm so how are my legs looking these days?",
+"level",
+"legs",
+"ask_blind2.json"
+],
+[
+"i was wondering where my core is at right now like what number",
+"I was wondering where my core is at right now like what number.",
+"level",
+"core",
+"ask_blind2.json"
+],
+[
+"whats my upper body score at the moment chest and shoulders i mean",
+"What's my upper body's score at the moment chest and shoulders I need?",
+"level",
+"upper",
+"ask_blind2.json"
+],
+[
+"do you think my engine is any good right now",
+"Do you think my engine is any good right now?",
+"level",
+"engine",
+"ask_blind2.json"
+],
+[
+"hey so uh how consistent have i been lately whats that one at",
+"Hey, so will how consistent have I been lately what's there want.",
+"level",
+"consistency",
+"ask_blind2.json"
+],
+[
+"how's my explore score doing currently",
+"How's my Explore score doing currently?",
+"level",
+"explorer",
+"ask_blind2.json"
+],
+[
+"just got back from the gym how is my back doing now",
+"Just got back from the gym, how's my back to and",
+"level",
+"back",
+"ask_blind2.json"
+],
+[
+"what's my endurance number sitting at",
+"What's my endurance number sitting at?",
+"level",
+"endurance",
+"ask_blind2.json"
+],
+[
+"when was my engine the highest ever",
+"When was my engine the highest ever?",
+"best",
+"engine",
+"ask_blind2.json"
+],
+[
+"i was wondering what my best ever legs score was and when",
+"I was wondering what my best ever lakes score was and when.",
+"best",
+"legs",
+"ask_blind2.json"
+],
+[
+"whats the record for my endurance like the peak",
+"What's the record for my endurance like the peak?",
+"best",
+"endurance",
+"ask_blind2.json"
+],
+[
+"um when did my back peak",
+"I'm when did my back peek.",
+"best",
+"back",
+"ask_blind2.json"
+],
+[
+"what was the most consistent i have ever been",
+"What was the most consistent I have ever been?",
+"best",
+"consistency",
+"ask_blind2.json"
+],
+[
+"when was my upper body at its strongest point",
+"when was my upper body at its strongest point.",
+"best",
+"upper",
+"ask_blind2.json"
+],
+[
+"do you know when my explorer thing was at its top like during that trip maybe",
+"Do you know when I explore a thing was at its top like during that trip maybe?",
+"best",
+"explorer",
+"ask_blind2.json"
+],
+[
+"what's my all time high for core",
+"with my all time high for core.",
+"best",
+"core",
+"ask_blind2.json"
+],
+[
+"is my core better now than it was like three months ago",
+"Is my core better now than it was like three months ago?",
+"compare",
+"core",
+"ask_blind2.json"
+],
+[
+"how does my engine compare to last summer",
+"How does my engine compare to last summer?",
+"compare",
+"engine",
+"ask_blind2.json"
+],
+[
+"i was wondering if my legs are stronger than back in january",
+"I was wondering if my legs hurt stronger than back in January.",
+"compare",
+"legs",
+"ask_blind2.json"
+],
+[
+"compared to a year ago am i more consistent or less",
+"compared to a year ago and I'm more consistent or less.",
+"compare",
+"consistency",
+"ask_blind2.json"
+],
+[
+"has my endurance gone up or down since like six weeks ago",
+"Has my endurance gone upward down since like six weeks ago?",
+"compare",
+"endurance",
+"ask_blind2.json"
+],
+[
+"is my back score higher than it was two months back",
+"His my back score higher than it was two months back.",
+"compare",
+"back",
+"ask_blind2.json"
+],
+[
+"how's my upper now versus last fall",
+"How's my upper now versus last fall?",
+"compare",
+"upper",
+"ask_blind2.json"
+],
+[
+"am i exploring more than i was this time last year",
+"Am I exploring more than I was this time last year?",
+"compare",
+"explorer",
+"ask_blind2.json"
+],
+[
+"what would it take to get my legs to an eight",
+"What would it take to get my legs to an eight",
+"take",
+"legs",
+"ask_blind2.json"
+],
+[
+"how many workouts a week do i need to bump up my engine",
+"How many workouts a week do I need to bump up my engine?",
+"take",
+"engine",
+"ask_blind2.json"
+],
+[
+"i was wondering what it would take to raise my core to like seven",
+"I was wondering what it would take to raise my core to like 7.",
+"take",
+"core",
+"ask_blind2.json"
+],
+[
+"if i wanted my upper body at a nine how many sessions per week would that be",
+"If I wanted my upper body at a nine, how many sessions per week would that be?",
+"take",
+"upper",
+"ask_blind2.json"
+],
+[
+"what do i gotta do to get my back up to six",
+"What do I gotta do to get my back up to six?",
+"take",
+"back",
+"ask_blind2.json"
+],
+[
+"how often should i do long rides to push my endurance to ten",
+"How often should I do long rides to push my endurance to 10?",
+"take",
+"endurance",
+"ask_blind2.json"
+],
+[
+"what would it take to improve my consistency score",
+"What would it take to improve my consistency score?",
+"take",
+"consistency",
+"ask_blind2.json"
+],
+[
+"um how many trips or new places a week to get explorer up to five",
+"How many trips or new places a week to get Explorer up to five?",
+"take",
+"explorer",
+"ask_blind2.json"
+],
+[
+"how did my week go",
+"How did my week go?",
+"week",
+null,
+"ask_blind2.json"
+],
+[
+"can you give me a recap of last week",
+"Can you give me a recap of last week?",
+"week",
+null,
+"ask_blind2.json"
+],
+[
+"so uh what did i do this past week overall",
+"So what did I do this past week overall?",
+"week",
+null,
+"ask_blind2.json"
+],
+[
+"i was wondering if you could sum up my last seven days",
+"I was wondering if you could sum up my last seven days.",
+"week",
+null,
+"ask_blind2.json"
+],
+[
+"how was last week for me training wise",
+"How was last week for me training wise?",
+"week",
+null,
+"ask_blind2.json"
+],
+[
+"give me the rundown on my week",
+"Give me the rundown on my week.",
+"week",
+null,
+"ask_blind2.json"
+],
+[
+"what'd my week look like um all in all",
+"With my week look like 'em all in all",
+"week",
+null,
+"ask_blind2.json"
+],
+[
+"quick wreck cap of the week please",
+"Wicret cap of the week please.",
+"week",
+null,
+"ask_blind2.json"
+],
+[
+"what should i work on next",
+"What should I work on next?",
+"nudge",
+null,
+"ask_blind2.json"
+],
+[
+"which of my traits is slipping",
+"which of my traits is slipping.",
+"nudge",
+null,
+"ask_blind2.json"
+],
+[
+"is there anything i'm falling behind on",
+"Is there anything I'm falling behind on?",
+"nudge",
+null,
+"ask_blind2.json"
+],
+[
+"do you think i'm neglecting something lately",
+"Do you think am neglecting something lately?",
+"nudge",
+null,
+"ask_blind2.json"
+],
+[
+"what's my weakest area right now that i should focus on",
+"What's my weakest area right now that I should focus on?",
+"nudge",
+null,
+"ask_blind2.json"
+],
+[
+"um where am i slacking",
+"I'm wearing my ice lacking",
+"nudge",
+null,
+"ask_blind2.json"
+],
+[
+"what needs the most attention this week",
+"What needs the most attention this week?",
+"nudge",
+null,
+"ask_blind2.json"
+],
+[
+"which one is dropping off that i should fix",
+"which one is dropping off that I should fix.",
+"nudge",
+null,
+"ask_blind2.json"
+],
+[
+"how many calories did i burn today",
+"How many calories did I burn today?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"what was my heart rate on that run",
+"What was my heart rate on that run?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"how did i sleep last night",
+"How did I sleep last night?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"what's my average pace for a five k",
+"What's my average piece for 5k?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"how much do i weigh now compared to last month",
+"How much do I weigh now compared to last month?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"what's my vo two max",
+"What's my V02 Max?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"is it gonna rain tomorrow i want to go for a run",
+"Is it gonna rain tomorrow I want to go for a run?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"play some music for my cool down",
+"Lay some music for my cool down.",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"my lower back hurts after deadlifts what should i do",
+"My lower back hurts after dead lives, what should I do?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"call me back in ten minutes",
+"Call me back in 10 minutes.",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"how many steps did i get when i got back home",
+"How many steps did I get when I go back home?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"what's a good recipe for after leg day",
+"What's a good recipe for after midday?",
+"unknown",
+null,
+"ask_blind2.json"
+],
+[
+"legs score",
+"Let's go.",
+"level",
+"legs",
+"ask_blind3.json"
+],
+[
+"hey so like how is my upper body doing these days chest and shoulders i mean",
+"Hey so like how is my upper body doing these days chest and shoulders I mean.",
+"level",
+"upper",
+"ask_blind3.json"
+],
+[
+"what is my consistent now",
+"What is my consistent now?",
+"level",
+"consistency",
+"ask_blind3.json"
+],
+[
+"how's my engine looking i've been trying to get back into it",
+"How's my engine looking I've been trying to get back into it?",
+"level",
+"engine",
+"ask_blind3.json"
+],
+[
+"core",
+"4",
+"level",
+"core",
+"ask_blind3.json"
+],
+[
+"tell me how good is my explorer number please",
+"Tell me how good is my Explorer number please.",
+"level",
+"explorer",
+"ask_blind3.json"
+],
+[
+"okay so what's my back at right now i'm just curious",
+"Okay so what's my back right now and just curious?",
+"level",
+"back",
+"ask_blind3.json"
+],
+[
+"how is the endurance um sorry the lane merge okay how is the endurance",
+"How is the endurance? I'm sorry, the lane merge okay. How is the endurance?",
+"level",
+"endurance",
+"ask_blind3.json"
+],
+[
+"when was my legs highest",
+"When was my lake's highest",
+"best",
+"legs",
+"ask_blind3.json"
+],
+[
+"what's the best my cardio has ever been",
+"What's the best my cardio has ever been?",
+"best",
+"engine",
+"ask_blind3.json"
+],
+[
+"record for back",
+"record for bat.",
+"best",
+"back",
+"ask_blind3.json"
+],
+[
+"omg when did i peak on the explorer thing was it that trip to utah",
+"\"Om. Gee, when did I peek on the explore thing? Was it that trip to Utah?\"",
+"best",
+"explorer",
+"ask_blind3.json"
+],
+[
+"what was my most consistent stretch ever",
+"What was my most consistent stretch ever?",
+"best",
+"consistency",
+"ask_blind3.json"
+],
+[
+"when my upper was the most high",
+"when my upper was the most high.",
+"best",
+"upper",
+"ask_blind3.json"
+],
+[
+"peak endurance",
+"He conderance.",
+"best",
+"endurance",
+"ask_blind3.json"
+],
+[
+"what's the all time high on my core score",
+"What's the all time high on my course score?",
+"best",
+"core",
+"ask_blind3.json"
+],
+[
+"legs now versus three months ago",
+"legs now versus three months ago.",
+"compare",
+"legs",
+"ask_blind3.json"
+],
+[
+"is my core better then it was last summer",
+"Is my core better than it was last summer?",
+"compare",
+"core",
+"ask_blind3.json"
+],
+[
+"how does my engine compare to like back in january when i was running a ton",
+"How does my engine compare the light back in January when I was running a ton?",
+"compare",
+"engine",
+"ask_blind3.json"
+],
+[
+"endurance this month compared to the same time last year",
+"Endurance this month compared to the same time last year.",
+"compare",
+"endurance",
+"ask_blind3.json"
+],
+[
+"my back is it more strong now or before christmas",
+"My back is it more strong now or before Christmas.",
+"compare",
+"back",
+"ask_blind3.json"
+],
+[
+"am i more of an explorer now than i was in the spring be honest",
+"Am I more of an explorer now than I was in the spring, be honest?",
+"compare",
+"explorer",
+"ask_blind3.json"
+],
+[
+"upper body today versus six weeks ago",
+"Upper body today versus six weeks ago.",
+"compare",
+"upper",
+"ask_blind3.json"
+],
+[
+"was i more consistent a year ago or hold on one sec yeah a year ago or now",
+"Was I more consistent a year ago or hold on one sec yeah a year ago or now?",
+"compare",
+"consistency",
+"ask_blind3.json"
+],
+[
+"what would it take to get legs to eight",
+"What would it take to get legs to eat?",
+"take",
+"legs",
+"ask_blind3.json"
+],
+[
+"how many workouts a week do i need for raise the upper",
+"How many workouts a week do I need for raise the upper?",
+"take",
+"upper",
+"ask_blind3.json"
+],
+[
+"what do i gotta do to push my core up to a seven",
+"What do I gotta do to push my core up to a 7?",
+"take",
+"core",
+"ask_blind3.json"
+],
+[
+"how many runs per week to get engine to nine",
+"How many runs per week to get engine to 9?",
+"take",
+"engine",
+"ask_blind3.json"
+],
+[
+"what would it take to bump endurance like a couple points",
+"but would it take to bump endurance like a couple points?",
+"take",
+"endurance",
+"ask_blind3.json"
+],
+[
+"how often should i train back to get it to six",
+"how often should I train back to get it to six?",
+"take",
+"back",
+"ask_blind3.json"
+],
+[
+"what does it take to get my consistency score up",
+"What does it take to get my consistency score out?",
+"take",
+"consistency",
+"ask_blind3.json"
+],
+[
+"how much trips i need for explorer to be ten",
+"How much trips I need for Explorer to be 10.",
+"take",
+"explorer",
+"ask_blind3.json"
+],
+[
+"how was my week",
+"How was my week",
+"week",
+null,
+"ask_blind3.json"
+],
+[
+"recap last week",
+"recap last week.",
+"week",
+null,
+"ask_blind3.json"
+],
+[
+"so give me the rundown on last week how'd i do overall",
+"So give me the rundown on last week how'd I do overall.",
+"week",
+null,
+"ask_blind3.json"
+],
+[
+"what i did the last week summary",
+"What I did the last week summary.",
+"week",
+null,
+"ask_blind3.json"
+],
+[
+"weekly recap",
+"Weekly recap",
+"week",
+null,
+"ask_blind3.json"
+],
+[
+"walk me through my last seven days of training",
+"walked me through my last seven days of training.",
+"week",
+null,
+"ask_blind3.json"
+],
+[
+"how did last week go for me like overall not just running",
+"How did last week go for me like overall not just running?",
+"week",
+null,
+"ask_blind3.json"
+],
+[
+"can you tell me about my um the turn is coming up my week how was it",
+"Can you tell me about my \"um the turn\" is coming up my week, how was it",
+"week",
+null,
+"ask_blind3.json"
+],
+[
+"what should i work on",
+"What should I work on?",
+"nudge",
+null,
+"ask_blind3.json"
+],
+[
+"which one is slipping",
+"which one is slipping.",
+"nudge",
+null,
+"ask_blind3.json"
+],
+[
+"what am i neglecting lately be real with me",
+"What some iron neglecting lately be real with me.",
+"nudge",
+null,
+"ask_blind3.json"
+],
+[
+"which trait is going down the most",
+"which traders going down the most.",
+"nudge",
+null,
+"ask_blind3.json"
+],
+[
+"where am i falling behind",
+"Where am I falling behind?",
+"nudge",
+null,
+"ask_blind3.json"
+],
+[
+"what i should focus next",
+"what I should focus next.",
+"nudge",
+null,
+"ask_blind3.json"
+],
+[
+"anything dropping off that i should worry about",
+"anything dropping off that I should worry about.",
+"nudge",
+null,
+"ask_blind3.json"
+],
+[
+"give me a nudge what needs attention",
+"Give me a note what needs attention.",
+"nudge",
+null,
+"ask_blind3.json"
+],
+[
+"how many calories did i burn yesterday",
+"How many calories did I burn yesterday?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"my lower back hurts after deadlifts what should i do",
+"My lower back hurts after deadly foot should I do.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"what's my resting heart rate",
+"What's my resting heart rate?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"what was my pace on the last run",
+"What was my pace on the last run?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"play some music for my run",
+"Play some music for my run.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"remind me to stretch my legs at five",
+"remind me to stretch my legs at 5.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"i'll be right back",
+"I'll be right back.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"what shoes are good for my legs i have flat feet",
+"which shoes are good for my legs I have flat feet.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"how much weight have i lost this month",
+"How much weight have I lost this month?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"how did i sleep last night",
+"How did I see bless night?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"is it gonna rain tomorrow morning for the ride",
+"Is it gonna rain tomorrow morning for the ride?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"run that by me again",
+"Run that by me again.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"what should i eat before a long hike",
+"What should I eat before a long hike?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"my shoulder is clicking when i bench is that bad",
+"My shoulder is clicking when I bench is that bad.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"tell me a joke",
+"Tell me a joke",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"call me back in ten minutes",
+"Call me back in 10 minutes.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"which backpack should i buy for the trip",
+"which backpack should I buy for the trip?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"how many grams of protein for building chest",
+"How many grams of protein for building, chest?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"what's my heart rate zone two for the engine stuff",
+"What's my heart rate zone 2 for the engine stuff?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"i think i twisted my knee on the trail what do i do",
+"I think I twisted my knee on the trail, what do I do?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"ok thanks that's all",
+"Ok thanks that's all.",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"what's the core temperature i should keep when running in heat",
+"What's the core temperature I should keep when running in heat?",
+"unknown",
+null,
+"ask_blind3.json"
+],
+[
+"so like where am i at with pecs and delts these days",
+"to likeworm eye with pecs and delts these days.",
+"level",
+"upper",
+"ask_blind4.json"
+],
+[
+"hows my posterior chain looking not my legs i mean the lats and rhomboids",
+"How's my posterior chain looking not my legs I mean the lats and rhomboids?",
+"level",
+"back",
+"ask_blind4.json"
+],
+[
+"quads",
+"Quots",
+"level",
+"legs",
+"ask_blind4.json"
+],
+[
+"be honest is my midsection any good right now",
+"Be honest, is my next section any good right now.",
+"level",
+"core",
+"ask_blind4.json"
+],
+[
+"what kinda shape is my aerobic base in at the moment",
+"What kind of shape is my aerobic basin at the moment?",
+"level",
+"engine",
+"ask_blind4.json"
+],
+[
+"my stamina for the really long stuff where does that sit",
+"My stamina for the really long stuff, or does that sit?",
+"level",
+"endurance",
+"ask_blind4.json"
+],
+[
+"am i getting out and seeing new trails much or is that number low",
+"Am I getting out and seeing new trails much or is that number low?",
+"level",
+"explorer",
+"ask_blind4.json"
+],
+[
+"how regular have i been lately like do i actually show up",
+"How regular have I been lately like do I actually show up?",
+"level",
+"consistency",
+"ask_blind4.json"
+],
+[
+"whats the reading on my wheels",
+"What's the reading on my wheels?",
+"level",
+"legs",
+"ask_blind4.json"
+],
+[
+"when was i strongest up top",
+"with his eyes strongest up top.",
+"best",
+"upper",
+"ask_blind4.json"
+],
+[
+"whats the all time high on my back score",
+"was the all time high on my back score.",
+"best",
+"back",
+"ask_blind4.json"
+],
+[
+"peak abs when",
+"peak abs win.",
+"best",
+"core",
+"ask_blind4.json"
+],
+[
+"was there ever a month where my cardio was better than now and when was the top",
+"Was there ever a month where my cardio was better than now and when was the top?",
+"best",
+"engine",
+"ask_blind4.json"
+],
+[
+"i wanna know my personal best for the long haul stuff the big rides and hikes",
+"I want to know my personal best for the long haul of stuff the big rides and hikes.",
+"best",
+"endurance",
+"ask_blind4.json"
+],
+[
+"which stretch was i the most adventurous traveling around",
+"which stretch was I the most adventurous traveling around.",
+"best",
+"explorer",
+"ask_blind4.json"
+],
+[
+"what was my longest streak of not skipping weeks my record",
+"What was my longest streak of not skipping weeks my record?",
+"best",
+"consistency",
+"ask_blind4.json"
+],
+[
+"highest my leg day number ever got",
+"Highest my late day number ever got.",
+"best",
+"legs",
+"ask_blind4.json"
+],
+[
+"when did my shoulders max out",
+"when did my shoulders max out?",
+"best",
+"upper",
+"ask_blind4.json"
+],
+[
+"is my chest better or worse than it was back in the summer",
+"is my chest better or worse than it was back in the summer.",
+"compare",
+"upper",
+"ask_blind4.json"
+],
+[
+"compared to last year am i any less wobbly in the core",
+"compared to last year, am I at any less wobbly in the core?",
+"compare",
+"core",
+"ask_blind4.json"
+],
+[
+"my running lungs now versus march",
+"My running lungs now versus March.",
+"compare",
+"engine",
+"ask_blind4.json"
+],
+[
+"did my back slip since the spring or nah",
+"I did my back slip since the spring or no.",
+"compare",
+"back",
+"ask_blind4.json"
+],
+[
+"legs today vs three months ago",
+"Lakesidevius three months ago.",
+"compare",
+"legs",
+"ask_blind4.json"
+],
+[
+"am i doing more far away trips than i was before the move",
+"Am I doing more far away trips than I was before the move?",
+"compare",
+"explorer",
+"ask_blind4.json"
+],
+[
+"i feel like my long efforts used to be way stronger in august is that true",
+"I feel like my long effort used to be way stronger in August is that true.",
+"compare",
+"endurance",
+"ask_blind4.json"
+],
+[
+"how does my showing up every week stack up against january",
+"How does my showing up every week stack up against January?",
+"compare",
+"consistency",
+"ask_blind4.json"
+],
+[
+"has my engine not improved at all since the half marathon",
+"as my engine not improved at all since the half marathon.",
+"compare",
+"engine",
+"ask_blind4.json"
+],
+[
+"what would it take to get my arms and chest to an eight",
+"What would it take to get my arms and chest to an eight?",
+"take",
+"upper",
+"ask_blind4.json"
+],
+[
+"how many sessions a week to bump back up",
+"How many sessions a week to bump back up?",
+"take",
+"back",
+"ask_blind4.json"
+],
+[
+"get legs to nine how",
+"Get legs tonight, how?",
+"take",
+"legs",
+"ask_blind4.json"
+],
+[
+"if i want a stronger core how often should i be hitting it",
+"If I want a stronger core, how often should I be hitting it?",
+"take",
+"core",
+"ask_blind4.json"
+],
+[
+"whats the plan to push my cardio score up a couple points",
+"What's the plan to push my cardio score up a couple points?",
+"take",
+"engine",
+"ask_blind4.json"
+],
+[
+"how many long rides a week would i need to reach seven on the endurance thing",
+"How many long rides a week would I need to reach seven on the endurance thing?",
+"take",
+"endurance",
+"ask_blind4.json"
+],
+[
+"what do i gotta do to raise the explorer one",
+"What do I gotta do to raise the Explorer one?",
+"take",
+"explorer",
+"ask_blind4.json"
+],
+[
+"how often should i train to stop being so on and off and get consistency to a ten",
+"How often should I train to stop being so on and off and get consistency to attend?",
+"take",
+"consistency",
+"ask_blind4.json"
+],
+[
+"number of workouts per week to take my injun from five to seven",
+"Number of workouts per week to take my engine from 5 to 7.",
+"take",
+"engine",
+"ask_blind4.json"
+],
+[
+"how did last week go",
+"How did last week go?",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"gimme the rundown of the past seven days",
+"Give me the rundown of the past seven days.",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"recap",
+"recap",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"what did i get done last week overall not any one thing just the whole picture",
+"But did I get done last week overall? Not anyone think just the whole picture.",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"sum up my training from monday to sunday",
+"I'm up my training from Monday to Sunday.",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"was last week a good one for me or kind of a bust",
+"was last week a good one for me or kind of a bust.",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"quick weekly summary please",
+"Quick weekly summary please.",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"tell me about the week that just ended workout wise",
+"Tell me about the week that just ended workout wise.",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"what happened on my strava the last week",
+"What happened on my struggle the last week?",
+"week",
+null,
+"ask_blind4.json"
+],
+[
+"what should i focus on",
+"What should I focus on?",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"anything falling behind",
+"anything falling behind.",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"wheres my weak spot right now",
+"Where's my weak spot right now?",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"which of my scores is dropping the most",
+"which of my scores is dropping the most.",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"i dont know what to train tomorrow what needs love",
+"I don't know what to train tomorrow, what needs love.",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"is there something im neglecting",
+"Is there something imma neglecting?",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"what am i slacking on",
+"What am I slacking on?",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"give me a nudge whats sliding",
+"Give me a nudge with sliding.",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"which trait isnt doing so hot lately",
+"which Drake isn't doing so hot lately.",
+"nudge",
+null,
+"ask_blind4.json"
+],
+[
+"how many calories did i burn on my run yesterday",
+"How many calories did I burn on my run yesterday?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"whats my resting heart rate",
+"What's my resting heart rate?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"remind me to do legs at six",
+"Remind me to do legs at 6.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"my lower back hurts after deadlifts what should i do",
+"My lower back hurts after dead lids, what should I do?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"whats the weather like for a long ride tomorrow",
+"What's the weather like for a long ride tomorrow?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"play my running playlist",
+"lay my running playlist.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"book me a core class at the gym on thursday",
+"Book me a core class at the gym on Thursday.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"what was my average pace on saturday",
+"What was my average pace on Saturday?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"how much protein should i eat to build chest",
+"How much protein should I eat bill chest?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"how many hours did i sleep",
+"How many hours did I sleep?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"what shoes should i get for trail running",
+"What you should I get for trail running?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"tell me a joke",
+"Tell me a joke",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"whats my weight trend",
+"What's my way, Tran",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"i tweaked my shoulder is it safe to bench",
+"I tweak my shoulder as it's safe to bend.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"thanks thats all",
+"Thanks, that's all.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"what time is it",
+"but I miss it",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"whats a good engine oil for my motorcycle",
+"What's a good engine oil for my motorcycle?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"set a timer for my plank",
+"set a timer for my plank.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"who won the game last night",
+"who won the game last night.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"how many miles are on my bike tires",
+"How many miles are on my bike tires?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"find me a hiking trail near here for this weekend",
+"Bind me a hiking trail near here for this weekend.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"whats my vo two max",
+"What's my vote to Max?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"my knee is swollen after squats",
+"Mind these swollen after squats.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"can you add my upper body workout to my calendar",
+"Can you add my upper body workout to my calendar?",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"never mind",
+"Never mind.",
+"unknown",
+null,
+"ask_blind4.json"
+],
+[
+"what should i eat before a long endurance race",
+"What should I eat before a long endurance race?",
+"unknown",
+null,
+"ask_blind4.json"
+]
+]

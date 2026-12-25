@@ -1,0 +1,28 @@
+{
+ "split": "heldout",
+ "calls": 80,
+ "beep_calls": 20,
+ "hits": 20,
+ "recall": 1.0,
+ "recall_wilson95": [
+  0.839,
+  1.0
+ ],
+ "all_false_per_10min": 7.159799515669397,
+ "sit": {
+  "calls": 16,
+  "found": 16,
+  "latency_s_median": 0.67,
+  "triggers_on_human_calls": 0
+ },
+ "onset_err_ms_median": 16.87500000000064,
+ "false_triggers_by_source": {
+  "sit_tone": 55,
+  "notification": 7,
+  "speech": 2
+ },
+ "speech_false_per_10min": 1.5910665590376438,
+ "minutes": 12.570184374999997,
+ "us_per_frame": 86.54038850925133,
+ "misses": []
+}

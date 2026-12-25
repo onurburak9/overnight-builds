@@ -1,0 +1,106 @@
+{
+ "per_task": 40,
+ "seed": 22,
+ "v2": true,
+ "eof_cases": 0,
+ "cases": 320,
+ "clashes": 75,
+ "same_point_inserts": 2,
+ "summary": {
+  "sr_bare": {
+   "correct": 219,
+   "refused_needless": 26,
+   "refused_ok": 69,
+   "clash_written": 6
+  },
+  "sr_stale": {
+   "refused_needless": 245,
+   "refused_ok": 75
+  },
+  "hl_strict": {
+   "refused_needless": 245,
+   "refused_ok": 75
+  },
+  "hl_rebase": {
+   "correct": 242,
+   "refused_ok": 73,
+   "edited_identical_copy": 1,
+   "clash_written": 2,
+   "refused_needless": 2
+  }
+ },
+ "wrong_examples": [
+  {
+   "task": "amb2",
+   "drift": 14,
+   "arm": "hl_rebase",
+   "clash": null,
+   "outcome": "edited_identical_copy",
+   "eof": false
+  },
+  {
+   "task": "big1",
+   "drift": 8,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written",
+   "eof": false
+  },
+  {
+   "task": "big1",
+   "drift": 11,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written",
+   "eof": false
+  },
+  {
+   "task": "big1",
+   "drift": 14,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written",
+   "eof": false
+  },
+  {
+   "task": "big1",
+   "drift": 16,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written",
+   "eof": false
+  },
+  {
+   "task": "big1",
+   "drift": 16,
+   "arm": "hl_rebase",
+   "clash": "hard",
+   "outcome": "clash_written",
+   "eof": false
+  },
+  {
+   "task": "big1",
+   "drift": 39,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written",
+   "eof": false
+  },
+  {
+   "task": "del1",
+   "drift": 5,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written",
+   "eof": false
+  },
+  {
+   "task": "del1",
+   "drift": 5,
+   "arm": "hl_rebase",
+   "clash": "hard",
+   "outcome": "clash_written",
+   "eof": false
+  }
+ ]
+}

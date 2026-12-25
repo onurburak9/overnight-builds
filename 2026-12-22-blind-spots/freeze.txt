@@ -1,0 +1,29 @@
+15b15ed80b181f6d0c0bf482f6cc45fe3f976898b2631c4f2fc97a9fdb4a2327  blindspots/checks.py
+5cab56baa123fba1c7ba0480b3d0a45fa7c00456ffda0e144919648a22f9fd3f  blindspots/calls.py
+d3e50b7b022a81d9e92e2adb1998ad46e0b686b1a8bd18f144ac4946e14ab2be  blindspots/phone.py
+17c2f5dc19f7602d39833d912f3832a0d11ae982275f5d8a71ffb25017902bc0  blindspots/run.py
+c793ca2081f20b3abd236b93f59c33de1ae6eb09fec36d16633a38f6ebe0cb35  blindspots/agent.py
+f8cf6c618740fac4da5422408f6a34daed6c0cda35fa4d48286418d185541277  blindspots/pipeline.py
+# Above: frozen before any planted bug was written. Since then: phone.py (caller's clock starts at the call's start; no effect in virtual time), run.py (real_time option). checks.py, calls.py, agent.py and pipeline.py unchanged.
+# v2 and the third set of callers, frozen before they met (Dec 23 00:24)
+6b5f784161f92c91ebb31330a5e42c9af81b510b27361c76eaca199032ec8e55  blindspots/agent2.py
+b7e489d5ba8cb365d3e1d7f6e3099fc16fe5561d23ae19dcfa5eee0e6a4300e5  /tmp/author/new_calls.py
+63f30a41e853e7198b4f32707b9087c698e97e27a67bf5ecba125404fc984182  blindspots/agent3.py
+9c4f7ed3ad033581853532c3216e93fc4d86039d6bcf4096ca54237495a3c1bd  /tmp/author2/new_calls.py
+# checks.py changed after the freeze: spans() uses a word's measured length when real speech gives one. Same results on scripted calls.
+bb36126f883b2e345e5d313e5b7ac47f5e588f26ba1b1d7e71af32ef32e04f5d  blindspots/agent4.py
+# seventh (description only, for real speech) and eighth (a second author who read v3), frozen before they met any agent; agents 1-4 unchanged since above
+e37fad769fc6a67a3f7cbf54c562b2eb5e11903a57b885b010469d0ae328b97a  blindspots/seventh_calls.py
+4bc86d09dc9bf565147db64c6f26bfaa47c68336ab4ec0f8ff1634aed49825a4  blindspots/eighth_calls.py
+# v5 and v6, frozen before they met any caller with real speech (tuned only by reading v4's failures on scripted/second/third/fifth); seventh's real-speech results not looked at yet
+3ac6131325e67e13cbac3f1e8675c53f1a712efd0f7c52a2fde54dd19f44b350  blindspots/agent5.py
+6cdd5fcd7019da39f3d3c6433f300fd4ceec542404f778825af356296c6280df  blindspots/agent6.py
+# checks.py as it stands after that change
+5a60051754947907087e34b494adf1b5414a0d199411092f0e3ff2a1080daff8  blindspots/checks.py
+# v7, frozen before any real speech; written after reading v5's failures on the seventh set
+4b015b766ae9221b10de3e65c7c8fe4899d330d575a68bab4b4989af9c562f28  blindspots/agent7.py
+# v7 after one fix found by its own unit test ("It's P-A-L-M-E-R"), not by a caller
+d144e88366a7a1099a85307c648dd5810ff333857e212abec65b438bf6f8cce5  blindspots/agent7.py
+# ninth (24, description plus the spoken-caller lines), frozen before it met any agent; v5 and v7 unchanged since above
+4b620f80331729037e0e24576d04aa2a8cc44efd7a85d8f1587dc10bd9bd2409  blindspots/ninth_calls.py
+42144451244fbf20b5053cc4726ea1b4d8d9d2f568f1acf843610345dd3c7091  prompt_test/callers.json  # 20 callers from the page prompt, before they met version 8

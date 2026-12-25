@@ -1,0 +1,146 @@
+{
+ "heldout|none|0|raw": {
+  "found": 37,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "heldout|none|0|2.0": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "heldout|-20 dB|-12|raw": {
+  "found": 34,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": null
+ },
+ "heldout|-20 dB|-12|2.0": {
+  "found": 39,
+  "n": 40,
+  "clip": 0,
+  "false_restarts": null
+ },
+ "heldout|-10 dB|0|raw": {
+  "found": 36,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "heldout|-10 dB|0|2.0": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "heldout|-10 dB|-6|raw": {
+  "found": 28,
+  "n": 40,
+  "clip": 7,
+  "false_restarts": null
+ },
+ "heldout|-10 dB|-6|2.0": {
+  "found": 38,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": null
+ },
+ "heldout|-10 dB AEC residue|0|raw": {
+  "found": 28,
+  "n": 40,
+  "clip": 7,
+  "false_restarts": 0
+ },
+ "heldout|-10 dB AEC residue|0|2.0": {
+  "found": 37,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "heldout|-10 dB AEC residue|-6|raw": {
+  "found": 14,
+  "n": 40,
+  "clip": 18,
+  "false_restarts": null
+ },
+ "heldout|-10 dB AEC residue|-6|2.0": {
+  "found": 33,
+  "n": 40,
+  "clip": 5,
+  "false_restarts": null
+ },
+ "heldout2|none|0|raw": {
+  "found": 37,
+  "n": 40,
+  "clip": 3,
+  "false_restarts": 0
+ },
+ "heldout2|none|0|2.0": {
+  "found": 38,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": 0
+ },
+ "heldout2|-20 dB|-12|raw": {
+  "found": 37,
+  "n": 40,
+  "clip": 3,
+  "false_restarts": null
+ },
+ "heldout2|-20 dB|-12|2.0": {
+  "found": 38,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": null
+ },
+ "heldout2|-10 dB|0|raw": {
+  "found": 35,
+  "n": 40,
+  "clip": 4,
+  "false_restarts": 0
+ },
+ "heldout2|-10 dB|0|2.0": {
+  "found": 38,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": 0
+ },
+ "heldout2|-10 dB|-6|raw": {
+  "found": 34,
+  "n": 40,
+  "clip": 4,
+  "false_restarts": null
+ },
+ "heldout2|-10 dB|-6|2.0": {
+  "found": 38,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": null
+ },
+ "heldout2|-10 dB AEC residue|0|raw": {
+  "found": 35,
+  "n": 40,
+  "clip": 5,
+  "false_restarts": 0
+ },
+ "heldout2|-10 dB AEC residue|0|2.0": {
+  "found": 38,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": 0
+ },
+ "heldout2|-10 dB AEC residue|-6|raw": {
+  "found": 21,
+  "n": 40,
+  "clip": 8,
+  "false_restarts": null
+ },
+ "heldout2|-10 dB AEC residue|-6|2.0": {
+  "found": 38,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": null
+ }
+}

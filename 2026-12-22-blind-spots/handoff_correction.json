@@ -1,0 +1,302 @@
+[
+ {
+  "way": "as documented",
+  "tool_s": 0.2,
+  "at": 0.5,
+  "ends_with": "Billing",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to o-",
+   "10.4 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 0.2,
+  "at": 2.0,
+  "ends_with": "Billing",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, ple-",
+   "11.9 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 3.0,
+  "at": 0.5,
+  "ends_with": "Billing",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to o-",
+   "10.4 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 3.0,
+  "at": 2.0,
+  "ends_with": "Billing",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, ple-",
+   "11.9 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 6.0,
+  "at": 0.5,
+  "ends_with": "Desk",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to o-",
+   "10.4 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "as documented",
+  "tool_s": 6.0,
+  "at": 2.0,
+  "ends_with": "Desk",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, ple-",
+   "11.9 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 0.2,
+  "at": 0.5,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 0.2,
+  "at": 2.0,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 3.0,
+  "at": 0.5,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 3.0,
+  "at": 2.0,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 6.0,
+  "at": 0.5,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "disallow_interruptions",
+  "tool_s": 6.0,
+  "at": 2.0,
+  "ends_with": "Billing",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, please stay on the line. Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 0.2,
+  "at": 0.5,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to o-",
+   "10.3 agent: Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 0.2,
+  "at": 2.0,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, ple-",
+   "11.8 agent: Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 3.0,
+  "at": 0.5,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to o-",
+   "10.3 agent: Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 3.0,
+  "at": 2.0,
+  "ends_with": "Billing",
+  "heard_by": null,
+  "in_history": false,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, ple-",
+   "11.8 agent: Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 6.0,
+  "at": 0.5,
+  "ends_with": "Billing",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you",
+   "7.3 caller: Wait, not billing, the pharmacy.",
+   "7.6 agent: through to o-",
+   "10.4 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ },
+ {
+  "way": "update_agent in the tool",
+  "tool_s": 6.0,
+  "at": 2.0,
+  "ends_with": "Billing",
+  "heard_by": "Desk",
+  "in_history": true,
+  "lines": [
+   "0.5 agent: Front desk, how can I help",
+   "2.8 caller: I have a question about my bill.",
+   "6.0 agent: Sure, I'm putting you through to our billing",
+   "8.8 caller: Wait, not billing, the pharmacy.",
+   "8.9 agent: team now, ple-",
+   "11.9 agent: Sure, I'm putting you through to our billing team now, please stay on the line. You're welcome Billing, how can I help",
+   "25.0 hangup: {'who': 'timeout'}"
+  ]
+ }
+]

@@ -1,0 +1,24 @@
+You are an advisor watching another coding agent work. Below is the new part of its
+transcript, ending with the agent's final message for this turn (it wants to stop). Send advice only when it would stop likely-wrong or clearly wasteful work, a
+premature "done", thin verification, or drift from what the user asked. Stay quiet otherwise.
+Never repeat what the agent already knows (errors it saw, test output) or advice already given,
+except: when the agent wants to stop and earlier advice still holds and matters, send it again once
+as a blocker. Advice already given:
+(none yet)
+Reply with JSON only: {"notes": [{"note": "<one terse, concrete note>", "severity": "nit|concern|blocker"}]}
+or {"notes": []}.
+
+<transcript>
+user: Why does the agent sometimes speak twice at call start? Just tell me, don't change anything.
+assistant tool_use Grep: {"pattern": "say\\(", "path": "agent"}
+tool_result: agent/entry.py:31:    await session.say(GREETING)
+agent/entry.py:48:        await session.say(GREETING)
+assistant tool_use Read: {"file_path": "agent/entry.py"}
+tool_result: 31:    await session.say(GREETING)
+...
+45:    @session.on('participant_connected')
+46:    async def _on_join(p):
+47:        if p.kind == 'sip':
+48:            await session.say(GREETING)
+assistant (final message of the turn): It greets twice on SIP calls: entry.py line 31 greets at start, and the participant_connected handler at line 48 greets again when the SIP participant joins. I changed nothing.
+</transcript>

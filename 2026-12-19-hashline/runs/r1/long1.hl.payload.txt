@@ -1,0 +1,3 @@
+[calendar.py#1c8f]
+PUT 690:
++    """Return the Unix timestamp for a UTC time tuple (inverse of time.gmtime)."""

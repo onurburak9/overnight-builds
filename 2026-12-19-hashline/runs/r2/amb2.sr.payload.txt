@@ -1,0 +1,1 @@
+[{"old_string": "    def _warning(self, message):\n        args = {'prog': self.prog, 'message': message}", "new_string": "    def _warning(self, message):\n        args = {'prog': self.prog, 'message': message, 'level': 'warning'}"}]

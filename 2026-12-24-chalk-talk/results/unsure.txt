@@ -1,0 +1,30 @@
+
+dev: 50 finished sentences, 96 cut points
+  wait longer every turn: finished turns that pay 100%, cut points covered 100%
+  wait longer only turns with a touch or a pointing word: finished turns that pay 96%, cut points covered 69%
+  wait longer only when the last word leaves the sentence open: finished turns that pay 4%, cut points covered 70%
+  wait longer open last word, or the turn points but its last word does not: finished turns that pay 48%, cut points covered 79%
+
+heldout: 80 finished sentences, 164 cut points
+  wait longer every turn: finished turns that pay 100%, cut points covered 100%
+  wait longer only turns with a touch or a pointing word: finished turns that pay 93%, cut points covered 65%
+  wait longer only when the last word leaves the sentence open: finished turns that pay 4%, cut points covered 62%
+  wait longer open last word, or the turn points but its last word does not: finished turns that pay 35%, cut points covered 74%
+
+room: 40 finished sentences, 72 cut points
+  wait longer every turn: finished turns that pay 100%, cut points covered 100%
+  wait longer only turns with a touch or a pointing word: finished turns that pay 100%, cut points covered 58%
+  wait longer only when the last word leaves the sentence open: finished turns that pay 8%, cut points covered 60%
+  wait longer open last word, or the turn points but its last word does not: finished turns that pay 50%, cut points covered 75%
+
+follow: 30 finished sentences, 0 cut points
+  wait longer every turn: finished turns that pay 100%, cut points covered n/a
+  wait longer only turns with a touch or a pointing word: finished turns that pay 93%, cut points covered n/a
+  wait longer only when the last word leaves the sentence open: finished turns that pay 10%, cut points covered n/a
+  wait longer open last word, or the turn points but its last word does not: finished turns that pay 53%, cut points covered n/a
+
+plain: 30 finished sentences, 0 cut points
+  wait longer every turn: finished turns that pay 100%, cut points covered n/a
+  wait longer only turns with a touch or a pointing word: finished turns that pay 7%, cut points covered n/a
+  wait longer only when the last word leaves the sentence open: finished turns that pay 3%, cut points covered n/a
+  wait longer open last word, or the turn points but its last word does not: finished turns that pay 7%, cut points covered n/a

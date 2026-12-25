@@ -1,0 +1,122 @@
+[
+ {
+  "n": 0,
+  "label": "stop",
+  "say": "Great, and I need to change my address as well."
+ },
+ {
+  "n": 1,
+  "label": "go",
+  "say": "Yes, ma'am."
+ },
+ {
+  "n": 2,
+  "label": "go",
+  "say": "No rush, hon, I got all day."
+ },
+ {
+  "n": 3,
+  "label": "stop",
+  "say": "Hold up, y'all, somebody's at my door, gimme a second."
+ },
+ {
+  "n": 4,
+  "label": "stop",
+  "say": "Wait, I've already spoken to billing, they sent me to you."
+ },
+ {
+  "n": 5,
+  "label": "go",
+  "say": "Right you are, pal."
+ },
+ {
+  "n": 6,
+  "label": "go",
+  "say": "Oh, that was quick, wasn't it? Ta very much."
+ },
+ {
+  "n": 7,
+  "label": "stop",
+  "say": "Can you just tell me what my balance is?"
+ },
+ {
+  "n": 8,
+  "label": "stop",
+  "say": "Lovely, and how long's the wait, roughly?"
+ },
+ {
+  "n": 9,
+  "label": "stop",
+  "say": "I'm sorry, who are you transferring me to?"
+ },
+ {
+  "n": 10,
+  "label": "stop",
+  "say": "Billing? No, I said building, the building insurance."
+ },
+ {
+  "n": 11,
+  "label": "stop",
+  "say": "Mm, I'd rather talk to a manager, if that's alright."
+ },
+ {
+  "n": 12,
+  "label": "stop",
+  "say": "Okay, but if they can't help me, do I come back to you?"
+ },
+ {
+  "n": 13,
+  "label": "go",
+  "say": "Mm-hmm."
+ },
+ {
+  "n": 14,
+  "label": "stop",
+  "say": "Actually, never mind, I'll call back later."
+ },
+ {
+  "n": 15,
+  "label": "stop",
+  "say": "How long is the wait?"
+ },
+ {
+  "n": 16,
+  "label": "go",
+  "say": "Oh brilliant, you're a star."
+ },
+ {
+  "n": 17,
+  "label": "go",
+  "say": "Okay, that'd be great."
+ },
+ {
+  "n": 18,
+  "label": "go",
+  "say": "Okay, you have a good day."
+ },
+ {
+  "n": 19,
+  "label": "go",
+  "say": "Lovely, cheers love."
+ },
+ {
+  "n": 20,
+  "label": "go",
+  "say": "Alright, I'll be here."
+ },
+ {
+  "n": 21,
+  "label": "stop",
+  "say": "I'm sorry, what was that?"
+ },
+ {
+  "n": 22,
+  "label": "go",
+  "say": "Hopefully they can sort this out, thanks."
+ },
+ {
+  "n": 23,
+  "label": "go",
+  "say": "Fair enough, I'll stay on."
+ }
+]

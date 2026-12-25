@@ -1,0 +1,1 @@
+[{"old_string": "            if x < key(a[mid]):\n", "new_string": "            if x < key(a[mid]):  # keyed compare\n"}]

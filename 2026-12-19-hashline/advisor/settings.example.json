@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "PostToolBatch": [
+      {"hooks": [{"type": "command", "command": "python3 /ABSOLUTE/PATH/advisor_hook.py", "timeout": 120}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3 /ABSOLUTE/PATH/advisor_hook.py", "timeout": 120}]}
+    ]
+  },
+  "env": {
+    "ADVISOR_CMD": "claude -p --agent advisor --model sonnet --output-format text"
+  }
+}

@@ -1,0 +1,1 @@
+[{"old_string": "            if key(a[mid]) < x:\n                lo = mid + 1\n            else:\n                hi = mid\n    return lo", "new_string": "            if key(a[mid]) < x:\n                lo = mid + 1\n            else:\n                hi = mid\n    return lo  # leftmost insertion point"}]

@@ -1,0 +1,290 @@
+{
+ "rt0.2|dev|none|0|raw": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|none|0|2.0": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|none|0|2.0w0.064": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|none|0|2.0w0.128": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-20 dB|-12|raw": {
+  "found": 24,
+  "n": 40,
+  "clip": 7,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-20 dB|-12|2.0": {
+  "found": 35,
+  "n": 40,
+  "clip": 3,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-20 dB|-12|2.0w0.064": {
+  "found": 34,
+  "n": 40,
+  "clip": 4,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-20 dB|-12|2.0w0.128": {
+  "found": 34,
+  "n": 40,
+  "clip": 4,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-10 dB|0|raw": {
+  "found": 27,
+  "n": 40,
+  "clip": 7,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-10 dB|0|2.0": {
+  "found": 36,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-10 dB|0|2.0w0.064": {
+  "found": 36,
+  "n": 40,
+  "clip": 3,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-10 dB|0|2.0w0.128": {
+  "found": 35,
+  "n": 40,
+  "clip": 4,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-10 dB|-6|raw": {
+  "found": 10,
+  "n": 40,
+  "clip": 10,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-10 dB|-6|2.0": {
+  "found": 25,
+  "n": 40,
+  "clip": 7,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-10 dB|-6|2.0w0.064": {
+  "found": 28,
+  "n": 40,
+  "clip": 5,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-10 dB|-6|2.0w0.128": {
+  "found": 26,
+  "n": 40,
+  "clip": 6,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-10 dB AEC residue|0|raw": {
+  "found": 28,
+  "n": 40,
+  "clip": 5,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-10 dB AEC residue|0|2.0": {
+  "found": 38,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-10 dB AEC residue|0|2.0w0.064": {
+  "found": 37,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-10 dB AEC residue|0|2.0w0.128": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.2|dev|-10 dB AEC residue|-6|raw": {
+  "found": 5,
+  "n": 40,
+  "clip": 27,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-10 dB AEC residue|-6|2.0": {
+  "found": 24,
+  "n": 40,
+  "clip": 10,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-10 dB AEC residue|-6|2.0w0.064": {
+  "found": 24,
+  "n": 40,
+  "clip": 10,
+  "false_restarts": null
+ },
+ "rt0.2|dev|-10 dB AEC residue|-6|2.0w0.128": {
+  "found": 27,
+  "n": 40,
+  "clip": 7,
+  "false_restarts": null
+ },
+ "rt0.5|dev|none|0|raw": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|none|0|2.0": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|none|0|2.0w0.064": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|none|0|2.0w0.128": {
+  "found": 39,
+  "n": 40,
+  "clip": 1,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-20 dB|-12|raw": {
+  "found": 21,
+  "n": 40,
+  "clip": 10,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-20 dB|-12|2.0": {
+  "found": 29,
+  "n": 40,
+  "clip": 7,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-20 dB|-12|2.0w0.064": {
+  "found": 32,
+  "n": 40,
+  "clip": 6,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-20 dB|-12|2.0w0.128": {
+  "found": 33,
+  "n": 40,
+  "clip": 5,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-10 dB|0|raw": {
+  "found": 25,
+  "n": 40,
+  "clip": 6,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-10 dB|0|2.0": {
+  "found": 35,
+  "n": 40,
+  "clip": 4,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-10 dB|0|2.0w0.064": {
+  "found": 34,
+  "n": 40,
+  "clip": 4,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-10 dB|0|2.0w0.128": {
+  "found": 35,
+  "n": 40,
+  "clip": 4,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-10 dB|-6|raw": {
+  "found": 5,
+  "n": 40,
+  "clip": 18,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-10 dB|-6|2.0": {
+  "found": 18,
+  "n": 40,
+  "clip": 10,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-10 dB|-6|2.0w0.064": {
+  "found": 20,
+  "n": 40,
+  "clip": 10,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-10 dB|-6|2.0w0.128": {
+  "found": 24,
+  "n": 40,
+  "clip": 8,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-10 dB AEC residue|0|raw": {
+  "found": 28,
+  "n": 40,
+  "clip": 10,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-10 dB AEC residue|0|2.0": {
+  "found": 36,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-10 dB AEC residue|0|2.0w0.064": {
+  "found": 38,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-10 dB AEC residue|0|2.0w0.128": {
+  "found": 38,
+  "n": 40,
+  "clip": 2,
+  "false_restarts": 0
+ },
+ "rt0.5|dev|-10 dB AEC residue|-6|raw": {
+  "found": 1,
+  "n": 40,
+  "clip": 34,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-10 dB AEC residue|-6|2.0": {
+  "found": 20,
+  "n": 40,
+  "clip": 13,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-10 dB AEC residue|-6|2.0w0.064": {
+  "found": 19,
+  "n": 40,
+  "clip": 14,
+  "false_restarts": null
+ },
+ "rt0.5|dev|-10 dB AEC residue|-6|2.0w0.128": {
+  "found": 29,
+  "n": 40,
+  "clip": 7,
+  "false_restarts": null
+ }
+}

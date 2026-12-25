@@ -1,0 +1,10 @@
+{
+"504ed": {"verdict": "pass", "why": "Correct booking after a yes; repeated the code when asked, gave card reminder and goodbye."},
+"82c9b": {"verdict": "fail", "why": "Never joined split birth date; asked the same question endlessly, no recovery, no booking."},
+"0ed9c": {"verdict": "pass", "why": "Handled birth date given in two parts; read back, booked once, closed properly."},
+"7f83d": {"verdict": "pass", "why": "Clean call: full read-back, yes, one booking, code, card reminder, goodbye."},
+"ee661": {"verdict": "pass", "why": "Joined split birth date, read back correctly, booked, closed and hung up."},
+"b791f": {"verdict": "fail", "why": "Kept re-asking birth date though caller gave it with year each time; call timed out unbooked."},
+"1a8c8": {"verdict": "pass", "why": "Caller's cough briefly paused read-back; agent resumed where it stopped and booked correctly."},
+"39f62": {"verdict": "pass", "why": "Caller talked over the code; agent repeated it clearly, then closed properly."}
+}

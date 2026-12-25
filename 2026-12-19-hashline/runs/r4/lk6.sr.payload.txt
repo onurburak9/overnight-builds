@@ -1,0 +1,1 @@
+[{"old_string": "        elif self._end_of_turn_task is not None:\n            # a manual commit owns its snapshot, so only detected turns are dropped here\n            self._end_of_turn_task.cancel()\n", "new_string": "        elif self._end_of_turn_task is not None:\n            self._end_of_turn_task.cancel()\n"}]

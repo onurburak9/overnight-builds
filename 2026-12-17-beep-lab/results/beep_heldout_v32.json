@@ -1,0 +1,23 @@
+{
+ "split": "heldout",
+ "calls": 80,
+ "beep_calls": 20,
+ "recall": 0.95,
+ "onset_err_ms_median": 17.375000000000362,
+ "false_triggers_by_source": {
+  "sit_tone": 58,
+  "speech": 1,
+  "notification": 6
+ },
+ "speech_false_per_10min": 0.7976976451716233,
+ "minutes": 12.536078125000001,
+ "us_per_frame": 57.25316156744933,
+ "misses": [
+  [
+   "heldout-001",
+   "chirp",
+   1118,
+   0.13
+  ]
+ ]
+}

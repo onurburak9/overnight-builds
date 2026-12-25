@@ -1,0 +1,1 @@
+[{"old_string": "        if width >= 9:\n            names = day_name\n        else:\n            names = day_abbr\n        return names[day][:width].center(width)", "new_string": "        names = day_name if width >= 9 else day_abbr\n        return names[day][:width].center(width)"}]

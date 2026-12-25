@@ -1,0 +1,5 @@
+[heapq.py#cafb]
+PUT 532:
++        sentinel = object()  # marks an empty iterable
+PUT 553:
++        order = -n  # ties keep input order

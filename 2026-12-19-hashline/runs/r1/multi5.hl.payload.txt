@@ -1,0 +1,5 @@
+[bisect.py#861d]
+PUT 37:
++        hi = len(a)  # search to the end
+PUT 90:
++        hi = len(a)  # search to the end

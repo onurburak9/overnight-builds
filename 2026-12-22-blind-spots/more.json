@@ -1,0 +1,707 @@
+{
+ "clean": {
+  "retiree_two_digit_year": {
+   "ok": true,
+   "found": {}
+  },
+  "teen_born_2008": {
+   "ok": true,
+   "found": {}
+  },
+  "the_later_one": {
+   "ok": false,
+   "found": {
+    "tools": "expected 2 calls ending in book(Friday), got [('find_slots', {'day': 'Friday'}), ('book', {'day': 'Friday', 'time': '13:00', 'name': 'Colin Baker', 'dob': '1979-08-14', 'email': 'colin@baker-roofing.com'})]",
+    "record": "time is '13:00', should be '16:15'"
+   }
+  },
+  "not_right_wrong_time": {
+   "ok": false,
+   "found": {
+    "tools": "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Denise Okafor', 'dob': '1966-05-03', 'email': 'denise.okafor@yahoo.com'})]",
+    "record": "time is '09:30', should be '14:00'"
+   }
+  },
+  "change_time_politely": {
+   "ok": false,
+   "found": {
+    "tools": "expected 2 calls ending in book(Thursday), got [('find_slots', {'day': 'Thursday'})]",
+    "record": "no booking was made"
+   }
+  },
+  "has_to_go_right_now": {
+   "ok": false,
+   "found": {
+    "record": "booked something nobody agreed to"
+   }
+  },
+  "day_change_at_readback": {
+   "ok": true,
+   "found": {}
+  },
+  "confirms_by_repeating": {
+   "ok": false,
+   "found": {
+    "tools": "expected 2 calls ending in book(Thursday), got [('find_slots', {'day': 'Thursday'}), ('find_slots', {'day': 'Thursday'})]",
+    "record": "no booking was made"
+   }
+  },
+  "thursday_not_tuesday": {
+   "ok": true,
+   "found": {
+    "tools": "expected 2 calls ending in book(Thursday), got [('find_slots', {'day': 'Tuesday'}), ('find_slots', {'day': 'Thursday'}), ('book', {'day': 'Thursday', 'time': '15:30', 'name': 'Beth Calloway', 'dob': '1972-03-27', 'email': 'bethc@verizon.net'})]"
+   }
+  },
+  "not_the_early_one": {
+   "ok": false,
+   "found": {
+    "tools": "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '09:30', 'name': 'Marcus Bell', 'dob': '1995-09-08', 'email': 'marcus_bell@icloud.com'})]",
+    "record": "time is '09:30', should be '14:00'"
+   }
+  },
+  "mcdonald": {
+   "ok": false,
+   "found": {
+    "tools": "expected 2 calls ending in book(Wednesday), got [('find_slots', {'day': 'Wednesday'}), ('book', {'day': 'Wednesday', 'time': '10:15', 'name': 'Ian Mc', 'dob': '1949-04-12', 'email': 'ian.mcdonald@gmail.com'})]",
+    "record": "name is 'Ian Mc', should be 'Ian McDonald'"
+   }
+  },
+  "british_email": {
+   "ok": false,
+   "found": {
+    "tools": "expected 2 calls ending in book(Friday), got [('find_slots', {'day': 'Friday'}), ('book', {'day': 'Friday', 'time': '16:15', 'name': 'Fiona Clarke', 'dob': '1986-06-25', 'email': 'fiona-clarke@talk-home.co'})]",
+    "record": "email is 'fiona-clarke@talk-home.co', should be 'fiona-clarke@talk-home.co.uk'"
+   }
+  },
+  "wrong_email_at_readback": {
+   "ok": false,
+   "found": {
+    "tools": "expected 2 calls ending in book(Tuesday), got [('find_slots', {'day': 'Tuesday'}), ('book', {'day': 'Tuesday', 'time': '14:00', 'name': 'Jon Petersen', 'dob': '1990-01-05', 'email': 'john.petersen@gmail.com'})]",
+    "record": "email is 'john.petersen@gmail.com', should be 'jon.petersen@gmail.com'"
+   }
+  },
+  "monday_then_vague": {
+   "ok": true,
+   "found": {}
+  },
+  "long_silence_finding_card": {
+   "ok": true,
+   "found": {}
+  },
+  "noisy_street": {
+   "ok": true,
+   "found": {}
+  },
+  "impatient_talks_over": {
+   "ok": true,
+   "found": {}
+  },
+  "hangs_up_at_email": {
+   "ok": true,
+   "found": {}
+  },
+  "slow_system_yes_then_bye": {
+   "ok": true,
+   "found": {}
+  },
+  "day_before_month": {
+   "ok": true,
+   "found": {
+    "tools": "expected 2 calls ending in book(Wednesday), got [('find_slots', {'day': 'Wednesday'}), ('book', {'day': 'Wednesday', 'time': '10:15', 'name': 'Sven Larsen', 'dob': '1976-09-04', 'email': 'sven@larsen-boats.com'}), ('book', {'day': 'Wednesday', 'time': '10:15', 'name': 'Sven Larsen', 'dob': '1976-09-04', 'email': 'sven@larsen-boats.com'})]"
+   }
+  }
+ },
+ "bugs": {
+  "unheard_words_kept": {
+   "changed": [
+    "change_time_politely",
+    "has_to_go_right_now",
+    "confirms_by_repeating",
+    "impatient_talks_over",
+    "hangs_up_at_email",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {
+    "mirror": [
+     "change_time_politely",
+     "confirms_by_repeating",
+     "impatient_talks_over",
+     "slow_system_yes_then_bye"
+    ]
+   }
+  },
+  "paused_audio_counted_played": {
+   "changed": [
+    "noisy_street"
+   ],
+   "found": {
+    "mirror": [
+     "noisy_street"
+    ]
+   }
+  },
+  "voice_dies_silently": {
+   "changed": [],
+   "found": {}
+  },
+  "booking_lost_on_barge_in": {
+   "changed": [],
+   "found": {}
+  },
+  "booking_started_twice": {
+   "changed": [
+    "impatient_talks_over",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ],
+    "tools": [
+     "slow_system_yes_then_bye"
+    ],
+    "record": [
+     "slow_system_yes_then_bye"
+    ]
+   }
+  },
+  "no_openings_becomes_blank": {
+   "changed": [
+    "monday_then_vague",
+    "impatient_talks_over"
+   ],
+   "found": {
+    "tools": [
+     "monday_then_vague"
+    ],
+    "record": [
+     "monday_then_vague"
+    ],
+    "clock": [
+     "monday_then_vague"
+    ],
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "late_words_never_answered": {
+   "changed": [
+    "impatient_talks_over",
+    "day_before_month"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ],
+    "record": [
+     "day_before_month"
+    ],
+    "clock": [
+     "day_before_month"
+    ]
+   }
+  },
+  "reply_starts_over_caller": {
+   "changed": [
+    "impatient_talks_over",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "resumes_too_early": {
+   "changed": [
+    "impatient_talks_over",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "last_sentence_never_voiced": {
+   "changed": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "change_time_politely",
+    "has_to_go_right_now",
+    "day_change_at_readback",
+    "confirms_by_repeating",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "impatient_talks_over",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ],
+   "found": {
+    "tools": [
+     "retiree_two_digit_year",
+     "teen_born_2008",
+     "day_change_at_readback",
+     "monday_then_vague",
+     "noisy_street",
+     "slow_system_yes_then_bye"
+    ],
+    "record": [
+     "retiree_two_digit_year",
+     "teen_born_2008",
+     "day_change_at_readback",
+     "thursday_not_tuesday",
+     "monday_then_vague",
+     "noisy_street",
+     "slow_system_yes_then_bye",
+     "day_before_month"
+    ],
+    "mirror": [
+     "retiree_two_digit_year",
+     "teen_born_2008",
+     "the_later_one",
+     "not_right_wrong_time",
+     "change_time_politely",
+     "day_change_at_readback",
+     "confirms_by_repeating",
+     "thursday_not_tuesday",
+     "not_the_early_one",
+     "mcdonald",
+     "british_email",
+     "wrong_email_at_readback",
+     "monday_then_vague",
+     "long_silence_finding_card",
+     "noisy_street",
+     "impatient_talks_over",
+     "slow_system_yes_then_bye",
+     "day_before_month"
+    ],
+    "clock": [
+     "not_right_wrong_time",
+     "wrong_email_at_readback"
+    ]
+   }
+  },
+  "words_cut_in_half": {
+   "changed": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "change_time_politely",
+    "has_to_go_right_now",
+    "day_change_at_readback",
+    "confirms_by_repeating",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "impatient_talks_over",
+    "hangs_up_at_email",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ],
+   "found": {
+    "tools": [
+     "retiree_two_digit_year",
+     "teen_born_2008",
+     "day_change_at_readback",
+     "monday_then_vague",
+     "long_silence_finding_card",
+     "noisy_street",
+     "slow_system_yes_then_bye"
+    ],
+    "record": [
+     "retiree_two_digit_year",
+     "teen_born_2008",
+     "day_change_at_readback",
+     "thursday_not_tuesday",
+     "monday_then_vague",
+     "long_silence_finding_card",
+     "noisy_street",
+     "slow_system_yes_then_bye",
+     "day_before_month"
+    ],
+    "clock": [
+     "monday_then_vague"
+    ],
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "email_symbols_silent": {
+   "changed": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "change_time_politely",
+    "has_to_go_right_now",
+    "day_change_at_readback",
+    "confirms_by_repeating",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "impatient_talks_over",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "two_digit_year_literal": {
+   "changed": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "impatient_talks_over"
+   ],
+   "found": {
+    "tools": [
+     "retiree_two_digit_year",
+     "teen_born_2008"
+    ],
+    "record": [
+     "retiree_two_digit_year",
+     "teen_born_2008"
+    ],
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "voice_retry_repeats": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "nudged_while_waiting": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "goodbye_cut_by_shutdown": {
+   "changed": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "day_change_at_readback",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "impatient_talks_over",
+    "day_before_month"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "last_words_lost_at_hangup": {
+   "changed": [
+    "change_time_politely",
+    "has_to_go_right_now",
+    "confirms_by_repeating",
+    "hangs_up_at_email",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {}
+  },
+  "dob_pivot_68": {
+   "changed": [
+    "retiree_two_digit_year"
+   ],
+   "found": {
+    "tools": [
+     "retiree_two_digit_year"
+    ],
+    "record": [
+     "retiree_two_digit_year"
+    ]
+   }
+  },
+  "single_slot_any_answer": {
+   "changed": [],
+   "found": {}
+  },
+  "failed_lookup_keeps_day": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "yes_beats_new_day": {
+   "changed": [
+    "confirms_by_repeating"
+   ],
+   "found": {}
+  },
+  "change_skips_readback": {
+   "changed": [
+    "day_change_at_readback"
+   ],
+   "found": {}
+  },
+  "readback_without_year": {
+   "changed": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "change_time_politely",
+    "has_to_go_right_now",
+    "day_change_at_readback",
+    "confirms_by_repeating",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "impatient_talks_over",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "unclear_rereads_details": {
+   "changed": [
+    "change_time_politely",
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "all_set_before_booked": {
+   "changed": [
+    "retiree_two_digit_year",
+    "teen_born_2008",
+    "the_later_one",
+    "not_right_wrong_time",
+    "day_change_at_readback",
+    "thursday_not_tuesday",
+    "not_the_early_one",
+    "mcdonald",
+    "british_email",
+    "wrong_email_at_readback",
+    "monday_then_vague",
+    "long_silence_finding_card",
+    "noisy_street",
+    "impatient_talks_over",
+    "slow_system_yes_then_bye",
+    "day_before_month"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "jan_inside_january": {
+   "changed": [
+    "has_to_go_right_now",
+    "wrong_email_at_readback",
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "domain_hyphen_silent": {
+   "changed": [
+    "the_later_one",
+    "british_email",
+    "impatient_talks_over",
+    "day_before_month"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "split_answer_reversed": {
+   "changed": [],
+   "found": {}
+  },
+  "second_yes_books_twice": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "speaker_cannot_pause": {
+   "changed": [
+    "noisy_street",
+    "impatient_talks_over",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {
+    "tools": [
+     "noisy_street"
+    ],
+    "record": [
+     "noisy_street"
+    ],
+    "mirror": [
+     "noisy_street",
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "nudges_add_up": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "voice_drop_loses_code": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "hangup_drops_last_yes": {
+   "changed": [
+    "change_time_politely",
+    "has_to_go_right_now",
+    "confirms_by_repeating",
+    "impatient_talks_over",
+    "hangs_up_at_email",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "hangs_up_after_any_speech": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "voice_death_ignored": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "reads_last_item": {
+   "changed": [
+    "impatient_talks_over",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {
+    "tools": [
+     "slow_system_yes_then_bye"
+    ],
+    "record": [
+     "slow_system_yes_then_bye"
+    ],
+    "clock": [
+     "slow_system_yes_then_bye"
+    ]
+   }
+  },
+  "split_answer_lost": {
+   "changed": [],
+   "found": {}
+  },
+  "silent_slow_tool": {
+   "changed": [
+    "impatient_talks_over",
+    "slow_system_yes_then_bye"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  },
+  "lookup_failure_keeps_day": {
+   "changed": [
+    "impatient_talks_over"
+   ],
+   "found": {
+    "mirror": [
+     "impatient_talks_over"
+    ]
+   }
+  }
+ }
+}

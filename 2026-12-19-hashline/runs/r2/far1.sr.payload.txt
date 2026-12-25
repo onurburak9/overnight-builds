@@ -1,0 +1,1 @@
+[{"old_string": "    def _get_formatter(self):\n        return self.formatter_class(prog=self.prog)\n", "new_string": "    def _get_formatter(self):\n        return self.formatter_class(prog=self.prog)\n\n    def _get_width(self):\n        return self._get_formatter()._width\n"}]

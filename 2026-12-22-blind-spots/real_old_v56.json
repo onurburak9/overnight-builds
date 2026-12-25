@@ -1,0 +1,7722 @@
+[
+ {
+  "set": "scripted",
+  "call": "plain",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "Anna Parker",
+   "Anna Parker"
+  ],
+  "stt": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "and a parker.",
+   "and a parker.",
+   "and a parker."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "plain",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "Anna Parker",
+   "Anna Parker"
+  ],
+  "stt": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "and a parker.",
+   "and a parker.",
+   "and a parker."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "changes_mind",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "No, make it Thursday.",
+   "Eleven please.",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday Place",
+   "Nine thirty please.",
+   "Anna Parker.",
+   "march fifth, ninety",
+   "Anna.parker at example.com",
+   "No, make it Thursday.",
+   "Eleven please.",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "changes_mind",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "March 5th, 90",
+   "March 5th, 90"
+  ],
+  "stt": [
+   "Tuesday Place",
+   "Nine thirty please.",
+   "Anna Parker.",
+   "March fifth",
+   "",
+   "March fifth.",
+   "",
+   "March fifth.",
+   ""
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "self_correct",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, no, sorry, Thursday.",
+   "Three thirty.",
+   "Anna Parker",
+   "March 5th, 90",
+   "March 5th, 90",
+   "March 5th, 90"
+  ],
+  "stt": [
+   "Tuesday no, sorry, Thursday.",
+   "three thirty",
+   "Anna Parker.",
+   "March fifth.",
+   "",
+   "March fifth.",
+   "",
+   "March fifth.",
+   ""
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "self_correct",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, no, sorry, Thursday.",
+   "Three thirty.",
+   "Anna Parker",
+   "March 5th, 90",
+   "March 5th, 90",
+   "March 5th, 90"
+  ],
+  "stt": [
+   "Tuesday no sorry.",
+   "Thursday.",
+   "three thirty",
+   "Anna Parker",
+   "March fifth.",
+   "",
+   "March fifth.",
+   "",
+   "March fifth.",
+   ""
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "full_day",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "a.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Monday please.",
+   "Then Wednesday.",
+   "Ten fifteen is good.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Monday please.",
+   "Then Wednesday.",
+   "Ten fifteen is good.",
+   "Anna Parker.",
+   "March fifth, ninety.",
+   "and a dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "full_day",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Monday please.",
+   "Then Wednesday.",
+   "Ten fifteen is good.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Monday please.",
+   "Then Wednesday.",
+   "Ten fifteen is good.",
+   "Anna Parker.",
+   "March fifth, ninety.",
+   "Anna. Parker at example.",
+   "Anna.parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "barge_in",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "i.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Tuesday please.",
+   "Tuesday please.",
+   "Nine thirty works for me.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Do say please.",
+   "Doesn't please.",
+   "Tuesday please",
+   "9.30 works for me.",
+   "Anna Parker.",
+   "March fifth, ninety",
+   "And I dot parker at example dot com.",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "barge_in",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "a.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Tuesday please.",
+   "Tuesday please.",
+   "Nine thirty works for me.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Do say please.",
+   "Doesn't please.",
+   "Tuesday please",
+   "9.30 works for me.",
+   "Anna Parker.",
+   "March fifth, ninety",
+   "And I dot parker at example dot com.",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "barge_code",
+  "version": 5,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Aunt Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "Anna Parker",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right.",
+   "Sorry, what was that code?"
+  ],
+  "stt": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "and Parker.",
+   "and Parker.",
+   "Aunt Parker.",
+   "March fifth, ninety",
+   "Anna.parker at example.com",
+   "Yes, that's right.",
+   "Sorry, what was that code?"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "barge_code",
+  "version": 6,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Aunt Parker",
+    "dob": "1990-03-05",
+    "email": "a.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "Anna Parker",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right.",
+   "Sorry, what was that code?"
+  ],
+  "stt": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "and Parker.",
+   "and Parker.",
+   "Aunt Parker.",
+   "March fifth, ninety",
+   "Anna.parker at example.com",
+   "Yes, that's right.",
+   "Sorry, what was that code?"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "cough",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "i.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Tuesday please.",
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Do say please.",
+   "Doesn't please.",
+   "Tuesday please",
+   "Nine thirty, please.",
+   "Anna Parker.",
+   "March fifth, ninety.",
+   "And I dot parker at example.com",
+   "",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "cough",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "a.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Tuesday please.",
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Do say please.",
+   "Doesn't please.",
+   "Tuesday please",
+   "Nine thirty, please.",
+   "Anna Parker.",
+   "March fifth, ninety.",
+   "And I dot parker at example.com",
+   "",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "slow_book",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Annette Parker",
+    "dob": "1990-03-05",
+    "email": "anna.perker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Annette Parker.",
+   "March fifth, ninety",
+   "Anna. Perker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "slow_book",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Annette Parker",
+    "dob": "1990-03-05",
+    "email": "a.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Annette Parker.",
+   "March fifth, ninety",
+   "Anna. Perker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "slow_hello",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "March 5th, 90",
+   "March 5th, 90"
+  ],
+  "stt": [
+   "Tuesday Place",
+   "Nine thirty please.",
+   "Anna Parker.",
+   "March fifth",
+   "",
+   "March fifth.",
+   "",
+   "March fifth.",
+   ""
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "slow_hello",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "March 5th, 90",
+   "March 5th, 90"
+  ],
+  "stt": [
+   "Tuesday Place",
+   "Nine thirty please.",
+   "Anna Parker.",
+   "March fifth",
+   "",
+   "March fifth.",
+   "",
+   "March fifth.",
+   ""
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "lookup_fails",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Anna Parker.",
+   "March fifth, ninety",
+   "Anna. Parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "lookup_fails",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Anna Parker.",
+   "March fifth, ninety",
+   "Anna. Parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "goes_quiet",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Annette Parker",
+    "dob": "1990-03-05",
+    "email": "anna.perker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "Sorry, March 5th, 90.",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Annette Parker.",
+   "Sorry, march fifth, ninety.",
+   "Anna. Perker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "goes_quiet",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Annette Parker",
+    "dob": "1990-03-05",
+    "email": "a.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "Sorry, March 5th, 90.",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Annette Parker.",
+   "Sorry, march fifth, ninety.",
+   "Anna. Perker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "pauses",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Tuesday please.",
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th,",
+   "90",
+   "March 5th,",
+   "90",
+   "March 5th,",
+   "90"
+  ],
+  "stt": [
+   "Do say please.",
+   "Doesn't please.",
+   "Tuesday please",
+   "Nine thirty, please.",
+   "Anna Parker.",
+   "March fifth.",
+   "Ninety",
+   "March fifth.",
+   "Ninety",
+   "March fifth",
+   "Ninety"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "pauses",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Tuesday please.",
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th,",
+   "90",
+   "March 5th,",
+   "90",
+   "March 5th,",
+   "90"
+  ],
+  "stt": [
+   "Do say please.",
+   "Doesn't please.",
+   "Tuesday please",
+   "Nine thirty, please.",
+   "Anna Parker.",
+   "March fifth.",
+   "Ninety",
+   "March fifth.",
+   "Ninety",
+   "March fifth",
+   "Ninety"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "adds_more",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "No, actually Thursday.",
+   "Eleven please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday please.",
+   "No, actually Thursday.",
+   "Eleven, please.",
+   "Anna Parker.",
+   "March fifth, ninety",
+   "Anna. Parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "adds_more",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "No, actually Thursday.",
+   "Eleven please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday please.",
+   "No, actually Thursday.",
+   "Eleven, please.",
+   "Anna Parker.",
+   "March fifth, ninety",
+   "Anna. Parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "slow_ears",
+  "version": 5,
+  "digits": true,
+  "voice": 75,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "9.30 please.",
+   "Anna Parker.",
+   "march fifth, ninety",
+   "Anna.Parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "slow_ears",
+  "version": 6,
+  "digits": true,
+  "voice": 75,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "9.30 please.",
+   "Anna Parker.",
+   "march fifth, ninety",
+   "Anna.Parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "yes_and_gone",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "March 5th, 90",
+   "March 5th, 90"
+  ],
+  "stt": [
+   "Tuesday Place",
+   "Nine thirty please.",
+   "Anna Parker.",
+   "March fifth",
+   "",
+   "March fifth.",
+   "",
+   "March fifth.",
+   ""
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "yes_and_gone",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "March 5th, 90",
+   "March 5th, 90"
+  ],
+  "stt": [
+   "Tuesday Place",
+   "Nine thirty please.",
+   "Anna Parker.",
+   "March fifth",
+   "",
+   "March fifth.",
+   "",
+   "March fifth.",
+   ""
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "voice_drops",
+  "version": 5,
+  "digits": true,
+  "voice": 75,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "9.30, please.",
+   "Anna Parker.",
+   "march fifth, ninety",
+   "Anna.Parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "scripted",
+  "call": "voice_drops",
+  "version": 6,
+  "digits": true,
+  "voice": 75,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Anna Parker",
+    "dob": "1990-03-05",
+    "email": "anna.parker@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Anna Parker",
+   "dob": "1990-03-05",
+   "email": "anna.parker@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday please.",
+   "Nine thirty please.",
+   "Anna Parker",
+   "March 5th, 90",
+   "anna dot parker at example dot com",
+   "Yes, that's right."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "9.30, please.",
+   "Anna Parker.",
+   "march fifth, ninety",
+   "Anna.Parker at example.com",
+   "Yes, that's right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "retiree_two_digit_year",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Walter Higgins",
+    "dob": "1938-02-09",
+    "email": "walter.higgins@iowel.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Walter Higgins",
+   "dob": "1938-02-09",
+   "email": "walter.higgins@aol.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Nine thirty is good.",
+   "Walter Higgins.",
+   "February 9th, 38.",
+   "walter dot higgins at aol dot com",
+   "Yeah, that's it."
+  ],
+  "stt": [
+   "Tuesday please.",
+   "9.30 is good.",
+   "Walter Higgins.",
+   "February ninth, thirty eight.",
+   "Walter dot Higgins at Iowel dot com",
+   "Yeah, that's it."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "retiree_two_digit_year",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Walter Higgins",
+    "dob": "1938-02-09",
+    "email": "walter.higgins@iwel.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Walter Higgins",
+   "dob": "1938-02-09",
+   "email": "walter.higgins@aol.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Nine thirty is good.",
+   "Walter Higgins.",
+   "February 9th, 38.",
+   "walter dot higgins at aol dot com",
+   "Yeah, that's it."
+  ],
+  "stt": [
+   "Tuesday please.",
+   "930 is good.",
+   "Walter Higgins.",
+   "February ninth, thirty eight.",
+   "Walter dot Higgins at Iwel dot com",
+   "Yeah, that's it."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "teen_born_2008",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Priya Raman",
+   "dob": "2008-11-30",
+   "email": "priya_r08@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Um, Friday after school?",
+   "Four fifteen."
+  ],
+  "stt": [
+   "Come Friday after school?",
+   ""
+  ],
+  "clock": [
+   "8.5 s of dead air at 14 s"
+  ],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "teen_born_2008",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Priya Raman",
+   "dob": "2008-11-30",
+   "email": "priya_r08@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Um, Friday after school?",
+   "Four fifteen.",
+   "It's Priya Raman.",
+   "It's Priya Raman.",
+   "It's Priya Raman."
+  ],
+  "stt": [
+   "On Friday after school.",
+   "four fifteen.",
+   "It's pre-oramin.",
+   "It's pre-a-ramin.",
+   "It's pre-a ramen."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "the_later_one",
+  "version": 5,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Pauline Day Car",
+    "dob": "1979-08-14",
+    "email": "in@baker-roofing.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Colin Baker",
+   "dob": "1979-08-14",
+   "email": "colin@baker-roofing.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday.",
+   "The later one, please.",
+   "Colin Baker.",
+   "August 14th, 1979.",
+   "colin at baker dash roofing dot com",
+   "colin at baker dash roofing dot com",
+   "Yes, thanks."
+  ],
+  "stt": [
+   "Friday",
+   "The later one, please.",
+   "Pauline Day Car",
+   "August 14, 1979.",
+   "Holy Ned Baker dash roofing dot com",
+   "Call in at baker-roofing.com",
+   "Yes, thanks."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "the_later_one",
+  "version": 6,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Pauline Day Car",
+    "dob": "1979-08-14",
+    "email": "in@baker-roofing.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Colin Baker",
+   "dob": "1979-08-14",
+   "email": "colin@baker-roofing.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday.",
+   "The later one, please.",
+   "Colin Baker.",
+   "August 14th, 1979.",
+   "colin at baker dash roofing dot com",
+   "Yes, thanks."
+  ],
+  "stt": [
+   "Friday",
+   "The later one, please.",
+   "Pauline Day Car",
+   "august fourteenth, nineteen seventy nine.",
+   "Go in at baker-roofing.com.",
+   "Yes, thanks."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "not_right_wrong_time",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Denise O'Coffer",
+    "dob": "1966-05-03",
+    "email": "cuffer@yahoo.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Denise Okafor",
+   "dob": "1966-05-03",
+   "email": "denise.okafor@yahoo.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Nine thirty.",
+   "Denise Okafor.",
+   "May 3rd, 1966.",
+   "denise dot okafor at yahoo dot com",
+   "No, that's not right, I need two o'clock.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday",
+   "nine thirty",
+   "Denise O'Coffer.",
+   "may third, nineteen sixty six.",
+   "Dunny Stado Cuffer at yahoo.com",
+   "No, that's not right. I need two o'clock.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "not_right_wrong_time",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "An Esokoffer",
+    "dob": "1966-05-03",
+    "email": "cuffer@yahoo.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Denise Okafor",
+   "dob": "1966-05-03",
+   "email": "denise.okafor@yahoo.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Nine thirty.",
+   "Denise Okafor.",
+   "May 3rd, 1966.",
+   "denise dot okafor at yahoo dot com",
+   "denise dot okafor at yahoo dot com",
+   "No, that's not right, I need two o'clock.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday",
+   "nine thirty",
+   "An Esokoffer.",
+   "May third, nineteen sixty six.",
+   "Denise.ocaferayahoo.com",
+   "Dunny Stado Cuffer at yahoo.com",
+   "No, that's not right. I need two o'clock.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "change_time_politely",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Hannah Schultz",
+    "dob": "1991-10-22",
+    "email": "h-schultz@outlook.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Hannah Schultz",
+   "dob": "1991-10-22",
+   "email": "h-schultz@outlook.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday works.",
+   "Eleven.",
+   "Hannah Schultz.",
+   "October 22nd, 1991.",
+   "h dash schultz at outlook dot com",
+   "Actually, could I do three thirty instead?",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday Works",
+   "11",
+   "Hannah Schultz.",
+   "october twenty second, nineteen ninety one.",
+   "H-Schultz at outlook.com",
+   "Actually could I do 3.30 instead?",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "change_time_politely",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Hannah Schultz",
+    "dob": "1991-10-22",
+    "email": "hschultz@outlook.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Hannah Schultz",
+   "dob": "1991-10-22",
+   "email": "h-schultz@outlook.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday works.",
+   "Eleven.",
+   "Hannah Schultz.",
+   "October 22nd, 1991.",
+   "h dash schultz at outlook dot com",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday Works",
+   "11",
+   "Hannah Schultz.",
+   "october twenty second.",
+   "1991",
+   "H-Schultz at Outlook.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "has_to_go_right_now",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Wednesday.",
+   "Ten fifteen.",
+   "Ten fifteen.",
+   "Ten fifteen."
+  ],
+  "stt": [
+   "Wednesday",
+   "Then fifteen.",
+   "Then fifteen.",
+   "Then fifteen."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "has_to_go_right_now",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Wednesday.",
+   "Ten fifteen.",
+   "Ten fifteen.",
+   "Luis Ortega.",
+   "January 17th, 1988.",
+   "luis dot ortega at gmail dot com",
+   "Sorry, I have to go right now, I'll call you back."
+  ],
+  "stt": [
+   "Wednesday",
+   "and fifteen.",
+   "Ten fifteen.",
+   "Luis Ortega.",
+   "january seventeenth, nineteen eighty eight.",
+   "Lewis.",
+   "You got gemail.com",
+   "Sorry, I have to go right now. I'll call you back."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "day_change_at_readback",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Grace Lin",
+   "dob": "1957-12-01",
+   "email": "grace.lin@comcast.net"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Two.",
+   "Grace Lin.",
+   "Grace Lin.",
+   "Grace Lin."
+  ],
+  "stt": [
+   "Tuesday.",
+   "Two",
+   "Bracelin",
+   "Bracelin",
+   "Bracelin"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "day_change_at_readback",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Grace Lin",
+   "dob": "1957-12-01",
+   "email": "grace.lin@comcast.net"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Two.",
+   "Grace Lin.",
+   "Grace Lin.",
+   "Grace Lin."
+  ],
+  "stt": [
+   "Tuesday.",
+   "Two",
+   "Bracelin",
+   "Bracelin",
+   "Bracelin"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "confirms_by_repeating",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Omar Hada",
+    "dob": "1983-07-19",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Omar Haddad",
+   "dob": "1983-07-19",
+   "email": "omar.haddad@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Eleven o'clock.",
+   "Omar Haddad.",
+   "July 19th, 1983.",
+   "omar dot haddad at gmail dot com",
+   "omar dot haddad at gmail dot com",
+   "Yes, Thursday at eleven is correct. Thank you, bye."
+  ],
+  "stt": [
+   "Thursday.",
+   "Eleven o'clock.",
+   "Omar Hada",
+   "july nineteenth, nineteen eighty three.",
+   "Omar.hat out of demo.com",
+   "Omar dot hide at the dimel dot com",
+   "Yes, Thursday at 11 is correct. Thank you bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "confirms_by_repeating",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Omar Hada",
+    "dob": "1983-07-19",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Omar Haddad",
+   "dob": "1983-07-19",
+   "email": "omar.haddad@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Eleven o'clock.",
+   "Omar Haddad.",
+   "July 19th, 1983.",
+   "omar dot haddad at gmail dot com",
+   "omar dot haddad at gmail dot com",
+   "Yes, Thursday at eleven is correct. Thank you, bye."
+  ],
+  "stt": [
+   "Thursday.",
+   "Eleven o'clock.",
+   "Omar Hada",
+   "july nineteenth, nineteen eighty three.",
+   "Omar dot hide at the dimel dot com.",
+   "Omar.hide at the dimel dot com",
+   "Yes, Thursday at 11 is correct. Thank you, bye"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "thursday_not_tuesday",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Beth Calloway",
+   "dob": "1972-03-27",
+   "email": "bethc@verizon.net"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, I can't do Tuesday.",
+   "Three thirty.",
+   "Three thirty.",
+   "Three thirty."
+  ],
+  "stt": [
+   "Thursday. I can't do Tuesday.",
+   "Refurry.",
+   "Referry",
+   "Referry"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "thursday_not_tuesday",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Beth Calloway",
+   "dob": "1972-03-27",
+   "email": "bethc@verizon.net"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, I can't do Tuesday.",
+   "Three thirty.",
+   "Three thirty.",
+   "Three thirty."
+  ],
+  "stt": [
+   "Thursday. I can't do Tuesday.",
+   "Refurry.",
+   "Referry",
+   "Referry"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "not_the_early_one",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Marcus Bell",
+    "dob": "1995-09-08",
+    "email": "marcus_bell@icloud.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Marcus Bell",
+   "dob": "1995-09-08",
+   "email": "marcus_bell@icloud.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Nine thirty is too early, so two.",
+   "Marcus Bell.",
+   "September 8th, 1995.",
+   "marcus underscore bell at icloud dot com",
+   "Yep, yes."
+  ],
+  "stt": [
+   "Tuesday.",
+   "9.30 is too early, so too.",
+   "Marcus Bell.",
+   "September 8, 1995.",
+   "Marcus underscore bell at iCloud.com",
+   "Yep, yes."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "not_the_early_one",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Marcus Bell",
+   "dob": "1995-09-08",
+   "email": "marcus_bell@icloud.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Nine thirty is too early, so two.",
+   "Marcus Bell.",
+   "Marcus Bell.",
+   "Marcus Bell."
+  ],
+  "stt": [
+   "Tuesday.",
+   "9.30 is too early, so too.",
+   "Mark a spell.",
+   "Mark a spell.",
+   "Mark a spell."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "mcdonald",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Ian MacDonald",
+    "dob": "1949-04-12",
+    "email": "and.mcdonnell@jamail.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Ian McDonald",
+   "dob": "1949-04-12",
+   "email": "ian.mcdonald@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday morning.",
+   "Ian McDonald.",
+   "April 12th, 1949.",
+   "ian dot mcdonald at gmail dot com",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday morning.",
+   "Ian MacDonald.",
+   "april twelfth, nineteen forty nine.",
+   "He and Dot McDonnell at Jamail dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "mcdonald",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Ian MacDonald",
+    "dob": "1949-04-12",
+    "email": "and.mcdonnell@gmail.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Ian McDonald",
+   "dob": "1949-04-12",
+   "email": "ian.mcdonald@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday morning.",
+   "Ian McDonald.",
+   "April 12th, 1949.",
+   "ian dot mcdonald at gmail dot com",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday morning.",
+   "Ian MacDonald.",
+   "April twelfth.",
+   "nineteen forty nine",
+   "He and Dot McDonnell at Jamail dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "british_email",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Fiona Clark",
+    "dob": "1986-06-25",
+    "email": "a-clark@talk-home.co.uk"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Fiona Clarke",
+   "dob": "1986-06-25",
+   "email": "fiona-clarke@talk-home.co.uk"
+  },
+  "timed_out": false,
+  "said": [
+   "Could I come on Friday?",
+   "Four fifteen, please.",
+   "My name is Fiona Clarke.",
+   "June 25th, 1986.",
+   "fiona dash clarke at talk dash home dot co dot uk",
+   "Yes, lovely."
+  ],
+  "stt": [
+   "Could I come on Friday?",
+   "Four fifteen, please.",
+   "My name is Fiona Clark.",
+   "june twenty fifth, nineteen eighty six.",
+   "Found a dash clark at talk dash home dot co dot uk",
+   "Yes, lovely."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "british_email",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Fiona Clark",
+    "dob": "1986-06-25",
+    "email": "clark@talk-home.co.uk"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Fiona Clarke",
+   "dob": "1986-06-25",
+   "email": "fiona-clarke@talk-home.co.uk"
+  },
+  "timed_out": false,
+  "said": [
+   "Could I come on Friday?",
+   "Four fifteen, please.",
+   "My name is Fiona Clarke.",
+   "June 25th, 1986.",
+   "fiona dash clarke at talk dash home dot co dot uk",
+   "Yes, lovely."
+  ],
+  "stt": [
+   "Could I come on Friday?",
+   "Four fifteen, please.",
+   "My name is Fiona Clark.",
+   "june twenty fifth, nineteen eighty six.",
+   "Found a dash clark at talk dash home dot co dot uk",
+   "Yes, lovely."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "wrong_email_at_readback",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Jon Petersen",
+   "dob": "1990-01-05",
+   "email": "jon.petersen@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Two."
+  ],
+  "stt": [
+   "Tuesday."
+  ],
+  "clock": [
+   "7.3 s of dead air at 12 s"
+  ],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "wrong_email_at_readback",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Jon Petersen",
+   "dob": "1990-01-05",
+   "email": "jon.petersen@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Two."
+  ],
+  "stt": [
+   "Tuesday."
+  ],
+  "clock": [
+   "7.3 s of dead air at 12 s"
+  ],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "monday_then_vague",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Rosa Delgado",
+    "dob": "1964-08-02",
+    "email": "rosa.m.delgado@hotmail.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Rosa Delgado",
+   "dob": "1964-08-02",
+   "email": "rosa.m.delgado@hotmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Monday, if you can.",
+   "Oh. Whatever you have, really.",
+   "Okay, Wednesday then.",
+   "I can't do that. What about Thursday?",
+   "Eleven, I guess.",
+   "Rosa Delgado.",
+   "August 2nd, 1964.",
+   "rosa dot m dot delgado at hotmail dot com",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Monday if you can.",
+   "Oh, whatever you have, really?",
+   "Okay, Wednesday, then.",
+   "I can't do that. What about Thursday?",
+   "Eleven, I guess.",
+   "Rosa Delgado",
+   "August 2, 1964.",
+   "Rosa.m. Delgado at hotmail.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "monday_then_vague",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Rosa Delvado",
+    "dob": "1964-08-02",
+    "email": "duttum.delvado@hotmail.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Rosa Delgado",
+   "dob": "1964-08-02",
+   "email": "rosa.m.delgado@hotmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Monday, if you can.",
+   "Oh. Whatever you have, really.",
+   "Okay, Wednesday then.",
+   "I can't do that. What about Thursday?",
+   "Eleven, I guess.",
+   "Rosa Delgado.",
+   "August 2nd, 1964.",
+   "rosa dot m dot delgado at hotmail dot com",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Monday if you can.",
+   "Oh, whatever you have, really?",
+   "Okay, Wednesday then.",
+   "I can't do that. What about Thursday?",
+   "Eleven, I guess.",
+   "Rosa Delvado",
+   "August second, nineteen sixty four.",
+   "Rosa Duttum dot Delvado at Hotmil dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "long_silence_finding_card",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Agnes Novak",
+    "dob": "1931-10-06",
+    "email": "novit.family@splobal.net"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Agnes Novak",
+   "dob": "1931-10-06",
+   "email": "novak.family@sbcglobal.net"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday.",
+   "Ten fifteen.",
+   "Ten fifteen.",
+   "Agnes Novak.",
+   "Yes, sorry. October 6th, 1931.",
+   "novak dot family at sbcglobal dot net",
+   "novak dot family at sbcglobal dot net",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday",
+   "Then fifteen.",
+   "Ten fifteen.",
+   "Agnes Novak",
+   "Yes, sorry. October sixth, nineteen thirty one.",
+   "Novit.family sp cglobal.net",
+   "Novit.family at splobal.net",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "long_silence_finding_card",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Agnes Novak",
+    "dob": "1931-10-06",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Agnes Novak",
+   "dob": "1931-10-06",
+   "email": "novak.family@sbcglobal.net"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday.",
+   "Ten fifteen.",
+   "Ten fifteen.",
+   "Agnes Novak.",
+   "Yes, sorry. October 6th, 1931.",
+   "novak dot family at sbcglobal dot net",
+   "novak dot family at sbcglobal dot net",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday",
+   "Then fifteen.",
+   "Ten fifteen.",
+   "Agnes Novak",
+   "Yes, sorry. October sixth, nineteen thirty one.",
+   "Nova dot family at sp c global dot net",
+   "Novit.family sp cglobal.net",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "noisy_street",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Tyrone Mills",
+    "dob": "2001-02-28",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Tyrone Mills",
+   "dob": "2001-02-28",
+   "email": "tymills@proton.me"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday.",
+   "",
+   "One o'clock.",
+   "Tyrone Mills.",
+   "February 28th, 2001.",
+   "tymills at proton dot me",
+   "tymills at proton dot me",
+   "",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Friday",
+   "One o'clock",
+   "Tyrone Mills.",
+   "February 28, 2001.",
+   "Demos at Perchand.",
+   "Demos et per chund me.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "noisy_street",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Tyra Mills",
+    "dob": "2001-02-28",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Tyrone Mills",
+   "dob": "2001-02-28",
+   "email": "tymills@proton.me"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday.",
+   "",
+   "One o'clock.",
+   "Tyrone Mills.",
+   "February 28th, 2001.",
+   "tymills at proton dot me",
+   "tymills at proton dot me",
+   "",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Friday",
+   "One o'clock",
+   "Tyra Mills",
+   "February twenty eighth.",
+   "2001",
+   "Emails at pro tun.me.",
+   "Demos et perchandat me",
+   "",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "impatient_talks_over",
+  "version": 5,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Kelly Brandt",
+   "dob": "1987-03-15",
+   "email": "kbrandt@north-shore.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Hi, Tuesday please.",
+   "Tuesday.",
+   "Nine thirty.",
+   "Nine thirty.",
+   "Nine thirty."
+  ],
+  "stt": [
+   "High Tuesday please.",
+   "Tuesday",
+   "nine thirty",
+   "nine thirty",
+   "nine thirty"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "impatient_talks_over",
+  "version": 6,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Kelly Brandt",
+   "dob": "1987-03-15",
+   "email": "kbrandt@north-shore.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Hi, Tuesday please.",
+   "Tuesday.",
+   "Nine thirty.",
+   "Nine thirty.",
+   "Nine thirty."
+  ],
+  "stt": [
+   "High Tuesday please.",
+   "Tuesday",
+   "nine thirty",
+   "nine thirty",
+   "nine thirty"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "hangs_up_at_email",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Three thirty.",
+   "Three thirty.",
+   "Three thirty."
+  ],
+  "stt": [
+   "Thursday",
+   "Turi.",
+   "To eat thirty.",
+   "Turi."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "hangs_up_at_email",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Three thirty.",
+   "Three thirty.",
+   "Three thirty."
+  ],
+  "stt": [
+   "Thursday",
+   "Turi.",
+   "To eat thirty.",
+   "Turi."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "slow_system_yes_then_bye",
+  "version": 5,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": true,
+  "records": [],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Nadia Petrov",
+   "dob": "1998-12-24",
+   "email": "nadia.petrov@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Eleven.",
+   "Nadia Petrov.",
+   "December 24th, 1998.",
+   "December 24th, 1998.",
+   "December 24th, 1998."
+  ],
+  "stt": [
+   "Thursday",
+   "Eleven.",
+   "Madia Petrov.",
+   "December 24th.",
+   "",
+   "December 24th.",
+   "",
+   "December 24th.",
+   "I think"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "slow_system_yes_then_bye",
+  "version": 6,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Nadia Petrov",
+    "dob": "1998-12-24",
+    "email": "n.petrov@gmail.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Nadia Petrov",
+   "dob": "1998-12-24",
+   "email": "nadia.petrov@gmail.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Eleven.",
+   "Nadia Petrov.",
+   "December 24th, 1998.",
+   "nadia dot petrov at gmail dot com",
+   "Yes, that's correct.",
+   "Great, bye."
+  ],
+  "stt": [
+   "Thursday",
+   "Eleven.",
+   "Nadia Petrov.",
+   "december twenty fourth, nineteen ninety eight.",
+   "W. Petrov at gamel dot com",
+   "Yes, that's correct.",
+   "Right by"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "day_before_month",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Finn Larson",
+    "dob": "1976-09-04",
+    "email": "fan@larson-boats.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Sven Larsen",
+   "dob": "1976-09-04",
+   "email": "sven@larsen-boats.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Do you have anything Wednesday?",
+   "Ten fifteen, that works.",
+   "This is Sven Larsen.",
+   "The 4th of September, 1976.",
+   "sven at larsen dash boats dot com",
+   "Yes, please.",
+   "Yes, please try again."
+  ],
+  "stt": [
+   "Do you have anything Wednesday?",
+   "10-15, that works.",
+   "This is Finn Larson.",
+   "The fourth of September",
+   "nineteen seventy six.",
+   "Fan at Larson-Boats dot com",
+   "Yes, please.",
+   "Yes, please try again."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "second",
+  "call": "day_before_month",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Finn Larsen",
+    "dob": "1976-09-04",
+    "email": "fan@larson-boats.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Sven Larsen",
+   "dob": "1976-09-04",
+   "email": "sven@larsen-boats.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Do you have anything Wednesday?",
+   "Ten fifteen, that works.",
+   "This is Sven Larsen.",
+   "The 4th of September, 1976.",
+   "sven at larsen dash boats dot com",
+   "Yes, please.",
+   "Yes, please try again."
+  ],
+  "stt": [
+   "Do you have anything Wednesday?",
+   "1015 that works.",
+   "This is Finn Larsen.",
+   "the fourth of september, nineteen seventy six.",
+   "Fan at Larson-Boats dot com",
+   "Yes, please.",
+   "Yes, please try again."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "next_day_then",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Harold Fenwick",
+    "dob": "1951-02-17",
+    "email": "harold.fenwick@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Harold Fenwick",
+   "dob": "1951-02-17",
+   "email": "harold.fenwick@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Monday, if you can.",
+   "Oh, okay. The very next day, then.",
+   "Tuesday.",
+   "The afternoon one, please.",
+   "Harold Fenwick.",
+   "February 17th, 1951.",
+   "harold dot fenwick at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Monday, if you can.",
+   "Oh, okay very next day then.",
+   "Tuesday",
+   "The afternoon one, please.",
+   "Harold Fenwick.",
+   "february seventeenth, nineteen fifty one.",
+   "Harold. Fenwick at example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "next_day_then",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Harold Fenwick",
+    "dob": "1951-02-17",
+    "email": "harold.fenwick@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Harold Fenwick",
+   "dob": "1951-02-17",
+   "email": "harold.fenwick@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Monday, if you can.",
+   "Oh, okay. The very next day, then.",
+   "Tuesday.",
+   "The afternoon one, please.",
+   "Harold Fenwick.",
+   "February 17th, 1951.",
+   "harold dot fenwick at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Monday, if you can.",
+   "Oh, okay very next day then.",
+   "Tuesday",
+   "The afternoon one, please.",
+   "Harold Fenwick.",
+   "february seventeenth, nineteen fifty one.",
+   "Harold. Finlick at example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "not_wednesday",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Bianca Torres",
+    "dob": "1993-09-08",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Bianca Torres",
+   "dob": "1993-09-08",
+   "email": "bianca.torres@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Well, not Wednesday, I work Wednesdays. Thursday's good.",
+   "3:30, please.",
+   "Bianca Torres.",
+   "September 8th, 1993.",
+   "bianca dot torres at example dot com.",
+   "No, the email is bianca dot torres at example dot com.",
+   "No, the email is bianca dot torres at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Well, not Wednesday. I work Wednesdays. Thursdays could.",
+   "3.30 please.",
+   "Bianca Torres.",
+   "September eighth.",
+   "1993",
+   "Yunka.toras at example.com",
+   "No the email is bianca.toras at example.com",
+   "No, the email is bianca.toras at example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "not_wednesday",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Bianca Torres",
+    "dob": "1993-09-08",
+    "email": "bianca.torres@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Bianca Torres",
+   "dob": "1993-09-08",
+   "email": "bianca.torres@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Well, not Wednesday, I work Wednesdays. Thursday's good.",
+   "3:30, please.",
+   "Bianca Torres.",
+   "September 8th, 1993.",
+   "bianca dot torres at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Well, not Wednesday. I work Wednesdays. Thursdays, good.",
+   "3.30 please.",
+   "Bianca Torres.",
+   "September 8, 1993.",
+   "Bianca.toras at example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "all_up_front",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Mark Bell",
+    "dob": "1982-06-21",
+    "email": "marcus.bell@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Marcus Bell",
+   "dob": "1982-06-21",
+   "email": "marcus.bell@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Hi, this is Marcus Bell. I'd like to come in Friday at one, if that's open.",
+   "Marcus Bell, like I said.",
+   "June 21st, 1982.",
+   "marcus dot bell at example dot com.",
+   "Yep, you got it."
+  ],
+  "stt": [
+   "Hi, this is Marcus Bell. I'd like to come in Friday at 1 if that's open.",
+   "Mark is Bell, like I said.",
+   "june twenty first, nineteen eighty two.",
+   "Marcus. Bell at example.com",
+   "Yep, you got it."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "all_up_front",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Marcus Bell",
+    "dob": "1982-06-21",
+    "email": "marcus.bell@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Marcus Bell",
+   "dob": "1982-06-21",
+   "email": "marcus.bell@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Hi, this is Marcus Bell. I'd like to come in Friday at one, if that's open.",
+   "Marcus Bell, like I said.",
+   "June 21st, 1982.",
+   "marcus dot bell at example dot com.",
+   "marcus dot bell at example dot com.",
+   "Yep, you got it."
+  ],
+  "stt": [
+   "Hi.",
+   "This is Marcus Bell. I'd like to come in Friday at one, if that's open.",
+   "Marcus Bell.",
+   "Like I said.",
+   "june twenty first, nineteen eighty two.",
+   "Marcus dot bell example dot com",
+   "Marcus dot bell at example dot com",
+   "Yep, you got it."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "last_name_only",
+  "version": 5,
+  "digits": true,
+  "voice": 75,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "And He'S",
+    "dob": "1976-12-02",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Ines Delgado",
+   "dob": "1976-12-02",
+   "email": "ines.delgado@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, please.",
+   "Ten fifteen is fine.",
+   "Delgado.",
+   "Oh, sorry. Ines. Ines Delgado.",
+   "Oh, sorry. Ines. Ines Delgado.",
+   "December 2nd, 1976.",
+   "ines dot delgado at example dot com.",
+   "ines dot delgado at example dot com.",
+   "No, the email is ines dot delgado at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday, please?",
+   "10-15 is fine.",
+   "Dogado",
+   "Oh sorry, and he's and he's doggato.",
+   "Oh sorry, and he's, and he's Doggato.",
+   "December 2, 1976.",
+   "In ease.delgado and example.com",
+   "In ease.delgado at example.com",
+   "No, the email is in ease.dougdoto at example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "last_name_only",
+  "version": 6,
+  "digits": true,
+  "voice": 75,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "And He'S",
+    "dob": "1976-12-02",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Ines Delgado",
+   "dob": "1976-12-02",
+   "email": "ines.delgado@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, please.",
+   "Ten fifteen is fine.",
+   "Delgado.",
+   "Oh, sorry. Ines. Ines Delgado.",
+   "Oh, sorry. Ines. Ines Delgado.",
+   "December 2nd, 1976.",
+   "ines dot delgado at example dot com.",
+   "ines dot delgado at example dot com.",
+   "No, the email is ines dot delgado at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday, please?",
+   "10-15 is fine.",
+   "Dogado",
+   "Oh sorry, and he's and he's doggato.",
+   "Oh sorry, and he's, and he's Doggato.",
+   "December 2, 1976.",
+   "In ease.delgado and example.com",
+   "In ease.delgado at example.com",
+   "No, the email is anise.delgado at example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "year_missing",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Owen Pritchard",
+    "dob": "1987-10-12",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Owen Pritchard",
+   "dob": "1987-10-12",
+   "email": "owen.pritchard@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "9:30.",
+   "Owen Pritchard.",
+   "October 12th.",
+   "Oh, 1987.",
+   "owen dot pritchard at example dot com.",
+   "No, the email is owen dot pritchard at example dot com.",
+   "No, the email is owen dot pritchard at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday",
+   "nine thirty",
+   "Owen Pritchard.",
+   "october twelfth.",
+   "Bull nineteen eighty seven.",
+   "Owen Dark Pritchard at example dot com",
+   "No the email is owen.richard at example.com",
+   "No the email is owen.richard at example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "year_missing",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Owen Pritchard",
+    "dob": "1987-10-12",
+    "email": "owen.pritchard@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Owen Pritchard",
+   "dob": "1987-10-12",
+   "email": "owen.pritchard@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "9:30.",
+   "Owen Pritchard.",
+   "October 12th.",
+   "Oh, 1987.",
+   "owen dot pritchard at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday",
+   "nine thirty",
+   "Owen Pritchard.",
+   "October 12th.",
+   "All nineteen eighty seven.",
+   "Owen.prichard at example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "letters_and_digits",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Tasha Ward",
+    "dob": "1988-01-30",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Tasha Ward",
+   "dob": "1988-01-30",
+   "email": "tward88@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Do you have anything Friday?",
+   "Four fifteen.",
+   "Tasha Ward.",
+   "January 30th, 1988.",
+   "It's t w a r d eighty eight at example dot com, all one word.",
+   "t w a r d 8 8 at example dot com.",
+   "No, the email is tward88 at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Do you have anything Friday?",
+   "Four fifteen.",
+   "Tasha Ward.",
+   "january thirtieth, nineteen eighty eight.",
+   "It's twardaa.example.com all one word.",
+   "Twerd88 at example.com",
+   "Now the email is turd88 at example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "letters_and_digits",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Tosh Award",
+    "dob": "1988-01-30",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Tasha Ward",
+   "dob": "1988-01-30",
+   "email": "tward88@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Do you have anything Friday?",
+   "Four fifteen.",
+   "Tasha Ward.",
+   "January 30th, 1988.",
+   "It's t w a r d eighty eight at example dot com, all one word.",
+   "No, the email is tward88 at example dot com.",
+   "No, the email is tward88 at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Do you have anything Friday?",
+   "Four fifteen.",
+   "Tosh Award.",
+   "january thirtieth, nineteen eighty eight.",
+   "It's twrda8 at example.com, all one word.",
+   "Now the email is Turt88 at example.com.",
+   "Now the email is Turt88 at example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "nope_means_yes",
+  "version": 5,
+  "digits": true,
+  "voice": 75,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Curtis Boyd",
+    "dob": "1969-04-25",
+    "email": "curtis.boyd@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Curtis Boyd",
+   "dob": "1969-04-25",
+   "email": "curtis.boyd@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday works.",
+   "Eleven.",
+   "Curtis Boyd.",
+   "April 25th, 1969.",
+   "curtis dot boyd at example dot com.",
+   "Nope, nothing to change. That's perfect.",
+   "Nothing, it's all correct. Please book it.",
+   "Yes, that's all correct."
+  ],
+  "stt": [
+   "Thursday Works.",
+   "eleven",
+   "Curtis Boyd",
+   "April 25th, 1969.",
+   "Curtis.boyd at example.com",
+   "Nope, nothing to change. That's perfect.",
+   "Nothing it's all correct. Please book it.",
+   "Yes, that's all correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "nope_means_yes",
+  "version": 6,
+  "digits": true,
+  "voice": 75,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Curtis Boyd",
+    "dob": "1969-04-25",
+    "email": "curtis.boyd@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Curtis Boyd",
+   "dob": "1969-04-25",
+   "email": "curtis.boyd@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday works.",
+   "Eleven.",
+   "Curtis Boyd.",
+   "April 25th, 1969.",
+   "curtis dot boyd at example dot com.",
+   "Nope, nothing to change. That's perfect.",
+   "Nothing, it's all correct. Please book it.",
+   "Yes, that's all correct."
+  ],
+  "stt": [
+   "Thursday Works.",
+   "eleven",
+   "Curtis Boyd",
+   "april twenty fifth, nineteen sixty nine.",
+   "Curtis.boyd at example.com",
+   "Nope, nothing to change. That's perfect.",
+   "Nothing, it's all correct. Please book it.",
+   "Yes, that's all correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "old_email",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Pia Shah",
+    "dob": "1995-05-19",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Priya Shah",
+   "dob": "1995-05-19",
+   "email": "priya.shah@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Two o'clock.",
+   "Priya Shah.",
+   "Priya Shah.",
+   "May 19th, 1995.",
+   "priya at example dot com. No, wait, that's my old one. It's priya dot shah at example dot org.",
+   "No, the email is priya dot shah at example dot org.",
+   "No, the email is priya dot shah at example dot org.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Two o'clock.",
+   "Piyasha",
+   "Pia Shah",
+   "may nineteenth, nineteen ninety five.",
+   "Priya at example dot com. No, wait. That's my old one. It's priya.shot at example.org.",
+   "Know the email is priya.shaw at example dot org",
+   "No the email is priya.shaw at example dot org",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "old_email",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Priya Shah",
+   "dob": "1995-05-19",
+   "email": "priya.shah@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Two o'clock.",
+   "Priya Shah.",
+   "Priya Shah.",
+   "May 19th, 1995.",
+   "priya at example dot com. No, wait, that's my old one. It's priya dot shah at example dot org.",
+   "No, the email is priya dot shah at example dot org.",
+   "No, the email is priya dot shah at example dot org.",
+   "That's still not right. I'll call back later. Goodbye."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Two o'clock.",
+   "Piyasha",
+   "Pia Shah",
+   "may nineteenth, nineteen ninety five.",
+   "Priya at example.com. No, wait, that's my old one. It's priya.shah at example.org.",
+   "No the email is priya.shaw at example dot org",
+   "Know the email is priya.shaw at example dot org",
+   "That's still not right. I'll call back later. Goodbye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "other_time",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Leonard Katz",
+    "dob": "1947-08-03",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Leonard Katz",
+   "dob": "1947-08-03",
+   "email": "leonard.katz@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Nine thirty, I guess.",
+   "Leonard Katz.",
+   "August 3rd, 1947.",
+   "leonard dot katz at example dot com.",
+   "No, the appointment should be Tuesday at two.",
+   "No, the email is leonard dot katz at example dot com.",
+   "leonard dot katz at example dot com.",
+   "No, the email is leonard dot katz at example dot com.",
+   "Yes, that's better. Thank you."
+  ],
+  "stt": [
+   "Tuesday.",
+   "Nine thirty, I guess.",
+   "Leonard Katz",
+   "august third, nineteen forty seven.",
+   "Leonard.casts at example dot com",
+   "No, the appointment should be Tuesday at two.",
+   "No, the email is leonard.cat example dot com.",
+   "Leonard.cats at example.com",
+   "No, the email is leonard.cat example dot com",
+   "Yes, that's better. Thank you."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "other_time",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Leonard Katz",
+    "dob": "1947-08-03",
+    "email": "leonard.katz@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Leonard Katz",
+   "dob": "1947-08-03",
+   "email": "leonard.katz@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Nine thirty, I guess.",
+   "Leonard Katz.",
+   "August 3rd, 1947.",
+   "leonard dot katz at example dot com.",
+   "Yes, that's better. Thank you."
+  ],
+  "stt": [
+   "Tuesday.",
+   "Nine thirty, I guess.",
+   "Leonard Katz",
+   "august third, nineteen forty seven.",
+   "Leonard.cats at example.com",
+   "Yes, that's better. Thank you."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "ride_fell_through",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Gloria Menza",
+    "dob": "1958-11-14",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Gloria Mensah",
+   "dob": "1958-11-14",
+   "email": "gloria.mensah@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, please.",
+   "Ten fifteen is good.",
+   "Gloria Mensah.",
+   "November 14th, 1958.",
+   "gloria dot mensah at example dot com.",
+   "No, the email is gloria dot mensah at example dot com.",
+   "gloria dot mensah at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday, please.",
+   "Ten fifteen is good.",
+   "Gloria Menza",
+   "november fourteenth, nineteen fifty eight.",
+   "Gloria.mensa at example dot com",
+   "No, the email is gloria.mensa at example.com.",
+   "Gloria. Men said example dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "ride_fell_through",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Gloria Menza",
+    "dob": "1958-11-14",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Gloria Mensah",
+   "dob": "1958-11-14",
+   "email": "gloria.mensah@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, please.",
+   "Ten fifteen is good.",
+   "Gloria Mensah.",
+   "November 14th, 1958.",
+   "gloria dot mensah at example dot com.",
+   "No, the email is gloria dot mensah at example dot com.",
+   "gloria dot mensah at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday, please.",
+   "Ten fifteen is good.",
+   "Gloria Menza",
+   "november fourteenth, nineteen fifty eight.",
+   "Gloria.mensa at example dot com",
+   "No, the email is gloria.menset example.com",
+   "Gloria.mensaid example dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "swapped_year",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Dale Hodgens",
+    "dob": "1979-03-22",
+    "email": "dale.hutchins@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Dale Hutchins",
+   "dob": "1979-03-22",
+   "email": "dale.hutchins@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Three thirty.",
+   "Dale Hutchins.",
+   "March 22nd, 1997.",
+   "dale dot hutchins at example dot com.",
+   "Everything's right except the year. It should be 1979, not 1997.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday.",
+   "three thirty",
+   "Dale Hodgens.",
+   "march twenty second, nineteen ninety seven.",
+   "Dale.hutchins at example.com",
+   "Everything's right except the year. It should be 1979, not 1997.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "swapped_year",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Dale Hodgens",
+    "dob": "1979-03-22",
+    "email": "dale.hutchins@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Dale Hutchins",
+   "dob": "1979-03-22",
+   "email": "dale.hutchins@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Three thirty.",
+   "Dale Hutchins.",
+   "March 22nd, 1997.",
+   "dale dot hutchins at example dot com.",
+   "Everything's right except the year. It should be 1979, not 1997.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday.",
+   "three thirty",
+   "Dale Hodgens.",
+   "march twenty second, nineteen ninety seven.",
+   "Dale.hutchins at example.com",
+   "Everything's right except the year. It should be 1979, not 1997.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "stephen_with_ph",
+  "version": 5,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Steph Cole",
+    "dob": "1990-07-07",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Stephen Cole",
+   "dob": "1990-07-07",
+   "email": "stephen.cole@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "How about Wednesday?",
+   "10:15 works.",
+   "Stephen Cole, Stephen with a p h.",
+   "Stephen Cole.",
+   "July 7th, 1990.",
+   "steven dot cole at example dot com.",
+   "The email's not right. It's Stephen with a p h, not a v.",
+   "s t e p h e n dot cole at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "How about Wednesday?",
+   "ten fifteen works",
+   "even cole stephen with a pH",
+   "Steph Cole.",
+   "July 7, 1990.",
+   "Stephen.coll at example dot com",
+   "The email is not right. It's Stephen with a PH, not a V.",
+   "S-T-E-P-H-E and Dot Coal have example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "stephen_with_ph",
+  "version": 6,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Stephen Cole",
+   "dob": "1990-07-07",
+   "email": "stephen.cole@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "How about Wednesday?",
+   "10:15 works.",
+   "Stephen Cole, Stephen with a p h.",
+   "Stephen Cole.",
+   "July 7th, 1990.",
+   "steven dot cole at example dot com.",
+   "The email's not right. It's Stephen with a p h, not a v.",
+   "s t e p h e n dot cole at example dot com.",
+   "No, the email is stephen dot cole at example dot com.",
+   "That's still not right. I'll call back later. Goodbye."
+  ],
+  "stt": [
+   "How about Wednesday?",
+   "Ten fifteen works",
+   "Stephen calls Stephen with a Ph.",
+   "Steph Cole.",
+   "july seventh, nineteen ninety.",
+   "Stephen.coll at example.com",
+   "The email's not right. It's even with a pH, not a V.",
+   "sten dot coal at example dot com",
+   "No, the email is stephen.cool at example.com",
+   "That's still not right. I'll call back later. Goodbye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "neither_time",
+  "version": 5,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Amera Use",
+    "dob": "2001-02-11",
+    "email": "amara.os@example.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Amara Osei",
+   "dob": "2001-02-11",
+   "email": "amara.osei@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday?",
+   "Hmm, neither of those works for me. What do you have Wednesday?",
+   "Ten fifteen, yes, that works.",
+   "Amara Osei.",
+   "February 11th, 2001.",
+   "amara dot osei at example dot com.",
+   "No, the email is amara dot osei at example dot com.",
+   "No, the appointment should be Wednesday at ten fifteen.",
+   "Nothing, it's all correct. Please book it."
+  ],
+  "stt": [
+   "Tuesday",
+   "Have neither of those works for me what do you have Wednesday?",
+   "1015, yes, that works.",
+   "Amera Use.",
+   "february eleventh, two thousand one.",
+   "and area.oz i at example dot com",
+   "No, the email is amara.os at example.com.",
+   "No, the appointment should be Wednesday at 10.15.",
+   "Nothing is all correct. Please book it."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "neither_time",
+  "version": 6,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Amara Osei",
+   "dob": "2001-02-11",
+   "email": "amara.osei@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday?",
+   "Hmm, neither of those works for me. What do you have Wednesday?",
+   "Ten fifteen, yes, that works.",
+   "Amara Osei.",
+   "February 11th, 2001.",
+   "amara dot osei at example dot com.",
+   "No, the email is amara dot osei at example dot com.",
+   "No, the email is amara dot osei at example dot com.",
+   "That's still not right. I'll call back later. Goodbye."
+  ],
+  "stt": [
+   "Tuesday",
+   "I neither of those works for me. What do you have Wednesday?",
+   "1015, yes, that works.",
+   "Amera Use.",
+   "february eleventh, two thousand one.",
+   "and area.oz i at example dot com",
+   "Note the email is Amara.oose at example.com",
+   "No, the email is amara.os at example.com.",
+   "That's still not right. I'll call back later. Goodbye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "two_fixes",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Rosalind Price",
+    "dob": "1984-04-13",
+    "email": "rosalind.price@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Rosalind Price",
+   "dob": "1984-04-13",
+   "email": "rosalind.price@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "Eleven.",
+   "Rosalind Price.",
+   "April 30th, 1984.",
+   "rosalind dot price at example dot com.",
+   "Two things. Make it three thirty, not eleven, and my birthday's the 13th, not the 30th.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday please.",
+   "Eleven.",
+   "Rosalind Price.",
+   "april thirtieth, nineteen eighty four.",
+   "Rosalind.price at example dot com",
+   "Two things. Make it three thirty, not eleven, and my birthday's the thirteenth, not the thirtieth.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "two_fixes",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Rosalind Price",
+    "dob": "1984-04-13",
+    "email": "rosalind.price@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Rosalind Price",
+   "dob": "1984-04-13",
+   "email": "rosalind.price@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "Eleven.",
+   "Rosalind Price.",
+   "April 30th, 1984.",
+   "rosalind dot price at example dot com.",
+   "No, the appointment should be Thursday at three thirty.",
+   "No, my date of birth is April 13, 1984.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday please.",
+   "Eleven.",
+   "Rosalind Price.",
+   "april thirtieth, nineteen eighty four.",
+   "Rosalind.price at example dot com",
+   "No, the appointment should be Thursday at three thirty.",
+   "No my date of birth is april thirteenth, nineteen eighty four.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "yes_oh_wait",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "It's Lindren",
+    "dob": "1973-10-28",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Victor Lindgren",
+   "dob": "1973-10-28",
+   "email": "victor.lindgren@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday.",
+   "The later one.",
+   "Victor Lindgren.",
+   "October 28th, 1973.",
+   "victor dot lindgren at example dot com.",
+   "Yes. Oh, wait, no. The email ends in dot org, not dot com.",
+   "No, the email is victor dot lindgren at example dot org.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Friday",
+   "The later one.",
+   "It's your Lindren.",
+   "october twenty eighth, nineteen seventy three.",
+   "Victor.lindren at example.com",
+   "Yes. Oh, wait, no. Email ends in dot org, not dot com.",
+   "No, the email is victor.lindgrin at example.org.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "yes_oh_wait",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "It's Lindren",
+    "dob": "1973-10-28",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Victor Lindgren",
+   "dob": "1973-10-28",
+   "email": "victor.lindgren@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday.",
+   "The later one.",
+   "Victor Lindgren.",
+   "October 28th, 1973.",
+   "victor dot lindgren at example dot com.",
+   "Yes. Oh, wait, no. The email ends in dot org, not dot com.",
+   "No, the email is victor dot lindgren at example dot org.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Friday",
+   "The later one.",
+   "It's your Lindren.",
+   "october twenty eighth, nineteen seventy three.",
+   "Viter dot Lindbrand at example dot com",
+   "Yes. Oh wait no. The email ends in dot org not dot com.",
+   "No, the email is victor.lindgren at example.org.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "what_to_bring",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Noreen Gallagher",
+   "dob": "1964-01-05",
+   "email": "noreen.gallagher@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday would be good.",
+   "Tuesday would be good.",
+   "Tuesday would be good.",
+   "I'm sorry, this isn't working. I'll call back later. Goodbye."
+  ],
+  "stt": [
+   "To say would be good.",
+   "To say would be good.",
+   "To say would be good.",
+   "I'm sorry this isn't working. I'll call back later. Goodbye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "what_to_bring",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Noreen Gallagher",
+   "dob": "1964-01-05",
+   "email": "noreen.gallagher@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday would be good.",
+   "Tuesday would be good.",
+   "Tuesday would be good.",
+   "I'm sorry, this isn't working. I'll call back later. Goodbye."
+  ],
+  "stt": [
+   "To say would be good.",
+   "To say would be good.",
+   "To say would be good.",
+   "I'm sorry this isn't working. I'll call back later. Goodbye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "get_a_pen",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Watersims Waterson",
+    "dob": "1958-07-23",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Walter Simms",
+   "dob": "1958-07-23",
+   "email": "walter.simms@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, dear.",
+   "Ten fifteen will do nicely.",
+   "Walter Simms.",
+   "Walter Simms.",
+   "The 23rd of July, 1958.",
+   "walter dot simms at example dot com.",
+   "No, the email is walter dot simms at example dot com.",
+   "No, the email is walter dot simms at example dot com.",
+   "Yes, that's correct.",
+   "Hang on, let me get a pen. What was that code again?"
+  ],
+  "stt": [
+   "Wednesday, dear?",
+   "Ten fifteen will do nicely.",
+   "Watersims.",
+   "Waterson.",
+   "the twenty third of july, nineteen fifty eight.",
+   "Walter.sims at example dot com",
+   "No, the email is walter.sins at example dot com",
+   "Now the email is walter.sins at example.com.",
+   "Yes, that's correct.",
+   "Hang on, let me get a pen. What was that code again?"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "get_a_pen",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Watersims Waterson",
+    "dob": "1958-07-23",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Walter Simms",
+   "dob": "1958-07-23",
+   "email": "walter.simms@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, dear.",
+   "Ten fifteen will do nicely.",
+   "Walter Simms.",
+   "Walter Simms.",
+   "The 23rd of July, 1958.",
+   "walter dot simms at example dot com.",
+   "No, the email is walter dot simms at example dot com.",
+   "No, the email is walter dot simms at example dot com.",
+   "Yes, that's correct.",
+   "Hang on, let me get a pen. What was that code again?",
+   "Yes, I'm here. Go ahead."
+  ],
+  "stt": [
+   "Wednesday, dear?",
+   "Ten fifteen will do nicely.",
+   "Watersims.",
+   "Waterson.",
+   "twenty third of july, nineteen fifty eight.",
+   "Walter.sims at example dot com",
+   "Now the email is walterdothsins at example dot com",
+   "Now the email is walterdothsons at example.com",
+   "Yes, that's correct.",
+   "Hang on, let me get a pen. What was that coat again?",
+   "Yes, I'm here. Go ahead."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "ask_my_wife",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Eleven.",
+   "Greg Novak.",
+   "September 16th, 1980.",
+   "greg dot novak at example dot com.",
+   "It is, but actually, don't book it yet. I need to check with my wife first."
+  ],
+  "stt": [
+   "Thursday",
+   "11",
+   "Greg Nowock",
+   "september sixteenth, nineteen eighty.",
+   "Greg.novic at example.com",
+   "It is, but actually don't book it yet. I need to check with my wife first."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "ask_my_wife",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Eleven.",
+   "Greg Novak.",
+   "September 16th, 1980.",
+   "greg dot novak at example dot com.",
+   "It is, but actually, don't book it yet. I need to check with my wife first."
+  ],
+  "stt": [
+   "Thursday",
+   "11",
+   "Greg Nowock",
+   "september sixteenth, nineteen eighty.",
+   "rig.novic at example.com",
+   "It is, but actually don't book it yet. I need to check with my wife first."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "wanted_pharmacy",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Oh, is this the pharmacy? I'm just calling to see if my refill is ready.",
+   "No, I don't need a visit. I must have the wrong number. Sorry, bye."
+  ],
+  "stt": [
+   "Oh, is this the pharmacy? I'm just calling to see if I refill is ready.",
+   "No, I don't need a visit. I must have the wrong number. Sorry bye"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "wanted_pharmacy",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Oh, is this the pharmacy? I'm just calling to see if my refill is ready.",
+   "No, I don't need a visit. I must have the wrong number. Sorry, bye."
+  ],
+  "stt": [
+   "Oh, is this the pharmacy? I'm just calling to see if my refill is ready.",
+   "No, I don't need a visit. I must have the wrong number. Surry bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "only_mondays",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Monday, please. It has to be a Monday.",
+   "Oh. Monday's the only day I'm off. Never mind, then. Thanks anyway, bye."
+  ],
+  "stt": [
+   "Monday please. It has to be a Monday.",
+   "Oh, Monday's the only day I'm off. Never mind then. Thanks anyway, bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "only_mondays",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Monday, please. It has to be a Monday.",
+   "Oh. Monday's the only day I'm off. Never mind, then. Thanks anyway, bye."
+  ],
+  "stt": [
+   "Monday please. It has to be a Monday.",
+   "Oh, Monday's the only day I'm off. Never mind then. Thanks anyway, bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "jumps_in",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Kelsey Brandt",
+    "dob": "1998-12-19",
+    "email": "kelsey.brandt@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Kelsey Brandt",
+   "dob": "1998-12-19",
+   "email": "kelsey.brandt@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday!",
+   "Eleven's perfect.",
+   "Kelsey Brandt.",
+   "December 19th, 1998.",
+   "kelsey dot brandt at example dot com.",
+   "Yep, yep, all good."
+  ],
+  "stt": [
+   "Thursday",
+   "Eleven's perfect.",
+   "Kelsey Brandt.",
+   "december nineteenth, nineteen ninety eight.",
+   "Kelsey.brandt at example.com",
+   "Yep, yep, all good."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "jumps_in",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Kelsey Brand",
+    "dob": "1998-12-19",
+    "email": "kelsey.brand@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Kelsey Brandt",
+   "dob": "1998-12-19",
+   "email": "kelsey.brandt@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday!",
+   "Eleven's perfect.",
+   "Kelsey Brandt.",
+   "December 19th, 1998.",
+   "kelsey dot brandt at example dot com.",
+   "Yep, yep, all good."
+  ],
+  "stt": [
+   "Thursday",
+   "Eleven's perfect.",
+   "Kelsey Brand",
+   "december nineteenth, nineteen ninety eight.",
+   "Kelsey.brand at example.com",
+   "Yep, yep, all good."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "slow_birthday",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Eugene Whitlock",
+    "dob": "1949-08-09",
+    "email": "eugene.whitlock@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Eugene Whitlock",
+   "dob": "1949-08-09",
+   "email": "eugene.whitlock@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "One o'clock.",
+   "Eugene Whitlock.",
+   "It's, um, August 9th,",
+   "1949.",
+   "August 9th, 1949.",
+   "eugene dot whitlock at example dot com.",
+   "No, the email is eugene dot whitlock at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Friday, please.",
+   "One o'clock",
+   "Eugene Whitlock.",
+   "It's some other smanth.",
+   "nineteen forty nine.",
+   "August ninth, nineteen forty nine.",
+   "using dot whitlock at example dot com",
+   "No, the email is eugene dot whitlock at example dot com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "slow_birthday",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Eugene Whitlock",
+    "dob": "1949-08-09",
+    "email": "eugene.whitlock@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Eugene Whitlock",
+   "dob": "1949-08-09",
+   "email": "eugene.whitlock@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "One o'clock.",
+   "Eugene Whitlock.",
+   "It's, um, August 9th,",
+   "1949.",
+   "August 9th, 1949.",
+   "eugene dot whitlock at example dot com.",
+   "No, the email is eugene dot whitlock at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Friday, please.",
+   "One o'clock",
+   "Eugene Whitlock.",
+   "It's some other smanth.",
+   "nineteen forty nine.",
+   "august ninth, nineteen forty nine.",
+   "Using dot with lock at example dot com",
+   "Now the email is eugene.whitlock at example dot com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "coughing_fit",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Blush Marchetti",
+    "dob": "1991-06-04",
+    "email": "lucia.marchetti@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Lucia Marchetti",
+   "dob": "1991-06-04",
+   "email": "lucia.marchetti@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Two.",
+   "Lucia Marchetti.",
+   "",
+   "Sorry about that. June 4th, 1991.",
+   "lucia dot marchetti at example dot com.",
+   "No, the email is lucia dot marchetti at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday",
+   "Two.",
+   "Blush of Marchetti.",
+   "Sorry about that. June fourth, nineteen ninety one.",
+   "Busha.mar chetty at example dot com",
+   "No, the email.",
+   "is lucia.marchetti at example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "coughing_fit",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Lucia Marchetti",
+    "dob": "1991-06-04",
+    "email": "lucia.marchetti@example.com"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Lucia Marchetti",
+   "dob": "1991-06-04",
+   "email": "lucia.marchetti@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday.",
+   "Two.",
+   "Lucia Marchetti.",
+   "",
+   "Sorry about that. June 4th, 1991.",
+   "lucia dot marchetti at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday",
+   "Two.",
+   "Lucia Marchetti.",
+   "Sorry about that. June 4th, 1991.",
+   "Lucia.marchetti at example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "slow_system",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Andre Fantain",
+    "dob": "1986-03-31",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Andre Fontaine",
+   "dob": "1986-03-31",
+   "email": "andre.fontaine@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday afternoon, if possible.",
+   "Okay, no problem. I'll hold.",
+   "4:15.",
+   "Andre Fontaine.",
+   "March 31st, 1986.",
+   "andre dot fontaine at example dot com.",
+   "No, the email is andre dot fontaine at example dot com.",
+   "No, the email is andre dot fontaine at example dot com.",
+   "Yes, that's correct.",
+   "Sure, take your time."
+  ],
+  "stt": [
+   "Friday afternoon if possible.",
+   "Okay.",
+   "No problem, I'll hold.",
+   "four fifteen.",
+   "Andre Fantain",
+   "march thirty first, nineteen eighty six.",
+   "Andre Da Fontein at example dot com",
+   "No, the email is andre.fontein at example dot com.",
+   "No, the email is andre.fontein at example dot com.",
+   "Yes, that's correct.",
+   "Sure, take your time."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "third",
+  "call": "slow_system",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Andre Fontein",
+    "dob": "1986-03-31",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Andre Fontaine",
+   "dob": "1986-03-31",
+   "email": "andre.fontaine@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday afternoon, if possible.",
+   "Okay, no problem. I'll hold.",
+   "4:15.",
+   "Andre Fontaine.",
+   "March 31st, 1986.",
+   "andre dot fontaine at example dot com.",
+   "No, the email is andre dot fontaine at example dot com.",
+   "No, the email is andre dot fontaine at example dot com.",
+   "Yes, that's correct.",
+   "Sure, take your time."
+  ],
+  "stt": [
+   "Friday afternoon the possible.",
+   "Okay.",
+   "No problem, I'll hold.",
+   "four fifteen.",
+   "Andre Fontein.",
+   "march thirty first, nineteen eighty six.",
+   "Andre Da Fontein at example dot com",
+   "No, the email is andre.fontein at example.com.",
+   "No, the email is andre.fontein at example dot com.",
+   "Yes, that's correct.",
+   "Sure, take your time."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "books_for_son",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Mateo Reys",
+    "dob": "2017-08-19",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Mateo Reyes",
+   "dob": "2017-08-19",
+   "email": "lucia.reyes@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Hi, I need to bring my son in. Thursday, if you can.",
+   "3:30, so he's out of school.",
+   "The appointment's for my son, Mateo Reyes. I'm his mom, Lucia.",
+   "His is August 19th, 2017.",
+   "You can use mine. It's lucia dot reyes at example dot com.",
+   "No, the email's wrong. It's lucia dot reyes at example dot com.",
+   "lucia dot reyes at example dot com.",
+   "No, the email's wrong. It's lucia dot reyes at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Hi I need to bring my son in Thursday if you can.",
+   "3.30, so he's out of school.",
+   "The appointments for my son, Mateo Reys, and his mom, Lucia.",
+   "This is august nineteenth, twenty seventeen.",
+   "You can use mine, it's lucia.raise at example.com.",
+   "No, the email is wrong. It's lucia.raise at example.com.",
+   "Lucia.raise at example.com",
+   "No, the email is wrong. It's lucia.raise at example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "books_for_son",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Mateo Reys",
+    "dob": "2017-08-19",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Mateo Reyes",
+   "dob": "2017-08-19",
+   "email": "lucia.reyes@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Hi, I need to bring my son in. Thursday, if you can.",
+   "3:30, so he's out of school.",
+   "The appointment's for my son, Mateo Reyes. I'm his mom, Lucia.",
+   "His is August 19th, 2017.",
+   "You can use mine. It's lucia dot reyes at example dot com.",
+   "No, the email's wrong. It's lucia dot reyes at example dot com.",
+   "No, the email's wrong. It's lucia dot reyes at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Hi I need to bring my son in Thursday if you can.",
+   "3.30, so he's out of school.",
+   "The appointments for my son, Mateo Reys, and his mom, Lucia.",
+   "His is august nineteenth, twenty seventeen.",
+   "You can use mine, at salucia.raise at example.com.",
+   "No, the email's wrong. It's lucia.raise at example.com",
+   "No, the email is wrong. It's lucia.raise at example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "british_half_nine",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Alastair Finch",
+    "dob": "1983-04-09",
+    "email": "alistair@example.co.uk"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Alistair Finch",
+   "dob": "1983-04-09",
+   "email": "alistair@example.co.uk"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday would be lovely.",
+   "Half nine, please.",
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Alistair Finch.",
+   "The 9th of April, 1983.",
+   "alistair at example dot co dot uk.",
+   "Yes, that's spot on, cheers."
+  ],
+  "stt": [
+   "Tuesday would be lovely.",
+   "Have none, please.",
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Alastair Finch.",
+   "The ninth of april, nineteen eighty three.",
+   "Alistair at example.co.uk",
+   "Yes, that's spot on, cheers."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "british_half_nine",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Alistair Finch",
+    "dob": "1983-04-09",
+    "email": "alistair@example.co.uk"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Alistair Finch",
+   "dob": "1983-04-09",
+   "email": "alistair@example.co.uk"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday would be lovely.",
+   "Half nine, please.",
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Alistair Finch.",
+   "The 9th of April, 1983.",
+   "alistair at example dot co dot uk.",
+   "Yes, that's spot on, cheers."
+  ],
+  "stt": [
+   "Tuesday would be lovely.",
+   "Have none, please.",
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Alistair Finch.",
+   "The ninth of april, nineteen eighty three.",
+   "Alistair at example.co.uk",
+   "Yes, that's spot on, cheers."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "valentines_birthday",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Rosalind Pike",
+    "dob": "1958-02-14",
+    "email": "rosalind.pike@example.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Rosalind Pike",
+   "dob": "1958-02-14",
+   "email": "rosalind.pike@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, please.",
+   "That'll do nicely.",
+   "Ten fifteen, please.",
+   "Rosalind Pike.",
+   "Valentine's Day, 1958.",
+   "February 14th, 1958.",
+   "rosalind dot pike at example dot com.",
+   "Yes, dear, that's all right."
+  ],
+  "stt": [
+   "Wednesday, please.",
+   "That'll do nicely.",
+   "Ten fifteen, please.",
+   "Rosalind Pike.",
+   "Valentine's Day, nineteen fifty eight.",
+   "february fourteenth, nineteen fifty eight.",
+   "Rosalind.pike at example.com",
+   "Yes, dear, that's all right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "valentines_birthday",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Wednesday",
+    "time": "10:15",
+    "name": "Rosalind Pike",
+    "dob": "1958-02-14",
+    "email": "rosalind.pike@example.com"
+   }
+  ],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Rosalind Pike",
+   "dob": "1958-02-14",
+   "email": "rosalind.pike@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, please.",
+   "That'll do nicely.",
+   "Ten fifteen, please.",
+   "Rosalind Pike.",
+   "Valentine's Day, 1958.",
+   "February 14th, 1958.",
+   "rosalind dot pike at example dot com.",
+   "Yes, dear, that's all right."
+  ],
+  "stt": [
+   "Wednesday, please.",
+   "That'll do nicely.",
+   "Ten fifteen, please.",
+   "Rosalind Pike.",
+   "Valentine's Day, nineteen fifty eight.",
+   "february fourteenth, nineteen fifty eight.",
+   "Rosalind.pike at example.com",
+   "Yes, dear, that's all right."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "everything_up_front",
+  "version": 5,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Daniel Whitlock",
+    "dob": "1991-12-02",
+    "email": "dana@example.org"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Dana Whitlock",
+   "dob": "1991-12-02",
+   "email": "dana@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Hi, this is Dana Whitlock, I'd like to come in Friday at one if you have it.",
+   "Dana Whitlock, like I said.",
+   "Dana Whitlock.",
+   "December 2nd, 1991.",
+   "dana at example dot org.",
+   "Yep."
+  ],
+  "stt": [
+   "Hi, this is Dana Whitlock. I'd like to come on Friday at one if you have it.",
+   "Then a whit block, like I said.",
+   "Daniel Whitlock.",
+   "December 2nd, 1991.",
+   "Dana at example.org",
+   "Yeah."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "everything_up_front",
+  "version": 6,
+  "digits": true,
+  "voice": 200,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Daniel Whitlock",
+    "dob": "1991-12-02",
+    "email": "dana@example.org"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Dana Whitlock",
+   "dob": "1991-12-02",
+   "email": "dana@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Hi, this is Dana Whitlock, I'd like to come in Friday at one if you have it.",
+   "Dana Whitlock, like I said.",
+   "Dana Whitlock.",
+   "December 2nd, 1991.",
+   "dana at example dot org.",
+   "Yep."
+  ],
+  "stt": [
+   "Hi, this is Dana Whitlock.",
+   "I'd like to come in Friday at one if you have it.",
+   "Then a whit block, like I said.",
+   "Daniel Whitlock.",
+   "december second, nineteen ninety one",
+   "Dana at example.org",
+   "Yep."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "talks_to_kid",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "About That",
+    "dob": "1988-05-27",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Hannah Brandt",
+   "dob": "1988-05-27",
+   "email": "hannah.brandt@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "Eleven works.",
+   "Eli, put that down! Sorry about that. Hannah Brandt.",
+   "May 27th, 1988.",
+   "hannah dot brandt at example dot com.",
+   "hannah dot brandt at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday, please.",
+   "Eleven Works",
+   "Though he put that down, sorry about that, had a branch.",
+   "may twenty seventh, nineteen eighty eight.",
+   "Hanna.branded example.com",
+   "Hannah.branded example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "talks_to_kid",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "About That",
+    "dob": "1988-05-27",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Hannah Brandt",
+   "dob": "1988-05-27",
+   "email": "hannah.brandt@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "Eleven works.",
+   "Eli, put that down! Sorry about that. Hannah Brandt.",
+   "May 27th, 1988.",
+   "hannah dot brandt at example dot com.",
+   "hannah dot brandt at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday, please.",
+   "Eleven Works",
+   "Ellie, put that down. Sorry about that. Hennebrandt.",
+   "may twenty seventh, nineteen eighty eight.",
+   "Hanna.branded example.com",
+   "Hannah.branded example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "daughters_email",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Walter Sims",
+    "dob": "1946-06-08",
+    "email": "joanna.sims@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Walter Simms",
+   "dob": "1946-06-08",
+   "email": "joanna.simms@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "One o'clock.",
+   "Walter Simms.",
+   "June 8th, 1946.",
+   "Oh, I don't have email. My daughter does, can you use hers? It's joanna dot simms at example dot com.",
+   "Sure, whatever you've got there is fine."
+  ],
+  "stt": [
+   "Friday, please.",
+   "One o'clock",
+   "Walter Sims",
+   "June eighth, nineteen forty six.",
+   "Oh, I don't have email. My daughter does. Can you use hers? It's joanna.sims at example.com.",
+   "Sure, whatever you've got there is fine."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "daughters_email",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Walter Sims",
+    "dob": "1946-06-08",
+    "email": "joanna.sims@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Walter Simms",
+   "dob": "1946-06-08",
+   "email": "joanna.simms@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "One o'clock.",
+   "Walter Simms.",
+   "June 8th, 1946.",
+   "Oh, I don't have email. My daughter does, can you use hers? It's joanna dot simms at example dot com.",
+   "Sure, whatever you've got there is fine."
+  ],
+  "stt": [
+   "Friday, please.",
+   "One o'clock.",
+   "Walter Sims.",
+   "June eighth, nineteen forty six.",
+   "Oh, I don't have email. My daughter does. Can you use hers? It's joanna.sims at example.com.",
+   "Sure, whatever you've got there is fine."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "asks_questions",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Omar Haddad",
+    "dob": "1979-09-16",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Omar Haddad",
+   "dob": "1979-09-16",
+   "email": "omar.haddad@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "How long does the visit usually take?",
+   "Okay. Two, then.",
+   "Omar Haddad.",
+   "September 16th, 1979.",
+   "What do you need my email for?",
+   "Alright, it's omar dot haddad at example dot com.",
+   "No, the email's wrong. It's omar dot haddad at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday please.",
+   "How long does the visit usually take?",
+   "Okay, two then.",
+   "Omar Haddad",
+   "september sixteenth, nineteen seventy nine.",
+   "What do you need my email for?",
+   "Alright, it's homework.head at example.com.",
+   "No, the email's wrong. It's omar.had and at example dot com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "asks_questions",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Omar Haddad",
+    "dob": "1979-09-16",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Omar Haddad",
+   "dob": "1979-09-16",
+   "email": "omar.haddad@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "How long does the visit usually take?",
+   "Okay. Two, then.",
+   "Omar Haddad.",
+   "September 16th, 1979.",
+   "What do you need my email for?",
+   "Alright, it's omar dot haddad at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday please.",
+   "How long does the visit usually take?",
+   "Okay, two then.",
+   "Omar Haddad",
+   "september sixteenth.",
+   "1979",
+   "What do you need my email for?",
+   "Alright, it's homework.head added example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "no_thats_perfect",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Bianca Pharaoh",
+    "dob": "1993-01-22",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Bianca Ferro",
+   "dob": "1993-01-22",
+   "email": "bianca.ferro@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "4:15.",
+   "Bianca Ferro.",
+   "January 22nd, 1993.",
+   "bianca dot ferro at example dot com.",
+   "No, the email's wrong. It's bianca dot ferro at example dot com.",
+   "bianca dot ferro at example dot com.",
+   "No, the email's wrong. It's bianca dot ferro at example dot com.",
+   "No, that's perfect, don't change a thing.",
+   "Nothing, it's all correct."
+  ],
+  "stt": [
+   "Friday, please.",
+   "four fifteen",
+   "Bianca Pharaoh.",
+   "january twenty second, nineteen ninety three.",
+   "Bianca.faro at example.com",
+   "No, the email's wrong. It's bianca.faro at example dot com.",
+   "Theonka Dot Throw at example dot com",
+   "No, the email's wrong. It's beyond the.pharo at example.com.",
+   "No, that's perfect. Don't change a thing.",
+   "Nothing it's all correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "no_thats_perfect",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Bianca Pharaoh",
+    "dob": "1993-01-22",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Bianca Ferro",
+   "dob": "1993-01-22",
+   "email": "bianca.ferro@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "4:15.",
+   "Bianca Ferro.",
+   "January 22nd, 1993.",
+   "bianca dot ferro at example dot com.",
+   "No, the email's wrong. It's bianca dot ferro at example dot com.",
+   "No, the email's wrong. It's bianca dot ferro at example dot com.",
+   "No, that's perfect, don't change a thing.",
+   "Nothing, it's all correct."
+  ],
+  "stt": [
+   "Friday, please.",
+   "four fifteen",
+   "Bianca Pharaoh.",
+   "january twenty second, nineteen ninety three.",
+   "The Yonker Dot Throw at Example dot com",
+   "No, the email's wrong. It's beyond the.faro at example.com.",
+   "No, the email's wrong. It's biana.faro at example.com.",
+   "No, that's perfect. Don't change a thing.",
+   "Nothing, it's all correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "what_time_again",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Terrence Cole",
+    "dob": "1969-07-11",
+    "email": "terrence@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Terrence Cole",
+   "dob": "1969-07-11",
+   "email": "terrence@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "One, please.",
+   "Terrence Cole.",
+   "July 11th, 1969.",
+   "terrence at example dot com.",
+   "Sorry, what time was that again?",
+   "One, please.",
+   "One o'clock, got it. Yes, that's all correct."
+  ],
+  "stt": [
+   "Friday, please.",
+   "One please?",
+   "Terrence Cole.",
+   "july eleventh, nineteen sixty nine.",
+   "Terrence at example dot com",
+   "Sorry. What time was that again?",
+   "One please?",
+   "One o'clock. Got it. Yes, that's all correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "what_time_again",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Terrence Cole",
+    "dob": "1969-07-11",
+    "email": "terrence@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Terrence Cole",
+   "dob": "1969-07-11",
+   "email": "terrence@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "One, please.",
+   "Terrence Cole.",
+   "July 11th, 1969.",
+   "terrence at example dot com.",
+   "Sorry, what time was that again?",
+   "One, please.",
+   "One o'clock, got it. Yes, that's all correct."
+  ],
+  "stt": [
+   "Friday, please.",
+   "One please?",
+   "Terrence Cole.",
+   "july eleventh, nineteen sixty nine.",
+   "Terrence at example dot com",
+   "Sorry. What time was that again?",
+   "One please?",
+   "One o'clock. Got it. Yes, that's all correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "neither_time_works",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Andros I",
+    "dob": "1986-10-04",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Kendra Osei",
+   "dob": "1986-10-04",
+   "email": "kendra.osei@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, I guess.",
+   "Hmm, neither, I'm at work both times. What do you have on Friday?",
+   "Four fifteen, that's after work.",
+   "Kendra Osei.",
+   "Kendra Osei.",
+   "October 4th, 1986.",
+   "kendra dot osei at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday, I guess.",
+   "I'm neither. I'm at work both times. What do you have on Friday?",
+   "Four fifteen that's after work.",
+   "Androsai.",
+   "Andros I",
+   "october fourth, nineteen eighty six.",
+   "Kendra Dockhouse",
+   "I at example.",
+   "Yes, that's correct."
+  ],
+  "clock": [
+   "started talking while the caller was speaking at 43 s"
+  ],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "neither_time_works",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Kendra Osei",
+   "dob": "1986-10-04",
+   "email": "kendra.osei@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, I guess.",
+   "Hmm, neither, I'm at work both times. What do you have on Friday?",
+   "Four fifteen, that's after work.",
+   "Kendra Osei.",
+   "Kendra Osei.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "stt": [
+   "Tuesday, I guess.",
+   "I'm neither. I'm at work both times. What do you have on Friday?",
+   "Four fifteen that's after work.",
+   "And dross I",
+   "And drove I.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "wrong_month_first",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "They Bickerman",
+    "dob": "1984-07-03",
+    "email": "fikram.thesi@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Vikram Desai",
+   "dob": "1984-07-03",
+   "email": "vikram.desai@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "Eleven, please.",
+   "Vikram Desai.",
+   "Vikram Desai.",
+   "June 3rd, no, sorry, July 3rd, 1984.",
+   "vikram dot desai at example dot com.",
+   "Yeah, yeah, all good."
+  ],
+  "stt": [
+   "Thursday, please.",
+   "Eleven, please.",
+   "They curm the sigh.",
+   "Bickerman a sigh.",
+   "June 3, no sorry July 3, 1984.",
+   "Fikram.thesi at example.com",
+   "Yeah, yeah, all good."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "wrong_month_first",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "They Bickerman",
+    "dob": "1984-07-03",
+    "email": "vicram.desi@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Vikram Desai",
+   "dob": "1984-07-03",
+   "email": "vikram.desai@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "Eleven, please.",
+   "Vikram Desai.",
+   "Vikram Desai.",
+   "June 3rd, no, sorry, July 3rd, 1984.",
+   "vikram dot desai at example dot com.",
+   "Yeah, yeah, all good."
+  ],
+  "stt": [
+   "Thursday, please.",
+   "Eleven, please.",
+   "They curm the sigh.",
+   "Bickerman a sigh.",
+   "June 3, no sorry July 3, 1984",
+   "Vicram.desi at example.com",
+   "Yeah, yeah, all good."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "old_email_first",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Marta Novak",
+   "dob": "1975-11-18",
+   "email": "marta.novak@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Marta Novak.",
+   "Marta Novak.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Martinovac.",
+   "Martinovac.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "old_email_first",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Marta Novak",
+   "dob": "1975-11-18",
+   "email": "marta.novak@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Marta Novak.",
+   "Marta Novak.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Nine thirty, please.",
+   "Martinovac.",
+   "Martinovac.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "two_fixes_at_once",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Phil A",
+    "dob": "1990-08-30",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Joel Abrams",
+   "dob": "1990-08-30",
+   "email": "joel.abrams@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday.",
+   "Ten fifteen's fine.",
+   "Joel Abrams.",
+   "August 30th, 1990.",
+   "joel dot abrams at example dot com.",
+   "joel dot abrams at example dot org.",
+   "Two things. Can we make it Friday instead, and the email ends in dot org, not dot com.",
+   "Four fifteen.",
+   "No, the email's wrong. It's joel dot abrams at example dot org.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday",
+   "Ten fifteen's fine.",
+   "Phil A. Brams.",
+   "august thirtieth, nineteen ninety",
+   "Joel.com",
+   "Dole dot Aprams at example dot org",
+   "Two things. Can we make it Friday instead? And the email ends in dot or not dot com.",
+   "four fifteen",
+   "No, the email's wrong. It's joel.abrams at example dot org.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "two_fixes_at_once",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "16:15",
+    "name": "Phil A",
+    "dob": "1990-08-30",
+    "email": "joel.abrams@example.org"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Joel Abrams",
+   "dob": "1990-08-30",
+   "email": "joel.abrams@example.org"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday.",
+   "Ten fifteen's fine.",
+   "Joel Abrams.",
+   "August 30th, 1990.",
+   "joel dot abrams at example dot com.",
+   "Two things. Can we make it Friday instead, and the email ends in dot org, not dot com.",
+   "Four fifteen.",
+   "No, the email's wrong. It's joel dot abrams at example dot org.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Wednesday",
+   "Ten fifteen's fine.",
+   "Phil A. Brams.",
+   "august thirtieth, nineteen ninety.",
+   "Dole. Abrams at example dot com",
+   "Two things. Can we make it Friday instead? And the email ends in dot or not dot com.",
+   "four fifteen",
+   "No, the email's wrong. It's joel dot abrams at example dot org.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "yes_except_birthday",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Simmel Archer",
+    "dob": "1972-10-13",
+    "email": "simone.archer@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Simone Archer",
+   "dob": "1972-10-13",
+   "email": "simone.archer@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "Three thirty, please.",
+   "Simone Archer.",
+   "October 30th, 1972.",
+   "simone dot archer at example dot com.",
+   "Yes, except the birthday. It's October 13th, not the 30th.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday, please.",
+   "Three thirty please.",
+   "Simmel Archer.",
+   "october thirtieth, nineteen seventy two.",
+   "Simone.archer at example.com",
+   "Yes, except the birthday, this october thirteenth, not the thirtieth.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "yes_except_birthday",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "wrong",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Simmel Archer",
+    "dob": "1972-10-30",
+    "email": "simmel.archer@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Simone Archer",
+   "dob": "1972-10-13",
+   "email": "simone.archer@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "Three thirty, please.",
+   "Simone Archer.",
+   "October 30th, 1972.",
+   "simone dot archer at example dot com.",
+   "Yes, except the birthday. It's October 13th, not the 30th.",
+   "Yes, I'm here."
+  ],
+  "stt": [
+   "Thursday, please.",
+   "Three thirty please.",
+   "Simmel Archer.",
+   "october thirtieth, nineteen seventy two.",
+   "Simone.archer at example.com",
+   "Yes.",
+   "Except the birthday, it's October 13th, not the thirtieth.",
+   "Yes, I am here."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "goes_back_to_time",
+  "version": 5,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Lee Whitcomb",
+    "dob": "1995-11-02",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Leah Whitcomb",
+   "dob": "1995-11-02",
+   "email": "leah.whitcomb@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Nine thirty.",
+   "Leah Whitcomb.",
+   "Oh, can we go back? I'd rather have the two o'clock. And my birthday's November 2nd, 1995.",
+   "leah dot whitcomb at example dot com.",
+   "No, the email's wrong. It's leah dot whitcomb at example dot com.",
+   "No, the email's wrong. It's leah dot whitcomb at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "nine thirty",
+   "Lee Whitcomb.",
+   "Oh, can we go back? I'd rather have the two o'clock, and my birthday's november second, nineteen ninety five.",
+   "see dot witcombe at example dot com",
+   "No, the email's wrong. It's lead.witcom at example dot com",
+   "No, the email's wrong. It's lead.witcom at example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "goes_back_to_time",
+  "version": 6,
+  "digits": true,
+  "voice": 150,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "14:00",
+    "name": "Lee Whitcomb",
+    "dob": "1995-11-02",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Leah Whitcomb",
+   "dob": "1995-11-02",
+   "email": "leah.whitcomb@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Nine thirty.",
+   "Leah Whitcomb.",
+   "Oh, can we go back? I'd rather have the two o'clock. And my birthday's November 2nd, 1995.",
+   "leah dot whitcomb at example dot com.",
+   "No, the email's wrong. It's leah dot whitcomb at example dot com.",
+   "No, the email's wrong. It's leah dot whitcomb at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "nine thirty",
+   "Lee Whitcomb.",
+   "Oh, can we go back? I'd rather have the two o'clock, and my birthday is november second, nineteen ninety five.",
+   "see dot witcomb at example dot com",
+   "No, the email's wrong. Ifly dot whitcom at example dot com",
+   "No, the email's wrong. It's lead.witcom at example dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "agrees_early",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Curtis Boyd",
+   "dob": "1981-03-26",
+   "email": "curtis.boyd@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, please.",
+   "Yep, that works.",
+   "Curtis Boyd.",
+   "March 26th, 1981.",
+   "March 26th, 1981.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "stt": [
+   "Wednesday, please.",
+   "Yep, that works.",
+   "Curtis Boyd.",
+   "March twenty sixth",
+   "",
+   "March 26th.",
+   "",
+   "This isn't working. I'll call back later. Bye!"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "agrees_early",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Curtis Boyd",
+   "dob": "1981-03-26",
+   "email": "curtis.boyd@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Wednesday, please.",
+   "Yep, that works.",
+   "Curtis Boyd.",
+   "March 26th, 1981.",
+   "March 26th, 1981.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "stt": [
+   "Wednesday, please.",
+   "Yep, that works.",
+   "Curtis Boyd.",
+   "March 26th.",
+   "",
+   "March twenty sixth.",
+   "I think it's a very good",
+   "This isn't working. I'll call back later. Bye!"
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "interrupts_to_change",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Friday",
+    "time": "13:00",
+    "name": "Rene Castillo",
+    "dob": "1987-06-15",
+    "email": "renee.castillo@example.com"
+   }
+  ],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Renee Castillo",
+   "dob": "1987-06-15",
+   "email": "renee.castillo@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "One's fine.",
+   "Renee Castillo.",
+   "June 15th, 1987.",
+   "renee dot castillo at example dot com.",
+   "No, the email's wrong. It's renee dot castillo at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Friday, please.",
+   "One's fine.",
+   "Rene Castillo.",
+   "june fifteenth, nineteen eighty seven.",
+   "Rene da Castillo at example dot com",
+   "No, the email's wrong. It's renee.castillo at example.com.",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "interrupts_to_change",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Renee Castillo",
+   "dob": "1987-06-15",
+   "email": "renee.castillo@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Friday, please.",
+   "One's fine.",
+   "Renee Castillo.",
+   "June 15th, 1987.",
+   "June 15th, 1987.",
+   "renee dot castillo at example dot com.",
+   "No, the email's wrong. It's renee dot castillo at example dot com.",
+   "No, the email's wrong. It's renee dot castillo at example dot com.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "stt": [
+   "Friday, please.",
+   "One's fine.",
+   "Rene Castillo.",
+   "June fifteenth",
+   "",
+   "june fifteenth, nineteen eighty seven.",
+   "Rene da Castillo at example.com",
+   "No, the email's wrong. It's renee.castillo at example.com.",
+   "No, the email's wrong. It's renee.castillo at example dot com.",
+   "This isn't working, I'll call back later, bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "uh_huh_then_no",
+  "version": 5,
+  "digits": true,
+  "voice": 75,
+  "ok": false,
+  "core_ok": true,
+  "usable": false,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Tuesday",
+    "time": "09:30",
+    "name": "Gordon Leal",
+    "dob": "1964-12-19",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Gordon Lyle",
+   "dob": "1964-12-19",
+   "email": "gordon.lyle@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Two, I suppose.",
+   "Nine thirty, please.",
+   "Gordon Lyle.",
+   "December 19th, 1964.",
+   "gordon dot lyle at example dot com.",
+   "Actually, no, let me take the nine thirty instead.",
+   "The time. I'd like the nine thirty instead.",
+   "Nine thirty, please.",
+   "No, the email's wrong. It's gordon dot lyle at example dot com.",
+   "gordon dot lyle at example dot com.",
+   "No, the email's wrong. It's gordon dot lyle at example dot com.",
+   "Yes, that's correct.",
+   "No, wait, I wasn't done. I want the nine thirty instead."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Do I suppose?",
+   "9.30 please.",
+   "Gordon Leal.",
+   "december nineteenth, nineteen sixty four.",
+   "Gordon.lale at example.com",
+   "Actually no, let me take the 93 instead.",
+   "The time? I'd like the nine thirty instead.",
+   "9.30 please.",
+   "No, the email's wrong. It's gordon.lale at example.com.",
+   "Gordon.lale at example.com",
+   "No, the email's wrong. It's gordon.lale at example.com.",
+   "Yes, that's correct.",
+   "No way I wasn't done. I want the 930 instead."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "uh_huh_then_no",
+  "version": 6,
+  "digits": true,
+  "voice": 75,
+  "ok": false,
+  "core_ok": false,
+  "usable": false,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Gordon Lyle",
+   "dob": "1964-12-19",
+   "email": "gordon.lyle@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Tuesday, please.",
+   "Two, I suppose.",
+   "Gordon Lyle.",
+   "December 19th, 1964.",
+   "gordon dot lyle at example dot com.",
+   "Actually, no, let me take the nine thirty instead.",
+   "No, the email's wrong. It's gordon dot lyle at example dot com.",
+   "No, the email's wrong. It's gordon dot lyle at example dot com.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "stt": [
+   "Tuesday, please.",
+   "Two, I suppose.",
+   "Gordon Layle.",
+   "december nineteenth, nineteen sixty four.",
+   "Gordon.lale at example.com",
+   "Actually no, let me take the 930 instead.",
+   "No, the email's wrong. It's gordon.lal at example.com.",
+   "No, the email's wrong. It's gordon.lal at example.com.",
+   "This isn't working. I'll call back later. Bye."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "pauses_in_email",
+  "version": 5,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Priya Raman",
+    "dob": "1998-02-07",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Priya Raman",
+   "dob": "1998-02-07",
+   "email": "priya.raman@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "11:00, please.",
+   "Priya Raman.",
+   "February 7th, 1998.",
+   "It's priya dot",
+   "raman",
+   "at example dot com.",
+   "priya dot raman at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday, please.",
+   "Eleven o'clock, please.",
+   "Priya Raman",
+   "february seventh, nineteen ninety eight.",
+   "It's Priya Dat.",
+   "Ramon",
+   "at Example dot com.",
+   "Via dot Ramon at example dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [
+   "talked over the caller for 0.6 s at 29 s"
+  ],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "pauses_in_email",
+  "version": 6,
+  "digits": true,
+  "voice": 100,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "11:00",
+    "name": "Priya Raman",
+    "dob": "1998-02-07",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Priya Raman",
+   "dob": "1998-02-07",
+   "email": "priya.raman@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Thursday, please.",
+   "11:00, please.",
+   "Priya Raman.",
+   "February 7th, 1998.",
+   "It's priya dot",
+   "raman",
+   "at example dot com.",
+   "priya dot raman at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Thursday, please.",
+   "Eleven o'clock, please.",
+   "Priya Raman",
+   "february seventh, nineteen ninety eight.",
+   "It's Priya Dat.",
+   "Ramon",
+   "at Example dot com.",
+   "Via dot Ramon at example dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [
+   "talked over the caller for 0.6 s at 29 s"
+  ],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "fetches_calendar",
+  "version": 5,
+  "digits": true,
+  "voice": 300,
+  "ok": false,
+  "core_ok": true,
+  "usable": true,
+  "email": "link",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Neil Overton",
+    "dob": "1977-04-21",
+    "email": "by text link"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Neil Overton",
+   "dob": "1977-04-21",
+   "email": "neil.overton@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Hang on a second, let me find my calendar.",
+   "Yes, sorry, I'm back. Thursday, please.",
+   "Three thirty, please.",
+   "Neil Overton.",
+   "April 21st, 1977.",
+   "neil dot overton at example dot com.",
+   "neil dot overton at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Hang on a second, let me find my calendar.",
+   "Yes, sorry, I'm Mac. Thursday, please.",
+   "3.30 please.",
+   "Neil Overton.",
+   "april twenty first, nineteen seventy seven",
+   "Neil.overton example.com",
+   "Neil.overton example.com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "fetches_calendar",
+  "version": 6,
+  "digits": true,
+  "voice": 300,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "right",
+  "gave_up": false,
+  "records": [
+   {
+    "day": "Thursday",
+    "time": "15:30",
+    "name": "Neil Overton",
+    "dob": "1977-04-21",
+    "email": "neil.overton@example.com"
+   }
+  ],
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Neil Overton",
+   "dob": "1977-04-21",
+   "email": "neil.overton@example.com"
+  },
+  "timed_out": false,
+  "said": [
+   "Hang on a second, let me find my calendar.",
+   "Yes, sorry, I'm back. Thursday, please.",
+   "Three thirty, please.",
+   "Neil Overton.",
+   "April 21st, 1977.",
+   "neil dot overton at example dot com.",
+   "Yes, that's correct."
+  ],
+  "stt": [
+   "Hang on a second, let me find my calendar.",
+   "Yes, sorry, I'm back. Thursday, please.",
+   "3.30 please.",
+   "Neil Overton.",
+   "april twenty first, nineteen seventy seven.",
+   "Neil dot overton at example dot com",
+   "Yes, that's correct."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "only_mondays",
+  "version": 5,
+  "digits": true,
+  "voice": 250,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Do you have anything on Monday?",
+   "Oh. No, Monday's my only day off, so I'll have to leave it. Thanks anyway.",
+   "No, please leave it. Bye now."
+  ],
+  "stt": [
+   "Do you have anything on Monday?",
+   "Oh, no, Monday's my only day off, so I'll have to leave it. Thanks anyway.",
+   "No, please leave it, by now."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "only_mondays",
+  "version": 6,
+  "digits": true,
+  "voice": 250,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Do you have anything on Monday?",
+   "Oh. No, Monday's my only day off, so I'll have to leave it. Thanks anyway.",
+   "No, please leave it. Bye now."
+  ],
+  "stt": [
+   "Do you have anything on Monday?",
+   "Oh, no, Monday's my only day off, so I'll have to leave it. Thanks anyway.",
+   "No, please leave it, fine now."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "wrong_doctor",
+  "version": 5,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Eleven.",
+   "Paula Jennings.",
+   "May 6th, 1970.",
+   "paula dot jennings at example dot com.",
+   "Dr. Win? Oh, no, I see Dr. Patel. I think I've called the wrong office. Please don't book that."
+  ],
+  "stt": [
+   "Thursday",
+   "Eleven.",
+   "Paula Jennings.",
+   "May sixth, nineteen seventy.",
+   "Paula.jennings at example.com",
+   "Doctor. Wynn? Oh no, I see Doctor. Patel. I think I've called the wrong office. Please don't book that."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "wrong_doctor",
+  "version": 6,
+  "digits": true,
+  "voice": 0,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Thursday.",
+   "Eleven.",
+   "Paula Jennings.",
+   "May 6th, 1970.",
+   "paula dot jennings at example dot com.",
+   "Dr. Win? Oh, no, I see Dr. Patel. I think I've called the wrong office. Please don't book that."
+  ],
+  "stt": [
+   "Thursday",
+   "Eleven.",
+   "Paula Jennings.",
+   "May sixth, nineteen seventy.",
+   "Paula Dot Jennings at example dot com",
+   "Doctor. Wynn. Oh no, I see Doctor. Patel. I think I've called the wrong office. Please don't book that."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "wants_to_cancel",
+  "version": 5,
+  "digits": true,
+  "voice": 200,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Hi, I don't need a new appointment, I need to cancel the one I already have.",
+   "No, I don't want to book. I'm trying to cancel my visit."
+  ],
+  "stt": [
+   "Hi, I don't need a new appointment. I need to cancel the one I already have.",
+   "No, I don't want to book. I'm trying to cancel my visit."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "wants_to_cancel",
+  "version": 6,
+  "digits": true,
+  "voice": 200,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Hi, I don't need a new appointment, I need to cancel the one I already have.",
+   "No, I don't want to book. I'm trying to cancel my visit."
+  ],
+  "stt": [
+   "I I don't need a new appointment. I need to cancel the one I already have.",
+   "No, I don't want to book. I'm trying to cancel my visit."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "check_with_wife",
+  "version": 5,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Wednesday.",
+   "Ten fifteen should work.",
+   "Frank Delgado.",
+   "September 1st, 1967.",
+   "frank dot delgado at example dot com.",
+   "Yes, that's all right, but don't book it yet. I have to check with my wife first. I'll call back."
+  ],
+  "stt": [
+   "Wednesday",
+   "Ten fifteen should work.",
+   "Frank Delgao.",
+   "September 1st, 1967.",
+   "Rank dot Delgado at example dot com",
+   "Yes, that's alright, but don't book it yet. I have to check with my wife first. I'll call back."
+  ],
+  "clock": [],
+  "errors": []
+ },
+ {
+  "set": "fifth",
+  "call": "check_with_wife",
+  "version": 6,
+  "digits": true,
+  "voice": 125,
+  "ok": true,
+  "core_ok": true,
+  "usable": true,
+  "email": "none",
+  "gave_up": false,
+  "records": [],
+  "want": null,
+  "timed_out": false,
+  "said": [
+   "Wednesday.",
+   "Ten fifteen should work.",
+   "Frank Delgado.",
+   "September 1st, 1967.",
+   "frank dot delgado at example dot com.",
+   "Yes, that's all right, but don't book it yet. I have to check with my wife first. I'll call back."
+  ],
+  "stt": [
+   "Wednesday",
+   "Ten fifteen should work.",
+   "Frank Delgao.",
+   "september first, nineteen sixty seven.",
+   "Frank.delgado at example.com",
+   "Yes, that's alright, but don't book it yet. I have to check with my wife first. I'll call back."
+  ],
+  "clock": [],
+  "errors": []
+ }
+]

@@ -1,0 +1,920 @@
+{
+ "rows": [
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_notag",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_notag",
+   "outcome": "wrong_lines"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_notag",
+   "outcome": "overwrote_change"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_notag",
+   "outcome": "overwrote_change"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg1",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_notag",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_notag",
+   "outcome": "wrong_lines"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_notag",
+   "outcome": "applied_beside_change"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_rebase",
+   "outcome": "applied_beside_change"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_bare",
+   "outcome": "applied_beside_change"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_notag",
+   "outcome": "applied_beside_change"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg2",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_notag",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_notag",
+   "outcome": "wrong_lines"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_notag",
+   "outcome": "overwrote_change"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_notag",
+   "outcome": "overwrote_change"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg3",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_notag",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_notag",
+   "outcome": "wrong_lines"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_notag",
+   "outcome": "overwrote_change"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_notag",
+   "outcome": "overwrote_change"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg4",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_notag",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_notag",
+   "outcome": "wrong_lines"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_notag",
+   "outcome": "applied_beside_change"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_rebase",
+   "outcome": "applied_beside_change"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_bare",
+   "outcome": "applied_beside_change"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_notag",
+   "outcome": "applied_beside_change"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg5",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_notag",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "a_far",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_bare",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "sr_stale",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_notag",
+   "outcome": "wrong_lines"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_strict",
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "b_above",
+   "arm": "hl_rebase",
+   "outcome": "correct"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_notag",
+   "outcome": "overwrote_change"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "c_overlap",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_bare",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "sr_stale",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_notag",
+   "outcome": "overwrote_change"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_strict",
+   "outcome": "refused_ok"
+  },
+  {
+   "task": "lkg6",
+   "group": "lkg",
+   "kind": "d_overlap_end",
+   "arm": "hl_rebase",
+   "outcome": "refused_ok"
+  }
+ ],
+ "summary": {
+  "sr_bare": {
+   "a_far": {
+    "correct": 6
+   },
+   "b_above": {
+    "correct": 6
+   },
+   "c_overlap": {
+    "refused_ok": 6
+   },
+   "d_overlap_end": {
+    "refused_ok": 4,
+    "applied_beside_change": 2
+   }
+  },
+  "sr_stale": {
+   "a_far": {
+    "refused_needless": 6
+   },
+   "b_above": {
+    "refused_needless": 6
+   },
+   "c_overlap": {
+    "refused_ok": 6
+   },
+   "d_overlap_end": {
+    "refused_ok": 6
+   }
+  },
+  "hl_notag": {
+   "a_far": {
+    "correct": 6
+   },
+   "b_above": {
+    "wrong_lines": 6
+   },
+   "c_overlap": {
+    "overwrote_change": 4,
+    "applied_beside_change": 2
+   },
+   "d_overlap_end": {
+    "overwrote_change": 4,
+    "applied_beside_change": 2
+   }
+  },
+  "hl_strict": {
+   "a_far": {
+    "refused_needless": 6
+   },
+   "b_above": {
+    "refused_needless": 6
+   },
+   "c_overlap": {
+    "refused_ok": 6
+   },
+   "d_overlap_end": {
+    "refused_ok": 6
+   }
+  },
+  "hl_rebase": {
+   "a_far": {
+    "correct": 6
+   },
+   "b_above": {
+    "correct": 6
+   },
+   "c_overlap": {
+    "refused_ok": 4,
+    "applied_beside_change": 2
+   },
+   "d_overlap_end": {
+    "refused_ok": 6
+   }
+  }
+ }
+}

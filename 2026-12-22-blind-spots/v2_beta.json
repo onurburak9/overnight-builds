@@ -1,0 +1,690 @@
+[
+ {
+  "what": "handoff",
+  "tool_s": 0.2,
+  "speaks": null,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 0.2,
+  "speaks": 0.5,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 0.2,
+  "speaks": 1.5,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 0.2,
+  "speaks": 6.0,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 1.0,
+  "speaks": null,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 1.0,
+  "speaks": 0.5,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 1.0,
+  "speaks": 1.5,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 1.0,
+  "speaks": 6.0,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 3.0,
+  "speaks": null,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 3.0,
+  "speaks": 0.5,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 3.0,
+  "speaks": 1.5,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 3.0,
+  "speaks": 6.0,
+  "fix": false,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 0.2,
+  "speaks": null,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 0.2,
+  "speaks": 0.5,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "This generation handle does not allow interruptions",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 0.2,
+  "speaks": 1.5,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "This generation handle does not allow interruptions",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 0.2,
+  "speaks": 6.0,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 1.0,
+  "speaks": null,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 1.0,
+  "speaks": 0.5,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "This generation handle does not allow interruptions",
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 1.0,
+  "speaks": 1.5,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "This generation handle does not allow interruptions",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 1.0,
+  "speaks": 6.0,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 3.0,
+  "speaks": null,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 3.0,
+  "speaks": 0.5,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "This generation handle does not allow interruptions",
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 3.0,
+  "speaks": 1.5,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "This generation handle does not allow interruptions",
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "handoff",
+  "tool_s": 3.0,
+  "speaks": 6.0,
+  "fix": true,
+  "good": true,
+  "output": [
+   "Transferring."
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "This generation handle does not allow interruptions",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 0.2,
+  "speaks": null,
+  "fix": false,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 0.2,
+  "speaks": 0.1,
+  "fix": false,
+  "good": false,
+  "output": [],
+  "log": [
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 0.2,
+  "speaks": 0.8,
+  "fix": false,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 0.2,
+  "speaks": 2.0,
+  "fix": false,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 1.0,
+  "speaks": null,
+  "fix": false,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 1.0,
+  "speaks": 0.1,
+  "fix": false,
+  "good": false,
+  "output": [],
+  "log": [
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 1.0,
+  "speaks": 0.8,
+  "fix": false,
+  "good": false,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 1.0,
+  "speaks": 2.0,
+  "fix": false,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 3.0,
+  "speaks": null,
+  "fix": false,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 3.0,
+  "speaks": 0.1,
+  "fix": false,
+  "good": false,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 3.0,
+  "speaks": 0.8,
+  "fix": false,
+  "good": false,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 3.0,
+  "speaks": 2.0,
+  "fix": false,
+  "good": false,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 0.2,
+  "speaks": null,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 0.2,
+  "speaks": 0.1,
+  "fix": true,
+  "good": false,
+  "output": [],
+  "log": [
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 0.2,
+  "speaks": 0.8,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 0.2,
+  "speaks": 2.0,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 1.0,
+  "speaks": null,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 1.0,
+  "speaks": 0.1,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 1.0,
+  "speaks": 0.8,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 1.0,
+  "speaks": 2.0,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 3.0,
+  "speaks": null,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "function_call_output"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 3.0,
+  "speaks": 0.1,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 3.0,
+  "speaks": 0.8,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ },
+ {
+  "what": "state",
+  "tool_s": 3.0,
+  "speaks": 2.0,
+  "fix": true,
+  "good": true,
+  "output": [
+   "13:00"
+  ],
+  "log": [
+   "message",
+   "message"
+  ]
+ }
+]

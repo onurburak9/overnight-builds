@@ -1,0 +1,1 @@
+[{"old_string": "        result.sort(reverse=True)\n        return [elem for (elem, order) in result]", "new_string": "        result.sort(reverse=True)\n        # drop the order tie-breakers\n        return [elem for (elem, order) in result]"}]

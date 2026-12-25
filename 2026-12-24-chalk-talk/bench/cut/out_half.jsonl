@@ -1,0 +1,74 @@
+{"id": "h01", "steps": [{"act": "screen", "who": "O5", "to": [28, 28], "for": "O1"}], "ask": null}
+{"id": "h02", "steps": [{"act": "move", "who": "X4", "to": [30, 9]}], "ask": null}
+{"id": "h03", "steps": [{"act": "move", "who": "O3", "to": [38, 31]}], "ask": "Just as what happens?"}
+{"id": "h04", "steps": [], "ask": "Who does three dump it down to?"}
+{"id": "h05", "steps": [], "ask": "Who's the pin-down for, and who sets it?"}
+{"id": "h06", "steps": [{"act": "pass", "who": "O1", "to": "O2"}], "ask": "Where does he loop around to?"}
+{"id": "h07", "steps": [], "ask": "Four, or did you mean someone else?"}
+{"id": "h09", "steps": [{"act": "move", "who": "O4", "to": [32, 7]}], "ask": "Where does two's baseline drive end?"}
+{"id": "h10", "steps": [{"act": "move", "who": "O2", "to": [6, 9]}], "ask": null}
+{"id": "h11", "steps": [], "ask": "Which defender does the help come from?"}
+{"id": "h12", "steps": [{"act": "dribble", "who": "O1", "to": [12, 25]}], "ask": "Who does one dish to?"}
+{"id": "h13", "steps": [{"act": "move", "who": "O5", "to": [23, 10]}], "ask": null}
+{"id": "h14", "steps": [{"act": "move", "who": "X3", "to": [33, 19]}, {"act": "move", "who": "X3", "to": [40, 22]}], "ask": null}
+{"id": "h15", "steps": [{"act": "move", "who": "O4", "to": [6, 3]}], "ask": null}
+{"id": "h16", "steps": [], "ask": "What happens first?"}
+{"id": "h17", "steps": [], "ask": "What happens first?"}
+{"id": "h18", "steps": [{"act": "screen", "who": "O4", "to": [10, 23], "for": "O2"}, {"act": "move", "who": "O2", "to": [4, 15]}], "ask": null}
+{"id": "h19", "steps": [], "ask": "What would you like to see?"}
+{"id": "h20", "steps": [{"act": "move", "who": "O2", "to": [25, 6]}], "ask": null}
+{"id": "h22", "steps": [], "ask": "Who goes there?"}
+{"id": "h23", "steps": [], "ask": "Where does x four hedge out to?"}
+{"id": "h24", "steps": [], "ask": "Swing it to who, two or three?"}
+{"id": "h25", "steps": [], "ask": "Where should five move to?"}
+{"id": "h26", "steps": [], "ask": "Who does one throw it to?"}
+{"id": "h27", "steps": [{"act": "screen", "who": "O5", "to": [28, 29], "for": "O1"}, {"act": "dribble", "who": "O1", "to": [35, 22]}, {"act": "move", "who": "O5", "to": [26, 8], "with_prev": true}, {"act": "screen", "who": "O2", "to": [26, 18], "for": "O5", "with_prev": true}, {"act": "move", "who": "O2", "to": [22, 28]}], "ask": null}
+{"id": "h29", "steps": [], "ask": "Two and who else?"}
+{"id": "h30", "steps": [], "ask": "What happens first?"}
+{"id": "h31", "steps": [], "ask": "If what happens?"}
+{"id": "h32", "steps": [{"act": "move", "who": "O4", "to": [2, 21]}, {"act": "move", "who": "O5", "to": [48, 13]}], "ask": "Who else should I put, and where?"}
+{"id": "h33", "steps": [{"act": "move", "who": "O2", "to": [22, 32]}, {"act": "pass", "who": "O1", "to": "O2"}], "ask": null}
+{"id": "h34", "steps": [], "ask": "What happens first?"}
+{"id": "h35", "steps": [{"act": "move", "who": "O2", "to": [25, 6]}], "ask": null}
+{"id": "h36", "steps": [{"act": "move", "who": "X5", "to": [32, 7]}], "ask": null}
+{"id": "h37", "steps": [{"act": "screen", "who": "O5", "to": [28, 29], "for": "O1"}], "ask": null}
+{"id": "h38", "steps": [], "ask": "Who does one lob it to?"}
+{"id": "h39", "steps": [], "ask": "Pass to who?"}
+{"id": "h40", "steps": [{"act": "move", "who": "O5", "to": [18, 7]}, {"act": "pass", "who": "O2", "to": "O5"}], "ask": null}
+{"id": "h41", "steps": [], "ask": "Who or what should I circle?"}
+{"id": "h42", "steps": [], "ask": "Who sets the screen on five?"}
+{"id": "h43", "steps": [], "ask": "Who does four screen for?"}
+{"id": "h44", "steps": [], "ask": "What should I draw?"}
+{"id": "h45", "steps": [{"act": "dribble", "who": "O1", "to": [10, 25]}, {"act": "handoff", "who": "O1", "to": "O2"}, {"act": "dribble", "who": "O2", "to": [40, 25]}, {"act": "move", "who": "O1", "to": [7, 24], "with_prev": true}, {"act": "handoff", "who": "O2", "to": "O3"}, {"act": "dribble", "who": "O3", "to": [25, 27]}, {"act": "move", "who": "O2", "to": [43, 24], "with_prev": true}], "ask": null}
+{"id": "h46", "steps": [], "ask": "Who comes over to trap five?"}
+{"id": "h47", "steps": [{"act": "move", "who": "O2", "to": [22, 10]}], "ask": "Where does four go outside?"}
+{"id": "h48", "steps": [{"act": "move", "who": "X3", "to": [34, 25]}], "ask": null}
+{"id": "h49", "steps": [], "ask": "Who does four set the screen for, and where?"}
+{"id": "h50", "steps": [], "ask": "Where does one get to?"}
+{"id": "h51", "steps": [], "ask": "Where does five stand?"}
+{"id": "h52", "steps": [], "ask": "Where in the middle does two go?"}
+{"id": "h53", "steps": [{"act": "dribble", "who": "O1", "to": [31, 11]}], "ask": "Where does three slide up to?"}
+{"id": "h54", "steps": [{"act": "screen", "who": "O5", "to": [41, 22], "for": "O3"}, {"act": "move", "who": "O3", "to": [47, 3]}], "ask": null}
+{"id": "h55", "steps": [{"act": "shoot", "who": "O3"}], "ask": null}
+{"id": "h56", "steps": [], "ask": "Better if what?"}
+{"id": "h57", "steps": [{"act": "move", "who": "O4", "to": [22, 22]}], "ask": "Where does five go for the other door?"}
+{"id": "h58", "steps": [], "ask": "Who sets the cross screen, and where does four end up?"}
+{"id": "h59", "steps": [], "ask": "What should I change?"}
+{"id": "h60", "steps": [{"act": "mark", "who": "X3", "to": [40, 22]}], "ask": null}
+{"id": "h61", "steps": [{"act": "move", "who": "O5", "to": [27, 7]}], "ask": "What's the second option?"}
+{"id": "h62", "steps": [], "ask": "Who does the ball swing to?"}
+{"id": "h64", "steps": [{"act": "move", "who": "O2", "to": [10, 28]}], "ask": "Where does two cut back to?"}
+{"id": "h65", "steps": [{"act": "move", "who": "X5", "to": [27, 12]}], "ask": null}
+{"id": "h66", "steps": [{"act": "dribble", "who": "O3", "to": [33, 19]}], "ask": null}
+{"id": "h67", "steps": [], "ask": "Hit who?"}
+{"id": "h68", "steps": [], "ask": "If not four, who?"}
+{"id": "h69", "steps": [{"act": "move", "who": "X1", "to": [44, 33]}], "ask": null}
+{"id": "h70", "steps": [], "ask": "Where does five set the screen?"}
+{"id": "h71", "steps": [{"act": "move", "who": "X1", "to": [23, 28]}, {"act": "move", "who": "X4", "to": [27, 28], "with_prev": true}], "ask": null}
+{"id": "h73", "steps": [], "ask": "Give it to who?"}
+{"id": "h74", "steps": [{"act": "move", "who": "X2", "to": [22, 11]}], "ask": null}
+{"id": "h75", "steps": [{"act": "dribble", "who": "O1", "to": [28, 23]}], "ask": "Where does one step back to?"}
+{"id": "h76", "steps": [], "ask": "Who does four screen for?"}
+{"id": "h78", "steps": [], "ask": "What should five do?"}
+{"id": "h79", "steps": [{"act": "pass", "who": "O1", "to": "O3"}], "ask": "Who does three give it to?"}
+{"id": "h80", "steps": [], "ask": "Where does two take the ball?"}

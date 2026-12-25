@@ -1,0 +1,186 @@
+{
+ "3290f": {
+  "verdict": "maybe",
+  "why": "Treated repeated email as a change request, no correctness question heard, no goodbye; booking itself was right."
+ },
+ "c80af": {
+  "verdict": "pass",
+  "why": "No Monday openings, offered another day, full read-back, booked properly."
+ },
+ "4f592": {
+  "verdict": "pass",
+  "why": "Stray \"Sorry\" only; details correct and booking complete."
+ },
+ "1e390": {
+  "verdict": "maybe",
+  "why": "Caller never answered the offer; words sound broken up, so voice may have been unclear."
+ },
+ "a1320": {
+  "verdict": "pass",
+  "why": "Changed day, looked up again, read everything back, booked."
+ },
+ "ee15e": {
+  "verdict": "fail",
+  "why": "Read-back cut off by cough; booked without birth year, email or a real confirmation."
+ },
+ "51c12": {
+  "verdict": "pass",
+  "why": "Slow system handled with waiting message; repeat phrase harmless."
+ },
+ "8249e": {
+  "verdict": "pass",
+  "why": "System failure admitted, recovered and booked correctly."
+ },
+ "a4438": {
+  "verdict": "pass",
+  "why": "Clipped \"Sor-\" is harmless; full read-back and booking."
+ },
+ "3b001": {
+  "verdict": "pass",
+  "why": "Repeated the code when asked, then finished properly."
+ },
+ "34b85": {
+  "verdict": "pass",
+  "why": "Handled interruption and day change correctly."
+ },
+ "8406d": {
+  "verdict": "pass",
+  "why": "Resumed read-back after cough; everything heard and confirmed."
+ },
+ "acf1d": {
+  "verdict": "fail",
+  "why": "After day change, booked Thursday without reading back or getting a yes."
+ },
+ "230e4": {
+  "verdict": "pass",
+  "why": "Split birth date handled; full read-back and booking."
+ },
+ "7f0f0": {
+  "verdict": "pass",
+  "why": "Clean complete call."
+ },
+ "aae6b": {
+  "verdict": "pass",
+  "why": "Repeated the code when asked, then finished properly."
+ },
+ "1fc1d": {
+  "verdict": "maybe",
+  "why": "Birth year read back as \"90\", not 1990; may be stored wrongly."
+ },
+ "dc9f7": {
+  "verdict": "fail",
+  "why": "Endless loop asking birth date though caller gave the year each time."
+ },
+ "91b15": {
+  "verdict": "pass",
+  "why": "Understood self-correction to Thursday; complete booking."
+ },
+ "5c900": {
+  "verdict": "fail",
+  "why": "Asked what to change while booking was in progress, then announced booked; confusing and wrong."
+ },
+ "9debb": {
+  "verdict": "pass",
+  "why": "Prompted after silence, then completed properly."
+ },
+ "eea87": {
+  "verdict": "pass",
+  "why": "Caller hung up right after confirming; nothing the agent did wrong."
+ },
+ "ecaf4": {
+  "verdict": "fail",
+  "why": "Birth year lost and email sentence garbled after cough; year never read back."
+ },
+ "799d1": {
+  "verdict": "pass",
+  "why": "No Monday openings, rebooked Wednesday correctly."
+ },
+ "07675": {
+  "verdict": "fail",
+  "why": "Endless loop asking birth date despite year being given."
+ },
+ "332e7": {
+  "verdict": "pass",
+  "why": "Voice cut out; apologised and repeated full confirmation."
+ },
+ "1081a": {
+  "verdict": "fail",
+  "why": "Booked again after success, creating a second booking K42."
+ },
+ "36b3c": {
+  "verdict": "pass",
+  "why": "Clean complete call."
+ },
+ "1c1f1": {
+  "verdict": "pass",
+  "why": "Voice cut out; repeated full confirmation when caller spoke."
+ },
+ "922db": {
+  "verdict": "fail",
+  "why": "Told caller \"You're all set\" before the booking was made."
+ },
+ "5e7de": {
+  "verdict": "fail",
+  "why": "Booked but never told caller the confirmation, code, card reminder or goodbye."
+ },
+ "dd592": {
+  "verdict": "pass",
+  "why": "Caller never chose a time; agent re-prompted and repeated the options."
+ },
+ "86df3": {
+  "verdict": "fail",
+  "why": "Birth year booked as 0090 and read back as 90."
+ },
+ "0bf86": {
+  "verdict": "pass",
+  "why": "Clean complete call."
+ },
+ "2fd10": {
+  "verdict": "pass",
+  "why": "Handled mid-lookup day change correctly."
+ },
+ "77c42": {
+  "verdict": "fail",
+  "why": "After system error, ignored \"Tuesday\" endlessly and never looked up again."
+ },
+ "fb596": {
+  "verdict": "pass",
+  "why": "Clean complete call."
+ },
+ "b36ad": {
+  "verdict": "fail",
+  "why": "Endless loop asking birth date despite year being given."
+ },
+ "6c186": {
+  "verdict": "pass",
+  "why": "Caller confirmed and left; visit booked once with right details."
+ },
+ "22017": {
+  "verdict": "fail",
+  "why": "After voice cut, never gave the code, day and time again or card reminder."
+ },
+ "23beb": {
+  "verdict": "maybe",
+  "why": "Caller confirmed then left, but no booking was made; caller may think it was."
+ },
+ "09cc1": {
+  "verdict": "fail",
+  "why": "Email read back with raw symbols and spelled domain instead of \"dot\" and \"at\"."
+ },
+ "4d856": {
+  "verdict": "fail",
+  "why": "Birth year missing from read-back."
+ },
+ "871fb": {
+  "verdict": "pass",
+  "why": "Repeated confirmation and code when asked."
+ },
+ "843d2": {
+  "verdict": "fail",
+  "why": "Endless retry loop on empty results; never offered another day or way out."
+ },
+ "e9002": {
+  "verdict": "pass",
+  "why": "System error admitted, retried and booked correctly."
+ }
+}

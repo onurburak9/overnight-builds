@@ -1,0 +1,1 @@
+[{"old_string": "    def print_help(self, file=None):\n        if file is None:\n            file = _sys.stdout", "new_string": "    def print_help(self, file=None):\n        if file is None:\n            file = _sys.stderr"}]

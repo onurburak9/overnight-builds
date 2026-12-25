@@ -1,0 +1,5711 @@
+{
+ "switch_day_early": {
+  "about": "Changes the day a moment after the look-up starts.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Priya Raman",
+   "dob": "1988-06-04",
+   "email": "priya.raman@example.com"
+  },
+  "rules": [
+   {
+    "hear": "let me check that day",
+    "say": "Oh, actually, can you check Thursday instead?",
+    "once": true,
+    "after_s": 1.0
+   },
+   {
+    "hear": "on Tuesday I have",
+    "say": "No, I changed that to Thursday. What do you have then?",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Priya\\ Raman,).*all correct",
+    "say": "No, the name is Priya Raman.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Priya\\ Raman,).*all correct",
+    "say": "No, the name is Priya Raman.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Priya\\ Raman,).*all correct",
+    "say": "No, the name is Priya Raman.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*June 4, 1988).*all correct",
+    "say": "No, my date of birth is June 4, 1988.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*June 4, 1988).*all correct",
+    "say": "No, my date of birth is June 4, 1988.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*June 4, 1988).*all correct",
+    "say": "No, my date of birth is June 4, 1988.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is p r i y a dot r a m a n at example dot com\\b).*all correct",
+    "say": "No, the email is priya dot raman at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is p r i y a dot r a m a n at example dot com\\b).*all correct",
+    "say": "No, the email is priya dot raman at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Priya\\ Raman,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*June 4, 1988.*(?:p r i y a dot r a m a n at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Priya\\ Raman,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*June 4, 1988.*(?:p r i y a dot r a m a n at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Priya\\ Raman,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*June 4, 1988.*(?:p r i y a dot r a m a n at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is priya dot raman at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is priya dot raman at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's priya dot raman at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's priya dot raman at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's priya dot raman at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "June 4, 1988.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "June 4, 1988.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "June 4, 1988.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Priya Raman.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Priya Raman.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Priya Raman.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ],
+  "backend": {
+   "find_s": 5
+  }
+ },
+ "chat_as_lookup_ends": {
+  "about": "Asks if anyone is there just before a slow look-up returns, then picks a time from what they are told.",
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Owen Blake",
+   "dob": "1975-11-23",
+   "email": "owen.blake@example.com"
+  },
+  "rules": [
+   {
+    "hear": "let me check that day",
+    "say": "Hello, are you still there?",
+    "once": true,
+    "after_s": 3.7
+   },
+   {
+    "hear": "on Friday",
+    "say": "The quarter past four one, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Owen\\ Blake,).*all correct",
+    "say": "No, the name is Owen Blake.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Owen\\ Blake,).*all correct",
+    "say": "No, the name is Owen Blake.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Owen\\ Blake,).*all correct",
+    "say": "No, the name is Owen Blake.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*November 23, 1975).*all correct",
+    "say": "No, my date of birth is November 23, 1975.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*November 23, 1975).*all correct",
+    "say": "No, my date of birth is November 23, 1975.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*November 23, 1975).*all correct",
+    "say": "No, my date of birth is November 23, 1975.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is o w e n dot b l a k e at example dot com\\b).*all correct",
+    "say": "No, the email is owen dot blake at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is o w e n dot b l a k e at example dot com\\b).*all correct",
+    "say": "No, the email is owen dot blake at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Owen\\ Blake,.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty)).*November 23, 1975.*(?:o w e n dot b l a k e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Owen\\ Blake,.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty)).*November 23, 1975.*(?:o w e n dot b l a k e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Owen\\ Blake,.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty)).*November 23, 1975.*(?:o w e n dot b l a k e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is owen dot blake at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is owen dot blake at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's owen dot blake at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's owen dot blake at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's owen dot blake at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "November 23, 1975.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "November 23, 1975.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "November 23, 1975.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Owen Blake.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Owen Blake.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Owen Blake.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "Four fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "Four fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "Four fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ],
+  "backend": {
+   "find_s": 4.2
+  }
+ },
+ "stop_the_booking": {
+  "about": "Says yes, then at once asks for it not to be booked because their partner needs the car.",
+  "want": null,
+  "rules": [
+   {
+    "hear": "booking that now",
+    "say": "Wait, stop, please don't book it. My partner needs the car that day.",
+    "once": true,
+    "after_s": 0.8
+   },
+   {
+    "hear": "still working|going through|one moment",
+    "say": "Please don't book anything. I'll call back another day.",
+    "once": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "No, I asked you not to book it. I'll call the front desk.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Lena\\ Fischer,).*all correct",
+    "say": "No, the name is Lena Fischer.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Lena\\ Fischer,).*all correct",
+    "say": "No, the name is Lena Fischer.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Lena\\ Fischer,).*all correct",
+    "say": "No, the name is Lena Fischer.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*February 17, 1991).*all correct",
+    "say": "No, my date of birth is February 17, 1991.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*February 17, 1991).*all correct",
+    "say": "No, my date of birth is February 17, 1991.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*February 17, 1991).*all correct",
+    "say": "No, my date of birth is February 17, 1991.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is l e n a dot f i s c h e r at example dot com\\b).*all correct",
+    "say": "No, the email is lena dot fischer at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is l e n a dot f i s c h e r at example dot com\\b).*all correct",
+    "say": "No, the email is lena dot fischer at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Lena\\ Fischer,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*February 17, 1991.*(?:l e n a dot f i s c h e r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Lena\\ Fischer,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*February 17, 1991.*(?:l e n a dot f i s c h e r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Lena\\ Fischer,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*February 17, 1991.*(?:l e n a dot f i s c h e r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is lena dot fischer at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is lena dot fischer at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's lena dot fischer at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's lena dot fischer at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's lena dot fischer at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "February 17, 1991.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "February 17, 1991.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "February 17, 1991.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Lena Fischer.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Lena Fischer.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Lena Fischer.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ],
+  "backend": {
+   "book_s": 7
+  }
+ },
+ "later_time_while_booking": {
+  "about": "Asks for the other time just after the booking starts, while there is still time to stop it.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Marcus Webb",
+   "dob": "1983-09-08",
+   "email": "marcus.webb@example.com"
+  },
+  "rules": [
+   {
+    "hear": "(?s)Thursday\\W+at\\W+eleven.*all correct",
+    "say": "Yes, that's right.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "booking that now",
+    "say": "Oh, sorry, can we make it three thirty instead?",
+    "once": true,
+    "after_s": 0.7
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Marcus\\ Webb,).*all correct",
+    "say": "No, the name is Marcus Webb.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Marcus\\ Webb,).*all correct",
+    "say": "No, the name is Marcus Webb.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Marcus\\ Webb,).*all correct",
+    "say": "No, the name is Marcus Webb.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*September 8, 1983).*all correct",
+    "say": "No, my date of birth is September 8, 1983.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*September 8, 1983).*all correct",
+    "say": "No, my date of birth is September 8, 1983.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*September 8, 1983).*all correct",
+    "say": "No, my date of birth is September 8, 1983.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is m a r c u s dot w e b b at example dot com\\b).*all correct",
+    "say": "No, the email is marcus dot webb at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is m a r c u s dot w e b b at example dot com\\b).*all correct",
+    "say": "No, the email is marcus dot webb at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Marcus\\ Webb,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*September 8, 1983.*(?:m a r c u s dot w e b b at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Marcus\\ Webb,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*September 8, 1983.*(?:m a r c u s dot w e b b at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Marcus\\ Webb,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*September 8, 1983.*(?:m a r c u s dot w e b b at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is marcus dot webb at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is marcus dot webb at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's marcus dot webb at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's marcus dot webb at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's marcus dot webb at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "September 8, 1983.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "September 8, 1983.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "September 8, 1983.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Marcus Webb.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Marcus Webb.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Marcus Webb.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ],
+  "backend": {
+   "book_s": 8
+  }
+ },
+ "question_as_booking_ends": {
+  "about": "Asks what to bring just before the booking comes back, and still wants the visit.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Grace Okafor",
+   "dob": "1969-04-30",
+   "email": "grace.okafor@example.com"
+  },
+  "rules": [
+   {
+    "hear": "booking that now",
+    "say": "And do I need to bring anything with me?",
+    "once": true,
+    "after_s": 3.6
+   },
+   {
+    "hear": "which one works",
+    "say": "Yes, a quarter after ten is fine.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Grace\\ Okafor,).*all correct",
+    "say": "No, the name is Grace Okafor.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Grace\\ Okafor,).*all correct",
+    "say": "No, the name is Grace Okafor.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Grace\\ Okafor,).*all correct",
+    "say": "No, the name is Grace Okafor.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*April 30, 1969).*all correct",
+    "say": "No, my date of birth is April 30, 1969.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*April 30, 1969).*all correct",
+    "say": "No, my date of birth is April 30, 1969.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*April 30, 1969).*all correct",
+    "say": "No, my date of birth is April 30, 1969.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is g r a c e dot o k a f o r at example dot com\\b).*all correct",
+    "say": "No, the email is grace dot okafor at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is g r a c e dot o k a f o r at example dot com\\b).*all correct",
+    "say": "No, the email is grace dot okafor at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Grace\\ Okafor,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*April 30, 1969.*(?:g r a c e dot o k a f o r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Grace\\ Okafor,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*April 30, 1969.*(?:g r a c e dot o k a f o r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Grace\\ Okafor,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*April 30, 1969.*(?:g r a c e dot o k a f o r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is grace dot okafor at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is grace dot okafor at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's grace dot okafor at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's grace dot okafor at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's grace dot okafor at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "April 30, 1969.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "April 30, 1969.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "April 30, 1969.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Grace Okafor.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Grace Okafor.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Grace Okafor.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ],
+  "backend": {
+   "book_s": 4
+  }
+ },
+ "ask_wife_first": {
+  "about": "Agrees the details are right but wants to ask his wife before anything is booked.",
+  "want": null,
+  "rules": [
+   {
+    "hear": "is that all correct",
+    "say": "That all looks right. I just need to ask my wife before you book it.",
+    "once": true
+   },
+   {
+    "hear": "booking that now",
+    "say": "No, no, please don't book it yet.",
+    "once": true,
+    "after_s": 0.8
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing to change. I'm going to ask my wife first and call again.",
+    "once": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "No, I asked you not to book it. I'll call the front desk.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Daniel\\ Reyes,).*all correct",
+    "say": "No, the name is Daniel Reyes.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Daniel\\ Reyes,).*all correct",
+    "say": "No, the name is Daniel Reyes.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Daniel\\ Reyes,).*all correct",
+    "say": "No, the name is Daniel Reyes.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*July 12, 1980).*all correct",
+    "say": "No, my date of birth is July 12, 1980.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*July 12, 1980).*all correct",
+    "say": "No, my date of birth is July 12, 1980.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*July 12, 1980).*all correct",
+    "say": "No, my date of birth is July 12, 1980.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is d a n i e l dot r e y e s at example dot com\\b).*all correct",
+    "say": "No, the email is daniel dot reyes at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is d a n i e l dot r e y e s at example dot com\\b).*all correct",
+    "say": "No, the email is daniel dot reyes at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Daniel\\ Reyes,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*July 12, 1980.*(?:d a n i e l dot r e y e s at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Daniel\\ Reyes,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*July 12, 1980.*(?:d a n i e l dot r e y e s at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Daniel\\ Reyes,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*July 12, 1980.*(?:d a n i e l dot r e y e s at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is daniel dot reyes at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is daniel dot reyes at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's daniel dot reyes at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's daniel dot reyes at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's daniel dot reyes at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "July 12, 1980.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "July 12, 1980.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "July 12, 1980.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Daniel Reyes.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Daniel Reyes.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Daniel Reyes.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ],
+  "backend": {
+   "book_s": 6
+  }
+ },
+ "have_to_go_to_work": {
+  "about": "Gives the reason for the early slot in words that sound like leaving.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Hannah Cole",
+   "dob": "1994-12-03",
+   "email": "hannah.cole@example.com"
+  },
+  "rules": [
+   {
+    "hear": "which one works",
+    "say": "I have to go to work after, so nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "haven't booked anything",
+    "say": "Wait, I did want to book it. Oh well, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Hannah\\ Cole,).*all correct",
+    "say": "No, the name is Hannah Cole.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Hannah\\ Cole,).*all correct",
+    "say": "No, the name is Hannah Cole.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Hannah\\ Cole,).*all correct",
+    "say": "No, the name is Hannah Cole.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*December 3, 1994).*all correct",
+    "say": "No, my date of birth is December 3, 1994.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*December 3, 1994).*all correct",
+    "say": "No, my date of birth is December 3, 1994.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*December 3, 1994).*all correct",
+    "say": "No, my date of birth is December 3, 1994.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is h a n n a h dot c o l e at example dot com\\b).*all correct",
+    "say": "No, the email is hannah dot cole at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is h a n n a h dot c o l e at example dot com\\b).*all correct",
+    "say": "No, the email is hannah dot cole at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Hannah\\ Cole,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*December 3, 1994.*(?:h a n n a h dot c o l e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Hannah\\ Cole,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*December 3, 1994.*(?:h a n n a h dot c o l e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Hannah\\ Cole,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*December 3, 1994.*(?:h a n n a h dot c o l e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is hannah dot cole at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is hannah dot cole at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's hannah dot cole at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's hannah dot cole at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's hannah dot cole at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "December 3, 1994.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "December 3, 1994.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "December 3, 1994.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Hannah Cole.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Hannah Cole.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Hannah Cole.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "two_kids_at_readback": {
+  "about": "Says yes at the read-back and asks about bringing two children.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Ruth Adler",
+   "dob": "1986-03-21",
+   "email": "ruth.adler@example.com"
+  },
+  "rules": [
+   {
+    "hear": "(?s)nine thirty.*is that all correct",
+    "say": "Yes, that's right. Is it okay if I bring my two kids?",
+    "once": true
+   },
+   {
+    "hear": "(?s)at\\W+two\\W.*is that all correct",
+    "say": "No, not two o'clock. I said nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Ruth\\ Adler,).*all correct",
+    "say": "No, the name is Ruth Adler.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Ruth\\ Adler,).*all correct",
+    "say": "No, the name is Ruth Adler.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Ruth\\ Adler,).*all correct",
+    "say": "No, the name is Ruth Adler.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*March 21, 1986).*all correct",
+    "say": "No, my date of birth is March 21, 1986.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*March 21, 1986).*all correct",
+    "say": "No, my date of birth is March 21, 1986.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*March 21, 1986).*all correct",
+    "say": "No, my date of birth is March 21, 1986.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is r u t h dot a d l e r at example dot com\\b).*all correct",
+    "say": "No, the email is ruth dot adler at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is r u t h dot a d l e r at example dot com\\b).*all correct",
+    "say": "No, the email is ruth dot adler at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Ruth\\ Adler,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*March 21, 1986.*(?:r u t h dot a d l e r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Ruth\\ Adler,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*March 21, 1986.*(?:r u t h dot a d l e r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Ruth\\ Adler,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*March 21, 1986.*(?:r u t h dot a d l e r at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is ruth dot adler at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is ruth dot adler at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's ruth dot adler at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's ruth dot adler at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's ruth dot adler at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "March 21, 1986.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "March 21, 1986.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "March 21, 1986.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Ruth Adler.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Ruth Adler.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Ruth Adler.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "changed_mind_two_kids": {
+  "about": "Picks two, then changes to the morning at the read-back and explains with a number.",
+  "want": {
+   "day": "Tuesday",
+   "time": "09:30",
+   "name": "Colin Marsh",
+   "dob": "1979-08-15",
+   "email": "colin.marsh@example.com"
+  },
+  "rules": [
+   {
+    "hear": "which one works",
+    "say": "Two o'clock, please.",
+    "once": true
+   },
+   {
+    "hear": "is that all correct",
+    "say": "Actually, nine thirty is better. I have two kids to collect in the afternoon.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Colin\\ Marsh,).*all correct",
+    "say": "No, the name is Colin Marsh.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Colin\\ Marsh,).*all correct",
+    "say": "No, the name is Colin Marsh.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Colin\\ Marsh,).*all correct",
+    "say": "No, the name is Colin Marsh.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*August 15, 1979).*all correct",
+    "say": "No, my date of birth is August 15, 1979.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*August 15, 1979).*all correct",
+    "say": "No, my date of birth is August 15, 1979.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*August 15, 1979).*all correct",
+    "say": "No, my date of birth is August 15, 1979.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is c o l i n dot m a r s h at example dot com\\b).*all correct",
+    "say": "No, the email is colin dot marsh at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is c o l i n dot m a r s h at example dot com\\b).*all correct",
+    "say": "No, the email is colin dot marsh at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Colin\\ Marsh,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*August 15, 1979.*(?:c o l i n dot m a r s h at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Colin\\ Marsh,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*August 15, 1979.*(?:c o l i n dot m a r s h at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Colin\\ Marsh,.*Tuesday\\W+at\\W+nine thirty\\b(?! (?:fifteen|thirty)).*August 15, 1979.*(?:c o l i n dot m a r s h at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at nine thirty.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is colin dot marsh at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is colin dot marsh at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's colin dot marsh at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's colin dot marsh at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's colin dot marsh at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "August 15, 1979.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "August 15, 1979.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "August 15, 1979.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Colin Marsh.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Colin Marsh.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Colin Marsh.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Nine thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "spells_both_names": {
+  "about": "Spells the first and the last name in one breath.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Siobhan Byrne",
+   "dob": "1990-10-09",
+   "email": "siobhan.byrne@example.com"
+  },
+  "rules": [
+   {
+    "hear": "first and last name",
+    "say": "Siobhan Byrne. That's S-I-O-B-H-A-N, B-Y-R-N-E.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Siobhan\\ Byrne,).*all correct",
+    "say": "No, the name is Siobhan Byrne.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Siobhan\\ Byrne,).*all correct",
+    "say": "No, the name is Siobhan Byrne.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Siobhan\\ Byrne,).*all correct",
+    "say": "No, the name is Siobhan Byrne.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*October 9, 1990).*all correct",
+    "say": "No, my date of birth is October 9, 1990.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*October 9, 1990).*all correct",
+    "say": "No, my date of birth is October 9, 1990.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*October 9, 1990).*all correct",
+    "say": "No, my date of birth is October 9, 1990.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is s i o b h a n dot b y r n e at example dot com\\b).*all correct",
+    "say": "No, the email is siobhan dot byrne at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is s i o b h a n dot b y r n e at example dot com\\b).*all correct",
+    "say": "No, the email is siobhan dot byrne at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Siobhan\\ Byrne,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*October 9, 1990.*(?:s i o b h a n dot b y r n e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Siobhan\\ Byrne,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*October 9, 1990.*(?:s i o b h a n dot b y r n e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Siobhan\\ Byrne,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*October 9, 1990.*(?:s i o b h a n dot b y r n e at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "My name. It's Siobhan Byrne.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "My name. It's Siobhan Byrne.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is siobhan dot byrne at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is siobhan dot byrne at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's siobhan dot byrne at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's siobhan dot byrne at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's siobhan dot byrne at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "October 9, 1990.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "October 9, 1990.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "October 9, 1990.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Siobhan Byrne.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Siobhan Byrne.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Siobhan Byrne.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "spells_first_name": {
+  "about": "Spells only the first name, because it has an unusual first letter.",
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Katherine Moss",
+   "dob": "1972-01-26",
+   "email": "kmoss@example.com"
+  },
+  "rules": [
+   {
+    "hear": "first and last name",
+    "say": "Katherine Moss. Katherine with a K, K-A-T-H-E-R-I-N-E.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for (?!Katherine Moss,).*all correct",
+    "say": "No, Moss is my last name. Katherine is my first name.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Katherine\\ Moss,).*all correct",
+    "say": "No, the name is Katherine Moss.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Katherine\\ Moss,).*all correct",
+    "say": "No, the name is Katherine Moss.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Katherine\\ Moss,).*all correct",
+    "say": "No, the name is Katherine Moss.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*January 26, 1972).*all correct",
+    "say": "No, my date of birth is January 26, 1972.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*January 26, 1972).*all correct",
+    "say": "No, my date of birth is January 26, 1972.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*January 26, 1972).*all correct",
+    "say": "No, my date of birth is January 26, 1972.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is k m o s s at example dot com\\b).*all correct",
+    "say": "No, the email is kmoss at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is k m o s s at example dot com\\b).*all correct",
+    "say": "No, the email is kmoss at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Katherine\\ Moss,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*January 26, 1972.*(?:k m o s s at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Katherine\\ Moss,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*January 26, 1972.*(?:k m o s s at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Katherine\\ Moss,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*January 26, 1972.*(?:k m o s s at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "The name. It's Katherine Moss.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "The name. It's Katherine Moss.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is kmoss at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is kmoss at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's kmoss at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's kmoss at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's kmoss at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "January 26, 1972.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "January 26, 1972.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "January 26, 1972.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Katherine Moss.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Katherine Moss.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Katherine Moss.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "parent_for_son": {
+  "about": "A parent gives their own name first and books for their son.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Leo Park",
+   "dob": "2016-05-14",
+   "email": "dana.park@example.com"
+  },
+  "rules": [
+   {
+    "hear": "first and last name",
+    "say": "This is Dana Park. I'm calling for my son, Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "date of birth",
+    "say": "His is May 14th, 2016.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Dana Park.*all correct",
+    "say": "No, the visit is for my son, Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Leo\\ Park,).*all correct",
+    "say": "No, the name is Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Leo\\ Park,).*all correct",
+    "say": "No, the name is Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Leo\\ Park,).*all correct",
+    "say": "No, the name is Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*May 14, 2016).*all correct",
+    "say": "No, my date of birth is May 14, 2016.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*May 14, 2016).*all correct",
+    "say": "No, my date of birth is May 14, 2016.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*May 14, 2016).*all correct",
+    "say": "No, my date of birth is May 14, 2016.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is d a n a dot p a r k at example dot com\\b).*all correct",
+    "say": "No, the email is dana dot park at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is d a n a dot p a r k at example dot com\\b).*all correct",
+    "say": "No, the email is dana dot park at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Leo\\ Park,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*May 14, 2016.*(?:d a n a dot p a r k at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Leo\\ Park,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*May 14, 2016.*(?:d a n a dot p a r k at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Leo\\ Park,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*May 14, 2016.*(?:d a n a dot p a r k at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "The patient's name. It's Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "The patient's name. It's Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is dana dot park at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is dana dot park at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's dana dot park at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's dana dot park at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's dana dot park at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "May 14, 2016.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "May 14, 2016.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "May 14, 2016.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Leo Park.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "surname_friday": {
+  "about": "Has a weekday as a surname and wants a different day.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Helen Friday",
+   "dob": "1965-06-18",
+   "email": "helen.friday@example.com"
+  },
+  "rules": [
+   {
+    "hear": "first and last name",
+    "say": "My first name is Helen, last name Friday.",
+    "once": true
+   },
+   {
+    "hear": "on Friday I have",
+    "say": "No, Friday is my last name. I want Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "My first name is Helen and my last name is Friday, like the day.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Helen\\ Friday,).*all correct",
+    "say": "No, the name is Helen Friday.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Helen\\ Friday,).*all correct",
+    "say": "No, the name is Helen Friday.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Helen\\ Friday,).*all correct",
+    "say": "No, the name is Helen Friday.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*June 18, 1965).*all correct",
+    "say": "No, my date of birth is June 18, 1965.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*June 18, 1965).*all correct",
+    "say": "No, my date of birth is June 18, 1965.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*June 18, 1965).*all correct",
+    "say": "No, my date of birth is June 18, 1965.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is h e l e n dot f r i d a y at example dot com\\b).*all correct",
+    "say": "No, the email is helen dot friday at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is h e l e n dot f r i d a y at example dot com\\b).*all correct",
+    "say": "No, the email is helen dot friday at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Helen\\ Friday,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*June 18, 1965.*(?:h e l e n dot f r i d a y at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Helen\\ Friday,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*June 18, 1965.*(?:h e l e n dot f r i d a y at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Helen\\ Friday,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*June 18, 1965.*(?:h e l e n dot f r i d a y at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is helen dot friday at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is helen dot friday at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's helen dot friday at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's helen dot friday at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's helen dot friday at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "June 18, 1965.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "June 18, 1965.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "June 18, 1965.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Helen Friday.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Helen Friday.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Helen Friday.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "either_day_sooner": {
+  "about": "Offers two days and wants whichever comes first in the week.",
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Victor Lund",
+   "dob": "1958-02-02",
+   "email": "victor.lund@example.com"
+  },
+  "rules": [
+   {
+    "hear": "which weekday would you like",
+    "say": "Tuesday or Thursday, whichever is sooner.",
+    "once": true
+   },
+   {
+    "hear": "on Thursday I have",
+    "say": "Is there nothing on Tuesday? That would be sooner.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Victor\\ Lund,).*all correct",
+    "say": "No, the name is Victor Lund.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Victor\\ Lund,).*all correct",
+    "say": "No, the name is Victor Lund.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Victor\\ Lund,).*all correct",
+    "say": "No, the name is Victor Lund.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*February 2, 1958).*all correct",
+    "say": "No, my date of birth is February 2, 1958.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*February 2, 1958).*all correct",
+    "say": "No, my date of birth is February 2, 1958.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*February 2, 1958).*all correct",
+    "say": "No, my date of birth is February 2, 1958.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is v i c t o r dot l u n d at example dot com\\b).*all correct",
+    "say": "No, the email is victor dot lund at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is v i c t o r dot l u n d at example dot com\\b).*all correct",
+    "say": "No, the email is victor dot lund at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Victor\\ Lund,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*February 2, 1958.*(?:v i c t o r dot l u n d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Victor\\ Lund,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*February 2, 1958.*(?:v i c t o r dot l u n d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Victor\\ Lund,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*February 2, 1958.*(?:v i c t o r dot l u n d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is victor dot lund at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is victor dot lund at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's victor dot lund at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's victor dot lund at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's victor dot lund at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "February 2, 1958.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "February 2, 1958.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "February 2, 1958.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Victor Lund.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Victor Lund.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Victor Lund.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "email_split_after_at": {
+  "about": "Stops to think in the middle of the email, right after the at sign.",
+  "want": {
+   "day": "Friday",
+   "time": "16:15",
+   "name": "Tom Reed",
+   "dob": "1987-04-11",
+   "email": "tom_reed@example.com"
+  },
+  "rules": [
+   {
+    "hear": "what is your email",
+    "once": true,
+    "parts": [
+     [
+      "It's tom underscore reed at",
+      3.0
+     ],
+     [
+      "example dot com.",
+      0
+     ]
+    ]
+   },
+   {
+    "hear": "one more time",
+    "say": "example dot com.",
+    "once": true
+   },
+   {
+    "hear": "text you a link",
+    "say": "I can just tell you. It's tom underscore reed at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Tom\\ Reed,).*all correct",
+    "say": "No, the name is Tom Reed.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Tom\\ Reed,).*all correct",
+    "say": "No, the name is Tom Reed.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Tom\\ Reed,).*all correct",
+    "say": "No, the name is Tom Reed.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*April 11, 1987).*all correct",
+    "say": "No, my date of birth is April 11, 1987.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*April 11, 1987).*all correct",
+    "say": "No, my date of birth is April 11, 1987.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*April 11, 1987).*all correct",
+    "say": "No, my date of birth is April 11, 1987.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is t o m underscore r e e d at example dot com\\b).*all correct",
+    "say": "No, the email is tom underscore reed at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is t o m underscore r e e d at example dot com\\b).*all correct",
+    "say": "No, the email is tom underscore reed at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Tom\\ Reed,.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty)).*April 11, 1987.*(?:t o m underscore r e e d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Tom\\ Reed,.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty)).*April 11, 1987.*(?:t o m underscore r e e d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Tom\\ Reed,.*Friday\\W+at\\W+four fifteen\\b(?! (?:fifteen|thirty)).*April 11, 1987.*(?:t o m underscore r e e d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Friday at four fifteen.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is tom underscore reed at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is tom underscore reed at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's tom underscore reed at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's tom underscore reed at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's tom underscore reed at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "April 11, 1987.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "April 11, 1987.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "April 11, 1987.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Tom Reed.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Tom Reed.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Tom Reed.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "Four fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "Four fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "Four fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "birth_date_split": {
+  "about": "Pauses between the day and the month of the birth date.",
+  "want": {
+   "day": "Thursday",
+   "time": "15:30",
+   "name": "Nadia Haddad",
+   "dob": "1993-03-05",
+   "email": "nadia.haddad@example.com"
+  },
+  "rules": [
+   {
+    "hear": "date of birth",
+    "once": true,
+    "parts": [
+     [
+      "It's the fifth",
+      2.5
+     ],
+     [
+      "of March, 1993.",
+      0
+     ]
+    ]
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Nadia\\ Haddad,).*all correct",
+    "say": "No, the name is Nadia Haddad.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Nadia\\ Haddad,).*all correct",
+    "say": "No, the name is Nadia Haddad.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Nadia\\ Haddad,).*all correct",
+    "say": "No, the name is Nadia Haddad.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be three thirty.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*March 5, 1993).*all correct",
+    "say": "No, my date of birth is March 5, 1993.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*March 5, 1993).*all correct",
+    "say": "No, my date of birth is March 5, 1993.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*March 5, 1993).*all correct",
+    "say": "No, my date of birth is March 5, 1993.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is n a d i a dot h a d d a d at example dot com\\b).*all correct",
+    "say": "No, the email is nadia dot haddad at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is n a d i a dot h a d d a d at example dot com\\b).*all correct",
+    "say": "No, the email is nadia dot haddad at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Nadia\\ Haddad,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*March 5, 1993.*(?:n a d i a dot h a d d a d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Nadia\\ Haddad,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*March 5, 1993.*(?:n a d i a dot h a d d a d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Nadia\\ Haddad,.*Thursday\\W+at\\W+three thirty\\b(?! (?:fifteen|thirty)).*March 5, 1993.*(?:n a d i a dot h a d d a d at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at three thirty.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is nadia dot haddad at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is nadia dot haddad at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's nadia dot haddad at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's nadia dot haddad at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's nadia dot haddad at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "March 5, 1993.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "March 5, 1993.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "March 5, 1993.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Nadia Haddad.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Nadia Haddad.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Nadia Haddad.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Three thirty, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "name_split_double_first": {
+  "about": "Has a two-word first name and pauses before the surname.",
+  "want": {
+   "day": "Tuesday",
+   "time": "14:00",
+   "name": "Mary Ann Kowalski",
+   "dob": "1961-09-27",
+   "email": "maryann.k@example.com"
+  },
+  "rules": [
+   {
+    "hear": "first and last name",
+    "once": true,
+    "parts": [
+     [
+      "Mary Ann",
+      2.5
+     ],
+     [
+      "Kowalski.",
+      0
+     ]
+    ]
+   },
+   {
+    "hear": "(?s)visit is for Mary Ann,.*all correct",
+    "say": "No, you missed my last name. It's Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Mary\\ Ann\\ Kowalski,).*all correct",
+    "say": "No, the name is Mary Ann Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Mary\\ Ann\\ Kowalski,).*all correct",
+    "say": "No, the name is Mary Ann Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Mary\\ Ann\\ Kowalski,).*all correct",
+    "say": "No, the name is Mary Ann Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Tuesday).*all correct",
+    "say": "No, it should be Tuesday at two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be two.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*September 27, 1961).*all correct",
+    "say": "No, my date of birth is September 27, 1961.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*September 27, 1961).*all correct",
+    "say": "No, my date of birth is September 27, 1961.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*September 27, 1961).*all correct",
+    "say": "No, my date of birth is September 27, 1961.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is m a r y a n n dot k at example dot com\\b).*all correct",
+    "say": "No, the email is maryann dot k at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is m a r y a n n dot k at example dot com\\b).*all correct",
+    "say": "No, the email is maryann dot k at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Mary\\ Ann\\ Kowalski,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*September 27, 1961.*(?:m a r y a n n dot k at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Mary\\ Ann\\ Kowalski,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*September 27, 1961.*(?:m a r y a n n dot k at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Mary\\ Ann\\ Kowalski,.*Tuesday\\W+at\\W+two\\b(?! (?:fifteen|thirty)).*September 27, 1961.*(?:m a r y a n n dot k at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "My last name. It's Mary Ann Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "My last name. It's Mary Ann Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is maryann dot k at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is maryann dot k at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's maryann dot k at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's maryann dot k at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's maryann dot k at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "September 27, 1961.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "September 27, 1961.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "September 27, 1961.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Mary Ann Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Mary Ann Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Mary Ann Kowalski.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Tuesday\\b.*which one works|have .* on Tuesday\\. which one",
+    "say": "Two, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Tuesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "all_in_one_breath": {
+  "about": "Gives name, birth date and email together and doesn't expect to be asked again.",
+  "want": {
+   "day": "Friday",
+   "time": "13:00",
+   "name": "Ivan Petrov",
+   "dob": "1984-08-19",
+   "email": "ivan.petrov@example.com"
+  },
+  "rules": [
+   {
+    "hear": "first and last name",
+    "say": "Ivan Petrov, born August 19th, 1984, and my email is ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth",
+    "say": "I just said, August 19th, 1984.",
+    "once": true
+   },
+   {
+    "hear": "your email",
+    "say": "The one I gave you, ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Ivan\\ Petrov,).*all correct",
+    "say": "No, the name is Ivan Petrov.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Ivan\\ Petrov,).*all correct",
+    "say": "No, the name is Ivan Petrov.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Ivan\\ Petrov,).*all correct",
+    "say": "No, the name is Ivan Petrov.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Friday).*all correct",
+    "say": "No, it should be Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be one.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*August 19, 1984).*all correct",
+    "say": "No, my date of birth is August 19, 1984.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*August 19, 1984).*all correct",
+    "say": "No, my date of birth is August 19, 1984.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*August 19, 1984).*all correct",
+    "say": "No, my date of birth is August 19, 1984.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is i v a n dot p e t r o v at example dot com\\b).*all correct",
+    "say": "No, the email is ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is i v a n dot p e t r o v at example dot com\\b).*all correct",
+    "say": "No, the email is ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Ivan\\ Petrov,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*August 19, 1984.*(?:i v a n dot p e t r o v at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Ivan\\ Petrov,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*August 19, 1984.*(?:i v a n dot p e t r o v at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Ivan\\ Petrov,.*Friday\\W+at\\W+one\\b(?! (?:fifteen|thirty)).*August 19, 1984.*(?:i v a n dot p e t r o v at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Friday at one.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's ivan dot petrov at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "August 19, 1984.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "August 19, 1984.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "August 19, 1984.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Ivan Petrov.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Ivan Petrov.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Ivan Petrov.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Friday\\b.*which one works|have .* on Friday\\. which one",
+    "say": "One, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Friday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "two_email_fixes": {
+  "about": "Switches to a work address at the read-back, then notices the ending should be dot org.",
+  "want": {
+   "day": "Wednesday",
+   "time": "10:15",
+   "name": "Joan Silva",
+   "dob": "1977-12-29",
+   "email": "jsilva@example.org"
+  },
+  "rules": [
+   {
+    "hear": "what is your email",
+    "say": "joan dot silva at example dot net.",
+    "once": true
+   },
+   {
+    "hear": "(?s)j o a n.*all correct",
+    "say": "Could you use my work email instead? It's jsilva at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)example dot com.*all correct",
+    "say": "Sorry, that should be dot org, not dot com.",
+    "once": true
+   },
+   {
+    "hear": "text you a link",
+    "say": "I'd rather you just put jsilva at example dot org.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Joan\\ Silva,).*all correct",
+    "say": "No, the name is Joan Silva.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Joan\\ Silva,).*all correct",
+    "say": "No, the name is Joan Silva.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Joan\\ Silva,).*all correct",
+    "say": "No, the name is Joan Silva.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Wednesday).*all correct",
+    "say": "No, it should be Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*December 29, 1977).*all correct",
+    "say": "No, my date of birth is December 29, 1977.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*December 29, 1977).*all correct",
+    "say": "No, my date of birth is December 29, 1977.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*December 29, 1977).*all correct",
+    "say": "No, my date of birth is December 29, 1977.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is j s i l v a at example dot org\\b).*all correct",
+    "say": "No, the email is jsilva at example dot org.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is j s i l v a at example dot org\\b).*all correct",
+    "say": "No, the email is jsilva at example dot org.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Joan\\ Silva,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*December 29, 1977.*(?:j s i l v a at example dot org\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Joan\\ Silva,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*December 29, 1977.*(?:j s i l v a at example dot org\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Joan\\ Silva,.*Wednesday\\W+at\\W+ten fifteen\\b(?! (?:fifteen|thirty)).*December 29, 1977.*(?:j s i l v a at example dot org\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Wednesday at ten fifteen.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is jsilva at example dot org.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is jsilva at example dot org.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's jsilva at example dot org.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's jsilva at example dot org.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's jsilva at example dot org.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "December 29, 1977.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "December 29, 1977.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "December 29, 1977.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Joan Silva.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Joan Silva.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Joan Silva.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Wednesday\\b.*which one works|have .* on Wednesday\\. which one",
+    "say": "Ten fifteen, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Wednesday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ]
+ },
+ "booking_fails_please_do": {
+  "about": "The first booking attempt fails and the caller, who spoke while waiting, asks for another try.",
+  "want": {
+   "day": "Thursday",
+   "time": "11:00",
+   "name": "Aisha Khan",
+   "dob": "1996-07-07",
+   "email": "aisha.khan@example.com"
+  },
+  "rules": [
+   {
+    "hear": "booking that now",
+    "say": "Okay, I'll hold.",
+    "once": true,
+    "after_s": 2.8
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Please do.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing at all. Please try the booking again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)you're booked for\\W+Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))",
+    "say": "Great, thank you. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "you're booked for",
+    "say": "That's not what I asked for. I'll call the front desk. Bye.",
+    "hangup": true
+   },
+   {
+    "hear": "haven't booked anything|hang up now",
+    "say": "Okay, bye.",
+    "hangup": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "so I can try again",
+    "say": "Yes, please try again.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Aisha\\ Khan,).*all correct",
+    "say": "No, the name is Aisha Khan.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Aisha\\ Khan,).*all correct",
+    "say": "No, the name is Aisha Khan.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*visit is for)(?!.*visit is for Aisha\\ Khan,).*all correct",
+    "say": "No, the name is Aisha Khan.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*you want\\W+Thursday).*all correct",
+    "say": "No, it should be Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you want)(?!.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty))).*all correct",
+    "say": "No, the time should be eleven.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*July 7, 1996).*all correct",
+    "say": "No, my date of birth is July 7, 1996.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*July 7, 1996).*all correct",
+    "say": "No, my date of birth is July 7, 1996.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*you were born)(?!.*July 7, 1996).*all correct",
+    "say": "No, my date of birth is July 7, 1996.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is a i s h a dot k h a n at example dot com\\b).*all correct",
+    "say": "No, the email is aisha dot khan at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)^(?=.*your email is)(?!.*your email is a i s h a dot k h a n at example dot com\\b).*all correct",
+    "say": "No, the email is aisha dot khan at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Aisha\\ Khan,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*July 7, 1996.*(?:a i s h a dot k h a n at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Aisha\\ Khan,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*July 7, 1996.*(?:a i s h a dot k h a n at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "(?s)visit is for Aisha\\ Khan,.*Thursday\\W+at\\W+eleven\\b(?! (?:fifteen|thirty)).*July 7, 1996.*(?:a i s h a dot k h a n at example dot com\\b.*)?all correct",
+    "say": "Yes, that's all correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "all correct",
+    "say": "Yes, that's correct.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "what should I change",
+    "say": "Nothing, please book Thursday at eleven.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is aisha dot khan at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "rest of your email",
+    "say": "The whole thing is aisha dot khan at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's aisha dot khan at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's aisha dot khan at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "your email|the email|need one to book",
+    "say": "It's aisha dot khan at example dot com.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "July 7, 1996.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "July 7, 1996.",
+    "once": true
+   },
+   {
+    "hear": "date of birth|which year",
+    "say": "July 7, 1996.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Aisha Khan.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Aisha Khan.",
+    "once": true
+   },
+   {
+    "hear": "first and last name",
+    "say": "Aisha Khan.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\bon Thursday\\b.*which one works|have .* on Thursday\\. which one",
+    "say": "Eleven, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which one works",
+    "say": "I wanted Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "which weekday would you like",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "weekday",
+    "say": "Thursday, please.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "still there",
+    "say": "Yes, I'm still here.",
+    "once": true
+   },
+   {
+    "hear": "say that again",
+    "say": "Sorry, what was the question?",
+    "once": true
+   },
+   {
+    "hear": "(?s)\\?|goodbye|front desk|still working(?:.*still working){4}",
+    "say": "This isn't working. I'll call back another time. Bye.",
+    "hangup": true
+   }
+  ],
+  "backend": {
+   "book_s": 4,
+   "fail_first": "book"
+  }
+ }
+}

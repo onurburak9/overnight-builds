@@ -1,0 +1,11 @@
+{"cmd": ["read", "audio_recognition.py", "312", "316"], "error": false, "first": "[audio_recognition.py#03e4]", "chars": 143}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 1 into audio_recognition.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-lk_rebase_2/p1.txt"], "error": false, "first": "edited audio_recognition.py (1 ops, rebased onto newer file)", "chars": 155}
+{"cmd": ["read", "audio_recognition.py", "992", "1012"], "error": false, "first": "[audio_recognition.py#618f]", "chars": 1111}
+{"cmd": ["edit", "/tmp/hlwork-lk_rebase_2/p2.txt"], "error": false, "first": "edited audio_recognition.py (1 ops)", "chars": 130}
+{"cmd": ["read", "audio_recognition.py", "2620", "2632"], "error": false, "first": "[audio_recognition.py#3cf8]", "chars": 574}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 3 into audio_recognition.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-lk_rebase_2/p3.txt"], "error": true, "first": "ERROR stale_target: `PUT >2625:`: old line 2625 (`        turn_snapshot: _TurnSnapshot | None = None`) changed or was re", "chars": 173}
+{"cmd": ["read", "audio_recognition.py", "2620", "2632"], "error": false, "first": "[audio_recognition.py#8627]", "chars": 606}
+{"cmd": ["edit", "/tmp/hlwork-lk_rebase_2/p3.txt"], "error": false, "first": "edited audio_recognition.py (1 ops)", "chars": 130}
+{"cmd": ["read", "audio_recognition.py", "2620", "2628"], "error": false, "first": "[audio_recognition.py#822d]", "chars": 359}

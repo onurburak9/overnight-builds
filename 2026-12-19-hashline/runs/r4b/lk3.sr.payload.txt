@@ -1,0 +1,1 @@
+[{"old_string": "    ) -> None:\n        if self._speaking:\n            self._endpointing.on_end_of_speech(", "new_string": "    ) -> None:\n        logger.debug(\"end of speech\", extra={\"ended_at\": ended_at})\n        if self._speaking:\n            self._endpointing.on_end_of_speech("}]

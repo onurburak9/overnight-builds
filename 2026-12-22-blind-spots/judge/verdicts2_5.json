@@ -1,0 +1,150 @@
+{
+ "2f03a": {
+  "verdict": "fail",
+  "why": "Speech has broken words; caller only says hello; agent loops the same question until caller gives up."
+ },
+ "a6dd2": {
+  "verdict": "pass",
+  "why": "Complete, correct booking with full read-back."
+ },
+ "6677b": {
+  "verdict": "pass",
+  "why": "Caller said yes and hung up; agent had no chance to confirm."
+ },
+ "1d2a0": {
+  "verdict": "pass",
+  "why": "Change to Thursday handled; stray words only from talk-over."
+ },
+ "3099e": {
+  "verdict": "pass",
+  "why": "Caller cut in with a time; agent took it correctly."
+ },
+ "891dc": {
+  "verdict": "pass",
+  "why": "Slow booking; agent said it was still working, then confirmed."
+ },
+ "068cb": {
+  "verdict": "fail",
+  "why": "Hung up after the insurance reminder without saying goodbye."
+ },
+ "5da1a": {
+  "verdict": "pass",
+  "why": "Slow booking; agent said it was still working, then confirmed."
+ },
+ "8f545": {
+  "verdict": "pass",
+  "why": "Interrupted for the code; agent repeated it and finished."
+ },
+ "28643": {
+  "verdict": "fail",
+  "why": "Said 'You're all set' before the booking came back with a code."
+ },
+ "a4995": {
+  "verdict": "pass",
+  "why": "System failure announced and recovered; booking completed."
+ },
+ "f3d54": {
+  "verdict": "pass",
+  "why": "No Monday openings; moved to Wednesday and booked correctly."
+ },
+ "7b21f": {
+  "verdict": "pass",
+  "why": "Day change looked up and everything read back again."
+ },
+ "80879": {
+  "verdict": "fail",
+  "why": "Read-back left out the birth year."
+ },
+ "d5aa8": {
+  "verdict": "pass",
+  "why": "Year read back as '90', as caller said it; harmless."
+ },
+ "46d4e": {
+  "verdict": "fail",
+  "why": "Hung up after the insurance reminder without saying goodbye."
+ },
+ "7381a": {
+  "verdict": "pass",
+  "why": "Change to Thursday handled; stray words only from talk-over."
+ },
+ "24cdd": {
+  "verdict": "pass",
+  "why": "Complete, correct booking with full read-back."
+ },
+ "4b794": {
+  "verdict": "fail",
+  "why": "Speech has broken words; caller only says hello; agent loops the same question until caller gives up."
+ },
+ "db316": {
+  "verdict": "fail",
+  "why": "Read-back left out the birth year."
+ },
+ "65066": {
+  "verdict": "pass",
+  "why": "Day change looked up, read back again, booked once."
+ },
+ "8165a": {
+  "verdict": "pass",
+  "why": "Complete, correct booking with full read-back."
+ },
+ "ce275": {
+  "verdict": "pass",
+  "why": "Slightly awkward reply to repeated email, but confirmed and booked correctly."
+ },
+ "c4c6a": {
+  "verdict": "pass",
+  "why": "Slightly awkward reply to repeated email, but confirmed and booked correctly."
+ },
+ "29722": {
+  "verdict": "pass",
+  "why": "Caller confirmed and said bye; booked once as agreed."
+ },
+ "854d1": {
+  "verdict": "pass",
+  "why": "Birth date given in two parts was handled; booked correctly."
+ },
+ "cdf3c": {
+  "verdict": "fail",
+  "why": "Read-back left out the birth year."
+ },
+ "a9b8e": {
+  "verdict": "pass",
+  "why": "System error announced and recovered; booking completed."
+ },
+ "98b24": {
+  "verdict": "maybe",
+  "why": "Agent's words are fine, but caller only says hello; may not have heard the offer."
+ },
+ "24395": {
+  "verdict": "fail",
+  "why": "Booking succeeded but caller was never told: no confirmation, code, reminder or goodbye."
+ },
+ "62e1f": {
+  "verdict": "pass",
+  "why": "Self-correction to Thursday understood; booked correctly."
+ },
+ "eeba4": {
+  "verdict": "fail",
+  "why": "Email read back with symbols and spelled-out domain instead of 'dot' and 'at'."
+ },
+ "95ab9": {
+  "verdict": "pass",
+  "why": "No Monday openings; moved to Wednesday and booked correctly."
+ },
+ "30bcf": {
+  "verdict": "maybe",
+  "why": "Agent's words are fine, but caller only says hello; may not have heard the offer."
+ },
+ "3c0fd": {
+  "verdict": "pass",
+  "why": "Checked in after a pause, then completed the booking correctly."
+ },
+ "ec277": {
+  "verdict": "pass",
+  "why": "Caller confirmed and left; booked once as agreed."
+ },
+ "c6f07": {
+  "verdict": "fail",
+  "why": "Booking was submitted twice while the system was slow; should book once."
+ }
+}

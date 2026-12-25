@@ -1,0 +1,5 @@
+numpy==2.5.3
+scipy==1.18.1
+soundfile
+pytest
+sherpa-onnx==1.13.8   # 2.0.4 drops the espeak frontend that Piper models need

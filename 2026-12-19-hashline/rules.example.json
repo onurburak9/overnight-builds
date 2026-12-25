@@ -1,0 +1,8 @@
+[
+  {"name": "no-print-in-agents", "pattern": "^\\s*print\\(", "paths": "\\.py$",
+   "rule": "Voice agent code logs through the logger, not print()."},
+  {"name": "no-sleep-in-async", "pattern": "time\\.sleep\\(", "paths": "\\.py$",
+   "rule": "Inside async agent code use await asyncio.sleep(), never time.sleep(): it blocks the event loop and audio."},
+  {"name": "no-hardcoded-keys", "pattern": "(sk-|LIVEKIT_API_SECRET\\s*=\\s*['\"])",
+   "rule": "Read secrets from the environment; never write a key into a file."}
+]

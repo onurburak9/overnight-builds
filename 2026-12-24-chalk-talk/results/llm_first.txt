@@ -1,0 +1,17 @@
+last touch                 {"touched":43.8,"untouched":67.2,"all":53.1,"sentence":21.3} asked<.6: 0 of 292 wrong unasked 137 lost touch, asked: 0 of 0
+nearest in time            {"touched":64.2,"untouched":73.3,"all":67.8,"sentence":38.8} asked<.6: 0 of 292 wrong unasked 94 lost touch, asked: 0 of 0
+k-th word, k-th touch      {"touched":83,"untouched":88.8,"all":85.3,"sentence":66.3} asked<.6: 0 of 292 wrong unasked 43 lost touch, asked: 0 of 0
+order + type, no time      {"touched":89.2,"untouched":88.8,"all":89,"sentence":75} asked<.6: 27 of 292 wrong unasked 16 lost touch, asked: 0 of 0
+order + time, no type      {"touched":90.3,"untouched":88.8,"all":89.7,"sentence":72.5} asked<.6: 29 of 292 wrong unasked 19 lost touch, asked: 0 of 0
+fusion                     {"touched":94.3,"untouched":89.7,"all":92.5,"sentence":81.3} asked<.6: 16 of 292 wrong unasked 14 lost touch, asked: 0 of 0
+model: timed               {"touched":100,"untouched":100,"all":100,"sentence":100} asked<.6: 8 of 292 wrong unasked 0 lost touch, asked: 0 of 0
+model: order               {"touched":98.3,"untouched":100,"all":99,"sentence":96.3} asked<.6: 9 of 292 wrong unasked 1 lost touch, asked: 0 of 0
+fusion joins, model reads  {"touched":97.7,"untouched":98.3,"all":97.9,"sentence":92.5} asked<.6: 9 of 292 wrong unasked 5 lost touch, asked: 0 of 0
+fusion minus last touch                 60.0 pts, 95% 50.0 to 71.3
+fusion minus nearest in time            42.5 pts, 95% 31.3 to 53.8
+fusion minus k-th word, k-th touch      15.0 pts, 95% 5.0 to 25.0
+fusion minus order + type, no time      6.3 pts, 95% 0.0 to 12.5
+fusion minus order + time, no type      8.8 pts, 95% 2.5 to 15.0
+fusion minus model: timed               -18.8 pts, 95% -27.5 to -10.0
+fusion minus model: order               -15.0 pts, 95% -23.8 to -6.3
+fusion minus fusion joins, model reads  -11.3 pts, 95% -18.8 to -5.0

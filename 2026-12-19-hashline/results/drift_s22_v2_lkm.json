@@ -1,0 +1,30 @@
+{
+ "per_task": 40,
+ "seed": 22,
+ "v2": true,
+ "eof_cases": 0,
+ "cases": 120,
+ "clashes": 6,
+ "same_point_inserts": 1,
+ "summary": {
+  "sr_bare": {
+   "correct": 105,
+   "refused_needless": 9,
+   "refused_ok": 6
+  },
+  "sr_stale": {
+   "refused_needless": 114,
+   "refused_ok": 6
+  },
+  "hl_strict": {
+   "refused_needless": 114,
+   "refused_ok": 6
+  },
+  "hl_rebase": {
+   "correct": 113,
+   "refused_ok": 6,
+   "refused_needless": 1
+  }
+ },
+ "wrong_examples": []
+}

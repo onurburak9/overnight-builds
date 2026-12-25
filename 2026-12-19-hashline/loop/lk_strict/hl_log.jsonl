@@ -1,0 +1,13 @@
+{"cmd": ["read", "audio_recognition.py", "312", "316"], "error": false, "first": "[audio_recognition.py#03e4]", "chars": 143}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 1 into audio_recognition.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-lk_strict/p1.txt"], "error": true, "first": "ERROR stale_tag: [audio_recognition.py#03e4] is stale: the file is now #c446; re-read it and edit again", "chars": 103}
+{"cmd": ["read", "audio_recognition.py", "312", "319"], "error": false, "first": "[audio_recognition.py#c446]", "chars": 226}
+{"cmd": ["edit", "/tmp/hlwork-lk_strict/p1.txt"], "error": false, "first": "edited audio_recognition.py (1 ops)", "chars": 99}
+{"cmd": ["read", "audio_recognition.py", "1005", "1012"], "error": false, "first": "[audio_recognition.py#618f]", "chars": 447}
+{"cmd": ["edit", "/tmp/hlwork-lk_strict/p2.txt"], "error": false, "first": "edited audio_recognition.py (1 ops)", "chars": 99}
+{"cmd": ["read", "audio_recognition.py", "2620", "2627"], "error": false, "first": "[audio_recognition.py#3cf8]", "chars": 287}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 4 into audio_recognition.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-lk_strict/p3.txt"], "error": true, "first": "ERROR stale_tag: [audio_recognition.py#3cf8] is stale: the file is now #8627; re-read it and edit again", "chars": 103}
+{"cmd": ["read", "audio_recognition.py", "2620", "2627"], "error": false, "first": "[audio_recognition.py#8627]", "chars": 319}
+{"cmd": ["edit", "/tmp/hlwork-lk_strict/p3.txt"], "error": false, "first": "edited audio_recognition.py (1 ops)", "chars": 99}
+{"cmd": ["read", "audio_recognition.py", "2620", "2628"], "error": false, "first": "[audio_recognition.py#822d]", "chars": 359}

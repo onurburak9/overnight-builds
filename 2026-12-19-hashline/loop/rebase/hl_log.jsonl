@@ -1,0 +1,4 @@
+{"cmd": ["read", "colorsys.py"], "error": false, "first": "[colorsys.py#2854]"}
+{"cmd": ["edit", "/tmp/hlwork-rebase/p1.txt"], "error": false, "first": "edited colorsys.py (1 ops)"}
+{"cmd": ["edit", "/tmp/hlwork-rebase/p2.txt"], "error": false, "first": "edited colorsys.py (1 ops, rebased onto newer file)"}
+{"cmd": ["edit", "/tmp/hlwork-rebase/p3.txt"], "error": false, "first": "edited colorsys.py (1 ops, rebased onto newer file)"}

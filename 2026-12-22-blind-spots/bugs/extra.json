@@ -1,0 +1,17 @@
+[
+ {
+  "id": "filler_instead_of_update",
+  "title": "Slow work covered with ctx.with_filler() only",
+  "harm": "Filler stops once the caller speaks; up to 5 s with no answer; the result isn't announced.",
+  "how": "The documented way to cover a slow tool.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        done, _ = await asyncio.wait({task}, timeout=2.0)\n",
+    "new": "        async with ctx.with_filler(WAIT, delay=2.0, interval=2.0):\n            done, _ = await asyncio.wait({task})\n"
+   }
+  ]
+ }
+]

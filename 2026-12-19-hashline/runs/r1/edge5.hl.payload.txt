@@ -1,0 +1,3 @@
+[calendar.py#1c8f]
+PUT 362.=365:
++        names = day_name if width >= 9 else day_abbr

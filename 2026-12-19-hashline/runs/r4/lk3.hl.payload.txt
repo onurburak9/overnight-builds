@@ -1,0 +1,3 @@
+[audio_recognition.py#03e4]
+PUT <729:
++        logger.debug("end of speech", extra={"ended_at": ended_at})

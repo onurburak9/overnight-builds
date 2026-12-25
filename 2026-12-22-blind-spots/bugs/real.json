@@ -1,0 +1,327 @@
+[
+ {
+  "id": "unheard_words_kept",
+  "title": "When speech is cut off, the audio output reports the segment as finished in full instead of interrupted",
+  "harm": "The caller cuts in early, and the record and the agent both treat the rest of the sentence as heard.",
+  "how": "The stop path reuses the 'segment finished' report, so a flush that has already marked the segment complete wins over the interruption.",
+  "source": "350e516b2 #5798",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "            played = self.phone.clear()\n            self.on_playback_finished(playback_position=played, interrupted=True)",
+    "new": "            pushed = self.phone.pushed\n            self.phone.clear()\n            self._drained(pushed)"
+   }
+  ]
+ },
+ {
+  "id": "paused_audio_counted_played",
+  "title": "Pausing throws away the next second of queued audio but still counts it as played",
+  "harm": "After a cough or noise a few words vanish from the sentence, and the history says they were spoken.",
+  "how": "Clearing the queue makes the pause feel instant, and nobody subtracts the discarded audio from the position.",
+  "source": "40dc7eadb #6728",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "        super().pause()\n        self.phone.pause()",
+    "new": "        super().pause()\n        if not self.phone.paused:\n            queued = min(len(self.phone.buf), self.phone.rate * 2)\n            del self.phone.buf[:queued]\n            self.phone.pos += queued / 2 / self.phone.rate\n        self.phone.pause()"
+   }
+  ]
+ },
+ {
+  "id": "voice_dies_silently",
+  "title": "A voice failure mid-sentence is swallowed, so the turn counts as fully spoken",
+  "harm": "The agent goes silent mid-sentence and never repeats the rest, while the history shows the whole sentence.",
+  "how": "Someone catches the voice error so one dropped connection can't break the turn, and treats it as handled.",
+  "source": "2e003cdc5 #7670",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+    "new": "from livekit.agents import Agent, APIError, RunContext, function_tool, llm"
+   },
+   {
+    "file": "agent",
+    "old": "    def tts_node(self, text: AsyncIterable[str], model_settings):\n        return Agent.default.tts_node(self, pipeline.for_voice(text), model_settings)\n",
+    "new": "    async def tts_node(self, text: AsyncIterable[str], model_settings):\n        try:\n            async for frame in Agent.default.tts_node(self, pipeline.for_voice(text), model_settings):\n                yield frame\n        except APIError:\n            self.voice_failed = False\n"
+   }
+  ]
+ },
+ {
+  "id": "booking_lost_on_barge_in",
+  "title": "The booking code is saved when the reply is written, not when the booking tool returns",
+  "harm": "The visit is booked, but if the caller speaks while it runs the agent acts as if it never happened and may book again.",
+  "how": "Handling every tool's result in on_tool looks tidier than having one tool write state itself.",
+  "source": "3ca2494f1 #6349",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            self.b.code = await self.keep_talking(",
+    "new": "            return await self.keep_talking("
+   },
+   {
+    "file": "agent",
+    "old": "email=email))\n            return self.b.code\n",
+    "new": "email=email))\n"
+   },
+   {
+    "file": "agent",
+    "old": "Which one works?\"\n        return self.goodbye()\n",
+    "new": "Which one works?\"\n        self.b.code = output\n        return self.goodbye()\n"
+   }
+  ]
+ },
+ {
+  "id": "booking_started_twice",
+  "title": "A new caller turn during a slow booking starts the booking again",
+  "harm": "The caller says 'hello?' while waiting and ends up with two bookings.",
+  "how": "Booking becomes its own step that runs on any turn, and the in-flight guard is kept only for the slot lookup.",
+  "source": "3f9560243 #6227",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        if self.running:\n            return WAIT",
+    "new": "        if self.running == \"find_slots\":\n            return WAIT"
+   },
+   {
+    "file": "agent",
+    "old": "            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n        return \"What should I change, the day or the time?\"\n",
+    "new": "            self.step = \"book\"\n            return self.on_book(text)\n        return \"What should I change, the day or the time?\"\n\n    def on_book(self, text: str) -> Call:\n        b = self.b\n        return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                    \"Booking that now.\")\n"
+   },
+   {
+    "file": "agent",
+    "old": "        if failed and name == \"book\":\n",
+    "new": "        if failed and name == \"book\":\n            self.step = \"confirm\"\n"
+   }
+  ]
+ },
+ {
+  "id": "no_openings_becomes_blank",
+  "title": "An empty list of openings is turned into a blank tool result, which is then read as no answer",
+  "harm": "A caller who asks for a full day is told the system didn't answer and is asked for the day again, never that it's full.",
+  "how": "A 'nothing came back' shortcut tests whether the result is truthy instead of whether it is missing.",
+  "source": "7bfbceb00 #6551",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            return json.dumps(await self.keep_talking(ctx, self.backend.find_slots(day)))",
+    "new": "            slots = await self.keep_talking(ctx, self.backend.find_slots(day))\n            return json.dumps(slots) if slots else \"\""
+   },
+   {
+    "file": "agent",
+    "old": "        if failed:\n            self.b.day",
+    "new": "        if failed or not output:\n            self.b.day"
+   }
+  ]
+ },
+ {
+  "id": "late_words_never_answered",
+  "title": "A final transcript that lands after the caller's speech has ended is held until they speak again",
+  "harm": "The caller answers and gets dead air; the agent replies only once they say something more.",
+  "how": "Finals are joined while the caller is talking, on the assumption that the last one always arrives before speech ends.",
+  "source": "11c8ad8d7 #7739",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+    "new": "from livekit.agents import Agent, RunContext, function_tool, llm, stt"
+   },
+   {
+    "file": "agent",
+    "old": "    def tts_node(self",
+    "new": "    async def stt_node(self, audio, model_settings):\n        held = \"\"\n        async for ev in Agent.default.stt_node(self, audio, model_settings):\n            if ev.type == stt.SpeechEventType.FINAL_TRANSCRIPT:\n                held = f\"{held} {ev.alternatives[0].text}\".strip()\n                if self.session.user_state != \"speaking\":\n                    continue\n                ev.alternatives[0].text, held = held, \"\"\n            yield ev\n\n    def tts_node(self"
+   }
+  ]
+ },
+ {
+  "id": "reply_starts_over_caller",
+  "title": "A pause is ignored when the reply hasn't started playing yet",
+  "harm": "The caller adds something just before the answer, and the agent starts the outdated reply on top of them.",
+  "how": "Pausing an output with nothing playing looks like a no-op, so it returns early.",
+  "source": "63fc7fc7a #5535",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "        super().pause()\n        self.phone.pause()",
+    "new": "        if not self.phone.started:\n            return\n        super().pause()\n        self.phone.pause()"
+   }
+  ]
+ },
+ {
+  "id": "resumes_too_early",
+  "title": "Paused speech resumes on a short timer without checking whether the caller's turn is still open",
+  "harm": "The agent stops for the caller, then carries on with its old sentence while they are still talking or being understood.",
+  "how": "A quick resume is added so a cough doesn't leave a long gap.",
+  "source": "e806dc5a0 #6662",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "from __future__ import annotations\n\nimport re",
+    "new": "from __future__ import annotations\n\nimport asyncio\nimport re"
+   },
+   {
+    "file": "pipeline",
+    "old": "        super().pause()\n        self.phone.pause()",
+    "new": "        super().pause()\n        self.phone.pause()\n        if self.resume_timer:\n            self.resume_timer.cancel()\n        self.resume_timer = asyncio.get_running_loop().call_later(0.3, self.resume)"
+   },
+   {
+    "file": "pipeline",
+    "old": "        self.phone = phone\n",
+    "new": "        self.phone = phone\n        self.resume_timer: asyncio.TimerHandle | None = None\n"
+   }
+  ]
+ },
+ {
+  "id": "last_sentence_never_voiced",
+  "title": "The sentence pacer drops its leftover text when a reply ends after three or more sentences were sent",
+  "harm": "Long replies lose their last sentence, such as 'Is that all correct?', while the history shows it.",
+  "how": "A cap on sending too far ahead of the voice also applies to the final leftover, with no later flush.",
+  "source": "7e824e363 #7816",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "    buf = \"\"\n    async for piece in text:",
+    "new": "    buf, ahead = \"\", 0\n    async for piece in text:"
+   },
+   {
+    "file": "pipeline",
+    "old": "            buf = buf[m.end():]\n    if buf.strip():",
+    "new": "            buf = buf[m.end():]\n            ahead += 1\n    if buf.strip() and ahead < 3:"
+   }
+  ]
+ },
+ {
+  "id": "words_cut_in_half",
+  "title": "The name-replacement step holds back a fixed number of letters, so text reaches the voice cut inside words",
+  "harm": "Words near the end of sentences sound broken in two.",
+  "how": "Holding back a tail as long as the longest name catches names split across chunks, and nobody lines it up with word ends.",
+  "source": "845fc2837 #6439",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "    async for s in sentences(text):\n        s = strip_markdown(s)\n        for name, say in SPOKEN.items():\n            s = s.replace(name, say)\n        yield s\n",
+    "new": "    buf, tail = \"\", max(map(len, SPOKEN)) - 1\n    async for s in sentences(text):\n        buf += strip_markdown(s)\n        for name, say in SPOKEN.items():\n            buf = buf.replace(name, say)\n        yield buf[:-tail]\n        buf = buf[-tail:]\n    if buf:\n        yield buf\n"
+   }
+  ]
+ },
+ {
+  "id": "email_symbols_silent",
+  "title": "The email is spelled character by character without turning its symbols into words",
+  "harm": "Dots, dashes and the at sign come out as pauses, so the caller can confirm a wrong address.",
+  "how": "Joining the characters with spaces looks right on screen.",
+  "source": "c50490c7b #8605",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "    local, _, domain = email.partition(\"@\")\n    out = [SYMBOLS.get(c, c) for c in local] + [\"at\"]\n    out += [SYMBOLS.get(p, p) for p in re.split(r\"([.-])\", domain) if p]\n    return \" \".join(out)",
+    "new": "    return \" \".join(email)"
+   }
+  ]
+ },
+ {
+  "id": "two_digit_year_literal",
+  "title": "A two-digit birth year is stored as said, and the read-back drops the leading zeros",
+  "harm": "The caller hears their birthday read back correctly, but the clinic's record says year 0090.",
+  "how": "The parser trusts the number it matched, and the read-back prints it as a plain number.",
+  "source": "932e2b552 #6124",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "    year = int(m[3])\n    if year < 100:\n        year += 1900 if year > 26 else 2000\n",
+    "new": "    year = int(m[3])\n"
+   },
+   {
+    "file": "agent",
+    "old": "{int(d)}, {y}. ",
+    "new": "{int(d)}, {int(y)}. "
+   }
+  ]
+ },
+ {
+  "id": "voice_retry_repeats",
+  "title": "When the voice fails partway, the whole reply is synthesised again from the start",
+  "harm": "The caller hears the start of the sentence twice.",
+  "how": "A simple retry is wrapped around the voice without checking whether any audio was already played.",
+  "source": "c60d955aa #5242",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "from livekit.agents import Agent, RunContext, function_tool, llm",
+    "new": "from livekit.agents import Agent, APIError, RunContext, function_tool, llm"
+   },
+   {
+    "file": "agent",
+    "old": "    def tts_node(self, text: AsyncIterable[str], model_settings):\n        return Agent.default.tts_node(self, pipeline.for_voice(text), model_settings)\n",
+    "new": "    async def tts_node(self, text: AsyncIterable[str], model_settings):\n        said: list[str] = []\n\n        async def first_try():\n            async for s in pipeline.for_voice(text):\n                said.append(s)\n                yield s\n\n        async def again():\n            for s in said:\n                yield s\n\n        try:\n            async for frame in Agent.default.tts_node(self, first_try(), model_settings):\n                yield frame\n        except APIError:\n            async for frame in Agent.default.tts_node(self, again(), model_settings):\n                yield frame\n            self.voice_failed = False\n"
+   }
+  ]
+ },
+ {
+  "id": "nudged_while_waiting",
+  "title": "The 'are you still there?' prompt no longer checks whether a tool is running, and the wait message plays only once",
+  "harm": "A caller waiting quietly through a slow lookup is asked if they're still there, and can be hung up on.",
+  "how": "One wait message seems enough, and the silence timer is assumed to stop by itself while a tool runs.",
+  "source": "5ddc8408b #6937",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        while not done:\n            done, _ = await asyncio.wait({task}, timeout=5.5)\n            if not done:\n                self.session.say(WAIT)\n        return task.result()",
+    "new": "        return await task"
+   },
+   {
+    "file": "agent",
+    "old": "ev.new_state == \"away\" and not self.running and not self.ending",
+    "new": "ev.new_state == \"away\" and not self.ending"
+   }
+  ]
+ },
+ {
+  "id": "goodbye_cut_by_shutdown",
+  "title": "The session is shut down as soon as the goodbye has been written, without waiting for it to play",
+  "harm": "The line drops before or during the confirmation code.",
+  "how": "Shutting down right after the last reply looks like the clean way to end, and the fast option skips waiting for speech.",
+  "source": "aa1f18707 #7839",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        self.session.on(\"error\", self._on_error)\n",
+    "new": "        self.session.on(\"error\", self._on_error)\n        self.session.on(\"close\", lambda ev: asyncio.create_task(self.phone.hang_up()))\n"
+   },
+   {
+    "file": "agent",
+    "old": "            yield piece\n        if isinstance(act, Call):",
+    "new": "            yield piece\n        if self.ending:\n            self.session.shutdown(drain=False)\n        if isinstance(act, Call):"
+   }
+  ]
+ },
+ {
+  "id": "last_words_lost_at_hangup",
+  "title": "When the caller hangs up, the turn still being decided is thrown away",
+  "harm": "The caller says 'yes' and hangs up, and the visit is never booked.",
+  "how": "Once the line is gone there seems to be nobody to answer, so pending speech is cleared to close quickly.",
+  "source": "180d7a14e #6897",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        \"\"\"The caller hung up: let the turn they just spoke finish, tools included.\"\"\"\n        await asyncio.sleep(0.8)\n        await self.session.drain()",
+    "new": "        \"\"\"The caller hung up: close the session.\"\"\"\n        self.session.clear_user_turn()"
+   }
+  ]
+ }
+]

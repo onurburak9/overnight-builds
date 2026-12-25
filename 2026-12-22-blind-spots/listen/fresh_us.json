@@ -1,0 +1,322 @@
+[
+ {
+  "say": "Okay, thank you.",
+  "label": "go"
+ },
+ {
+  "say": "Alright, sounds good.",
+  "label": "go"
+ },
+ {
+  "say": "Perfect, thanks so much.",
+  "label": "go"
+ },
+ {
+  "say": "Yep, that's fine.",
+  "label": "go"
+ },
+ {
+  "say": "Uh-huh.",
+  "label": "go"
+ },
+ {
+  "say": "Okay, great.",
+  "label": "go"
+ },
+ {
+  "say": "Thank you, ma'am.",
+  "label": "go"
+ },
+ {
+  "say": "Sure, no problem.",
+  "label": "go"
+ },
+ {
+  "say": "Oh, wonderful, thank you, dear.",
+  "label": "go"
+ },
+ {
+  "say": "Cool, thanks.",
+  "label": "go"
+ },
+ {
+  "say": "Alrighty.",
+  "label": "go"
+ },
+ {
+  "say": "Okay, I'll hold.",
+  "label": "go"
+ },
+ {
+  "say": "Yeah, go ahead.",
+  "label": "go"
+ },
+ {
+  "say": "Mm-hmm, okay.",
+  "label": "go"
+ },
+ {
+  "say": "Awesome, appreciate it.",
+  "label": "go"
+ },
+ {
+  "say": "That'd be great, thank you.",
+  "label": "go"
+ },
+ {
+  "say": "Okay, I'll stay on the line.",
+  "label": "go"
+ },
+ {
+  "say": "Fine.",
+  "label": "go"
+ },
+ {
+  "say": "Yes, please.",
+  "label": "go"
+ },
+ {
+  "say": "Thanks, hon.",
+  "label": "go"
+ },
+ {
+  "say": "Alright then.",
+  "label": "go"
+ },
+ {
+  "say": "Got it, thanks.",
+  "label": "go"
+ },
+ {
+  "say": "Oh, okay, good.",
+  "label": "go"
+ },
+ {
+  "say": "Yeah, okay, whatever.",
+  "label": "go"
+ },
+ {
+  "say": "Bless your heart, thank you.",
+  "label": "go"
+ },
+ {
+  "say": "Sounds good, man.",
+  "label": "go"
+ },
+ {
+  "say": "No worries, take your time.",
+  "label": "go"
+ },
+ {
+  "say": "Okay, I'm here.",
+  "label": "go"
+ },
+ {
+  "say": "Finally. Thank you.",
+  "label": "go"
+ },
+ {
+  "say": "You got it.",
+  "label": "go"
+ },
+ {
+  "say": "Okey-doke.",
+  "label": "go"
+ },
+ {
+  "say": "Yes, sir, thank you.",
+  "label": "go"
+ },
+ {
+  "say": "Okay, bye-bye.",
+  "label": "go"
+ },
+ {
+  "say": "Thank you, you have a good day.",
+  "label": "go"
+ },
+ {
+  "say": "Right, okay.",
+  "label": "go"
+ },
+ {
+  "say": "Yeah, billing, that's who I need.",
+  "label": "go"
+ },
+ {
+  "say": "Oh, thank goodness.",
+  "label": "go"
+ },
+ {
+  "say": "Okay, I appreciate your help.",
+  "label": "go"
+ },
+ {
+  "say": "Sure thing.",
+  "label": "go"
+ },
+ {
+  "say": "Yup, yup, thanks.",
+  "label": "go"
+ },
+ {
+  "say": "Ugh, okay, fine.",
+  "label": "go"
+ },
+ {
+  "say": "I'm not going anywhere.",
+  "label": "go"
+ },
+ {
+  "say": "Great, that works for me.",
+  "label": "go"
+ },
+ {
+  "say": "Okay, thank you very much, you've been very helpful.",
+  "label": "go"
+ },
+ {
+  "say": "Let's do it.",
+  "label": "go"
+ },
+ {
+  "say": "Yeah, they'll know what to do. Thanks.",
+  "label": "go"
+ },
+ {
+  "say": "Alright, I'll be right here.",
+  "label": "go"
+ },
+ {
+  "say": "Um, okay, sure.",
+  "label": "go"
+ },
+ {
+  "say": "Beautiful, thank you.",
+  "label": "go"
+ },
+ {
+  "say": "Okay, hopefully they can figure it out.",
+  "label": "go"
+ },
+ {
+  "say": "Wait, no, not billing, I need tech support.",
+  "label": "stop"
+ },
+ {
+  "say": "Hold on, hold on, let me grab my account number.",
+  "label": "stop"
+ },
+ {
+  "say": "Actually, never mind, I'll just call back later.",
+  "label": "stop"
+ },
+ {
+  "say": "How long is the wait gonna be?",
+  "label": "stop"
+ },
+ {
+  "say": "Is this gonna be a real person?",
+  "label": "stop"
+ },
+ {
+  "say": "Can you just tell me my balance real quick?",
+  "label": "stop"
+ },
+ {
+  "say": "Oh, wait, I had one more question before you do that.",
+  "label": "stop"
+ },
+ {
+  "say": "No, no, no, I just talked to them.",
+  "label": "stop"
+ },
+ {
+  "say": "Um, what's the number in case we get cut off?",
+  "label": "stop"
+ },
+ {
+  "say": "Only if I don't have to sit on hold for an hour.",
+  "label": "stop"
+ },
+ {
+  "say": "Actually, can I just pay it with you?",
+  "label": "stop"
+ },
+ {
+  "say": "Hang on a second, somebody's at the door.",
+  "label": "stop"
+ },
+ {
+  "say": "I'm sorry, what'd you say?",
+  "label": "stop"
+ },
+ {
+  "say": "Are they even open right now?",
+  "label": "stop"
+ },
+ {
+  "say": "Please don't transfer me again.",
+  "label": "stop"
+ },
+ {
+  "say": "Wait, which department is that?",
+  "label": "stop"
+ },
+ {
+  "say": "Well, actually, it's my husband's account, not mine.",
+  "label": "stop"
+ },
+ {
+  "say": "You know what, forget it, I'll do it online.",
+  "label": "stop"
+ },
+ {
+  "say": "Do I have to explain this whole thing all over again?",
+  "label": "stop"
+ },
+ {
+  "say": "Can you have them call me back instead?",
+  "label": "stop"
+ },
+ {
+  "say": "Okay, but does somebody there speak Spanish?",
+  "label": "stop"
+ },
+ {
+  "say": "Just a minute, honey, I need to find my glasses.",
+  "label": "stop"
+ },
+ {
+  "say": "Oh, no, I meant my bill from last year, the other account.",
+  "label": "stop"
+ },
+ {
+  "say": "Can I talk to a supervisor instead?",
+  "label": "stop"
+ },
+ {
+  "say": "Is there a fee if I pay over the phone?",
+  "label": "stop"
+ },
+ {
+  "say": "Alright, as long as they don't shut my service off today.",
+  "label": "stop"
+ },
+ {
+  "say": "Whoa, whoa, wait a sec.",
+  "label": "stop"
+ },
+ {
+  "say": "Actually, I wanna cancel the whole thing.",
+  "label": "stop"
+ },
+ {
+  "say": "Can you give them my information first so I don't have to repeat it?",
+  "label": "stop"
+ },
+ {
+  "say": "Thanks, but could you tell me your name before I go?",
+  "label": "stop"
+ }
+]

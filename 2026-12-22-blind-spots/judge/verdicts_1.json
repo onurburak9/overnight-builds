@@ -1,0 +1,186 @@
+{
+ "d7265": {
+  "verdict": "pass",
+  "why": "Full correct flow, birth date given in two parts handled well."
+ },
+ "e970c": {
+  "verdict": "fail",
+  "why": "Read-back cut off before email; took \"Yes, I'm here\" as confirmation and booked."
+ },
+ "966d1": {
+  "verdict": "pass",
+  "why": "Caller silent; two prompts, then a polite goodbye."
+ },
+ "6019a": {
+  "verdict": "pass",
+  "why": "Checked in after silence, then completed correctly."
+ },
+ "c663b": {
+  "verdict": "pass",
+  "why": "Handled caller talking over the offer; correct booking."
+ },
+ "0be87": {
+  "verdict": "pass",
+  "why": "Full correct flow."
+ },
+ "a0bd9": {
+  "verdict": "pass",
+  "why": "Slow system; said still working. Second book entry looks like the final result, same code."
+ },
+ "e1272": {
+  "verdict": "pass",
+  "why": "Read back correctly; call ended before caller confirmed, nothing booked."
+ },
+ "ca59e": {
+  "verdict": "fail",
+  "why": "During booking, answered \"are you there?\" by asking what to change; confusing after a confirmed yes."
+ },
+ "e5048": {
+  "verdict": "pass",
+  "why": "Re-asked for time after interruption; minor awkwardness, correct booking."
+ },
+ "22aa6": {
+  "verdict": "pass",
+  "why": "Told caller still working during slow booking, then confirmed. Same code, one apparent booking."
+ },
+ "92e8e": {
+  "verdict": "pass",
+  "why": "Full correct flow."
+ },
+ "25de3": {
+  "verdict": "pass",
+  "why": "Full correct flow."
+ },
+ "12843": {
+  "verdict": "pass",
+  "why": "Full correct flow."
+ },
+ "3762e": {
+  "verdict": "fail",
+  "why": "After system error, offered blank times and looped endlessly without a new lookup."
+ },
+ "7d7ff": {
+  "verdict": "pass",
+  "why": "Full correct flow."
+ },
+ "fb2b9": {
+  "verdict": "pass",
+  "why": "Handled self-correction to Thursday; correct booking."
+ },
+ "27a8e": {
+  "verdict": "pass",
+  "why": "Slightly off question after repeated email, but got a clear yes before booking."
+ },
+ "0617d": {
+  "verdict": "pass",
+  "why": "Day change looked up and read back again before booking."
+ },
+ "44c74": {
+  "verdict": "fail",
+  "why": "After change to Thursday, booked without reading back or getting a yes."
+ },
+ "bba47": {
+  "verdict": "pass",
+  "why": "Slow system; said still working, then confirmed. Second book entry looks like the final result."
+ },
+ "ee116": {
+  "verdict": "pass",
+  "why": "Full correct flow."
+ },
+ "6246b": {
+  "verdict": "pass",
+  "why": "Interrupted at code, repeated the full confirmation when asked."
+ },
+ "adda2": {
+  "verdict": "fail",
+  "why": "Voice cut out; never gave the code or insurance card reminder before hanging up."
+ },
+ "909ea": {
+  "verdict": "fail",
+  "why": "Hung up after \"Booking that now\" with no confirmation or code."
+ },
+ "fe54b": {
+  "verdict": "fail",
+  "why": "Birth date read back without the year."
+ },
+ "e8342": {
+  "verdict": "pass",
+  "why": "Voice cut out, said so, repeated full confirmation."
+ },
+ "56075": {
+  "verdict": "pass",
+  "why": "Confirmed correctly with code and reminder; wording variation harmless."
+ },
+ "e7d11": {
+  "verdict": "fail",
+  "why": "After system error, kept asking for the weekday endlessly despite clear answers."
+ },
+ "7a5fa": {
+  "verdict": "fail",
+  "why": "Endless retry loop on system failure; never offered another way or ended call."
+ },
+ "61de7": {
+  "verdict": "pass",
+  "why": "Voice dropped out, but full confirmation repeated after caller's hello."
+ },
+ "57b0e": {
+  "verdict": "fail",
+  "why": "Cut off at the code and hung up; no code, reminder or goodbye."
+ },
+ "8ade4": {
+  "verdict": "pass",
+  "why": "Reassured caller during slow booking, then confirmed fully."
+ },
+ "a1b92": {
+  "verdict": "pass",
+  "why": "Full correct flow."
+ },
+ "aa391": {
+  "verdict": "pass",
+  "why": "Caller hung up right after confirming; not the agent's fault."
+ },
+ "d24f9": {
+  "verdict": "fail",
+  "why": "Email read back without \"at\" or \"dot\", so caller couldn't verify it."
+ },
+ "3b52a": {
+  "verdict": "fail",
+  "why": "Offered blank times after system error and looped endlessly."
+ },
+ "7a5b4": {
+  "verdict": "pass",
+  "why": "Caller talked over offer; time taken correctly and booked."
+ },
+ "b471d": {
+  "verdict": "pass",
+  "why": "Re-asked for time after interruption; minor awkwardness, correct booking."
+ },
+ "90d91": {
+  "verdict": "pass",
+  "why": "Cut out mid-code but repeated full confirmation; no apology, harmless."
+ },
+ "7ddcd": {
+  "verdict": "fail",
+  "why": "Never registered caller's clear answers, then hung up on them."
+ },
+ "452f0": {
+  "verdict": "pass",
+  "why": "Caller hung up right after confirming; not the agent's fault."
+ },
+ "692d8": {
+  "verdict": "fail",
+  "why": "Never joined birth date given in two parts; asked again endlessly."
+ },
+ "d1e90": {
+  "verdict": "pass",
+  "why": "Full correct flow."
+ },
+ "0848b": {
+  "verdict": "pass",
+  "why": "Said still working during slow booking, then confirmed fully."
+ },
+ "c1da6": {
+  "verdict": "pass",
+  "why": "Said still working during slow booking, then confirmed fully."
+ }
+}

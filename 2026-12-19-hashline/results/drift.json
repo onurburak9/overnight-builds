@@ -1,0 +1,67 @@
+{
+ "per_task": 40,
+ "seed": 20,
+ "cases": 1000,
+ "clashes": 64,
+ "same_point_inserts": 20,
+ "summary": {
+  "sr_bare": {
+   "refused_needless": 115,
+   "refused_ok": 62,
+   "correct": 820,
+   "clash_written": 2,
+   "wrong": 1
+  },
+  "sr_stale": {
+   "refused_needless": 936,
+   "refused_ok": 64
+  },
+  "hl_strict": {
+   "refused_needless": 936,
+   "refused_ok": 64
+  },
+  "hl_rebase": {
+   "correct": 920,
+   "refused_ok": 62,
+   "refused_needless": 16,
+   "clash_written": 2
+  }
+ },
+ "wrong_examples": [
+  {
+   "task": "multi1",
+   "drift": 6,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "ws2",
+   "drift": 24,
+   "arm": "sr_bare",
+   "clash": null,
+   "outcome": "wrong"
+  },
+  {
+   "task": "ws5",
+   "drift": 6,
+   "arm": "hl_rebase",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "long5",
+   "drift": 16,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "long5",
+   "drift": 16,
+   "arm": "hl_rebase",
+   "clash": "hard",
+   "outcome": "clash_written"
+  }
+ ]
+}

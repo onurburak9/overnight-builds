@@ -1,0 +1,36 @@
+{
+ "per_task": 40,
+ "seed": 20,
+ "cases": 240,
+ "clashes": 6,
+ "same_point_inserts": 1,
+ "summary": {
+  "sr_bare": {
+   "refused_needless": 16,
+   "refused_ok": 6,
+   "correct": 218
+  },
+  "sr_stale": {
+   "refused_needless": 234,
+   "refused_ok": 6
+  },
+  "hl_strict": {
+   "refused_needless": 234,
+   "refused_ok": 6
+  },
+  "hl_rebase": {
+   "correct": 233,
+   "refused_ok": 6,
+   "edited_identical_copy": 1
+  }
+ },
+ "wrong_examples": [
+  {
+   "task": "lkg6",
+   "drift": 13,
+   "arm": "hl_rebase",
+   "clash": null,
+   "outcome": "edited_identical_copy"
+  }
+ ]
+}

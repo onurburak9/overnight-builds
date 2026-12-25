@@ -1,0 +1,8 @@
+[agent_activity.py#b5eb]
+PUT 882:
++                "min_endpointing_delay and max_endpointing_delay are deprecated since 1.3, use endpointing instead"
+PUT <6221:
++    # false interruption: the user spoke but said nothing; resume the agent's speech
++    # after the timeout if no transcript arrives.
+PUT 6417:
++        # text-only sessions (simulations, chat) run without audio: no STT/TTS/VAD

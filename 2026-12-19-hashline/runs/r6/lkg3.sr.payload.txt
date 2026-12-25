@@ -1,0 +1,1 @@
+[{"old_string": "    return tts_data.synthesis_started_at - llm_data.started_at\n", "new_string": "    return max(0.0, tts_data.synthesis_started_at - llm_data.started_at)\n"}]

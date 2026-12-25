@@ -1,0 +1,4 @@
+// node bench/fold.js [SEED] [KINDS]
+// the whole spread straightened as one sheet: are the two drawings still apart, and is the fold not one of them?
+process.env.SEED = +(process.argv[2] || 5); const P=require("../photo.js"),{spread,GUT}=require("./spread.js"),{sheet,shoot,R,D}=require("./photo.js");
+for(const k of (process.argv[3]||"none,soft,dark,black,gap").split(",")){const t={};for(let i=0;i<8;i++){const asp=[1/1.414,.75,1/1.294][i%3],a=sheet(D[(i*7+3)%D.length],asp),b=sheet(D[(i*11+8)%D.length],asp),s=shoot(spread(a,b,GUT[k]),[6,14,22,30][i%4]*Math.PI/180,R(-12,12)*Math.PI/180,"wood");const c=P.clean(P.straighten(s.im,s.q,1600)),d=P.drawings(c);const ok=d.length===2&&d.every(x=>x[0]+x[2]<c.w*.53||x[0]>c.w*.47);t[ok?"apart":"boxes "+d.length]=(t[ok?"apart":"boxes "+d.length]||0)+1;}console.log(k,JSON.stringify(t));}

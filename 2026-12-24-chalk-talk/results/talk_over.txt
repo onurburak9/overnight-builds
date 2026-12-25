@@ -1,0 +1,6 @@
+{'echo': -20}: counted, heard 0.22 s into the greeting
+{'echo': -40}: counted, heard 0.24 s into the greeting
+{'echo': -60}: not counted
+{'talk': 0.8}: counted, heard 0.91 s into the greeting
+{'talk': 0.0}: counted, heard 0.11 s into the greeting
+nobody speaks, no echo: not counted

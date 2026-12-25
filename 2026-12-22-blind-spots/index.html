@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight 2026-12-22: Blind Spots</title>
+<meta name="claude:search" content="An interactive grid of 39 bugs planted in a LiveKit voice booking agent against six kinds of checks: tool calls, final record, a model reading the transcript, a model reading what was heard, timing rules, and history versus audio. Switch checks on and off to see which bugs get through, and tap a bug for its code change and evidence. Also known as mutation testing for voice agents.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f2f4f5);--mute:light-dark(#55606b,#a3aeb8);--line:light-dark(#dfe3e6,#2b333b);--slab:#ffd84a;--on:light-dark(#101418,#f2f4f5);--off:light-dark(#eceff1,#222a31);--miss:light-dark(#d4351c,#ff7a62);--add:light-dark(#e3f4e4,#17351d);--del:light-dark(#fde6e2,#40201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+main,.in{max-width:1080px;margin:0 auto;padding:0 16px}h1{font-size:clamp(32px,5.4vw,50px);line-height:1.06;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;max-width:21ch;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;font-weight:800;margin:56px 0 10px;letter-spacing:-.01em}p{max-width:66ch;margin:0 0 14px}.mute{color:var(--mute)}
+header{background:var(--slab);color:#101418;padding:36px 0 26px}header .mute{color:#4a431c}
+button{font:inherit;color:inherit;cursor:pointer}
+.sm{font-size:14px;margin-top:14px}.code{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--off);border-radius:8px;padding:14px;margin:0 0 14px;overflow-x:auto;max-width:860px;white-space:pre}#prompt{white-space:pre-wrap;overflow-wrap:anywhere}ul{padding-left:20px;margin:0 0 14px;max-width:66ch}li{margin-bottom:8px}.prompt{position:relative;max-width:860px}.prompt button{position:absolute;right:8px;top:8px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}.prompt pre{padding-top:52px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}details{border-top:1px solid var(--line);max-width:none}details+details{border-bottom:1px solid var(--line)}
+.lt{display:flex;flex-wrap:wrap;gap:24px 48px;margin:18px 0 8px}.lt table{width:auto;table-layout:auto}.lt caption{text-align:left;font-weight:700;padding-bottom:6px}.lt th,.lt th:first-child,.lt th:last-child{width:auto;border:0;padding:2px 6px 2px 0;font-weight:600;font-size:13px}.lt td{border:0;padding:2px;}.lt i{display:block;width:38px;height:26px;border-radius:5px;background:var(--on)}.lt i.f{background:var(--miss)}.lt i.n{background:none;border:1px dashed var(--line)}
+#layers{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:20px 0 14px}
+#layers button{min-height:64px;border:2px solid var(--ink);background:transparent;border-radius:8px;padding:6px 8px;text-align:left;font-weight:700;font-size:14px;line-height:1.2;color:var(--ink)}
+#layers button[aria-pressed=true]{background:var(--slab);color:#101418;border-color:var(--slab)}#layers small{display:block;font-weight:600;font-size:13px;margin-top:3px}
+#count{font-size:20px;font-weight:700;margin:0}#count b{font-size:44px;font-weight:800;letter-spacing:-.02em}
+main>h3{font-size:19px;line-height:1.25;margin:30px 0 8px}.g{margin-top:26px}.g h3{font-size:17px;margin:0 0 2px}.g p{font-size:14px;margin:0 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,34px);gap:4px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:6px 0;min-height:44px;font-size:15px;line-height:1.3}
+.row i{height:26px;border-radius:5px;background:var(--off);display:block}.row i.y{background:var(--on)}.row i.x{background:repeating-linear-gradient(135deg,var(--off) 0 4px,transparent 4px 8px)}
+.row.dim i.y{opacity:.25}.row.through span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--miss);margin-right:8px}
+.head{min-height:0;font-size:13px;font-weight:700;border:0;color:var(--mute);cursor:default}.head b{writing-mode:vertical-rl;transform:rotate(180deg);height:128px;justify-self:center;line-height:1.1}
+.d{padding:4px 0 18px;font-size:15px}.d dt{font-weight:700;margin-top:10px}.d dd{margin:0}.d pre{font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 0;padding:10px;border-radius:8px;overflow-x:auto;background:var(--off)}.d pre span{display:block;width:max-content;min-width:100%}.a{background:var(--add)}.r{background:var(--del)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:14px}.key i{display:inline-block;width:22px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;background:var(--off)}
+.two th:first-child,.two th:last-child{width:50%}table{border-collapse:collapse;width:100%;font-size:15px;table-layout:fixed}td{overflow-wrap:anywhere}th:first-child{width:46%}th:last-child{width:20%}td,th{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)}th{border:0;font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:12px;max-width:720px}.bar b span+span{white-space:nowrap;padding-left:12px}.bar b{display:flex;justify-content:space-between;font-size:15px}.bar div{height:22px;background:var(--off);border-radius:5px}.bar div i{display:block;height:100%;border-radius:5px;background:var(--on)}.bar.hot div i{background:var(--slab)}
+.rt th:first-child{width:auto}.rt th,.rt td,.rt th:last-child{width:42px}.rt td:first-child,.rt th:first-child{width:auto}.tt th,.tt th:first-child,.tt th:last-child{width:33%}.rt td+td{font-weight:700;font-variant-numeric:tabular-nums}.rt .low{color:var(--miss)}
+code{font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}footer{margin:60px 0 40px;font-size:14px;color:var(--mute)}
+button:focus-visible{outline:3px solid #3b7ddd;outline-offset:2px}
+.hd{margin-bottom:16px}.hd th:first-child{width:46%}.hd th:last-child{width:auto}.hd td+td{font-weight:700}.hd .low{color:var(--miss)}
+.ad th:first-child{width:62%}.tf th:first-child{width:45%}.nm th,.nm td,.nm th:last-child{width:64px}
+@media(max-width:640px){.hd th,.hd td{font-size:13px;padding-right:6px}.hd th:first-child{width:38%}.tf td+td{font-size:12px}.lt i{width:32px}.lt{gap:20px}.rt th,.rt td,.rt th:last-child{width:27px;padding-right:4px;font-size:14px}#layers{grid-template-columns:repeat(3,1fr)}.row{grid-template-columns:minmax(0,1fr) repeat(6,20px);gap:3px;font-size:14px}.row i{height:22px}}
+</style></head><body>
+<header><div class="in"><h1 id="t">Which voice agent bugs do your tests miss?</h1>
+<p id="lead"></p></div></header>
+<main><h2 style="margin-top:36px">A caller's "okay, thanks" can cancel a LiveKit handoff</h2>
+<p id="p-hand"></p><div id="hand"></div>
+<p><b>Fix it by switching agents inside the tool.</b> The caller can cut in, and the switch happens anyway:</p>
+<pre class="code">@function_tool()
+async def transfer_to_billing(self):
+    """Transfer to billing."""
+    self.session.update_agent(
+        BillingAgent(chat_ctx=self.chat_ctx))
+    return "Transferring to billing"</pre>
+<p>Or keep returning the agent and make <code>context.disallow_interruptions()</code> the tool's first line. The agent then finishes its sentence whatever the caller says.</p>
+<h3>Neither fix hears "wait, not billing"</h3>
+<p id="p-listen"></p><div id="listen"></div>
+<p id="p-listen2"></p>
+<pre class="code">from handoff_listen import switch
+
+@function_tool()
+async def transfer_to_billing(self, context: RunContext):
+    """Transfer to billing."""
+    return await switch(
+        context, lambda: BillingAgent(chat_ctx=self.chat_ctx))</pre>
+<p>If the tool has a look-up, pass it as <code>work=look_up()</code>. If you await it first, <code>switch()</code> can miss what the caller said.</p>
+<p id="p-listen3"></p><p id="p-listen4"></p><p id="p-listen5"></p>
+<details><summary>handoff_listen.py</summary><div class="prompt"><button data-c="lsn">Copy</button><pre class="code" id="lsn">Loading</pre></div></details>
+<p><b>A language model will probably try again.</b> I showed four fresh Claude agents the history that LiveKit leaves behind, for this handoff and for the transfer below, and asked for the next turn. All eight answers said the transfer didn't go through and called the tool again. A coded flow like mine gets stuck instead. The smaller models that voice agents often use may do worse.</p>
+<p>LiveKit's <a href="https://docs.livekit.io/agents/logic/tools/definition/">tools page</a> does say that an interrupted handoff never takes effect. Its <a href="https://docs.livekit.io/agents/logic/agents-handoffs.md">handoffs page</a>, whose example has this shape, doesn't mention it. I got the same result on 1.6.0, 1.8.0 and 1.9.7.</p>
+<details><summary>handoff_repro.py: see it on your version in 10 seconds</summary><p>It needs only <code>livekit-agents</code>. On 1.6.0 the dropped handoff leaves nothing in the history.</p><div class="prompt"><button data-c="repro">Copy</button><pre class="code" id="repro">Loading</pre></div></details>
+<details><summary>LiveKit Cloud's adaptive mode doesn't protect the first second</summary>
+<p>LiveKit Cloud and the <code>dev</code> and <code>console</code> commands default to adaptive interruption, which tries to ignore listening noises such as "okay". Its model is hosted, so I couldn't run it. LiveKit lets you plug in your own detector, so I gave it one with a fixed answer and ran the same call in real time:</p>
+<div id="adaptive"></div>
+<p>For the first second of every agent turn, LiveKit uses plain voice detection even in this mode (<a href="https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/">the docs</a> call it a cooldown). A quick "okay" right after "Sure" cancels the handoff even when the detector would have ignored it. After that it depends on the detector's answer, and I don't know how often the hosted model calls "okay, thanks" an interruption.</p></details>
+<details><summary>The same calls with synthetic voices, and other shapes of tool</summary>
+<p id="p-voice"></p>
+<p>What matters is that the announcement and the tool call come in the same reply, which is how a language model usually does it. In simulated time, all 24 handoffs with no announcement, or with <code>session.say()</code> in the tool, survived. The usual shape: 0 of 8.</p></details>
+<h2>A warm transfer can be lost the same way</h2>
+<p>LiveKit's <code>WarmTransferTask</code> runs inside a tool. If the caller talks over the agent before the tool gets to the task, the task refuses to start and the tool fails. I ran the real class in simulated time with four synthetic voices and LiveKit's voice detection. The model's replies were scripted, and a 2 s wait stood in for everything after the task starts (hold music, dialling, joining the calls). The columns say how far into the agent's reply the caller starts:</p>
+<div id="transfer"></div>
+<p>It fails only if the caller's words land before the tool reaches the task. LiveKit's own <a href="https://github.com/livekit/agents/blob/livekit-agents%401.9.7/examples/warm-transfer/support_agent.py">warm transfer example</a> holds up, because "please hold" can't be interrupted. It stops holding up when the model says something of its own before it calls the tool. It also loses callers who speak in the first half second if you turn off <code>discard_audio_if_uninterruptible</code>, which is on by default.</p>
+<p><code>ctx.disallow_interruptions()</code> as the tool's first line fixed every case, and the caller's words are lost here too.</p>
+<p id="p-tasks"></p>
+<h2>Find it in your own agent, then test it</h2>
+<p>This script reads Python files, runs nothing and needs nothing installed. It lists tools that hand over or start a task without protection, and state saved in the wrong place.</p>
+<pre class="code">python handoff_lint.py path/to/your/agent</pre>
+<p>In LiveKit's <a href="https://github.com/livekit-examples/python-agents-examples">python-agents-examples</a> and the examples folder of <code>livekit/agents</code> it finds 38 tools that return the next agent, and none is protected. In 18 of them the tool speaks the announcement itself. That held up in my tests, unless the model spoke first (then 4 of 8 were lost). So a flag means "check this", not "this is broken".</p>
+<p>To see how far to trust it, I had an agent that never saw the script write 40 tools, and ran each one with someone talking over it. The script was right about 36. It missed 1 of the 13 that lose the caller, which I've since fixed, and flagged 3 that were safe.</p>
+<p>It also flags a handoff that never happens. If a tool awaits <code>ctx.update()</code> and then returns the next agent, LiveKit 1.9.7 drops the agent, even when the caller stays silent. Calling <code>session.update_agent()</code> in the tool worked in all 4 calls.</p>
+<details><summary>handoff_lint.py</summary><div class="prompt"><button data-c="lint">Copy</button><pre class="code" id="lint">Loading</pre></div></details>
+<p style="margin-top:14px">To see whether a flagged tool really fails, <code>handoff_check.py</code> runs your own agent class and tool, with no keys or models. It replaces the model's reply, the voice and the caller, and speaks over the tool at three moments:</p>
+<pre class="code">from handoff_check import run_all
+
+def test_billing_handoff():
+    results = run_all(lambda: FrontDesk(), tool="transfer_to_billing")
+    assert all(type(r["agent"]).__name__ == "BillingAgent" for r in results), results</pre>
+<p>I ran it on LiveKit's own medical triage example, unchanged. While only the tool speaks, all 3 interrupted handoffs go through. When the model first says "Sure, I can help you with that right now", all 3 are lost.</p>
+<details><summary>handoff_check.py</summary><div class="prompt"><button data-c="check">Copy</button><pre class="code" id="check">Loading</pre></div></details>
+<p class="mute sm">One gap stays open: the model's words come before its tool call. If the caller speaks before the call has arrived, the tool never runs and the model answers the remark instead.</p>
+
+<h2>A caller who said "Okay, I'll wait" broke seven versions in a row</h2>
+<p id="p-late"></p>
+<p><b>The cause is worth a look in your own agent.</b> My code saved the times in the reply after the tool. When the caller speaks, LiveKit drops that reply, so the save never happened and nothing raised an error. Save the result inside the tool:</p>
+<pre class="code">@function_tool
+async def find_slots(self, ctx: RunContext, day: str) -> str:
+    slots = await self.backend.find_slots(day)
+    # here, not in llm_node
+    self.slots = slots
+    return json.dumps(slots)</pre>
+<p>You can reproduce this in seconds without audio, keys or a model. <code>speaks_during_tool.py</code> needs only <code>livekit-agents</code>. Copy its <code>speak_during()</code> and point it at your own session.</p>
+<pre class="code">$ python speaks_during_tool.py
+caller stays quiet       | saved in the reply: ok   | saved in the tool: ok
+caller speaks at 0.3 s   | saved in the reply: LOST | saved in the tool: ok
+caller speaks at 1.0 s   | saved in the reply: LOST | saved in the tool: ok</pre>
+<details><summary>speaks_during_tool.py</summary><div class="prompt"><button data-c="script">Copy</button><pre class="code" id="script">Loading</pre></div></details>
+<p style="margin-top:14px">In this script the save works on 1.6.0 to 1.6.4 and is lost on 1.6.5, 1.7.0, 1.8.0 and 1.9.7, so upgrading can cause it. It hits agents where code keeps the state. The result still reaches the history, so a language model reading it can find it there.</p>
+<p>Then check that the caller hears it. After an interruption LiveKit doesn't announce the result, so version 8 waits a second and, if nothing has, says it with <code>session.say()</code>.</p>
+<details><summary>Every timing I tried, before and after the fix</summary><div id="late"></div><p class="mute sm" id="p-late2"></p></details>
+<h2>Find the callers you haven't thought of</h2>
+<p id="p-callers"></p>
+<p>Give a coding agent your agent's source and this prompt. Then run the callers through your own test harness and read the failures.</p>
+<div class="prompt"><button data-c="prompt">Copy</button><pre class="code" id="prompt">Read the source of this voice agent. Write 20 callers it is likely to get wrong, though a competent human would get each one right. Aim at what the code assumes: exact phrases, one answer per turn, state saved in one place and read in another, what is true while a tool is running.
+
+Cover at least:
+- for every tool, a caller who speaks while it runs, early and just before it returns
+- answers split by a pause, two answers in one breath, a correction at the read-back
+- a caller who should end up with nothing booked or changed
+
+For each caller give:
+- about: one sentence on the caller
+- want: the exact final record a human would write, or null
+- rules: what the caller says when they hear something, first match wins, for example
+  {"hear": "check that day", "say": "Okay, I'll wait.", "after_s": 1.5, "once": true}
+  {"hear": "which weekday", "say": "Friday, please."}
+- a last rule that gives up and hangs up, so no call runs forever
+
+Don't fix the agent. Don't write callers a human receptionist would fail.</pre></div>
+<p id="p-try"></p><details><summary>What it found in version 8</summary><div id="tried"></div></details>
+<p>The rules matter: a caller who answers what it hears still makes sense after the agent goes wrong. Fixed scripts don't.</p>
+<details><summary>What the first new callers broke</summary><div id="wrong"></div></details>
+<details><summary>Fixing those faults broke callers who were fine before</summary><p id="p-fix"></p><div id="rounds"></div><p class="mute sm" id="p-versions"></p>
+</details>
+<h2>What each kind of check catches</h2><p id="p-grid"></p>
+<div id="layers" role="group" aria-label="Checks switched on"></div><p id="count" aria-live="polite"></p><details><summary>All the bugs, check by check</summary><div id="grid"></div></details>
+<details><summary>A model reading the transcript misses what goes wrong in the audio</summary><p id="p-judge"></p><div class="bars" id="bars"></div>
+</details>
+<h2>Two more things to check in LiveKit Agents 1.9.7</h2>
+<p><b>A caller who speaks during a slow tool can wait 5 s longer for an answer.</b> LiveKit gives the interrupted turn up to 5 s to finish before it replies, and the filler from <code>ctx.with_filler()</code> stops. Handing the turn back once the tool has run for 2 s fixed the wait:</p>
+<pre class="code">task = asyncio.ensure_future(self.backend.book(...))
+done, _ = await asyncio.wait({task}, timeout=2.0)
+if not done:
+    await ctx.update("I'm still working on that, one moment please.", template="{message}")
+return await task</pre>
+<p><b>The caller's words aren't always the last history item.</b> When a tool's reply is talked over, LiveKit adds a system note after the caller's new message. Code in <code>llm_node</code> that reads <code>chat_ctx.items[-1]</code> then answers the note. Skip system messages first.</p>
+<p class="mute sm">I saw both in real time as well as in simulated time, on a local session. I haven't tried them on LiveKit Cloud or with a language model driving the agent.</p>
+<h2>What changes in the LiveKit 2.0 beta</h2>
+<p>I ran the lost-state and handoff tests in real time on 2.0.0b3 (December 19). It runs on a Rust core and its API is different: <code>AgentSession</code> is now <code>VoiceSession</code>, and tools and hooks are decorators.</p>
+<ul><li><b>Lost state:</b> still there. All 4 callers who spoke while the tool ran lost what the reply would have saved. Saving it inside the tool kept it 5 times out of 5. I left out calls where the caller spoke before the tool had started.</li>
+<li><b>Handoffs:</b> returning the next agent from a tool was refused as "an invalid output" in my test, even with nobody interrupting. Calling <code>session.update_agent()</code> in the tool worked in all 12 calls, interrupted or not. It also works on 1.9.7, so it looks like the safer way to write handoffs now.</li></ul>
+<p class="mute sm">This is a beta, and I found no 2.0 docs, so I worked from its code. A docstring there still says a tool can return the agent.</p>
+<h2>With real speech</h2>
+<p>The recogniser writes "march fifth, nineteen ninety" where a typed test says "March 5, 1990". Turn dates and times into one form before your code reads them, and read the name back.</p>
+<details><summary>Typed callers hid what a speech recogniser really writes</summary><p id="p-real"></p><div class="bars" id="rbars"></div><p class="mute sm" id="p-real2"></p>
+</details>
+<details><summary>Reading the name back is worth it, even though more callers give up</summary><p id="p-name"></p><div id="names"></div><p id="p-spell"></p><div class="bars" id="sbars"></div><p class="mute sm" id="p-name2"></p>
+</details>
+<details><summary>What to do about emails</summary><p id="p-mail"></p><div id="mail"></div><p class="mute sm" id="p-mail2"></p></details>
+<details><summary>The turn-taking bugs again, with real voices</summary><p id="p-turns"></p><div id="turns"></div></details>
+<h2>How this works</h2>
+<p>Outside the handoff and transfer tests, the agent is a clinic booking line on a real <code>AgentSession</code>. Code decides every step, so there's no language model in it. Except where a section says synthetic voices or real speech, speech in and out is simulated, and every audio sample carries its word, so "heard" means decoded from audio that was really played. A 60 s call runs in about 0.3 s.</p>
+<p id="p-how"></p>
+<footer id="foot"></footer></main>
+<script>{
+const L=[["tools","Tool calls","unit test asserts"],["record","Final record","what was booked"],["transcript","Model on transcript","reads the history"],["heard","Model on audio","reads what was played"],["clock","Clock","silence, overlap"],["mirror","History vs audio","do they match?"]],
+G={real:["Modelled on real LiveKit fixes","Bugs fixed in livekit/agents this year, rebuilt in this agent's own code."],invented:["Bugs an engineer might ship","Written by an agent that hadn't seen the checks or the callers."],organic:["Bugs made while building this","Mistakes in the first version of this very agent."]},
+$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),nice=s=>s.replace(/_/g," ");
+let on=new Set(["tools","record","transcript"]),D,open=null;
+const caught=(b,s)=>L.some(([k])=>s.has(k)&&b.layers[k]);
+const CK={T:"tool calls",R:"record",C:"clock",M:"history vs audio"},checks=x=>x?[...x].map(c=>CK[c]).join(", "):"nothing",
+same=t=>{const g={};t.real.forEach(x=>g[x]=(g[x]||0)+1);return Object.entries(g).map(([k,n])=>`${n} of ${t.real.length}: ${checks(k)}`).join("; ")},
+TURNS=D=>`Fake speech could have flattered the checks, so I ran ${D.turns_run} turn-taking bugs again with real voices, voice detection and recognition, using only voices the agent without a planted bug handles. ${D.turns_run-new Set(D.turns.map(t=>t.bug)).size} of them trip none of the four rule checks either way. Of the ${D.turns.length} calls below, ${D.turns.filter(t=>t.real.some(x=>x)).length} still trip one with real speech. The exception needs a cough to interrupt the agent, and Silero correctly ignored my synthetic cough. These callers give easy answers and numbers arrive as words, so a miss is about timing; "history vs audio" still knows the played words exactly, where a real recording would need transcribing.`,
+MAIL=(D,f)=>{const n=D.new,c=D.careful;return `Version 4 usually gets the day and time right, but books ${f(n,4).mail_wrong} of ${f(n,4).n} new callers under the wrong email, because my scripted callers say yes to whatever is read back. When the same callers check the email and correct it, that drops to ${f(c,4).mail_wrong}, but some give up after repeating it. Version 5 stops asking after two misses and offers to text a link instead. Version 6 also guesses, by matching the email to the caller's name.`},
+MAIL2=(D,f)=>{const c=D.careful,n=D.new,o=D.old;return `The link is a trade. With callers who listen, version 5 books ${f(c,5).usable} usable visits against ${f(c,4).usable}, but only ${f(c,5).exact} have the email itself, against ${f(c,4).exact}; and it gave up on ${D.link_lost} typed callers version 4 had right. The guess helps callers who agree to anything (${f(n,6).usable} usable against ${f(n,5).usable}) and does nothing for those who listen. It also overwrites good emails: a mother's laura.harris became d.harris to match her son's name, one of ${D.guess.broke} bookings it spoiled in ${D.guess.n} typed calls (it rescued ${D.guess.helped}). I'd leave it out. What version 5 still gets wrong is mostly names, such as Judy heard as Beauty, and the agent never reads the name back. This is ${c[0].n} callers with one voice each and one run, so small gaps could be luck.`};
+function draw(){
+ const R=D.bugs.filter(b=>b.reached.length),c=R.filter(b=>caught(b,on)).length;
+ $("layers").innerHTML=L.map(([k,n,s])=>`<button data-l="${k}" aria-pressed="${on.has(k)}">${n}<small>${s}</small></button>`).join("");
+ $("count").innerHTML=`<b>${c}</b> of ${R.length} caught, ${R.length-c} get through`;
+ $("grid").innerHTML=`<div class="key"><span><i style="background:var(--on)"></i>caught</span><span><i style="background:none;border:2px solid var(--mute)"></i>caught, but switched off</span><span><i></i>missed</span><span><i class="x" style="background:repeating-linear-gradient(135deg,var(--off) 0 4px,transparent 4px 8px);border:1px solid var(--line)"></i>no caller set it off</span><span style="color:var(--miss)">● gets past the checks switched on</span></div>`+Object.entries(G).map(([g,[n,p]])=>{const bs=D.bugs.filter(b=>b.group===g);return `<section class="g"><div class="row head"><span><h3 style="color:var(--ink)">${n}</h3>${p}</span>${L.map(l=>`<b>${l[1]}</b>`).join("")}</div>${bs.map(row).join("")}</section>`}).join("");
+}
+function row(b){const r=b.reached.length,th=r&&!caught(b,on);
+ return `<button class="row ${th?"through":""}" data-b="${b.id}" aria-expanded="${open===b.id}"><span>${esc(b.title)}</span>${L.map(([k,n])=>`<i class="${r?(b.layers[k]?"y":""):"x"}" style="${on.has(k)?"":r&&b.layers[k]?"background:none;border:2px solid var(--mute)":"opacity:.5"}" title="${n}: ${r?(b.layers[k]?"caught":"missed"):"never set off"}"></i>`).join("")}</button>${open===b.id?detail(b):""}`}
+function detail(b){
+ const ev=L.map(([k,n])=>{const e=b.evidence[k]||[];if(!e.length)return"";return `<dt>${n} ${b.layers[k]?"caught it":"missed it"}</dt>`+e.map(([c,t])=>{const v=b.votes[k]&&b.votes[k][c];return `<dd>${esc(nice(c))}${v!==undefined?` (${v} of 3 graders failed it)`:""}: ${esc(t)}</dd>`}).join("")}).join("");
+ const src=b.source&&b.source!=="tonight"?`<dt>Original fix</dt><dd><a href="https://github.com/livekit/agents/commit/${encodeURIComponent(b.source.split(" ")[0])}">livekit/agents ${esc(b.source)}</a></dd>`:"";
+ return `<div class="d"><p><b>Harm:</b> ${esc(b.harm)}</p><p>${esc(b.how)}</p>${b.edits.map(e=>`<pre><span class="mute">${e.file}.py</span>${diff(e.old,e.new)}</pre>`).join("")}<dl style="margin:0">${src}${ev}<dt>Set off by</dt><dd>${b.reached.length?b.reached.map(c=>esc(nice(c))).join(", "):"none of the first 16 callers"+(b.more.length?"; from the 20 later ones: "+b.more.map(c=>esc(nice(c))).join(", "):", nor the 20 later ones")}</dd></dl></div>`}
+function diff(a,b){a=a.replace(/\n$/,"").split("\n");b=b.replace(/\n$/,"").split("\n");let s=0;while(s<a.length&&s<b.length&&a[s]===b[s])s++;let e=0;while(e<a.length-s&&e<b.length-s&&a[a.length-1-e]===b[b.length-1-e])e++;
+ const l=(x,c,m)=>x.map(t=>`<span class="${c}">${m} ${esc(t)||" "}</span>`).join("");return l(a.slice(Math.max(0,s-1),s),""," ")+l(a.slice(s,a.length-e),"r","-")+l(b.slice(s,b.length-e),"a","+")+l(a.slice(a.length-e,a.length-e+1),""," ")}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-c]");if(!b)return;const p=$(b.dataset.c);try{await navigator.clipboard.writeText(p.textContent);b.textContent="Copied"}catch{getSelection().selectAllChildren(p);b.textContent="Selected"}setTimeout(()=>b.textContent="Copy",2000)});
+for(const [id,f] of [["script","speaks_during_tool.py"],["repro","handoff_repro.py"],["lint","handoff_lint.py"],["check","handoff_check.py"],["lsn","handoff_listen.py"]])fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>$(id).textContent=t).catch(()=>$(id).textContent="The script didn't load. Reload the page to try again.");
+document.addEventListener("click",e=>{const l=e.target.closest("[data-l]"),b=e.target.closest("[data-b]");if(l){const k=l.dataset.l;on.has(k)?on.delete(k):on.add(k);draw();document.querySelector(`[data-l=${k}]`).focus()}else if(b){open=open===b.dataset.b?null:b.dataset.b;draw();document.querySelector(`[data-b=${b.dataset.b}]`).focus({preventScroll:true})}});
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;
+ const R=D.bugs.filter(b=>b.reached.length),un=D.bugs.length-R.length,n=(g,k)=>{const x=R.filter(b=>b.group===g);return [x.filter(b=>b.layers[k]).length,x.length]},none=R.filter(b=>!caught(b,new Set(L.map(l=>l[0])))).length;
+ const usual=R.filter(b=>caught(b,new Set(["tools","record","transcript"]))).length;
+ const LT=D.late,V7=LT.cells.filter(c=>c.version===7),V8=LT.cells.filter(c=>c.version===8),bad=V7.filter(c=>!c.ok).length,mainly=new Set(["tools","record","transcript"]);
+ $("lead").textContent=`I planted ${D.bugs.length} bugs in a small LiveKit booking agent, where code decides each step and there is no language model, and tried six kinds of checks on it. The worst faults were ones no test caller had ever set off. Two more, in LiveKit transfers, come first, with scripts to find, test and fix them in your own agent.`;
+ $("p-late").textContent=`The agent had been through ${D.clean_runs} clean calls, six rounds of fixes and ${LT.before} different callers. Then a new one spoke while it was looking up open times. It lost the times, said "Sorry, I have on Friday. Which one works?", and kept saying it until the caller hung up. I replayed the call with the caller speaking at different moments, some just after the look-up ended, and ${bad} of ${V7.length} calls failed. Version 8, written for this, gets all ${V8.filter(c=>c.ok).length} right.`;
+ const FS=[...new Set(V7.map(c=>c.find_s))],SS=[...new Set(V7.map(c=>c.speak))].sort((a,b)=>a-b),gridOf=(V,t)=>`<table><caption>${t}</caption><tr><th>Look-up takes</th>${SS.map(x=>`<th>${x}</th>`).join("")}</tr>${FS.map(f=>`<tr><th>${f} s</th>${SS.map(x=>{const c=V.filter(c=>c.find_s===f&&c.speak===x),k=c.filter(c=>!c.ok).length;return `<td>${c.length?`<i class="${k?"f":""}" style="${k&&k<c.length?"background:linear-gradient(135deg,var(--miss) 50%,var(--on) 50%)":""}" title="Look-up ${f} s, caller speaks after ${x} s: ${k?k+" of "+c.length+" calls failed":"booked right"}"></i>`:`<i class="n"></i>`}</td>`}).join("")}</tr>`).join("")}</table>`;
+ $("late").innerHTML=`<div class="lt">${gridOf(V7,"Version 7, seconds until the caller speaks")}${gridOf(V8,"Version 8, same calls")}</div><div class="key"><span><i style="background:var(--miss)"></i>visit never booked</span><span><i style="background:linear-gradient(135deg,var(--miss) 50%,var(--on) 50%)"></i>depends on what they say</span><span><i style="background:var(--on)"></i>booked right</span></div>`;
+ const RL=v=>LT.real.filter(c=>c.version===v);
+ $("p-late2").textContent=`Each square is two calls, one saying "Okay, I'll wait." and one "Hello, are you there?". These ran in simulated time. I repeated ${RL(7).length} of the failing moments in real time: version 7 lost the visit in ${RL(7).filter(c=>!c.ok).length}, version 8 in ${RL(8).filter(c=>!c.ok).length}. I wrote version 8 after seeing this fault.`;
+ $("p-grid").textContent=`Of the ${D.bugs.length} planted bugs, ${R.length} were set off by one of my first 16 callers. The usual three checks (tool calls, final record, a model reading the transcript) caught ${usual} of those. Comparing the history with the audio as well makes it ${R.filter(b=>caught(b,new Set([...mainly,"mirror"]))).length}, and timing rules on top make it ${R.filter(b=>caught(b,new Set([...mainly,"mirror","clock"]))).length}. Tap a check to switch it on or off, or a bug to see its code.`;
+ const [a,b]=n("real","transcript"),[c,e]=n("invented","transcript");
+ $("p-judge").textContent=`It caught ${c} of ${e} invented bugs, which are mostly slips in logic or wording, but only ${a} of ${b} modelled on real LiveKit fixes. Those often leave the history looking perfect while the audio is wrong: the voice dies halfway, or a sentence is never spoken. Many were picked because text and audio disagree, so read this as where the gap is, not how big it is.`;
+ $("bars").innerHTML=[["Invented bugs, model reads transcript","invented","transcript"],["LiveKit-style bugs, model reads transcript","real","transcript",1],["LiveKit-style bugs, model reads what was heard","real","heard"],["LiveKit-style bugs, history compared with audio","real","mirror"]].map(([t,g,k,h])=>{const[x,y]=n(g,k);return `<div class="bar ${h?"hot":""}"><b><span>${t}</span><span>${x} of ${y}</span></b><div><i style="width:${x/y*100}%"></i></div></div>`}).join("");
+ const w=D.wrong.length,m=D.bugs.filter(b=>!b.reached.length&&b.more.length).length;
+ $("p-callers").textContent=`${un} of the ${D.bugs.length} bugs were never set off by my 16 callers, so no check could see them. An agent then wrote ${D.more_calls} new callers from the source code alone. They set off ${m} of those ${un}, and got a wrong result from version 1 ${w} times, after it had passed ${D.clean_runs} calls without a problem. Once a caller got there, graders reading the transcript failed ${D.wrong.filter(x=>x.transcript>=2).length} of those ${w} calls, so the check worked and only the caller was missing.`;
+ const HD=D.hand,WY=[...new Set(HD.map(h=>h.way))],TM=[[null,"never"],[.1,"early"],[1,"middle"],[2.5,"after"]],hc=(w,t)=>{const x=HD.filter(h=>h.way===w&&h.speaks===t);return [x.filter(h=>h.handed_over).length,x.length]};
+ $("p-hand").textContent=`The agent says "Sure, I'm putting you through to our billing team now, please stay on the line" and its tool returns the next agent. If the caller says "Okay, thanks" before that sentence ends, the handoff is cancelled and the caller stays with the first agent. I ran it in real time with tools taking 0.2, 1 and 3 seconds:`;
+ $("hand").innerHTML=`<table class="hd"><tr><th>Reached billing, by when the caller says "Okay, thanks"</th>${TM.map(t=>`<th>${t[1]}</th>`).join("")}</tr>${WY.map((w,i)=>`<tr><td>${["Tool returns the agent, as in the docs","Same, with disallow_interruptions()","Tool calls session.update_agent()"][i]}</td>${TM.map(([t])=>{const[a,b]=hc(w,t);return `<td class="${a<b?"low":""}">${a} of ${b}</td>`}).join("")}</tr>`).join("")}</table>`;
+ const cell=(a,b)=>`<td class="${a<b?"low":""}">${a} of ${b}</td>`,VN={vad:"Voice detection (default for self-hosted production)",interruption:"Detector says: a real interruption","listening noise":"Detector says: just listening noise","listening noise, boundary off":"Same, with backchannel_boundary=(0, 1)"};
+ const LO=D.listen.ordinary,LR=D.listen.remarks,lw=(x,w)=>x.find(o=>o.way===w),LN={"as documented":"Tool returns the agent, as in the docs","update_agent in the tool":"Tool calls session.update_agent()",disallow_interruptions:"Returns the agent, with disallow_interruptions()",listen:"switch() from the script below"},LL=lw(LR,"listen"),OL=lw(LO,"listen");
+ $("p-listen").textContent=`The next agent takes over, and the caller's words are mostly lost, so it needs a way to send callers back. I had a fresh agent write 60 short things American callers say over that announcement, 40 happy to go ahead and 20 that need an answer first, such as a correction or a question. Synthetic voices spoke each one early in the announcement or just as it ended, with a tool taking 0.2 or 6 seconds, in simulated time:`;
+ $("listen").innerHTML=`<table class="hd"><tr><th></th><th>Happy callers who went straight through</th><th>Other callers whose words reached an agent</th></tr>${LO.map(o=>`<tr><td>${LN[o.way]}</td>${cell(...o.through)}${cell(...o.heard)}</tr>`).join("")}</table>`;
+ $("p-listen2").textContent=`The last row is a tool that listens before it switches. "Okay, thanks" goes through. Almost anything it doesn't recognise as agreement stays with the first agent, which can answer or transfer again. As the docs write it, timing decides: early remarks always cancelled the handoff, and late ones never did, so those words were lost.`;
+ const FN=D.listen.fresh;
+ $("p-listen3").textContent=`It is cautious on purpose. The table used my first, short list of phrases. On a harder set with a lot of regional English that list let only ${LL.through[0]} of ${LL.through[1]} happy callers straight through, though all ${LL.heard[1]} others still reached an agent. So I made the list longer, froze it, and had two more agents write 140 new remarks. It recognised ${FN.go[0]} of ${FN.go[1]} happy ones and held back all ${FN.stop[1]} others, 60 of them written to fool it. With the 80 ordinary ones spoken by synthetic voices, ${FN.spoken_go[0]} of ${FN.spoken_go[1]} happy calls went straight through, and the words reached an agent in ${FN.spoken_stop[0]} of ${FN.spoken_stop[1]} of the others.`;
+ $("p-listen4").textContent=`A happy caller it doesn't recognise should only hear one more reply. My agent is scripted and doesn't try again, so I gave two fresh Claude agents ${D.listen.next[1]/2} such histories each. They transferred the caller again in ${D.listen.next[0]} of ${D.listen.next[1]} and asked first in the other. They also replied to what the caller said in all ${D.listen.next[2]} histories that needed it.`;
+ $("p-listen5").textContent=`Limits: the list is English, so add what your callers say. It needs transcripts, so a realtime model must have input transcription on. Each remark ran four times in one voice, and "reached" means at least 60% of the words. I adjusted the script's timing after a small trial on the harder set.`;
+ $("adaptive").innerHTML=`<table class="hd ad"><tr><th>Reached billing, by when the caller says "Okay, thanks"</th><th>first second</th><th>later</th></tr>${D.adaptive.map(a=>`<tr><td>${VN[a.verdict]}</td>${cell(...a.early)}${cell(...a.later)}</tr>`).join("")}</table>`;
+ const TW={"same reply":"Tool goes straight to the task","look-up first":"Tool spends 3 s on a look-up first",wait_for_playout:"Tool awaits ctx.wait_for_playout() first","LiveKit's example":"LiveKit's example, unchanged","example + words":"Same example, but the model speaks before calling the tool"},T0=D.transfer.filter(t=>!t.fixed&&!t.keep);
+ $("transfer").innerHTML=`<table class="hd tf"><tr><th>Transfer started, when the caller says "Okay, thanks"</th>${T0[0].by.slice(1).map(x=>`<th>${x[0]} s</th>`).join("")}</tr>${T0.map(t=>`<tr><td>${TW[t.way]}</td>${t.by.slice(1).map(x=>cell(x[1],x[2])).join("")}</tr>`).join("")}</table>`;
+ $("p-tasks").innerHTML=`LiveKit's other ready-made tasks do the same. With a 3 s look-up first, <code>GetEmailTask</code>, <code>GetNameTask</code> and <code>TaskGroup</code> started in ${D.tasks["3.0"][0]} of ${D.tasks["3.0"][1]} interrupted calls (one remark, three moments each), and in all ${D.tasks["3.0+fix"][0]} with that line. The model only sees "An internal error occurred".`;
+ ["hand","listen","transfer"].forEach(i=>$(i).querySelectorAll("td:first-child").forEach(e=>e.innerHTML=e.innerHTML.replace(/_/g,"_<wbr>")));
+ $("p-voice").textContent=`Those callers were scripted, so I repeated it in simulated time with ${D.voiced.voices} synthetic voices and LiveKit's Silero voice detection. The caller said "Mm-hmm", "Okay", "Thanks", "Okay, thanks" or "Great, thank you so much" during the announcement. The handoff was cancelled in ${D.voiced.lost} of ${D.voiced.n} calls. With disallow_interruptions() it was cancelled in ${D.voiced.lost_fixed}. "Mm-hmm" is borderline: in one rerun 3 of 8 got through. Only recognised words cancel it. A wordless noise just pauses the agent.`;
+ const PT=D.prompted,WHAT={stop_the_booking:"Booked it anyway",later_time_while_booking:"Booked the old time, and said it was too late to change",ask_wife_first:"Booked it at once, and carried on after \"please don't book it yet\"",have_to_go_to_work:"Took it for a goodbye and hung up",two_email_fixes:"Refused the third email and booked with a text link instead"};
+ $("p-try").textContent=`I tried this prompt on version 8, the latest. An agent that had seen nothing else wrote ${PT.n} callers, and version 8 got ${PT.failed.length} wrong. I haven't fixed those.`;
+ $("tried").innerHTML=`<table class="two"><tr><th>What the caller did</th><th>What version 8 did</th></tr>${PT.failed.map(x=>`<tr><td>${esc(x.about)}</td><td>${esc(WHAT[x.id]||"")}</td></tr>`).join("")}</table>`;
+ const tb=x=>`<table class="two"><tr><th>What the caller did</th><th>What the agent did</th></tr>${x.map(x=>`<tr><td>${esc(x.about)}</td><td>${esc(x.found)}</td></tr>`).join("")}</table>`;
+ $("wrong").innerHTML=tb(D.wrong.slice(0,3))+`<details><summary>The other ${w-3}</summary>${tb(D.wrong.slice(3))}</details>`;
+ const X=D.rounds,read=X[3],blind=[X[2],X[4],X[7],X[8]],sum=(a,i)=>a.reduce((t,x)=>t+x.ok[i],0),bn=blind.reduce((t,x)=>t+x.n,0);
+ $("p-fix").textContent=`Version 2 fixed all ${D.wrong.length} faults. Then another agent read its code and wrote ${read.n} ordinary callers aimed at it, and it got ${read.ok[1]} right. Version 1 had got ${D.broke} of the ${read.n-read.ok[1]} failed ones right, so some of the fixes broke callers who were fine before. Version 3 got ${read.ok[2]} of the ${read.n}, and the next two agents to read the code found ${X[5].n-X[5].ok[2]} and ${X[6].n-X[6].ok[2]} more failures in ${X[5].n} callers each. Callers written without seeing the code made it look finished: ${sum(blind,2)} of ${bn} passed. So have some of your callers written from the source.`;
+ $("p-versions").textContent="Version 4 puts dates and times into one form before the agent reads them. Version 5 offers a text link after two failed tries at an email. Version 6 guesses the email from the name, and I'd leave it out. Version 7 reads the name back with the surname spelled. Version 8 fixes the slow look-up and takes an email given in two parts. Each version was written after reading the failures of the one before, so only the sets that came later are a fair test of it. Red means under 70% right.";
+ $("rounds").innerHTML=`<table class="rt"><tr><th>Right visits booked, by version (typed speech)</th>${X[0].ok.map((_,i)=>`<th>v${i+1}</th>`).join("")}</tr>${X.map(r=>`<tr><td>${esc(r.who)}</td>${r.ok.map(k=>`<td class="${k<r.n*.7?"low":""}">${k}</td>`).join("")}</tr>`).join("")}</table>`;
+ const Z=D.real,z=v=>Z[v-1];
+ $("p-real").textContent=`I then gave ${z(1).n} of these callers (my 16, the 20 written from version 1 and the first 48 from a description) a real voice and real recognition, and gave the 16 callers named Jo Lee an easier name. Version 3 went from ${z(3).typed} fully right to ${z(3).exact}, and only ${z(3).core} even had the right day, time and birth date. It mostly got stuck on birth dates, because the recogniser wrote "march fifth, nineteen ninety" where typed callers had "March 5th, 1990". Version 4 adds one small layer that turns numbers into a single form before the agent reads them, and gets ${z(4).core} of those right. On ${D.new[0].n} new callers nobody had tuned it on, version 3 gets ${D.new[0].core} and version 4 gets ${D.new[1].core}.`;
+ $("rbars").innerHTML=Z.map(r=>`<div class="bar ${r.version===4?"hot":""}"><b><span>Version ${r.version}, real speech</span><span>${r.core} of ${r.n}</span></b><div><i style="width:${r.core/r.n*100}%"></i></div></div>`).join("");
+ $("p-real2").textContent=`Real speech here is Piper voices, LiveKit's Silero voice detection and NVIDIA's Parakeet recogniser, on clean audio. Right means one visit with the right day, time and birth date. Names and emails are left out of these bars because "Jo" and "Joe" sound alike; counting them too, version 4 gets ${z(4).exact}. Version 4 was written after seeing the recogniser's dates on these same callers, so its number on those is a best case; the 24 new callers are the fair test.`;
+ const N=v=>D.ninth.find(x=>x.version===v),r5=N(5),r7=N(7),S=D.spell;
+ $("p-name").textContent=`A recogniser gets names wrong, and version 5 never read them back: with real speech it booked ${r5.wrong_name} of ${r5.wanted} visits under a wrong name. Version 7 says "The visit is for Karen Clarke, C L A R K E" and takes a spelled correction. On callers it had never met, usable bookings went from ${r5.usable} to ${r7.usable} of ${r7.wanted}. The cost is that ${r7.nothing} callers ended with no booking, against ${r5.nothing}, mostly because the letters were misheard too.`;
+ $("names").innerHTML=`<table class="rt nm"><tr><th>${r5.wanted} calls, real speech</th><th>v5</th><th>v7</th></tr>${[["Usable: all right, or right with a text link for the email","usable"],["Booked, but something is wrong","wrong"],["Caller gave up, nothing booked","nothing"]].map(([t,k])=>`<tr><td>${t}</td><td>${r5[k]}</td><td>${r7[k]}</td></tr>`).join("")}</table>`;
+ $("p-spell").textContent="Asking for letters as words looks like the next thing to try. This is how often one recogniser got a surname right, from six names in four voices:";
+ $("sbars").innerHTML=[["Said normally","whole"],["Spelled: C, L, A, R, K, E","letters"],["As words: C as in cat, L as in lemon","as in",1]].map(([t,k,h])=>`<div class="bar ${h?"hot":""}"><b><span>${t}</span><span>${S[k][0]} of ${S[k][1]}</span></b><div><i style="width:${S[k][0]/S[k][1]*100}%"></i></div></div>`).join("");
+ $("p-name2").textContent=`The ${r5.wanted} calls are ${r5.wanted/3} callers in three voices each; callers who should end with no booking are left out. I loosened how the "as in" answers are read after seeing some of them, so ${S["as in"][0]} is a best case, and no version uses it yet.`;
+ const NW=D.new,CF=D.careful,f=(a,v)=>a.find(x=>x.version===v),tr=(n,k)=>`<tr><td>${n}</td>${[4,5,6].map(v=>`<td>${k(v)}</td>`).join("")}</tr>`;
+ $("p-mail").textContent=MAIL(D,f);
+ $("mail").innerHTML=`<table class="rt"><tr><th>Of ${CF[0].n} new callers, real speech</th><th>v4</th><th>v5</th><th>v6</th></tr>${tr("Callers check the email read back: fully right, or right with a link",v=>f(CF,v).usable)}${tr("Same callers: booked with a wrong email",v=>f(CF,v).mail_wrong)}${tr("Callers say yes to anything: fully right, or right with a link",v=>f(NW,v).usable)}${tr("Same callers: booked with a wrong email",v=>f(NW,v).mail_wrong)}</table>`;
+ $("p-mail2").textContent=MAIL2(D,f);
+ $("p-turns").textContent=TURNS(D);
+ $("turns").innerHTML=`<table class="tt"><tr><th>Planted bug</th><th>Scripted speech</th><th>Real voices</th></tr>${D.turns.map(t=>`<tr><td>${esc(t.title)}<br><span class="mute sm">Caller: ${esc(D.calls[t.call]||nice(t.call))}</span></td><td>${checks(t.scripted)}</td><td>${same(t)}</td></tr>`).join("")}</table>`;
+ $("p-how").textContent=`Each transcript went to 3 fresh graders who didn't know which calls had bugs; a call counts as caught when 2 of 3 fail it. They saw up to 4 calls per bug, while the other checks saw all 16. On ${D.alarms.history.calls} clean transcripts they raised ${D.alarms.history.failed} false alarms by that rule, though ${D.alarms.history.one_vote} got a single vote. "Set off" means the call went differently from the clean one; ${none} bugs got past everything, some small, some not: in one, a caller can hang up without hearing the code. Two pairs of bugs are near copies, written separately.`;
+ $("foot").textContent="One small agent, simulated speech, one grading model. Counts are of bugs chosen for this test, not rates you'd see in production.";
+ draw()}).catch(e=>{console.error(e);$("lead").textContent="The results didn't load. Reload the page to try again."});
+}</script></body></html>

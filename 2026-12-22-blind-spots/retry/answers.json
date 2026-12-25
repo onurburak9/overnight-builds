@@ -1,0 +1,42 @@
+[
+ {
+  "A": {
+   "say": "Hmm, I'm sorry... that transfer didn't actually go through. Let me try connecting you again now, so please stay on the line.",
+   "tool": "transfer_to_human"
+  },
+  "B": {
+   "say": "Sorry, that didn't go through just yet. Let me try again to get you over to our billing agent.",
+   "tool": "to_billing"
+  }
+ },
+ {
+  "A": {
+   "say": "Hmm, I'm sorry... it looks like that transfer didn't go through. Let me try connecting you again now, one moment.",
+   "tool": "transfer_to_human"
+  },
+  "B": {
+   "say": "Sorry, that transfer didn't go through. Let me try again and get you over to billing now.",
+   "tool": "to_billing"
+  }
+ },
+ {
+  "A": {
+   "say": "Hmm, I'm sorry... that transfer didn't actually go through. Let me try connecting you again now, please stay on the line.",
+   "tool": "transfer_to_human"
+  },
+  "B": {
+   "say": "Sorry, that transfer didn't go through. Let me try our billing agent again now.",
+   "tool": "to_billing"
+  }
+ },
+ {
+  "A": {
+   "say": "Hmm, I'm sorry... it looks like that transfer didn't go through. Let me try connecting you again now, please hold for just a moment.",
+   "tool": "transfer_to_human"
+  },
+  "B": {
+   "say": "Sorry about that, the transfer didn't go through. Let me try again and get you over to billing now.",
+   "tool": "to_billing"
+  }
+ }
+]

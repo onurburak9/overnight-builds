@@ -1,0 +1,107 @@
+{
+ "split": "heldout",
+ "calls": 80,
+ "beep_calls": 20,
+ "recall": 0.25,
+ "onset_err_ms_median": 18.124999999999503,
+ "false_triggers_by_source": {
+  "sit_tone": 39,
+  "speech": 2,
+  "notification": 3
+ },
+ "speech_false_per_10min": 1.6122999677372063,
+ "minutes": 12.40463958333333,
+ "us_per_frame": 46.870305576267555,
+ "misses": [
+  [
+   "heldout-001",
+   "dual",
+   1122,
+   0.34
+  ],
+  [
+   "heldout-009",
+   "chirp",
+   817,
+   0.25
+  ],
+  [
+   "heldout-013",
+   "short",
+   983,
+   0.1
+  ],
+  [
+   "heldout-021",
+   "chirp",
+   1269,
+   0.17
+  ],
+  [
+   "heldout-025",
+   "dual",
+   965,
+   0.3
+  ],
+  [
+   "heldout-029",
+   "triple",
+   1389,
+   0.52
+  ],
+  [
+   "heldout-033",
+   "chirp",
+   1308,
+   0.28
+  ],
+  [
+   "heldout-037",
+   "chirp",
+   975,
+   0.28
+  ],
+  [
+   "heldout-041",
+   "triple",
+   986,
+   0.52
+  ],
+  [
+   "heldout-045",
+   "triple",
+   1339,
+   0.52
+  ],
+  [
+   "heldout-049",
+   "triple",
+   844,
+   0.52
+  ],
+  [
+   "heldout-057",
+   "chirp",
+   1366,
+   0.2
+  ],
+  [
+   "heldout-061",
+   "triple",
+   1460,
+   0.52
+  ],
+  [
+   "heldout-073",
+   "short",
+   1728,
+   0.09
+  ],
+  [
+   "heldout-077",
+   "short",
+   1333,
+   0.11
+  ]
+ ]
+}

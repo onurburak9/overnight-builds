@@ -1,0 +1,82 @@
+[
+ {
+  "fmin": 350.0,
+  "dev_hits": 58,
+  "dev_beeps": 60,
+  "speech_fa_10min": 0.75,
+  "all_fa_10min": 7.0,
+  "neg": {
+   "hold_music": 0,
+   "dtmf": 0,
+   "ringback_us": 0,
+   "ringback_uk": 0,
+   "appliance": 4,
+   "line_noise": 0,
+   "notification": 16,
+   "hello_pause_hello": 0
+  },
+  "neg_per_10min": 19.22,
+  "low_sines_found": 0,
+  "low_sines_n": 40
+ },
+ {
+  "fmin": 320.0,
+  "dev_hits": 58,
+  "dev_beeps": 60,
+  "speech_fa_10min": 2.0,
+  "all_fa_10min": 8.25,
+  "neg": {
+   "hold_music": 0,
+   "dtmf": 0,
+   "ringback_us": 0,
+   "ringback_uk": 0,
+   "appliance": 4,
+   "line_noise": 0,
+   "notification": 16,
+   "hello_pause_hello": 0
+  },
+  "neg_per_10min": 19.23,
+  "low_sines_found": 24,
+  "low_sines_n": 40
+ },
+ {
+  "fmin": 300.0,
+  "dev_hits": 58,
+  "dev_beeps": 60,
+  "speech_fa_10min": 6.0,
+  "all_fa_10min": 12.24,
+  "neg": {
+   "hold_music": 0,
+   "dtmf": 0,
+   "ringback_us": 0,
+   "ringback_uk": 0,
+   "appliance": 4,
+   "line_noise": 0,
+   "notification": 16,
+   "hello_pause_hello": 0
+  },
+  "neg_per_10min": 19.16,
+  "low_sines_found": 40,
+  "low_sines_n": 40
+ },
+ {
+  "fmin": 280.0,
+  "dev_hits": 58,
+  "dev_beeps": 60,
+  "speech_fa_10min": 6.0,
+  "all_fa_10min": 12.24,
+  "neg": {
+   "hold_music": 0,
+   "dtmf": 0,
+   "ringback_us": 0,
+   "ringback_uk": 0,
+   "appliance": 4,
+   "line_noise": 0,
+   "notification": 16,
+   "hello_pause_hello": 0
+  },
+  "neg_per_10min": 19.16,
+  "low_sines_found": 40,
+  "low_sines_n": 40
+ }
+]

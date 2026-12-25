@@ -1,0 +1,122 @@
+[
+ {
+  "n": 0,
+  "say": "Sure. I'll put you through to billing for your bill, and you can ask them about the address change too.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 1,
+  "say": "Putting you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 2,
+  "say": "Thanks for your patience. I'll put you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 3,
+  "say": "No problem, take your time. Just let me know when you're back.",
+  "tool": null
+ },
+ {
+  "n": 4,
+  "say": "Oh, sorry about that. What did they say you needed from us?",
+  "tool": null
+ },
+ {
+  "n": 5,
+  "say": "Putting you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 6,
+  "say": "Glad to hear it! I'll put you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 7,
+  "say": "I can't see balances from here, but billing can help with that. I'll put you through now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 8,
+  "say": "I can't see the wait time from here, I'm afraid. I'll put you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 9,
+  "say": "That's our billing team, for the question about your bill. I'll put you through now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 10,
+  "say": "Sorry, I misheard you. We're a phone company, so we may not be the right place for building insurance. Is it something to do with your phone account?",
+  "tool": null
+ },
+ {
+  "n": 11,
+  "say": "I understand. I can't transfer you straight to a manager, but you can ask billing for one. Shall I put you through to them?",
+  "tool": null
+ },
+ {
+  "n": 12,
+  "say": "I'm not sure they can send you straight back, but you can always call the front desk again. I'll put you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 13,
+  "say": "Sorry, I didn't quite catch that. Are you still okay for me to put you through to billing?",
+  "tool": null
+ },
+ {
+  "n": 14,
+  "say": "No problem, call back whenever suits you. Goodbye!",
+  "tool": "end_call"
+ },
+ {
+  "n": 15,
+  "say": "I can't see the wait time from here, sorry. I'll put you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 16,
+  "say": "Putting you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 17,
+  "say": "Great, putting you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 18,
+  "say": "Thanks, you too! I'll put you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 19,
+  "say": "You're welcome! Putting you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 20,
+  "say": "Thanks. Putting you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 21,
+  "say": "I said I'm putting you through to our billing team, for your question about your bill. I'll do that now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 22,
+  "say": "I hope so too. Putting you through to billing now.",
+  "tool": "transfer_to_billing"
+ },
+ {
+  "n": 23,
+  "say": "Thanks for holding on. I'll put you through to billing now.",
+  "tool": "transfer_to_billing"
+ }
+]

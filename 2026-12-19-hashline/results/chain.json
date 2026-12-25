@@ -1,0 +1,247 @@
+{
+ "rows": [
+  {
+   "task": "multi1",
+   "steps": 2,
+   "arm": "sr",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi1",
+   "steps": 2,
+   "arm": "hl_strict",
+   "outcome": "refused at step 2",
+   "steps_done": 1,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi1",
+   "steps": 2,
+   "arm": "hl_strict_newtag",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi1",
+   "steps": 2,
+   "arm": "hl_strict_reread",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 4629,
+   "moves_lines": false
+  },
+  {
+   "task": "multi1",
+   "steps": 2,
+   "arm": "hl_rebase",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi2",
+   "steps": 3,
+   "arm": "sr",
+   "outcome": "correct",
+   "steps_done": 3,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "multi2",
+   "steps": 3,
+   "arm": "hl_strict",
+   "outcome": "refused at step 2",
+   "steps_done": 1,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "multi2",
+   "steps": 3,
+   "arm": "hl_strict_newtag",
+   "outcome": "wrong",
+   "steps_done": 3,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "multi2",
+   "steps": 3,
+   "arm": "hl_strict_reread",
+   "outcome": "correct",
+   "steps_done": 3,
+   "extra_read_chars": 4436,
+   "moves_lines": true
+  },
+  {
+   "task": "multi2",
+   "steps": 3,
+   "arm": "hl_rebase",
+   "outcome": "correct",
+   "steps_done": 3,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "multi3",
+   "steps": 2,
+   "arm": "sr",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi3",
+   "steps": 2,
+   "arm": "hl_strict",
+   "outcome": "refused at step 2",
+   "steps_done": 1,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi3",
+   "steps": 2,
+   "arm": "hl_strict_newtag",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi3",
+   "steps": 2,
+   "arm": "hl_strict_reread",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 25395,
+   "moves_lines": false
+  },
+  {
+   "task": "multi3",
+   "steps": 2,
+   "arm": "hl_rebase",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi4",
+   "steps": 2,
+   "arm": "sr",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi4",
+   "steps": 2,
+   "arm": "hl_strict",
+   "outcome": "refused at step 2",
+   "steps_done": 1,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi4",
+   "steps": 2,
+   "arm": "hl_strict_newtag",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi4",
+   "steps": 2,
+   "arm": "hl_strict_reread",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 6891,
+   "moves_lines": false
+  },
+  {
+   "task": "multi4",
+   "steps": 2,
+   "arm": "hl_rebase",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi5",
+   "steps": 2,
+   "arm": "sr",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi5",
+   "steps": 2,
+   "arm": "hl_strict",
+   "outcome": "refused at step 2",
+   "steps_done": 1,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi5",
+   "steps": 2,
+   "arm": "hl_strict_newtag",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "multi5",
+   "steps": 2,
+   "arm": "hl_strict_reread",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 3846,
+   "moves_lines": false
+  },
+  {
+   "task": "multi5",
+   "steps": 2,
+   "arm": "hl_rebase",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  }
+ ],
+ "summary": {
+  "sr": {
+   "correct": 5
+  },
+  "hl_strict": {
+   "refused": 5
+  },
+  "hl_strict_newtag": {
+   "correct": 4,
+   "wrong": 1
+  },
+  "hl_strict_reread": {
+   "correct": 5
+  },
+  "hl_rebase": {
+   "correct": 5
+  }
+ }
+}

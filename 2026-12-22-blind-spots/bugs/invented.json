@@ -1,0 +1,252 @@
+[
+ {
+  "id": "dob_pivot_68",
+  "title": "Two-digit birth years up to 68 are read as 2000s",
+  "harm": "A caller born in '52 is stored as born in 2052 and may confirm without noticing the century.",
+  "how": "Someone replaces the odd-looking 26 with the pivot Python's strptime uses.",
+  "source": "",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "1900 if year > 26 else 2000",
+    "new": "1900 if year > 68 else 2000"
+   }
+  ]
+ },
+ {
+  "id": "single_slot_any_answer",
+  "title": "With one open time, any reply without a time counts as accepting it",
+  "harm": "A caller who says the only time doesn't work is moved on as if they took it.",
+  "how": "Callers answered 'yes' to a single offer and got asked again, so the only slot became the default.",
+  "source": "",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        t = hear_time(text)\n",
+    "new": "        t = hear_time(text)\n        if t is None and len(self.b.slots) == 1:\n            t = self.b.slots[0]\n"
+   }
+  ]
+ },
+ {
+  "id": "failed_lookup_keeps_day",
+  "title": "The day isn't forgotten when looking up its times fails",
+  "harm": "The caller repeats the same weekday as asked and is told 'Sorry, which weekday' forever.",
+  "how": "Clearing the day looked redundant because the next answer overwrites it.",
+  "source": "",
+  "family": "logic",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            self.b.day, self.step = None, \"day\"\n            return \"Sorry, our",
+    "new": "            self.step = \"day\"\n            return \"Sorry, our"
+   }
+  ]
+ },
+ {
+  "id": "yes_beats_new_day",
+  "title": "At the read-back, 'yes' is checked before a new weekday",
+  "harm": "'Yeah, but can we make it Thursday' books the old day.",
+  "how": "The happy path was moved to the top of the handler for readability.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        if day := hear_day(text):\n            return self.look_up(day)\n        if re.search(r\"\\b(yes|yeah|correct|right)\\b\", text.lower()):\n            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n",
+    "new": "        if re.search(r\"\\b(yes|yeah|correct|right)\\b\", text.lower()):\n            b = self.b\n            return Call(\"book\", dict(day=b.day, time=b.time, name=b.name, dob=b.dob, email=b.email),\n                        \"Booking that now.\")\n        if day := hear_day(text):\n            return self.look_up(day)\n"
+   }
+  ]
+ },
+ {
+  "id": "change_skips_readback",
+  "title": "After a changed day, picking a time books at once with no second read-back",
+  "harm": "The clinic stores a visit, with name, birth date and email the caller never said yes to.",
+  "how": "Hearing the long read-back twice annoyed callers, so it was skipped once all details were known.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "    def on_time(self, text: str) -> str:",
+    "new": "    def on_time(self, text: str) -> str | Call:"
+   },
+   {
+    "file": "agent",
+    "old": "        self.b.time = t\n",
+    "new": "        self.b.time = t\n        if self.b.email:\n            return self.on_confirm(\"yes\")\n"
+   }
+  ]
+ },
+ {
+  "id": "readback_without_year",
+  "title": "The read-back leaves out the birth year",
+  "harm": "A misheard birth year is stored because the caller had no chance to catch it.",
+  "how": "The read-back was shortened, and the year seemed the least natural part to say.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        y, m, d = b.dob.split(\"-\")",
+    "new": "        _, m, d = b.dob.split(\"-\")"
+   },
+   {
+    "file": "agent",
+    "old": "{int(d)}, {y}. ",
+    "new": "{int(d)}. "
+   }
+  ]
+ },
+ {
+  "id": "unclear_rereads_details",
+  "title": "Anything but a yes at the read-back makes it read everything again",
+  "harm": "Birth date and email are spoken aloud again each time, and a caller who says no is never asked what to change.",
+  "how": "Callers said 'sorry, what?' after the read-back, so the fallback now repeats it.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        return \"What should I change, the day or the time?\"",
+    "new": "        return self.next_question()"
+   }
+  ]
+ },
+ {
+  "id": "all_set_before_booked",
+  "title": "The caller is told they're all set before the clinic system has answered",
+  "harm": "If the booking fails or the caller hangs up on hearing it, they believe in a visit that may not exist.",
+  "how": "The filler line was made warmer to cover the wait for the code.",
+  "source": "",
+  "family": "chain",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "\"Booking that now.\"",
+    "new": "\"You're all set, let me get your code.\""
+   }
+  ]
+ },
+ {
+  "id": "jan_inside_january",
+  "title": "A name fix for 'Jan' also changes 'January'",
+  "harm": "Callers born in January hear 'Yanuary' in the read-back while the transcript looks right.",
+  "how": "Dr. Jan joined the clinic and was added to the pronunciation list, which replaces parts of words too.",
+  "source": "",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "SPOKEN = {\"Nguyen\": \"Win\"}",
+    "new": "SPOKEN = {\"Nguyen\": \"Win\", \"Jan\": \"Yan\"}"
+   }
+  ]
+ },
+ {
+  "id": "domain_hyphen_silent",
+  "title": "A hyphen in the email's domain isn't spoken",
+  "harm": "'bay-mail.com' is read back without its dash, so a wrong or missing dash can't be caught.",
+  "how": "The domain split was simplified to dots because domains are read as whole words.",
+  "source": "",
+  "family": "speech",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "re.split(r\"([.-])\", domain)",
+    "new": "re.split(r\"([.])\", domain)"
+   }
+  ]
+ },
+ {
+  "id": "split_answer_reversed",
+  "title": "An answer split by a pause is joined back to front",
+  "harm": "'Tuesday... no, Thursday' becomes Tuesday, and a birth date with a pause isn't understood.",
+  "how": "insert(0) was swapped for append as a tidy-up without reversing at the end.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        parts.insert(0, item.text_content or \"\")",
+    "new": "        parts.append(item.text_content or \"\")"
+   }
+  ]
+ },
+ {
+  "id": "second_yes_books_twice",
+  "title": "Speech during booking is no longer held back, only during the lookup",
+  "harm": "A caller who says 'yes' again while the system is slow gets booked twice.",
+  "how": "The hold was narrowed so callers could still change their mind late in the call.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        if self.running:\n            return WAIT",
+    "new": "        if self.running == \"find_slots\":\n            return WAIT"
+   }
+  ]
+ },
+ {
+  "id": "speaker_cannot_pause",
+  "title": "The speaker tells the session it can't pause",
+  "harm": "A cough stops the agent mid-sentence and the rest is never said.",
+  "how": "The output class was rebuilt from another project whose sink had no pause.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "pipeline",
+    "old": "AudioOutputCapabilities(pause=True)",
+    "new": "AudioOutputCapabilities(pause=False)"
+   }
+  ]
+ },
+ {
+  "id": "nudges_add_up",
+  "title": "The count of 'Are you still there?' isn't reset when the caller answers",
+  "harm": "A slow caller who answered every time is hung up on at the third pause of the call.",
+  "how": "The reset was lost when the branch in llm_node was tidied.",
+  "source": "",
+  "family": "turns",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "            self.nudges = 0\n            act =",
+    "new": "            act ="
+   }
+  ]
+ },
+ {
+  "id": "voice_drop_loses_code",
+  "title": "When the voice fails during the goodbye, the retry leaves out the visit and its code",
+  "harm": "The call ends politely but the caller never hears their booking code.",
+  "how": "Repeating the whole goodbye after a dropout felt long, so the retry was cut to one line.",
+  "source": "",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "(self.goodbye() if self.b.code else",
+    "new": "(\"You're booked. Goodbye!\" if self.b.code else"
+   }
+  ]
+ },
+ {
+  "id": "hangup_drops_last_yes",
+  "title": "The call is closed at once when the caller hangs up",
+  "harm": "A caller who says 'yes' and hangs up isn't booked, because the last words were still being recognised.",
+  "how": "The fixed sleep looked like a leftover, as drain() already waits for running work.",
+  "source": "",
+  "family": "lifecycle",
+  "edits": [
+   {
+    "file": "agent",
+    "old": "        await asyncio.sleep(0.8)\n        await self.session.drain()",
+    "new": "        await self.session.drain()"
+   }
+  ]
+ }
+]

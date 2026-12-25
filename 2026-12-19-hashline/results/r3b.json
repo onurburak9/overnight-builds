@@ -1,0 +1,141 @@
+{
+ "run": "r3b",
+ "rows": [
+  {
+   "task": "amb3",
+   "group": "amb",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 174,
+   "retried": false,
+   "size": {
+    "raw": 133,
+    "json": 173,
+    "words": 52
+   }
+  },
+  {
+   "task": "amb3",
+   "group": "amb",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 64,
+   "retried": false,
+   "size": {
+    "raw": 64,
+    "json": 80,
+    "words": 33
+   }
+  },
+  {
+   "task": "amb4",
+   "group": "amb",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 272,
+   "retried": false,
+   "size": {
+    "raw": 229,
+    "json": 271,
+    "words": 76
+   }
+  },
+  {
+   "task": "amb4",
+   "group": "amb",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 115,
+   "retried": false,
+   "size": {
+    "raw": 115,
+    "json": 131,
+    "words": 43
+   }
+  },
+  {
+   "task": "amb5",
+   "group": "amb",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 478,
+   "retried": false,
+   "size": {
+    "raw": 425,
+    "json": 477,
+    "words": 116
+   }
+  },
+  {
+   "task": "amb5",
+   "group": "amb",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 85,
+   "retried": false,
+   "size": {
+    "raw": 85,
+    "json": 101,
+    "words": 33
+   }
+  },
+  {
+   "task": "amb6",
+   "group": "amb",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 199,
+   "retried": false,
+   "size": {
+    "raw": 158,
+    "json": 198,
+    "words": 55
+   }
+  },
+  {
+   "task": "amb6",
+   "group": "amb",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 87,
+   "retried": false,
+   "size": {
+    "raw": 87,
+    "json": 103,
+    "words": 36
+   }
+  }
+ ]
+}

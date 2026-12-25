@@ -1,0 +1,3 @@
+[argparse.py#a9cc]
+PUT 2689:
++        args = {'prog': self.prog, 'message': message, 'level': 'warning'}

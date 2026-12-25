@@ -1,0 +1,855 @@
+{
+ "run": "r1",
+ "rows": [
+  {
+   "task": "rep1",
+   "group": "rep",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3799,
+   "chars_out": 308,
+   "retried": false,
+   "size": {
+    "raw": 262,
+    "json": 308,
+    "words": 83
+   }
+  },
+  {
+   "task": "rep1",
+   "group": "rep",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3804,
+   "chars_out": 69,
+   "retried": false,
+   "size": {
+    "raw": 69,
+    "json": 85,
+    "words": 30
+   }
+  },
+  {
+   "task": "rep2",
+   "group": "rep",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3799,
+   "chars_out": 121,
+   "retried": false,
+   "size": {
+    "raw": 81,
+    "json": 121,
+    "words": 46
+   }
+  },
+  {
+   "task": "rep2",
+   "group": "rep",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3804,
+   "chars_out": 75,
+   "retried": false,
+   "size": {
+    "raw": 75,
+    "json": 91,
+    "words": 38
+   }
+  },
+  {
+   "task": "rep3",
+   "group": "rep",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 4632,
+   "chars_out": 92,
+   "retried": false,
+   "size": {
+    "raw": 54,
+    "json": 92,
+    "words": 34
+   }
+  },
+  {
+   "task": "rep3",
+   "group": "rep",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 4637,
+   "chars_out": 62,
+   "retried": false,
+   "size": {
+    "raw": 62,
+    "json": 78,
+    "words": 35
+   }
+  },
+  {
+   "task": "rep4",
+   "group": "rep",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3799,
+   "chars_out": 685,
+   "retried": false,
+   "size": {
+    "raw": 625,
+    "json": 685,
+    "words": 229
+   }
+  },
+  {
+   "task": "rep4",
+   "group": "rep",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3804,
+   "chars_out": 89,
+   "retried": false,
+   "size": {
+    "raw": 89,
+    "json": 105,
+    "words": 42
+   }
+  },
+  {
+   "task": "rep5",
+   "group": "rep",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29235,
+   "chars_out": 148,
+   "retried": false,
+   "size": {
+    "raw": 108,
+    "json": 148,
+    "words": 43
+   }
+  },
+  {
+   "task": "rep5",
+   "group": "rep",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29240,
+   "chars_out": 88,
+   "retried": false,
+   "size": {
+    "raw": 88,
+    "json": 104,
+    "words": 37
+   }
+  },
+  {
+   "task": "multi1",
+   "group": "multi",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 4632,
+   "chars_out": 491,
+   "retried": false,
+   "size": {
+    "raw": 436,
+    "json": 490,
+    "words": 189
+   }
+  },
+  {
+   "task": "multi1",
+   "group": "multi",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 4637,
+   "chars_out": 242,
+   "retried": false,
+   "size": {
+    "raw": 242,
+    "json": 265,
+    "words": 116
+   }
+  },
+  {
+   "task": "multi2",
+   "group": "multi",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 2166,
+   "chars_out": 454,
+   "retried": false,
+   "size": {
+    "raw": 319,
+    "json": 453,
+    "words": 173
+   }
+  },
+  {
+   "task": "multi2",
+   "group": "multi",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 2171,
+   "chars_out": 214,
+   "retried": false,
+   "size": {
+    "raw": 214,
+    "json": 246,
+    "words": 114
+   }
+  },
+  {
+   "task": "multi3",
+   "group": "multi",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25338,
+   "chars_out": 503,
+   "retried": false,
+   "size": {
+    "raw": 418,
+    "json": 502,
+    "words": 131
+   }
+  },
+  {
+   "task": "multi3",
+   "group": "multi",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25343,
+   "chars_out": 135,
+   "retried": false,
+   "size": {
+    "raw": 135,
+    "json": 153,
+    "words": 50
+   }
+  },
+  {
+   "task": "multi4",
+   "group": "multi",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 6853,
+   "chars_out": 217,
+   "retried": false,
+   "size": {
+    "raw": 137,
+    "json": 217,
+    "words": 80
+   }
+  },
+  {
+   "task": "multi4",
+   "group": "multi",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 6858,
+   "chars_out": 121,
+   "retried": false,
+   "size": {
+    "raw": 121,
+    "json": 139,
+    "words": 54
+   }
+  },
+  {
+   "task": "multi5",
+   "group": "multi",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3799,
+   "chars_out": 122,
+   "retried": false,
+   "size": {
+    "raw": 61,
+    "json": 122,
+    "words": 44
+   }
+  },
+  {
+   "task": "multi5",
+   "group": "multi",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3804,
+   "chars_out": 117,
+   "retried": false,
+   "size": {
+    "raw": 117,
+    "json": 135,
+    "words": 53
+   }
+  },
+  {
+   "task": "ws1",
+   "group": "ws",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 4632,
+   "chars_out": 413,
+   "retried": false,
+   "size": {
+    "raw": 361,
+    "json": 412,
+    "words": 224
+   }
+  },
+  {
+   "task": "ws1",
+   "group": "ws",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 4637,
+   "chars_out": 231,
+   "retried": false,
+   "size": {
+    "raw": 231,
+    "json": 253,
+    "words": 137
+   }
+  },
+  {
+   "task": "ws2",
+   "group": "ws",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 135,
+   "chars_out": 130,
+   "retried": false,
+   "size": {
+    "raw": 86,
+    "json": 130,
+    "words": 46
+   }
+  },
+  {
+   "task": "ws2",
+   "group": "ws",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 140,
+   "chars_out": 56,
+   "retried": false,
+   "size": {
+    "raw": 56,
+    "json": 75,
+    "words": 39
+   }
+  },
+  {
+   "task": "ws3",
+   "group": "ws",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 135,
+   "chars_out": 88,
+   "retried": false,
+   "size": {
+    "raw": 48,
+    "json": 88,
+    "words": 35
+   }
+  },
+  {
+   "task": "ws3",
+   "group": "ws",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 140,
+   "chars_out": 50,
+   "retried": false,
+   "size": {
+    "raw": 50,
+    "json": 67,
+    "words": 34
+   }
+  },
+  {
+   "task": "ws4",
+   "group": "ws",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 2166,
+   "chars_out": 253,
+   "retried": false,
+   "size": {
+    "raw": 207,
+    "json": 253,
+    "words": 89
+   }
+  },
+  {
+   "task": "ws4",
+   "group": "ws",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 2171,
+   "chars_out": 87,
+   "retried": false,
+   "size": {
+    "raw": 87,
+    "json": 108,
+    "words": 53
+   }
+  },
+  {
+   "task": "ws5",
+   "group": "ws",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3799,
+   "chars_out": 120,
+   "retried": false,
+   "size": {
+    "raw": 77,
+    "json": 120,
+    "words": 47
+   }
+  },
+  {
+   "task": "ws5",
+   "group": "ws",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3804,
+   "chars_out": 24,
+   "retried": false,
+   "size": {
+    "raw": 24,
+    "json": 39,
+    "words": 20
+   }
+  },
+  {
+   "task": "long1",
+   "group": "long",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29235,
+   "chars_out": 208,
+   "retried": false,
+   "size": {
+    "raw": 158,
+    "json": 208,
+    "words": 69
+   }
+  },
+  {
+   "task": "long1",
+   "group": "long",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29240,
+   "chars_out": 112,
+   "retried": false,
+   "size": {
+    "raw": 112,
+    "json": 134,
+    "words": 53
+   }
+  },
+  {
+   "task": "long2",
+   "group": "long",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29235,
+   "chars_out": 252,
+   "retried": false,
+   "size": {
+    "raw": 209,
+    "json": 251,
+    "words": 104
+   }
+  },
+  {
+   "task": "long2",
+   "group": "long",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29240,
+   "chars_out": 75,
+   "retried": false,
+   "size": {
+    "raw": 75,
+    "json": 93,
+    "words": 45
+   }
+  },
+  {
+   "task": "long3",
+   "group": "long",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25338,
+   "chars_out": 118,
+   "retried": false,
+   "size": {
+    "raw": 80,
+    "json": 118,
+    "words": 33
+   }
+  },
+  {
+   "task": "long3",
+   "group": "long",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25343,
+   "chars_out": 72,
+   "retried": false,
+   "size": {
+    "raw": 72,
+    "json": 88,
+    "words": 33
+   }
+  },
+  {
+   "task": "long4",
+   "group": "long",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25338,
+   "chars_out": 245,
+   "retried": false,
+   "size": {
+    "raw": 204,
+    "json": 245,
+    "words": 70
+   }
+  },
+  {
+   "task": "long4",
+   "group": "long",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25343,
+   "chars_out": 65,
+   "retried": false,
+   "size": {
+    "raw": 65,
+    "json": 81,
+    "words": 32
+   }
+  },
+  {
+   "task": "long5",
+   "group": "long",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29235,
+   "chars_out": 178,
+   "retried": false,
+   "size": {
+    "raw": 138,
+    "json": 178,
+    "words": 57
+   }
+  },
+  {
+   "task": "long5",
+   "group": "long",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29240,
+   "chars_out": 110,
+   "retried": false,
+   "size": {
+    "raw": 110,
+    "json": 127,
+    "words": 49
+   }
+  },
+  {
+   "task": "edge1",
+   "group": "edge",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3799,
+   "chars_out": 148,
+   "retried": false,
+   "size": {
+    "raw": 106,
+    "json": 148,
+    "words": 41
+   }
+  },
+  {
+   "task": "edge1",
+   "group": "edge",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3804,
+   "chars_out": 47,
+   "retried": false,
+   "size": {
+    "raw": 47,
+    "json": 64,
+    "words": 34
+   }
+  },
+  {
+   "task": "edge2",
+   "group": "edge",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3799,
+   "chars_out": 148,
+   "retried": false,
+   "size": {
+    "raw": 95,
+    "json": 148,
+    "words": 60
+   }
+  },
+  {
+   "task": "edge2",
+   "group": "edge",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 3804,
+   "chars_out": 65,
+   "retried": false,
+   "size": {
+    "raw": 65,
+    "json": 81,
+    "words": 32
+   }
+  },
+  {
+   "task": "edge3",
+   "group": "edge",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 4632,
+   "chars_out": 164,
+   "retried": false,
+   "size": {
+    "raw": 122,
+    "json": 164,
+    "words": 75
+   }
+  },
+  {
+   "task": "edge3",
+   "group": "edge",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 4637,
+   "chars_out": 32,
+   "retried": false,
+   "size": {
+    "raw": 32,
+    "json": 47,
+    "words": 23
+   }
+  },
+  {
+   "task": "edge4",
+   "group": "edge",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 2166,
+   "chars_out": 432,
+   "retried": false,
+   "size": {
+    "raw": 363,
+    "json": 432,
+    "words": 177
+   }
+  },
+  {
+   "task": "edge4",
+   "group": "edge",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 2171,
+   "chars_out": 171,
+   "retried": false,
+   "size": {
+    "raw": 171,
+    "json": 195,
+    "words": 80
+   }
+  },
+  {
+   "task": "edge5",
+   "group": "edge",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29235,
+   "chars_out": 285,
+   "retried": false,
+   "size": {
+    "raw": 242,
+    "json": 285,
+    "words": 79
+   }
+  },
+  {
+   "task": "edge5",
+   "group": "edge",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 29240,
+   "chars_out": 87,
+   "retried": false,
+   "size": {
+    "raw": 87,
+    "json": 103,
+    "words": 37
+   }
+  }
+ ]
+}

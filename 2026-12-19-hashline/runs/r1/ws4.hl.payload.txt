@@ -1,0 +1,3 @@
+[normalize.ts#be6a]
+PUT <23:
++	if (content.length === 0) return { bom: "", text: "" };

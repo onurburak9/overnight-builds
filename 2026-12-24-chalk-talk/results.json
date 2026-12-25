@@ -1,0 +1,189 @@
+{
+ "plays": [
+  {
+   "name": "Rules on this page, exact words",
+   "n": 39,
+   "of": 80,
+   "hi": false
+  },
+  {
+   "name": "Rules, words from speech recognition",
+   "n": 20,
+   "of": 80,
+   "hi": false
+  },
+  {
+   "name": "Claude, exact words",
+   "n": 75,
+   "of": 80,
+   "hi": true
+  },
+  {
+   "name": "Claude, words from speech recognition",
+   "n": 73,
+   "of": 80,
+   "hi": true
+  }
+ ],
+ "joins": [
+  {
+   "name": "Last touch wins",
+   "pct": 21.3,
+   "hi": false
+  },
+  {
+   "name": "Nearest touch in time",
+   "pct": 38.8,
+   "hi": false
+  },
+  {
+   "name": "1st word to 1st touch, 2nd to 2nd",
+   "pct": 66.3,
+   "hi": false
+  },
+  {
+   "name": "Timing engine on this page",
+   "pct": 81.3,
+   "hi": false
+  },
+  {
+   "name": "Claude, touches in order",
+   "pct": 96.3,
+   "hi": true
+  },
+  {
+   "name": "Claude, with exact times",
+   "pct": 100,
+   "hi": true
+  }
+ ],
+ "plays2": [
+  {
+   "name": "Words alone, touches lost",
+   "n": 22,
+   "of": 80,
+   "hi": false
+  },
+  {
+   "name": "Touches listed in order",
+   "n": 75,
+   "of": 80,
+   "hi": true
+  },
+  {
+   "name": "Picture, touches numbered",
+   "n": 73,
+   "of": 80,
+   "hi": false
+  },
+  {
+   "name": "Picture, no numbers",
+   "n": 72,
+   "of": 80,
+   "hi": false
+  }
+ ],
+ "order": [
+  {
+   "name": "Touches listed, shuffled",
+   "n": 17,
+   "of": 40,
+   "hi": false
+  },
+  {
+   "name": "Picture, no numbers",
+   "n": 14,
+   "of": 40,
+   "hi": false
+  },
+  {
+   "name": "Touches listed in order",
+   "n": 40,
+   "of": 40,
+   "hi": true
+  },
+  {
+   "name": "Picture, touches numbered",
+   "n": 40,
+   "of": 40,
+   "hi": true
+  }
+ ],
+ "again": 70,
+ "list2": 71,
+ "glow": {
+  "flash": 25,
+  "stay": 93,
+  "ours": 99
+ },
+ "times": {
+  "diff": -1.3,
+  "lo": -4.2,
+  "hi": 1.3,
+  "n": 240
+ },
+ "pay": [
+  {
+   "name": "Every turn waits",
+   "pct": 100,
+   "hi": false
+  },
+  {
+   "name": "Only after an open word",
+   "pct": 4,
+   "hi": true
+  }
+ ],
+ "cover": [
+  {
+   "name": "Every turn waits",
+   "pct": 100,
+   "hi": false
+  },
+  {
+   "name": "Only after an open word",
+   "pct": 62,
+   "hi": true
+  }
+ ],
+ "cut": [
+  {
+   "name": "Heard in one go",
+   "n": 64,
+   "of": 74,
+   "hi": false
+  },
+  {
+   "name": "Cut in two, with a reply between",
+   "n": 64,
+   "of": 74,
+   "hi": true
+  },
+  {
+   "name": "The same, cut elsewhere",
+   "n": 67,
+   "of": 74,
+   "hi": true
+  }
+ ],
+ "half": [
+  {
+   "name": "Asked a question first",
+   "n": 50,
+   "of": 74,
+   "hi": false
+  },
+  {
+   "name": "Drew a play at once",
+   "n": 24,
+   "of": 74,
+   "hi": true
+  },
+  {
+   "name": "Of those, wrong or incomplete",
+   "n": 10,
+   "of": 74,
+   "hi": true
+  }
+ ]
+}

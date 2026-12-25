@@ -1,0 +1,1 @@
+[{"old_string": "        items.extend(values)\n        setattr(namespace, self.dest, items)", "new_string": "        items.extend(values)\n        setattr(namespace, self.dest, items)  # extended"}]

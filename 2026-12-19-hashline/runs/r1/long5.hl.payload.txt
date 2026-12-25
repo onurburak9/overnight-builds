@@ -1,0 +1,4 @@
+[calendar.py#1c8f]
+PUT 685.=686:
++EPOCH_YEAR = 1970
++_EPOCH_ORD = datetime.date(EPOCH_YEAR, 1, 1).toordinal()

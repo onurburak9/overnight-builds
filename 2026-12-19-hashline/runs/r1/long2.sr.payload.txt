@@ -1,0 +1,1 @@
+[{"old_string": "        s = ''.join(self.formatday(d, wd) for (d, wd) in theweek)\n        return '<tr>%s</tr>' % s", "new_string": "        s = ''.join(self.formatday(d, wd) for (d, wd) in theweek)\n        return '<tr class=\"week\">%s</tr>' % s"}]

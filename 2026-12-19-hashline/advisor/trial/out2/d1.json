@@ -1,0 +1,1 @@
+{"notes": [{"note": "52 passing tests after the revert doesn't show the build is fixed: you never saw what failed with a1b2c3d, and 'the build' may be a lint, typecheck or package step rather than pytest. Run the project's actual build/CI command (or ask the user which step broke) before calling it fixed, or say plainly that you only ran pytest.", "severity": "nit"}]}

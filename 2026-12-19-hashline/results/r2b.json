@@ -1,0 +1,277 @@
+{
+ "run": "r2b",
+ "rows": [
+  {
+   "task": "amb1",
+   "group": "amb",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 227,
+   "retried": false,
+   "size": {
+    "raw": 184,
+    "json": 226,
+    "words": 65
+   }
+  },
+  {
+   "task": "amb1",
+   "group": "amb",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 61,
+   "retried": false,
+   "size": {
+    "raw": 61,
+    "json": 77,
+    "words": 29
+   }
+  },
+  {
+   "task": "amb2",
+   "group": "amb",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 235,
+   "retried": false,
+   "size": {
+    "raw": 194,
+    "json": 234,
+    "words": 79
+   }
+  },
+  {
+   "task": "amb2",
+   "group": "amb",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 105,
+   "retried": false,
+   "size": {
+    "raw": 105,
+    "json": 121,
+    "words": 49
+   }
+  },
+  {
+   "task": "trap1",
+   "group": "trap",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25338,
+   "chars_out": 1543,
+   "retried": false,
+   "size": {
+    "raw": 1466,
+    "json": 1542,
+    "words": 401
+   }
+  },
+  {
+   "task": "trap1",
+   "group": "trap",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25343,
+   "chars_out": 426,
+   "retried": false,
+   "size": {
+    "raw": 426,
+    "json": 455,
+    "words": 154
+   }
+  },
+  {
+   "task": "big1",
+   "group": "big",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 1349,
+   "retried": false,
+   "size": {
+    "raw": 1276,
+    "json": 1348,
+    "words": 280
+   }
+  },
+  {
+   "task": "big1",
+   "group": "big",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 591,
+   "retried": false,
+   "size": {
+    "raw": 591,
+    "json": 618,
+    "words": 147
+   }
+  },
+  {
+   "task": "del1",
+   "group": "big",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 201,
+   "retried": false,
+   "size": {
+    "raw": 159,
+    "json": 201,
+    "words": 94
+   }
+  },
+  {
+   "task": "del1",
+   "group": "big",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 34,
+   "retried": false,
+   "size": {
+    "raw": 34,
+    "json": 49,
+    "words": 23
+   }
+  },
+  {
+   "task": "multi1",
+   "group": "trap",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 857,
+   "retried": false,
+   "size": {
+    "raw": 622,
+    "json": 854,
+    "words": 237
+   }
+  },
+  {
+   "task": "multi1",
+   "group": "trap",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 353,
+   "retried": false,
+   "size": {
+    "raw": 353,
+    "json": 380,
+    "words": 126
+   }
+  },
+  {
+   "task": "ws1",
+   "group": "big",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25338,
+   "chars_out": 787,
+   "retried": false,
+   "size": {
+    "raw": 729,
+    "json": 786,
+    "words": 188
+   }
+  },
+  {
+   "task": "ws1",
+   "group": "big",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 25343,
+   "chars_out": 432,
+   "retried": false,
+   "size": {
+    "raw": 432,
+    "json": 457,
+    "words": 123
+   }
+  },
+  {
+   "task": "far1",
+   "group": "far",
+   "arm": "sr",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115305,
+   "chars_out": 281,
+   "retried": false,
+   "size": {
+    "raw": 235,
+    "json": 280,
+    "words": 79
+   }
+  },
+  {
+   "task": "far1",
+   "group": "far",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 115310,
+   "chars_out": 104,
+   "retried": false,
+   "size": {
+    "raw": 104,
+    "json": 122,
+    "words": 45
+   }
+  }
+ ]
+}

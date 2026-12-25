@@ -1,0 +1,48 @@
+attempt 1/3 failed: status page timed out
+attempt 1/3 failed: status page timed out
+attempt 1/3 failed: status page timed out
+attempt 1/3 failed: status page timed out
+callback task ended early: AgentTask collect_callback_task is cancelled
+callback task ended early: AgentTask collect_callback_task is cancelled
+callback task ended early: AgentTask collect_callback_task is cancelled
+callback task ended early: AgentTask collect_callback_task is cancelled
+   ask_recording_consent ok         survives 
+   book_appointment     flag       LOST 
+   change_payment_method ok         survives 
+   check_refills        -          survives 
+   dispute_charge       ok         survives 
+   file_warranty_claim  ok         survives 
+XX find_specialist      -          LOST [('GenericAgent', ['Cardiology is available no']), ('Desk', ['the agent handoff was inte']), ('Desk', ['the agent handoff was inte']), ('Desk', ['the agent handoff was inte'])]
+   get_account_balance  -          survives 
+   get_order_status     -          survives 
+   get_return_policy    -          survives 
+   get_store_hours      -          survives 
+   get_wait_time        -          survives 
+   list_open_slots      -          survives 
+   refill_prescription  flag       LOST 
+   report_fraud         flag       LOST 
+XX report_lost_package  flag       survives [('ReturnsAgent', ['Carrier shows A-7781 as de']), ('ReturnsAgent', ['Carrier shows A-7781 as de']), ('ReturnsAgent', ['Carrier shows A-7781 as de']), ('ReturnsAgent', ['Carrier shows A-7781 as de'])]
+   report_outage        flag       LOST 
+   request_callback     -          survives 
+XX request_roadside_help flag       survives [('DispatchAgent', ['']), ('DispatchAgent', ['']), ('DispatchAgent', ['']), ('DispatchAgent', [''])]
+   reschedule_appointment ok         survives 
+   schedule_pickup      ok         survives 
+   send_receipt         -          survives 
+   start_return         flag       LOST 
+XX switch_to_spanish    flag       survives [('SpanishAgent', ['']), ('SpanishAgent', ['']), ('SpanishAgent', ['']), ('SpanishAgent', [''])]
+   take_survey          flag       LOST 
+   transfer_to_billing  flag       LOST 
+   transfer_to_claims   ok         survives 
+   transfer_to_hr       -          survives 
+   transfer_to_legal    flag       LOST 
+   transfer_to_manager  ok         survives 
+   transfer_to_nurse_line ok         survives 
+   transfer_to_pharmacy -          survives 
+   transfer_to_reservations flag       LOST 
+   transfer_to_retention flag       LOST 
+   transfer_to_sales    flag       LOST 
+   transfer_to_scheduling ok         survives 
+   transfer_to_tech_support flag       LOST 
+   update_address       ok         survives 
+   upgrade_plan         -          survives 
+   verify_identity      -          survives 

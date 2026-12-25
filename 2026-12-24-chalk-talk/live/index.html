@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Chalk Talk, live</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181d);--ink:light-dark(#10151b,#f2f0ea);--red:#d62b1f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+svg{width:100%;background:#e9b872;border-radius:6px;touch-action:none;cursor:crosshair;user-select:none}
+button{font:inherit;min-height:44px;padding:8px 18px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}#start{background:var(--red);border-color:var(--red);color:#fff}
+input{font:inherit;width:100%;min-height:44px;padding:8px 12px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid #1f4fd8;outline-offset:2px}h1{font-size:28px;line-height:1.1;margin:0 0 8px}#log{list-style:none;padding:0}#log li{margin:6px 0}#log .you{font-weight:600}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<svg id="court" viewBox="-1 -1 52 49" role="application" aria-label="Half court. Touch players and spots while you talk."></svg>
+<section><h1>Touch and talk</h1><p>Say “he screens here, then rolls to there” and touch as you go.</p>
+<p><button id="start">Start</button> <button id="again">Run the play</button></p>
+<form id="typed"><input id="text" aria-label="Type instead of talking" placeholder="Or type it, after touching" autocomplete="off"></form>
+<p id="state" role="status">Not connected.</p><ol id="steps"></ol><ul id="log"></ul></section></main>
+<script type="module">
+import { START, hits } from '/lib/court.js'; import { build, at, total, clean, say } from '/lib/play.js';
+const $ = (i) => document.getElementById(i), C = $('court'), Y = (y) => 47 - y, el = (p, n, a = {}, t) => { const e = document.createElementNS(C.namespaceURI, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; p.append(e); return e; };
+const g = el(C, 'g', { fill: 'none', stroke: '#fff', 'stroke-width': .35 }); el(g, 'rect', { x: 0, y: 0, width: 50, height: 47 }); el(g, 'rect', { x: 17, y: 28, width: 16, height: 19, fill: '#1f4fd8' }); el(g, 'circle', { cx: 25, cy: 28, r: 6 }); el(g, 'path', { d: 'M3 47V33A23.75 23.75 0 0 1 47 33V47' }); el(g, 'circle', { cx: 25, cy: Y(5.25), r: .75, stroke: '#d62b1f' });
+const lines = el(C, 'g', { fill: 'none', stroke: '#10151b', 'stroke-width': .45, 'stroke-linecap': 'round' }), marks = el(C, 'g'), men = {}, layer = el(C, 'g'), nums = el(C, 'g'), ball = el(C, 'circle', { r: .95, fill: '#f57a1f', stroke: '#10151b', 'stroke-width': .2 });
+for (const id in START) { const m = (men[id] = el(layer, 'g')), o = id[0] === 'O'; el(m, 'circle', { r: 1.75, fill: o ? '#d62b1f' : '#fff', stroke: '#10151b', 'stroke-width': .25 }); el(m, 'text', { y: .72, 'text-anchor': 'middle', 'font-size': 2, 'font-weight': 600, fill: o ? '#fff' : '#10151b' }, o ? id[1] : id); }
+let pos = structuredClone(START), beats = [], seq = 0, raf = 0, room = null, ready = false, fresh = true;
+const place = (p, b) => { for (const id in p) men[id].setAttribute('transform', `translate(${p[id][0]} ${Y(p[id][1])})`); ball.setAttribute('cx', b[0] + 1.6); ball.setAttribute('cy', Y(b[1]) - 1.3); }; place(pos, START.O1);
+function draw(steps) { beats = build(steps); pos = beats.length ? beats.at(-1).to : structuredClone(START); $('steps').replaceChildren(...say(steps).map((t) => { const l = document.createElement('li'); l.textContent = t; return l; })); lines.replaceChildren(); for (const b of beats) for (const i of b.items) if (i.a && i.b) el(lines, 'path', { d: `M${i.a[0]} ${Y(i.a[1])}L${i.b[0]} ${Y(i.b[1])}`, ...(/pass|handoff|shoot/.test(i.act) ? { 'stroke-dasharray': '1.1 .9' } : {}) }); clear(); run(); }
+function run() { cancelAnimationFrame(raf); if (!beats.length) return place(pos, pos.O1); const t0 = performance.now(), T = total(beats) + .1, f = () => { const t = matchMedia('(prefers-reduced-motion: reduce)').matches ? T : (performance.now() - t0) / 1000, s = at(beats, t); place(s.pos, s.ball); if (t < T) raf = requestAnimationFrame(f); }; f(); }
+const clear = () => { marks.replaceChildren(); nums.replaceChildren(); }; let n = 0;
+C.addEventListener('pointerdown', (e) => { if (!ready) return ($('state').textContent = room ? 'One moment, the coach is joining.' : 'Press Start first.'); const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(C.getScreenCTM().inverse()), x = Math.min(50, Math.max(0, p.x)), y = Math.min(47, Math.max(0, Y(p.y))); if (fresh) { clear(); n = 0; fresh = false; } n++; cancelAnimationFrame(raf); place(pos, beats.length ? pos[beats.at(-1).after] : pos.O1);
+  el(marks, 'circle', { cx: x, cy: Y(y), r: 2.4, fill: '#ffd23f', opacity: .55 }); el(nums, 'text', { x: x + 2.2, y: Y(y) - 1.6, 'font-size': 2, 'font-weight': 700, fill: '#10151b' }, n);
+  room?.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({ id: crypto.randomUUID(), seq: ++seq, t: performance.now() / 1000, x, y, near: hits([x, y], pos)[0]?.id ?? null })), { reliable: true, topic: 'touch' }); });
+$('again').onclick = run; const line = new Map(), told = (id, who, text) => { let l = line.get(id); if (!l) { l = document.createElement('li'); line.set(id, l); $('log').prepend(l); } l.className = who; l.textContent = text; };
+$('typed').onsubmit = async (e) => { e.preventDefault(); const t = $('text').value.trim(); if (!t) return; if (!ready) return ($('state').textContent = room ? 'One moment, the coach is joining.' : 'Press Start first.'); $('text').value = ''; fresh = true; told(crypto.randomUUID(), 'you', t); await room.localParticipant.sendText(t, { topic: 'lk.chat' }); };
+$('start').onclick = async () => { $('start').disabled = true; $('state').textContent = 'Connecting…'; draw([]); fresh = true; let mic = null; const listen = () => { if (ready && mic) $('state').textContent = mic; }; try {
+  let lk; try { lk = await import('/livekit-client.mjs'); } catch { lk = await import('https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.esm.mjs'); }
+  const { url, token } = await (await fetch('/start', { method: 'POST' })).json(); room = new lk.Room();
+  room.on('dataReceived', (d, who, k, topic) => { if (topic === 'coach') { const m = JSON.parse(new TextDecoder().decode(d)); if (m.ready) { ready = true; listen(); } if (m.problem) $('state').textContent = `The coach had a problem (${m.problem}). The terminal says more.`; return; } if (topic !== 'play') return; try { draw(clean(JSON.parse(new TextDecoder().decode(d)).steps)); } catch {} });
+  room.on('trackSubscribed', (t) => t.kind === 'audio' && document.body.append(t.attach())); room.on('disconnected', () => { $('state').textContent = 'The session ended.'; $('start').disabled = false; room = null; ready = false; });
+  room.registerTextStreamHandler('lk.transcription', async (r, who) => { const id = r.info.attributes?.['lk.segment_id'] ?? r.info.id, track = r.info.attributes?.['lk.transcribed_track_id'], me = !!track && [...room.localParticipant.trackPublications.values()].some((p) => p.trackSid === track); /* the coach sends your words too */ let s = ''; for await (const c of r) { s += c; told(id, me ? 'you' : 'coach', s); } if (me && r.info.attributes?.['lk.transcription_final'] === 'true') fresh = true; });
+  await room.connect(url, token); $('state').textContent = 'Connected. Allow the microphone, or type.'; try { await room.localParticipant.setMicrophoneEnabled(true); mic = 'Listening.'; } catch { mic = 'No microphone, so type instead.'; } listen();
+} catch (e) { $('state').textContent = 'Could not connect. Is run.py still running?'; $('start').disabled = false; room?.disconnect(); room = null; ready = false; } };
+self.live = { get touches() { return n; } };
+</script></body></html>

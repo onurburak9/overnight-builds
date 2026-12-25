@@ -1,0 +1,13 @@
+[argparse.py#a9cc]
+PUT 2650:
++            file = self._out
+PUT 2655:
++            file = self._out
+PUT 2660:
++            file = file or self._err
+PUT 2672:
++            self._print_message(message, self._err)
+PUT 2684:
++        self.print_usage(self._err)
+PUT 2690:
++        self._print_message(_('%(prog)s: warning: %(message)s\n') % args, self._err)
