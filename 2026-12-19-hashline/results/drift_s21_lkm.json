@@ -1,0 +1,45 @@
+{
+ "per_task": 40,
+ "seed": 21,
+ "cases": 120,
+ "clashes": 5,
+ "same_point_inserts": 1,
+ "summary": {
+  "sr_bare": {
+   "correct": 108,
+   "refused_needless": 7,
+   "refused_ok": 4,
+   "clash_written": 1
+  },
+  "sr_stale": {
+   "refused_needless": 115,
+   "refused_ok": 5
+  },
+  "hl_strict": {
+   "refused_needless": 115,
+   "refused_ok": 5
+  },
+  "hl_rebase": {
+   "correct": 111,
+   "refused_ok": 5,
+   "edited_identical_copy": 1,
+   "refused_needless": 3
+  }
+ },
+ "wrong_examples": [
+  {
+   "task": "lkm2",
+   "drift": 8,
+   "arm": "hl_rebase",
+   "clash": null,
+   "outcome": "edited_identical_copy"
+  },
+  {
+   "task": "lkm3",
+   "drift": 7,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  }
+ ]
+}

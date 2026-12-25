@@ -1,0 +1,1 @@
+[{"old_string": "        sentinel = object()\n        result = max(", "new_string": "        sentinel = object()  # marks an empty iterable\n        result = max("}, {"old_string": "order = -n\n", "new_string": "order = -n  # ties keep input order\n", "replace_all": true}]

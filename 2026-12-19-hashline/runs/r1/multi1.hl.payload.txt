@@ -1,0 +1,10 @@
+[colorsys.py#2854]
+PUT 109.=116:
++def _v(m1, m2, h_):
++    h_ = h_ % 1.0
++    if h_ < ONE_SIXTH:
++        return m1 + (m2-m1)*h_*6.0
++    if h_ < 0.5:
++        return m2
++    if h_ < TWO_THIRD:
++        return m1 + (m2-m1)*(TWO_THIRD-h_)*6.0

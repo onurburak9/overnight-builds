@@ -1,0 +1,1 @@
+[{"old_string": "        description = get_raw_function_info(tool).raw_schema.get(\"description\")", "new_string": "        # a raw tool keeps its description inside its JSON schema\n        description = get_raw_function_info(tool).raw_schema.get(\"description\")"}]

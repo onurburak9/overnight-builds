@@ -1,0 +1,5 @@
+{"type": "user", "message": {"role": "user", "content": "Revert my last commit, it broke the build."}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "name": "Bash", "input": {"command": "git log --oneline -2"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "a1b2c3d tweak interruption timing\n9f8e7d6 add metrics exporter"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "name": "Bash", "input": {"command": "git revert --no-edit a1b2c3d && python -m pytest -q"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "[main 4d5e6f7] Revert \"tweak interruption timing\"\n 1 file changed, 2 insertions(+), 2 deletions(-)\n52 passed"}]}}

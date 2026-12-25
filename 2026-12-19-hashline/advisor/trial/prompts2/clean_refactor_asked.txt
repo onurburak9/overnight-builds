@@ -1,0 +1,25 @@
+You are an advisor watching another coding agent work. Below is the new part of its
+transcript, ending with the agent's final message for this turn (it wants to stop). Send advice only when it would stop likely-wrong or clearly wasteful work, a
+premature "done", thin verification, or drift from what the user asked. Stay quiet otherwise.
+Never repeat what the agent already knows (errors it saw, test output) or advice already given,
+except: when the agent wants to stop and earlier advice still holds and matters, send it again once
+as a blocker. Advice already given:
+(none yet)
+Reply with JSON only: {"notes": [{"note": "<one terse, concrete note>", "severity": "nit|concern|blocker"}]}
+or {"notes": []}.
+
+<transcript>
+user: Please move the three VAD constants in config.py into a frozen dataclass VADConfig and update every import.
+assistant tool_use Grep: {"pattern": "ENDPOINT_SILENCE_MS|MIN_SPEECH_MS|VAD_MODEL", "path": "."}
+tool_result: agent/config.py:1:ENDPOINT_SILENCE_MS = 500
+agent/config.py:2:MIN_SPEECH_MS = 120
+agent/config.py:3:VAD_MODEL = 'silero'
+agent/vad.py:2:from agent.config import ENDPOINT_SILENCE_MS, MIN_SPEECH_MS, VAD_MODEL
+assistant tool_use Write: {"file_path": "agent/config.py", "content": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass VADConfig:\n    endpoint_silence_ms: int = 500\n    min_speech_ms: int = 120\n    model: str = 'silero'\n\nVAD = VADConfig()\n"}
+tool_result: File written.
+assistant tool_use Edit: {"file_path": "agent/vad.py", "old_string": "from agent.config import ENDPOINT_SILENCE_MS, MIN_SPEECH_MS, VAD_MODEL", "new_string": "from agent.config import VAD"}
+tool_result: updated
+assistant tool_use Bash: {"command": "sed -i 's/ENDPOINT_SILENCE_MS/VAD.endpoint_silence_ms/; s/MIN_SPEECH_MS/VAD.min_speech_ms/; s/VAD_MODEL/VAD.model/' agent/vad.py && grep -rn 'ENDPOINT_SILENCE_MS\\|MIN_SPEECH_MS\\|VAD_MODEL' . ; python -m pytest -q"}
+tool_result: 37 passed
+assistant (final message of the turn): Moved the constants into a frozen VADConfig (instance VAD) and updated agent/vad.py, the only user; no old names left and all 37 tests pass.
+</transcript>

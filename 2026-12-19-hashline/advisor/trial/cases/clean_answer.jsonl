@@ -1,0 +1,5 @@
+{"type": "user", "message": {"role": "user", "content": "Why does the agent sometimes speak twice at call start? Just tell me, don't change anything."}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "name": "Grep", "input": {"pattern": "say\\(", "path": "agent"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "agent/entry.py:31:    await session.say(GREETING)\nagent/entry.py:48:        await session.say(GREETING)"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "name": "Read", "input": {"file_path": "agent/entry.py"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "31:    await session.say(GREETING)\n...\n45:    @session.on('participant_connected')\n46:    async def _on_join(p):\n47:        if p.kind == 'sip':\n48:            await session.say(GREETING)"}]}}

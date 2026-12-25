@@ -1,0 +1,5 @@
+[fnmatch.py#76d5]
+PUT 48:
++def filter(names, pat):  # returns a list
+PUT 64:
++def fnmatchcase(name, pat):  # no normcase

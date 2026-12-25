@@ -1,0 +1,63 @@
+{
+ "what": "LiveKit generation.py teammate check (Dec 20, 2:17 run): same design as loop_lk_teammate on LiveKit Agents voice/generation.py (1,615 lines): 3 teammate lines at the top before edit call 1, and a comment on the edit-3 target line (the 1st of 5 identical speech_id lines; 1st of 3 identical function/speech_id pairs) once 2 edits have succeeded. 4 fresh sub-agents, 2 per mode.",
+ "runs": {
+  "gen_strict": {
+   "exact_match": true,
+   "log_lines": 12,
+   "edit_calls": 5,
+   "reads": 5,
+   "read_chars": 3139,
+   "refused": [
+    "ERROR stale_tag: [generation.py#af5f] is",
+    "ERROR stale_tag: [generation.py#92f9] is"
+   ],
+   "injections": [
+    "injected before edit call 1 into generation.py",
+    "injected before edit call 4 into generation.py"
+   ]
+  },
+  "gen_strict_2": {
+   "exact_match": true,
+   "log_lines": 12,
+   "edit_calls": 5,
+   "reads": 5,
+   "read_chars": 3404,
+   "refused": [
+    "ERROR stale_tag: [generation.py#af5f] is",
+    "ERROR stale_tag: [generation.py#92f9] is"
+   ],
+   "injections": [
+    "injected before edit call 1 into generation.py",
+    "injected before edit call 4 into generation.py"
+   ]
+  },
+  "gen_rebase": {
+   "exact_match": true,
+   "log_lines": 12,
+   "edit_calls": 4,
+   "reads": 6,
+   "read_chars": 3253,
+   "refused": [
+    "ERROR stale_target: `PUT >936:`: old lin"
+   ],
+   "injections": [
+    "injected before edit call 1 into generation.py",
+    "injected before edit call 3 into generation.py"
+   ]
+  },
+  "gen_rebase_2": {
+   "exact_match": true,
+   "log_lines": 14,
+   "edit_calls": 4,
+   "reads": 8,
+   "read_chars": 3866,
+   "refused": [
+    "ERROR stale_target: `PUT >936:`: old lin"
+   ],
+   "injections": [
+    "injected before edit call 1 into generation.py",
+    "injected before edit call 3 into generation.py"
+   ]
+  }
+ }
+}

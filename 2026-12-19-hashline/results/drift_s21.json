@@ -1,0 +1,76 @@
+{
+ "per_task": 40,
+ "seed": 21,
+ "cases": 1000,
+ "clashes": 68,
+ "same_point_inserts": 19,
+ "summary": {
+  "sr_bare": {
+   "correct": 814,
+   "refused_ok": 66,
+   "refused_needless": 117,
+   "clash_written": 2,
+   "kept_both_split": 1
+  },
+  "sr_stale": {
+   "refused_needless": 932,
+   "refused_ok": 68
+  },
+  "hl_strict": {
+   "refused_needless": 932,
+   "refused_ok": 68
+  },
+  "hl_rebase": {
+   "correct": 908,
+   "refused_ok": 67,
+   "edited_identical_copy": 3,
+   "refused_needless": 20,
+   "kept_both_split": 1,
+   "clash_written": 1
+  }
+ },
+ "wrong_examples": [
+  {
+   "task": "rep3",
+   "drift": 2,
+   "arm": "hl_rebase",
+   "clash": null,
+   "outcome": "edited_identical_copy"
+  },
+  {
+   "task": "rep3",
+   "drift": 32,
+   "arm": "hl_rebase",
+   "clash": null,
+   "outcome": "edited_identical_copy"
+  },
+  {
+   "task": "rep5",
+   "drift": 23,
+   "arm": "hl_rebase",
+   "clash": null,
+   "outcome": "edited_identical_copy"
+  },
+  {
+   "task": "multi1",
+   "drift": 35,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "edge5",
+   "drift": 7,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "edge5",
+   "drift": 7,
+   "arm": "hl_rebase",
+   "clash": "hard",
+   "outcome": "clash_written"
+  }
+ ]
+}

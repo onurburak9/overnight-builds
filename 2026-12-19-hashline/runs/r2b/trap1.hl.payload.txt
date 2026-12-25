@@ -1,0 +1,16 @@
+[heapq.py#cafb]
+PUT 260:
++def _siftup(heap, idx):
+PUT 262.=263:
++    startpos = idx
++    newitem = heap[idx]
+PUT 265:
++    childpos = 2*idx + 1    # leftmost child position
+PUT 272.=275:
++        heap[idx] = heap[childpos]
++        idx = childpos
++        childpos = 2*idx + 1
++    # The leaf at idx is empty now.  Put newitem there, and bubble it up
+PUT 277.=278:
++    heap[idx] = newitem
++    _siftdown(heap, startpos, idx)

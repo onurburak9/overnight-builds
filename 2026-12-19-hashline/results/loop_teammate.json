@@ -1,0 +1,43 @@
+{
+ "what": "Live teammate check on argparse.py: same 3 edits; another writer inserts 3 lines near the top just before edit call 1, and appends '  # teammate note' to the edit-3 target line just before edit call 3 (calls counted, refused ones included). 2 fresh sub-agents per mode.",
+ "runs": {
+  "tm_strict": {
+   "exact_match": true,
+   "edit_calls": 5,
+   "refused": [
+    "ERROR stale_tag: [argparse.py#a9cc] is stale: the file is no",
+    "ERROR stale_tag: [argparse.py#f44a] is stale: the file is no"
+   ],
+   "reads": 5,
+   "read_chars": 1846
+  },
+  "tm_strict_2": {
+   "exact_match": true,
+   "edit_calls": 5,
+   "refused": [
+    "ERROR stale_tag: [argparse.py#a9cc] is stale: the file is no",
+    "ERROR stale_tag: [argparse.py#f44a] is stale: the file is no"
+   ],
+   "reads": 5,
+   "read_chars": 1117
+  },
+  "tm_rebase": {
+   "exact_match": true,
+   "edit_calls": 4,
+   "refused": [
+    "ERROR stale_target: `PUT 2692:`: old line 2692 (`        sel"
+   ],
+   "reads": 8,
+   "read_chars": 1705
+  },
+  "tm_rebase_2": {
+   "exact_match": true,
+   "edit_calls": 4,
+   "refused": [
+    "ERROR stale_target: `PUT 2692:`: old line 2692 (`        sel"
+   ],
+   "reads": 7,
+   "read_chars": 1722
+  }
+ }
+}

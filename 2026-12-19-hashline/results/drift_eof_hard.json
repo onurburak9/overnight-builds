@@ -1,0 +1,29 @@
+{
+ "cases": 24,
+ "task_edits_at_eof": 0,
+ "summary": {
+  "sr_bare": {
+   "correct": 22,
+   "refused_needless": 2
+  },
+  "hl_rebase": {
+   "correct": 24
+  }
+ },
+ "not_correct": [
+  {
+   "task": "multi1",
+   "kind": "copy_last",
+   "arm": "sr_bare",
+   "task_appends_at_eof": false,
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "multi1",
+   "kind": "both",
+   "arm": "sr_bare",
+   "task_appends_at_eof": false,
+   "outcome": "refused_needless"
+  }
+ ]
+}

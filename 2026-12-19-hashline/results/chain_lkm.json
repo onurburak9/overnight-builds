@@ -1,0 +1,157 @@
+{
+ "rows": [
+  {
+   "task": "lkm1",
+   "steps": 2,
+   "arm": "sr",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "lkm1",
+   "steps": 2,
+   "arm": "hl_strict",
+   "outcome": "refused at step 2",
+   "steps_done": 1,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "lkm1",
+   "steps": 2,
+   "arm": "hl_strict_newtag",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "lkm1",
+   "steps": 2,
+   "arm": "hl_strict_reread",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 325902,
+   "moves_lines": false
+  },
+  {
+   "task": "lkm1",
+   "steps": 2,
+   "arm": "hl_rebase",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": false
+  },
+  {
+   "task": "lkm2",
+   "steps": 2,
+   "arm": "sr",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm2",
+   "steps": 2,
+   "arm": "hl_strict",
+   "outcome": "refused at step 2",
+   "steps_done": 1,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm2",
+   "steps": 2,
+   "arm": "hl_strict_newtag",
+   "outcome": "wrong",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm2",
+   "steps": 2,
+   "arm": "hl_strict_reread",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 326147,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm2",
+   "steps": 2,
+   "arm": "hl_rebase",
+   "outcome": "correct",
+   "steps_done": 2,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm3",
+   "steps": 3,
+   "arm": "sr",
+   "outcome": "correct",
+   "steps_done": 3,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm3",
+   "steps": 3,
+   "arm": "hl_strict",
+   "outcome": "refused at step 2",
+   "steps_done": 1,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm3",
+   "steps": 3,
+   "arm": "hl_strict_newtag",
+   "outcome": "wrong",
+   "steps_done": 3,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm3",
+   "steps": 3,
+   "arm": "hl_strict_reread",
+   "outcome": "correct",
+   "steps_done": 3,
+   "extra_read_chars": 652324,
+   "moves_lines": true
+  },
+  {
+   "task": "lkm3",
+   "steps": 3,
+   "arm": "hl_rebase",
+   "outcome": "correct",
+   "steps_done": 3,
+   "extra_read_chars": 0,
+   "moves_lines": true
+  }
+ ],
+ "summary": {
+  "sr": {
+   "correct": 3
+  },
+  "hl_strict": {
+   "refused": 3
+  },
+  "hl_strict_newtag": {
+   "correct": 1,
+   "wrong": 2
+  },
+  "hl_strict_reread": {
+   "correct": 3
+  },
+  "hl_rebase": {
+   "correct": 3
+  }
+ }
+}

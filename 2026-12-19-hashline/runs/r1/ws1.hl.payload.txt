@@ -1,0 +1,9 @@
+[colorsys.py#2854]
+PUT 41.=44:
++    if r == g == b:
++        return (r, 0.0, 0.0)
++    else:
++        y = 0.30*r + 0.59*g + 0.11*b
++        i = 0.74*(r-y) - 0.27*(b-y)
++        q = 0.48*(r-y) + 0.41*(b-y)
++        return (y, i, q)

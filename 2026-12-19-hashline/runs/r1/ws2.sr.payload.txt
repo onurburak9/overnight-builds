@@ -1,0 +1,1 @@
+[{"old_string": "\tcc -o mazeclean mazeclean.c", "new_string": "\tcc -o mazeclean mazeclean.c\n\nclean:\n\trm -f maze mazeclean"}]

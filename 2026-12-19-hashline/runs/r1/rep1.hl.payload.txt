@@ -1,0 +1,3 @@
+[bisect.py#861d]
+PUT 107:
++    return lo  # leftmost insertion point

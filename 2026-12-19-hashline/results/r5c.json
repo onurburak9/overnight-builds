@@ -1,0 +1,56 @@
+{
+ "run": "r5c",
+ "rows": [
+  {
+   "task": "lkm1",
+   "group": "lkm",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 325996,
+   "chars_out": 149,
+   "retried": false,
+   "size": {
+    "raw": 149,
+    "json": 167,
+    "words": 43
+   }
+  },
+  {
+   "task": "lkm2",
+   "group": "lkm",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 325996,
+   "chars_out": 190,
+   "retried": false,
+   "size": {
+    "raw": 190,
+    "json": 214,
+    "words": 71
+   }
+  },
+  {
+   "task": "lkm3",
+   "group": "lkm",
+   "arm": "hl",
+   "first": true,
+   "after_retry": true,
+   "error": "",
+   "silent_wrong": false,
+   "chars_in": 325996,
+   "chars_out": 393,
+   "retried": false,
+   "size": {
+    "raw": 393,
+    "json": 416,
+    "words": 105
+   }
+  }
+ ]
+}

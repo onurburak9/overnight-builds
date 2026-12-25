@@ -1,0 +1,1 @@
+[{"old_string": "        hi = len(a)\n", "new_string": "        hi = len(a)  # search to the end\n", "replace_all": true}]

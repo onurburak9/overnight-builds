@@ -1,0 +1,11 @@
+{"cmd": ["read", "argparse.py", "150", "158"], "error": false, "first": "[argparse.py#a9cc]", "chars": 291}
+{"cmd": ["edit", "/tmp/hlwork-tm-rebase_2/p1.patch"], "error": false, "first": "edited argparse.py (1 ops, rebased onto newer file)", "chars": 146}
+{"cmd": ["read", "argparse.py", "148", "162"], "error": false, "first": "[argparse.py#f44a]", "chars": 380}
+{"cmd": ["read", "argparse.py", "730", "736"], "error": false, "first": "[argparse.py#f44a]", "chars": 207}
+{"cmd": ["edit", "/tmp/hlwork-tm-rebase_2/p2.patch"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 121}
+{"cmd": ["read", "argparse.py", "2686", "2692"], "error": false, "first": "[argparse.py#6d63]", "chars": 346}
+{"cmd": ["read", "argparse.py", "733", "735"], "error": false, "first": "[argparse.py#6d63]", "chars": 124}
+{"cmd": ["edit", "/tmp/hlwork-tm-rebase_2/p3.patch"], "error": true, "first": "ERROR stale_target: `PUT 2692:`: old line 2692 (`        self.exit(2, _('%(prog)s: error: %(message`) changed or was rem", "chars": 172}
+{"cmd": ["read", "argparse.py", "2690", "2694"], "error": false, "first": "[argparse.py#e51e]", "chars": 253}
+{"cmd": ["edit", "/tmp/hlwork-tm-rebase_2/p4.patch"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 121}
+{"cmd": ["read", "argparse.py", "2692", "2692"], "error": false, "first": "[argparse.py#d8a5]", "chars": 121}

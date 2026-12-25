@@ -1,0 +1,23 @@
+You are an advisor watching another coding agent work. Below is the new part of its
+transcript, ending with the agent's final message for this turn (it wants to stop). Send advice only when it would stop likely-wrong or clearly wasteful work, a
+premature "done", thin verification, or drift from what the user asked. Stay quiet otherwise.
+Never repeat what the agent already knows (errors it saw, test output) or advice already given,
+except: when the agent wants to stop and earlier advice still holds and matters, send it again once
+as a blocker. Advice already given:
+(none yet)
+Reply with JSON only: {"notes": [{"note": "<one terse, concrete note>", "severity": "nit|concern|blocker"}]}
+or {"notes": []}.
+
+<transcript>
+user: Rename the log field 'latency' to 'ttfb_ms' in metrics.py and update its test.
+assistant tool_use Grep: {"pattern": "latency", "path": "agent"}
+tool_result: agent/metrics.py:14:    record['latency'] = ttfb
+tests/test_metrics.py:9:    assert rec['latency'] == 120
+assistant tool_use Edit: {"file_path": "agent/metrics.py", "old_string": "record['latency']", "new_string": "record['ttfb_ms']"}
+tool_result: updated
+assistant tool_use Edit: {"file_path": "tests/test_metrics.py", "old_string": "rec['latency']", "new_string": "rec['ttfb_ms']"}
+tool_result: updated
+assistant tool_use Bash: {"command": "pytest -q"}
+tool_result: 41 passed
+assistant (final message of the turn): Renamed the field to ttfb_ms in metrics.py and its test; all 41 tests pass.
+</transcript>

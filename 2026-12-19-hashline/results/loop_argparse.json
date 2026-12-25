@@ -1,0 +1,42 @@
+{
+ "what": "Live loop on argparse.py (2,690 lines): 3 separate edits (insert 2 lines near top, insert 1 line mid, change a line near end), windowed reads + grep allowed, fresh sub-agents, 2 per mode",
+ "runs": {
+  "ap_strict": {
+   "mode": "strict",
+   "exact_match": true,
+   "reads": 7,
+   "read_chars": 850,
+   "edits": 3,
+   "refused": 0,
+   "reread_between_edits": true
+  },
+  "ap_strict_2": {
+   "mode": "strict",
+   "exact_match": true,
+   "reads": 6,
+   "read_chars": 1692,
+   "edits": 3,
+   "refused": 0,
+   "reread_between_edits": true
+  },
+  "ap_rebase": {
+   "mode": "rebase",
+   "exact_match": true,
+   "reads": 6,
+   "read_chars": 944,
+   "edits": 3,
+   "refused": 0,
+   "reread_between_edits": true
+  },
+  "ap_rebase_2": {
+   "mode": "rebase",
+   "exact_match": true,
+   "reads": 6,
+   "read_chars": 898,
+   "edits": 3,
+   "refused": 0,
+   "reread_between_edits": true
+  }
+ },
+ "finding": "All 4 exact. Both rebase agents re-read before each next edit anyway, though the tool said old numbers stay valid. With windowed reads a re-read costs about 100-300 chars, so strict costs about the same as rebase here (850-1,692 vs 898-944 read chars). The 577k re-read cost in the chain trial assumes full-file re-reads."
+}

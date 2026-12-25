@@ -1,0 +1,19 @@
+{
+ "what": "Live loop on LiveKit Agents voice/agent_activity.py (6,518 lines), task lkm3's 3 edits as 3 separate calls, no other writer (Dec 20, 1:17 run). 2 fresh agents, one per mode.",
+ "runs": {
+  "aa_strict": {
+   "exact_match": true,
+   "edit_calls": 3,
+   "reads": 3,
+   "read_chars": 1114,
+   "refused": []
+  },
+  "aa_rebase": {
+   "exact_match": true,
+   "edit_calls": 3,
+   "reads": 3,
+   "read_chars": 839,
+   "refused": []
+  }
+ }
+}

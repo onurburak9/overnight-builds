@@ -1,0 +1,10 @@
+{"cmd": ["read", "argparse.py", "153", "156"], "error": false, "first": "[argparse.py#a9cc]", "chars": 140}
+{"cmd": ["edit", "/tmp/hlwork-ap-strict/p1.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}
+{"cmd": ["read", "argparse.py", "729", "732"], "error": false, "first": "[argparse.py#2a9f]", "chars": 113}
+{"cmd": ["edit", "/tmp/hlwork-ap-strict/p2.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}
+{"cmd": ["read", "argparse.py", "2687", "2690"], "error": false, "first": "[argparse.py#4193]", "chars": 198}
+{"cmd": ["edit", "/tmp/hlwork-ap-strict/p3.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}
+{"cmd": ["read", "argparse.py", "155", "157"], "error": false, "first": "[argparse.py#3026]", "chars": 131}
+{"cmd": ["read", "argparse.py", "730", "731"], "error": false, "first": "[argparse.py#3026]", "chars": 95}
+{"cmd": ["read", "argparse.py", "2690", "2690"], "error": false, "first": "[argparse.py#3026]", "chars": 25}
+{"cmd": ["read", "argparse.py", "2689", "2691"], "error": false, "first": "[argparse.py#3026]", "chars": 148}

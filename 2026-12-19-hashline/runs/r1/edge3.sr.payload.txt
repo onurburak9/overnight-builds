@@ -1,0 +1,1 @@
+[{"old_string": "def hls_to_rgb(h, l, s):\n    if s == 0.0:\n        return l, l, l\n    if l <= 0.5:", "new_string": "def hls_to_rgb(h, l, s):\n    if l <= 0.5:"}]

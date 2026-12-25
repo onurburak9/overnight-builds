@@ -1,0 +1,9 @@
+[normalize.ts#be6a]
+PUT 7:
++	if (lfIndex === -1 || crlfIndex === -1) {
++		return "\n";
++	}
+PUT 43:
++	if (codePoint === 0x2260) return "!==";
+PUT <48:
++/** Trim, then map look-alike Unicode punctuation to ASCII. */

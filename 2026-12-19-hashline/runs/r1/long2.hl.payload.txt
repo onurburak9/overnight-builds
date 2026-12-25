@@ -1,0 +1,3 @@
+[calendar.py#1c8f]
+PUT 490:
++        return '<tr class="week">%s</tr>' % s

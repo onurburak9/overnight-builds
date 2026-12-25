@@ -1,0 +1,7 @@
+[normalize.ts#be6a]
+PUT >24:
++
++/** True when the text holds a UTF-8 BOM. */
++export function hasBom(content: string): boolean {
++	return content.startsWith("\uFEFF");
++}

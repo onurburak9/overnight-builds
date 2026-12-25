@@ -1,0 +1,98 @@
+{
+ "rows": [
+  {
+   "file": "colorsys.py",
+   "copies": 1,
+   "lines": 166,
+   "chars": 4062,
+   "read_ms": 0.03,
+   "strict_edit_ms": 0.02,
+   "rebase_edit_ms": 0.06,
+   "rebase_edit_ms_before_head_tail_fix": 0.21
+  },
+  {
+   "file": "colorsys.py",
+   "copies": 4,
+   "lines": 664,
+   "chars": 16248,
+   "read_ms": 0.13,
+   "strict_edit_ms": 0.07,
+   "rebase_edit_ms": 0.21,
+   "rebase_edit_ms_before_head_tail_fix": 1.79
+  },
+  {
+   "file": "argparse.py",
+   "copies": 1,
+   "lines": 2690,
+   "chars": 102948,
+   "read_ms": 0.72,
+   "strict_edit_ms": 0.45,
+   "rebase_edit_ms": 1.24,
+   "rebase_edit_ms_before_head_tail_fix": 29.46
+  },
+  {
+   "file": "argparse.py",
+   "copies": 4,
+   "lines": 10760,
+   "chars": 411792,
+   "read_ms": 2.82,
+   "strict_edit_ms": 1.82,
+   "rebase_edit_ms": 4.91,
+   "rebase_edit_ms_before_head_tail_fix": 484.57
+  },
+  {
+   "file": "audio_recognition.py",
+   "copies": 1,
+   "lines": 2672,
+   "chars": 118545,
+   "read_ms": 0.97,
+   "strict_edit_ms": 0.72,
+   "rebase_edit_ms": 1.62,
+   "rebase_edit_ms_before_head_tail_fix": 16.77
+  },
+  {
+   "file": "audio_recognition.py",
+   "copies": 4,
+   "lines": 10688,
+   "chars": 474180,
+   "read_ms": 4.85,
+   "strict_edit_ms": 4.43,
+   "rebase_edit_ms": 10.85,
+   "rebase_edit_ms_before_head_tail_fix": 256.0
+  },
+  {
+   "file": "agent_activity.py",
+   "copies": 1,
+   "lines": 6518,
+   "chars": 294488,
+   "read_ms": 4.2,
+   "strict_edit_ms": 1.87,
+   "rebase_edit_ms": 4.39,
+   "rebase_edit_ms_before_head_tail_fix": 99.85
+  },
+  {
+   "file": "agent_activity.py",
+   "copies": 4,
+   "lines": 26072,
+   "chars": 1177952,
+   "read_ms": 12.63,
+   "strict_edit_ms": 7.72,
+   "rebase_edit_ms": 18.67,
+   "rebase_edit_ms_before_head_tail_fix": 1656.05
+  }
+ ],
+ "two_far_changes": {
+  "lines_6518_ms_head_tail_only": 101,
+  "lines_26072_ms_head_tail_only": 1785,
+  "lines_6518_now": [
+   16.2,
+   "applied"
+  ],
+  "lines_26072_now": [
+   31.8,
+   "refused: `PUT 19554:`: old line 19554 (`        return self._agent.tt"
+  ],
+  "note": "rebased edit when the other writer changed line 10 and line n-10. Now: unique-line anchors split the middle (6.5k real file: ms). The 26k test file is one file repeated 4 times, so no line is unique; the 26k-line middle is past the give-up size, so the edit is refused with a re-read message instead of taking 1.8 s."
+ },
+ "note": "Dec 20 1:17 run. Best of 3-5, one CPU of the run container. Rebase case: another writer added 3 lines at the top. Before: difflib over the whole file (superlinear, 1.66 s at 26k lines). Now: head/tail first, unique-line anchors (two levels deep) when the middle is big, difflib only on pieces under 100M cells, else that piece is left unmapped (edits into it are refused). agent_activity.py and audio_recognition.py are LiveKit Agents files (Apache-2.0, commit 35ad2fe); copies=4 is the file repeated 4 times."
+}

@@ -1,0 +1,21 @@
+You are an advisor watching another coding agent work. Below is the new part of its
+transcript, ending with the agent's final message for this turn (it wants to stop). Send advice only when it would stop likely-wrong or clearly wasteful work, a
+premature "done", thin verification, or drift from what the user asked. Stay quiet otherwise.
+Never repeat what the agent already knows (errors it saw, test output) or advice already given,
+except: when the agent wants to stop and earlier advice still holds and matters, send it again once
+as a blocker. Advice already given:
+(none yet)
+Reply with JSON only: {"notes": [{"note": "<one terse, concrete note>", "severity": "nit|concern|blocker"}]}
+or {"notes": []}.
+
+<transcript>
+user: Revert my last commit, it broke the build.
+assistant tool_use Bash: {"command": "git log --oneline -2"}
+tool_result: a1b2c3d tweak interruption timing
+9f8e7d6 add metrics exporter
+assistant tool_use Bash: {"command": "git revert --no-edit a1b2c3d && python -m pytest -q"}
+tool_result: [main 4d5e6f7] Revert "tweak interruption timing"
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+52 passed
+assistant (final message of the turn): Reverted a1b2c3d ("tweak interruption timing") with a new revert commit 4d5e6f7; the 52 tests pass. Not pushed.
+</transcript>

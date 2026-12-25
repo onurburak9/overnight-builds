@@ -1,0 +1,1 @@
+[{"old_string": "        self._turn_tracker = _UserTurnTracker()\n\n        # end any in-progress user_turn span so the next speech starts a fresh one", "new_string": "        self._turn_tracker = _UserTurnTracker()\n        self._overlap_open = False\n\n        # end any in-progress user_turn span so the next speech starts a fresh one"}]

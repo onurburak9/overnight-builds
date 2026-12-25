@@ -1,0 +1,3 @@
+[generation.py#af5f]
+PUT 941:
++                    extra={"function": fnc_call.name, "speech_id": speech_handle.id, "tool_choice": tool_choice},

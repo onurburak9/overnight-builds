@@ -1,0 +1,10 @@
+{"cmd": ["read", "argparse.py", "150", "158"], "error": false, "first": "[argparse.py#a9cc]", "chars": 291}
+{"cmd": ["edit", "/tmp/hlwork-tm-strict/p1.txt"], "error": true, "first": "ERROR stale_tag: [argparse.py#a9cc] is stale: the file is now #cba2; re-read it and edit again", "chars": 94}
+{"cmd": ["read", "argparse.py", "150", "160"], "error": false, "first": "[argparse.py#cba2]", "chars": 253}
+{"cmd": ["edit", "/tmp/hlwork-tm-strict/p1.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}
+{"cmd": ["read", "argparse.py", "731", "736"], "error": false, "first": "[argparse.py#f44a]", "chars": 179}
+{"cmd": ["edit", "/tmp/hlwork-tm-strict/p2.txt"], "error": true, "first": "ERROR stale_tag: [argparse.py#f44a] is stale: the file is now #d2de; re-read it and edit again", "chars": 94}
+{"cmd": ["read", "argparse.py", "728", "742"], "error": false, "first": "[argparse.py#d2de]", "chars": 534}
+{"cmd": ["edit", "/tmp/hlwork-tm-strict/p2.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}
+{"cmd": ["read", "argparse.py", "2680", "2694"], "error": false, "first": "[argparse.py#e51e]", "chars": 589}
+{"cmd": ["edit", "/tmp/hlwork-tm-strict/p3.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}

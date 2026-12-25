@@ -1,0 +1,1 @@
+[{"old_string": "    \"\"\"Unrelated but handy function to calculate Unix timestamp from GMT.\"\"\"", "new_string": "    \"\"\"Return the Unix timestamp for a UTC time tuple (inverse of time.gmtime).\"\"\""}]

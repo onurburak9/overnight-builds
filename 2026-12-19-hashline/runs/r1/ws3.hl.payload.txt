@@ -1,0 +1,3 @@
+[maze.mk#2f3f]
+PUT 4:
++	cc -O2 -o maze mazeansi.c

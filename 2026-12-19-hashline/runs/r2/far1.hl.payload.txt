@@ -1,0 +1,5 @@
+[argparse.py#a9cc]
+PUT >2642:
++
++    def _get_width(self):
++        return self._get_formatter()._width

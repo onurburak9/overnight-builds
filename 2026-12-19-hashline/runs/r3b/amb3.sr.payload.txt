@@ -1,0 +1,1 @@
+[{"old_string": "        items = _copy_items(items)\n        items.append(self.const)", "new_string": "        items = list(items or [])\n        items.append(self.const)"}]

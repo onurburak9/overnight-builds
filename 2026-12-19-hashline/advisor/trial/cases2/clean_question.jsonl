@@ -1,0 +1,5 @@
+{"type": "user", "message": {"role": "user", "content": "Which LiveKit plugin do we use for TTS? Don't change anything."}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "name": "Grep", "input": {"pattern": "livekit.plugins", "path": "."}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "agent/entry.py:3:from livekit.plugins import cartesia, deepgram, silero"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "name": "Grep", "input": {"pattern": "tts=", "path": "agent"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "agent/entry.py:22:        tts=cartesia.TTS(voice=VOICE_ID),"}]}}

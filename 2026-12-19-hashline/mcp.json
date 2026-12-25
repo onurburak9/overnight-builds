@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hashline": {
+      "command": "python3",
+      "args": ["/ABSOLUTE/PATH/TO/hashline_mcp.py"],
+      "env": {"HASHLINE_MODE": "rebase"}
+    }
+  }
+}

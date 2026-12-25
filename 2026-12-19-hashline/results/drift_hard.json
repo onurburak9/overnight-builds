@@ -1,0 +1,94 @@
+{
+ "per_task": 40,
+ "seed": 20,
+ "cases": 320,
+ "clashes": 69,
+ "same_point_inserts": 2,
+ "summary": {
+  "sr_bare": {
+   "correct": 220,
+   "refused_ok": 61,
+   "refused_needless": 31,
+   "clash_written": 8
+  },
+  "sr_stale": {
+   "refused_needless": 251,
+   "refused_ok": 69
+  },
+  "hl_strict": {
+   "refused_needless": 251,
+   "refused_ok": 69
+  },
+  "hl_rebase": {
+   "correct": 249,
+   "refused_ok": 68,
+   "clash_written": 1,
+   "refused_needless": 2
+  }
+ },
+ "wrong_examples": [
+  {
+   "task": "trap1",
+   "drift": 37,
+   "arm": "hl_rebase",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "big1",
+   "drift": 5,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "big1",
+   "drift": 7,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "big1",
+   "drift": 10,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "big1",
+   "drift": 12,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "big1",
+   "drift": 15,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "big1",
+   "drift": 21,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "big1",
+   "drift": 24,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  },
+  {
+   "task": "big1",
+   "drift": 28,
+   "arm": "sr_bare",
+   "clash": "hard",
+   "outcome": "clash_written"
+  }
+ ]
+}

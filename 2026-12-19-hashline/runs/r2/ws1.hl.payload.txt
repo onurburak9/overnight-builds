@@ -1,0 +1,12 @@
+[heapq.py#cafb]
+PUT 266.=274:
++    if endpos > 1:
++        while childpos < endpos:
++            # Set childpos to index of smaller child.
++            rightpos = childpos + 1
++            if rightpos < endpos and not heap[childpos] < heap[rightpos]:
++                childpos = rightpos
++            # Move the smaller child up.
++            heap[pos] = heap[childpos]
++            pos = childpos
++            childpos = 2*pos + 1

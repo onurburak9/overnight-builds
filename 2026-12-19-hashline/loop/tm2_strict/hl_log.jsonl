@@ -1,0 +1,12 @@
+{"cmd": ["read", "argparse.py", "150", "158"], "error": false, "first": "[argparse.py#a9cc]", "chars": 291}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 1 into argparse.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-tm2_strict/p1.txt"], "error": true, "first": "ERROR stale_tag: [argparse.py#a9cc] is stale: the file is now #cba2; re-read it and edit again", "chars": 94}
+{"cmd": ["read", "argparse.py", "148", "160"], "error": false, "first": "[argparse.py#cba2]", "chars": 301}
+{"cmd": ["edit", "/tmp/hlwork-tm2_strict/p1.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}
+{"cmd": ["read", "argparse.py", "730", "736"], "error": false, "first": "[argparse.py#f44a]", "chars": 207}
+{"cmd": ["edit", "/tmp/hlwork-tm2_strict/p2.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}
+{"cmd": ["read", "argparse.py", "2680", "2695"], "error": false, "first": "[argparse.py#6d63]", "chars": 632}
+{"cmd": ["inject"], "error": false, "first": "injected before edit call 4 into argparse.py", "chars": 0}
+{"cmd": ["edit", "/tmp/hlwork-tm2_strict/p3.txt"], "error": true, "first": "ERROR stale_tag: [argparse.py#6d63] is stale: the file is now #e51e; re-read it and edit again", "chars": 94}
+{"cmd": ["read", "argparse.py", "2688", "2694"], "error": false, "first": "[argparse.py#e51e]", "chars": 325}
+{"cmd": ["edit", "/tmp/hlwork-tm2_strict/p3.txt"], "error": false, "first": "edited argparse.py (1 ops)", "chars": 90}

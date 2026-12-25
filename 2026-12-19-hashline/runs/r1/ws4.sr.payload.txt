@@ -1,0 +1,1 @@
+[{"old_string": "export function stripBom(content: string): { bom: string; text: string } {\n", "new_string": "export function stripBom(content: string): { bom: string; text: string } {\n\tif (content.length === 0) return { bom: \"\", text: \"\" };\n"}]

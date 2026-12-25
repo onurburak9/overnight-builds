@@ -1,0 +1,3 @@
+[generation.py#af5f]
+PUT 1574:
++            heard=f'They heard up to: "{tail}"' if tail else "They heard none of that reply yet.",

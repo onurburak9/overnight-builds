@@ -1,0 +1,1 @@
+[{"old_string": "def fnmatchcase(name, pat):\n", "new_string": "def fnmatchcase(name, pat):  # no normcase\n"}, {"old_string": "def filter(names, pat):\n", "new_string": "def filter(names, pat):  # returns a list\n"}]

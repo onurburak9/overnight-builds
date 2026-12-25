@@ -1,0 +1,43 @@
+{
+ "cases": 75,
+ "task_edits_at_eof": 6,
+ "summary": {
+  "sr_bare": {
+   "correct": 71,
+   "refused_needless": 4
+  },
+  "hl_rebase": {
+   "correct": 75
+  }
+ },
+ "not_correct": [
+  {
+   "task": "ws2",
+   "kind": "copy_last",
+   "arm": "sr_bare",
+   "task_appends_at_eof": true,
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "ws2",
+   "kind": "both",
+   "arm": "sr_bare",
+   "task_appends_at_eof": true,
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "edge1",
+   "kind": "copy_last",
+   "arm": "sr_bare",
+   "task_appends_at_eof": true,
+   "outcome": "refused_needless"
+  },
+  {
+   "task": "edge1",
+   "kind": "both",
+   "arm": "sr_bare",
+   "task_appends_at_eof": true,
+   "outcome": "refused_needless"
+  }
+ ]
+}
