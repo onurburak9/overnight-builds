@@ -1,0 +1,3 @@
+// node bench/by_eye.js : what the notes say about 24 drawings made by eye by three sub-agents (a student, a beginner, an illustrator told to push the gesture)
+const Read = require("../read.js"), V = Object.fromEntries(require("./views_now.js").map(v => [v.id, v]));
+for (const s of [60, 120, 300]) { let q = 0; for (const d of require("./by_eye.json")) { const v = V[d.view], n = Read.notes(v.points, d.marks, v.support, s); if (n.next.key === "clear") q++; if (s !== 120) console.log(s, d.id.padEnd(20), (n.next.key + " " + (n.next.kind || "") + " " + (n.next.err || 0).toFixed(1)).padEnd(24), n.next.say.slice(0, 110), "| KEEP", n.keep?.say); } console.log(s, "silent", q, "of 24"); }

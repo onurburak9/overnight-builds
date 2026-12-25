@@ -11,6 +11,7 @@ of runs live on the `ops` branch.
 
 ## Nights
 
+- **2026-12-23** · [Life Room](2026-12-23-life-room/): a timed life-drawing page with 136 motion-capture poses. It reads your drawing from the screen or a photo of the paper and names one thing that held and one to try. With 53 tests.
 - **2026-12-22** · [Blind Spots](2026-12-22-blind-spots/): 39 planted bugs in a LiveKit booking agent against six kinds of checks: the usual three catch 21 of the 30 that a caller set off. Also why "okay, thanks" cancels a handoff, and a linter that finds such tools.
 - **2026-12-20** · [Handoff Lab](2026-12-20-handoff-lab/): a model of a warm call transfer in which every order of events is checked. LiveKit's defaults bridge 36% of simulated calls, ten more guards 68% with no rule broken. With 126 tests.
 - **2026-12-19** · [Hashline for Claude Code](2026-12-19-hashline/): oh-my-pi's line-number edits as an MCP server for Claude Code, measured against its own text edits: 51 of 52 tasks right first time, with about half as much written. With an advisor hook and 143 tests.
