@@ -1,0 +1,6 @@
+// node eval/two_songs.js DIR : takes of two songs in one pile. Are they told apart? And the waits every take shares: how many per 3 minutes, and how many sit on a place where both takes had something planted?
+const TT = require('../src/engine.js'), { read } = require('./wav.js'), fs = require('fs'), d = process.argv[2], R = JSON.parse(fs.readFileSync(d + '/truth.json')); let ok = 0, old = 0, n = 0, sh = 0, on = 0, min = 0, each = [];
+const F = R.map(r => r.takes.map((_, k) => TT.features(read(`${d}/${String(r.id).padStart(2, '0')}${k}.wav`))));
+for (let a = 0; a < R.length; a++) { const b = (a + 1) % R.length, A = [...F[a], ...F[b]], G = TT.songs(A).map(g => g.join('')).sort().join(' '), w = [F[a].map((_, i) => i).join(''), F[b].map((_, i) => i + F[a].length).join('')].sort().join(' '); n++; ok += G === w; if (G !== w) each.push(R[a].id + '+' + R[b].id + ': ' + G);
+  const S = TT.summary(F[a]); min += F[a][0].dur / 60; if (S.spots) for (const s of S.spots.filter(s => s.shared)) { sh++; on += s.items.some(e => R[a].takes[e.take].events.some(x => Math.abs(x.at - e.at) < 2.5 || Math.abs((x.resume || 1e9) - e.at) < 2.5)); } }
+console.log(d, `two songs told apart ${ok}/${n}`, each.join('; '), `| shared waits ${sh} (${(sh / min * 3).toFixed(1)} per 3 min), ${on} at a planted place`);

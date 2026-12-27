@@ -1,0 +1,7 @@
+// node eval/sections.js SET... : one take of the whole song, and two others that hold only the first half and only the second half. One song? Marks right?
+// Then the same three with a take of another song added: is that one still kept apart? ENGINE= another engine.js.
+const TT = require(process.env.ENGINE || '../src/engine.js'), { read } = require('./wav.js'), fs = require('fs'), SR = TT.SR, N = { songs: 0, together: 0, right: 0, wrong: 0, apart: 0 }, near = (e, x) => e.at > x.at - 2.5 && e.at < (x.resume || x.at + (x.len || 0)) + 2.5;
+for (const d of process.argv.slice(2)) { const R = JSON.parse(fs.readFileSync(d + '/truth.json')), X = R.map(r => [0, 1].map(k => read(`${d}/${String(r.id).padStart(2, '0')}${k}.wav`)));
+  R.forEach((r, i) => { const h = X[i][1].length / 2 | 0, w = TT.features(X[i][0]), F = [TT.features(X[i][1].slice(0, h)), TT.features(X[i][1].slice(h)), w], G = TT.songs(F), o = TT.features(X[(i + 1) % R.length][0]), H = TT.songs([...F, o]); N.songs++; if (G.length === 1) N.together++; if (H.some(g => g.length === 1 && g[0] === 3)) N.apart++; const S = TT.summary(F); if (S.different) return;
+    for (const e of S.spots.filter(s => !s.shared && !s.doubt).flatMap(s => s.items)) { if (S.odd.includes(e.take)) continue; const t = r.takes[e.take === 2 ? 0 : 1], y = { at: e.at + (e.take === 1 ? h / SR : 0) }; t.events.some(x => near(y, x)) ? N.right++ : N.wrong++; } }); }
+console.log(JSON.stringify(N));

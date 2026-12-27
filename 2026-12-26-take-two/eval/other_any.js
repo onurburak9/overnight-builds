@@ -1,0 +1,3 @@
+// node eval/other_any.js SETS : the same check as other_song.js, with moves of the pitch allowed. How often is another song let through?
+const TT = require('../src/engine.js'), { read } = require('./wav.js'), S = []; for (const d of process.argv[2].split(',')) for (let i = 0; i < 6; i++) S.push([0, 1].map(k => TT.features(read(`/tmp/t/${d}/0${i}${k}.wav`))));
+let same = 0, thr = 0, n = 0, mv = 0; const diff = (a, b) => TT.summary([a, b]).different; S.forEach((s, i) => { same += !diff(s[0], s[1]); for (const j of [1, 2, 5]) { n++; const b = S[(i + j) % S.length][1]; if (!diff(s[0], b)) { thr++; if (TT.compareAny(s[0], b).moved) mv++; } } }); console.log(`same song kept ${same}/${S.length}, another song let through ${thr}/${n}, of those by a move ${mv}`);

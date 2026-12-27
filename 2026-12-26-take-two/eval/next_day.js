@@ -1,0 +1,15 @@
+// node eval/next_day.js OUTDIR SET... : is the answer about a practised place right? Takes 1 and 2 go in, every marked place counts as practised, take 3 goes in, and what the page says about each place is held against what was planted there.
+const pp = require(process.env.PP || '/tmp/pp/node_modules/puppeteer'), http = require('http'), fs = require('fs'), path = require('path'), [, , dir, ...sets] = process.argv, type = { html: 'text/html', js: 'text/javascript' }, wait = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(dir, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': type[f.split('.').pop()] || '' }); r.end(fs.readFileSync(f)); }).listen(0);
+  const N = { 'marked, planted': 0, 'marked, nothing planted': 0, 'not marked, planted': 0, 'not marked, nothing planted': 0, 'said as unsure': 0, 'part not played': 0, 'no answer': 0 }, odd = [];
+  await Promise.all(sets.map(async d => { const b = await pp.launch({ args: ['--no-sandbox'] });
+    for (const r of JSON.parse(fs.readFileSync(d + '/truth.json'))) { const c = await b.createBrowserContext(), p = await c.newPage(), id = String(r.id).padStart(2, '0'); await p.goto(`http://localhost:${srv.address().port}/`);
+      const add = async (...f) => { await (await p.$('#add')).uploadFile(...f); await wait(300); await p.waitForFunction('!TTpage.busy && TTpage.sum && !document.getElementById("note").textContent', { timeout: 30000 }); };
+      await p.waitForFunction('TTpage.takes.length', { timeout: 20000 }); await add(`${d}/${id}0.wav`, `${d}/${id}1.wav`);
+      const P = await p.evaluate(() => { if (TTpage.sum.different) return []; TTpage.done = []; return TTpage.sum.spots.filter(s => !s.shared).map(s => { TTtest.practised(s, .75); return s.items.map(e => [e.take, e.at]); }); }); await add(`${d}/${id}2.wav`);
+      const A = await p.evaluate(() => { const S = TTpage, all = S.done; const o = all.map(m => { S.done = [m]; const a = TTtest.answers()[0] || '', q = a ? TTtest.toTake(S.used.length - 1, TTtest.songOf(m)) : 0; return [a, q]; }); S.done = all; return o; });
+      A.forEach(([a, q], i) => { if (!a) { N['no answer']++; return; } if (/doesn’t have/.test(a)) { N['part not played']++; return; } if (/may still/.test(a)) { N['said as unsure']++; return; } const T = r.takes[2].events, near = e => Math.abs(e.at - q) < 3 || Math.abs((e.resume || e.at) - q) < 3 || e.kind === 'restart' && q > e.at - e.back - 2 && q < (e.resume || e.at) + e.back + 1; const said = !/Nothing is marked/.test(a), there = T.some(near), k = (said ? 'marked, ' : 'not marked, ') + (there ? 'planted' : 'nothing planted'); N[k]++; if (said !== there) odd.push(`${d} ${id} place ${JSON.stringify(P[i])} -> ${q.toFixed(1)} "${a}" planted ${T.map(e => e.kind[0] + e.at.toFixed(1) + '/' + (e.len || e.back).toFixed(1))}`); });
+      await c.close(); } await b.close(); }));
+  console.log(N); if (process.env.V) console.log(odd.join('\n')); srv.close();
+})().catch(e => { console.error(e); process.exit(1); });

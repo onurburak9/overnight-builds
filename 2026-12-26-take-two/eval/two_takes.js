@@ -1,0 +1,5 @@
+// node eval/two_takes.js SET... : two takes only (real acoustic guitar from acoustic.py). Planted waits and restarts found, and marks where nothing was planted.
+const TT = require('../src/engine.js'), { read } = require('./wav.js'), fs = require('fs'); Object.assign(TT.OPT, JSON.parse(process.env.TTO || '{}')); const N = { break: [0, 0], restart: [0, 0] }; let no = 0, min = 0;
+for (const d of process.argv.slice(2)) for (const r of JSON.parse(fs.readFileSync(d + '/truth.json'))) { const F = [0, 1].map(k => TT.features(read(`${d}/${String(r.id).padStart(2, '0')}${k}.wav`))), E = TT.compareAny(F[0], F[1]).ev; min += (F[0].dur + F[1].dur) / 60;
+  const near = (e, x) => e.at > x.at - 2.5 && e.at < (x.resume || x.at + (x.len || 0)) + 2.5; r.takes.forEach((t, k) => t.events.forEach(x => { if (x.back < 1.5) return; N[x.kind][1]++; N[x.kind][0] += E.some(e => e.take === k && e.kind === (x.kind === 'break' ? 'longer' : 'restart') && near(e, x)); })); no += E.filter(e => !r.takes[e.take].events.some(x => near(e, x))).length; }
+console.log(JSON.stringify(N), 'other marks', no, 'in', min.toFixed(0), 'min');

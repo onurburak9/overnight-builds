@@ -1,0 +1,23 @@
+# Review
+## Outside review, 11:55 PM (sub-agent: hobby guitarist on a phone, then front-end engineer). 12 findings, all reproduced but two.
+Fixed, with a browser check for each of 1 to 6 in tests/races.js:
+1. A file added while the example loads locked the page. 2. So did removing a take while it was being read. 3. Picture and take list disagreed while work ran. 4. "Lining up" could stick. 5. Practice started after Stop, or looped another place. 6. Stale buttons threw errors.
+Fixed: 7. Same place, other take now follows the music playing. 8. Unreadable pressed button. 9. One clock, the song's. 10. Practice says it loops a take that runs straight through. 11. Seek slider, focus kept, text scales. 12. Key for marks, plainer wording.
+Fixed later the same run: while a loop plays, "Same place, other take" loops the other take, yours included (10).
+
+## Second outside review, 12:50 AM (sub-agent). 12 findings, all reproduced, all fixed with checks in tests/second.js
+1. One unreadable kept take locked out all the others. 2. Two taps on Record left the microphone on. 3. Speed shown was not the speed playing. 4. "Meant" hid a new, different thing at the same place. 5. "Meant" was forgotten where a take goes back. 6. Two tabs undid each other's answers. 7. Quick switching between example and own takes mixed them (only with slow reads). 8. With storage blocked, the example wiped the takes. 9. An answer could stick to another recording. 10. Keyboard focus lost. 11. A bad first file left "Listening" for good. 12. Wording and phone flow.
+Not tested: a real phone, Safari, a real microphone, a really full disk.
+
+## Third outside review, 2:25 AM (sub-agent, as a guitarist with 20 minutes in the evening). 8 findings on use, not bugs
+Done: 1. A second song in the pile wrecked the first one: takes are now grouped by song, the newest take's song is shown, "Show this song" for the rest. 2. A wait at the same place in both takes vanished: now listed apart. 3. No word on where to start: "Start with 0:45", and what the newest take still has comes first. 4. No answer the next day: practised places and their speed are remembered, and the new take answers for them. 5. No next step after practising: now said. 6. The loop had no breath: 1.5 s of quiet, and it starts 3 s before. 7. First screen: plainer intro, the slider shows only for the keyboard, "Same place, other take" waits until there is a place. 8. Plainer words, "It's on purpose", and Remove has "Put it back".
+Not done: a name per song. The "longest run with nothing marked" sentence stayed, second and shorter. Record isn't repeated next to the loop.
+
+## Fourth outside review, 3:38 AM (sub-agent, front-end engineer who knows iPhones). 8 findings, all fixed, checks in tests/third.js
+1. The screen could go dark while playing along or recording, which stops both: the page asks for the screen to stay on, and if the microphone is taken away it keeps what there was and says so. 2. A recording was lost if it couldn't be read: kept first now, and written down every 5 s while it runs. 3. A dropped store connection made every later save and Remove fail: opened again. 4. All kept recordings were loaded at once at the start: one at a time, and of a video only the sound is kept. 5. A climbing loop left the speed at 100%: it goes back to where it started. 6. Seeking piled up drawing loops. 7. The microphone stayed on when the recorder failed to start. 8. A second full copy when playing a long take.
+Checked and fine there: starting sound inside the tap, switching marks or takes and recording while a loop climbs, the 16-bit storage.
+Still not tested: a real iPhone. The screen, silent switch and microphone parts are written from how the browser says they work, and checked with stand-ins.
+
+## Fifth look, 4:25 AM (sub-agent, as someone seeing the page for the first time). 9 findings, all reproduced; checks in tests/fourth.js
+Fixed: 1. Practice and "Same place, other take" used a take that doesn't have the place. 2. A part of the song was drawn full length, with a stretch that ran backwards ("1:01 to 0:43"). 3. A part was called another song, or given marks that weren't there: now compared with just its stretch. 5. The same file twice counted as two takes. 6. "Nothing marked in take 2" above a wait every take has: reworded. 7. The main button nearly vanished in the dark. 8. A long name made the phone page scroll sideways after Remove. 9. Text in the picture didn't grow with the text size, and the playhead ran through the take numbers.
+Not fixed: 4. One riff song (u1/0) gets four or five wrong marks. Calling a place doubtful when every take is marked there in different ways was tried and taken out: it hid a real wait in the evening test.
