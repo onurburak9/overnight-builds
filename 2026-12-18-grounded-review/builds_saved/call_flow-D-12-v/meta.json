@@ -1,0 +1,21 @@
+{
+ "task": "call_flow",
+ "pipeline": "D",
+ "rep": 12,
+ "stages": {
+  "solo": {
+   "start": 1797578783.1171682,
+   "end": 1797579262.143242
+  },
+  "greview": {
+   "start": 1797579385.7646995,
+   "end": 1797579839.09889
+  },
+  "gfix": {
+   "start": 1797579839.1510458,
+   "end": 1797580348.2587895
+  }
+ },
+ "mode": "brief",
+ "solo_from": "call_flow-C-12-v"
+}

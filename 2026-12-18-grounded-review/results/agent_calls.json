@@ -1,0 +1,10 @@
+{
+ "note": "Per agent call duration (ms) and sub-agent tokens as reported by the Agent tool, for pairs 21-30 (exact). Pairs 1-20 are given only as ranges, written down during the run. Stages of many builds ran in parallel, so meta.json stage times are round wall times, not per-agent times.",
+ "ranges_pairs_1_20": {"solo_s": "about 230-300", "review_s": "about 148-290 (both kinds)", "usual_fix_s": "about 145-312", "grounded_fix_s": "about 43-110", "tokens_per_agent": "about 175k-213k"},
+ "pairs_21_30": {
+  "C_fix": {"21": [121618,195608], "22": [350234,212726], "23": [250113,210477], "24": [180904,200362], "25": [176875,202216], "26": [166940,201179], "27": [230847,207967], "28": [170135,201914], "29": [215929,206885], "30": [161931,202810]},
+  "D_greview": {"23": [188210,198282], "24": [196819,201056], "25": [139032,192128], "26": [186567,198499], "27": [320814,202593], "28": [188495,198558], "29": [176853,199918], "30": [155370,194637]},
+  "D_gfix": {"21": [40189,184641], "22": [46738,186440], "23": [90885,190184], "24": [50676,185188], "25": [49681,186617], "26": [38528,176831], "27": [52450,186164], "28": [55442,188684], "29": [76228,191954], "30": [29537,174666]},
+  "format": "[duration_ms, subagent_tokens]"
+ }
+}

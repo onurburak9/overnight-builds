@@ -1,0 +1,1700 @@
+{
+ "task": "call_flow",
+ "build": "call_flow-C-16-v",
+ "passed": 152,
+ "total": 243,
+ "rate": 0.6255,
+ "by_clause": {
+  "A1": {
+   "passed": 3,
+   "total": 3
+  },
+  "A3": {
+   "passed": 7,
+   "total": 7
+  },
+  "B1": {
+   "passed": 1,
+   "total": 4
+  },
+  "B2": {
+   "passed": 2,
+   "total": 2
+  },
+  "D1": {
+   "passed": 1,
+   "total": 1
+  },
+  "D2": {
+   "passed": 2,
+   "total": 2
+  },
+  "D3": {
+   "passed": 1,
+   "total": 1
+  },
+  "D4": {
+   "passed": 2,
+   "total": 2
+  },
+  "D5": {
+   "passed": 0,
+   "total": 1
+  },
+  "D6": {
+   "passed": 5,
+   "total": 6
+  },
+  "D7": {
+   "passed": 1,
+   "total": 1
+  },
+  "H1": {
+   "passed": 0,
+   "total": 1
+  },
+  "H2": {
+   "passed": 5,
+   "total": 5
+  },
+  "H3": {
+   "passed": 2,
+   "total": 3
+  },
+  "H4": {
+   "passed": 0,
+   "total": 1
+  },
+  "K3": {
+   "passed": 2,
+   "total": 3
+  },
+  "K4": {
+   "passed": 3,
+   "total": 3
+  },
+  "K5": {
+   "passed": 0,
+   "total": 1
+  },
+  "L1": {
+   "passed": 2,
+   "total": 2
+  },
+  "L2": {
+   "passed": 38,
+   "total": 40
+  },
+  "L3": {
+   "passed": 2,
+   "total": 2
+  },
+  "M1": {
+   "passed": 3,
+   "total": 27
+  },
+  "M2": {
+   "passed": 4,
+   "total": 8
+  },
+  "M3": {
+   "passed": 1,
+   "total": 1
+  },
+  "M4": {
+   "passed": 4,
+   "total": 7
+  },
+  "M5": {
+   "passed": 0,
+   "total": 1
+  },
+  "M6": {
+   "passed": 1,
+   "total": 2
+  },
+  "M7": {
+   "passed": 0,
+   "total": 2
+  },
+  "M8": {
+   "passed": 2,
+   "total": 3
+  },
+  "N1": {
+   "passed": 3,
+   "total": 3
+  },
+  "N2": {
+   "passed": 0,
+   "total": 4
+  },
+  "N3": {
+   "passed": 1,
+   "total": 3
+  },
+  "N4": {
+   "passed": 0,
+   "total": 2
+  },
+  "O1": {
+   "passed": 5,
+   "total": 7
+  },
+  "P1": {
+   "passed": 1,
+   "total": 1
+  },
+  "P2": {
+   "passed": 13,
+   "total": 13
+  },
+  "P3": {
+   "passed": 3,
+   "total": 6
+  },
+  "P4": {
+   "passed": 2,
+   "total": 5
+  },
+  "P5": {
+   "passed": 0,
+   "total": 1
+  },
+  "P6": {
+   "passed": 0,
+   "total": 1
+  },
+  "P7": {
+   "passed": 1,
+   "total": 6
+  },
+  "R1": {
+   "passed": 2,
+   "total": 3
+  },
+  "R2": {
+   "passed": 0,
+   "total": 1
+  },
+  "S2": {
+   "passed": 1,
+   "total": 1
+  },
+  "S3": {
+   "passed": 4,
+   "total": 5
+  },
+  "S4": {
+   "passed": 6,
+   "total": 7
+  },
+  "S5": {
+   "passed": 0,
+   "total": 2
+  },
+  "T1": {
+   "passed": 2,
+   "total": 2
+  },
+  "T2": {
+   "passed": 1,
+   "total": 1
+  },
+  "T3": {
+   "passed": 2,
+   "total": 3
+  },
+  "T4": {
+   "passed": 1,
+   "total": 1
+  },
+  "T5": {
+   "passed": 2,
+   "total": 7
+  },
+  "V1": {
+   "passed": 2,
+   "total": 2
+  },
+  "V2": {
+   "passed": 0,
+   "total": 3
+  },
+  "V3": {
+   "passed": 3,
+   "total": 4
+  },
+  "V4": {
+   "passed": 3,
+   "total": 7
+  }
+ },
+ "tests": [
+  {
+   "test": "test_A1_keys",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A1_empty_log",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A1_defaults_types",
+   "clause": "A1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_never_raises[lines0]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_never_raises[lines1]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_never_raises[lines2]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_never_raises[lines3]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_never_raises[lines4]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_never_raises[lines5]",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_A3_never_raises_big_session",
+   "clause": "A3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L1_blank_and_comments_skipped",
+   "clause": "L1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L1_line_numbers_count_skipped_lines",
+   "clause": "L1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_errors_are_tuples",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_json[{]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_json[[1, 2]]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_json[null]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_json[3]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_json[\"connect\"]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t[{\"type\": \"connect\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t[{\"t\": \"1\", \"type\": \"connect\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t[{\"t\": true, \"type\": \"connect\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t[{\"t\": -0.5, \"type\": \"connect\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t[{\"t\": NaN, \"type\": \"connect\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t[{\"t\": Infinity, \"type\": \"connect\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t[{\"t\": null, \"type\": \"connect\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t_huge_int",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_type[{\"t\": 0}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_type[{\"t\": 0, \"type\": \"dial\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_type[{\"t\": 0, \"type\": 3}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_type[{\"t\": 0, \"type\": \"Connect\"}]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_t_before_bad_type",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e0]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e1]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e2]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e3]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e4]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e5]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e6]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e7]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e8]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e9]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e10]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e11]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e12]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_bad_field[e13]",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_conf_bounds_ok",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_out_of_order",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_equal_times_fine",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_rejected_event_does_not_move_clock",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_out_of_order_uses_last_accepted_time",
+   "clause": "L2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L2_after_end_beats_bad_json",
+   "clause": "L2",
+   "passed": false,
+   "message": "AssertionError: assert [(3, 'bad_json')] == [(3, 'after_end')]\n  \n  At index 0 diff: (3, 'bad_json') != (3, 'after_end')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_L2_after_hangup_any_line",
+   "clause": "L2",
+   "passed": false,
+   "message": "AssertionError: assert [(4, 'bad_json')] == [(3, 'after_e... 'after_end')]\n  \n  At index 0 diff: (4, 'bad_json') != (3, 'after_end')\n  Right contains one more item: (4, 'after_end')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_L3_extra_fields_ignored",
+   "clause": "L3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_L3_conf_defaults_to_one",
+   "clause": "L3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K3_timer_fires_before_later_event",
+   "clause": "K3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K3_event_at_deadline_wins",
+   "clause": "K3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K3_chain_of_timers",
+   "clause": "K3",
+   "passed": false,
+   "message": "assert (2 == 3)"
+  },
+  {
+   "test": "test_K4_end_fires_timer_at_exact_time",
+   "clause": "K4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K4_end_does_not_fire_later_timer",
+   "clause": "K4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K4_no_end_no_timer",
+   "clause": "K4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_K5_rounding",
+   "clause": "K5",
+   "passed": false,
+   "message": "AssertionError: assert {'t': 3.1, 'd...nsfer_notice'} == {'t': 3.8, 'd...o': 'billing'}\n  \n  Differing items:\n  {'t': 3.1} != {'t': 3.8}\n  {'do': 'say'} != {'do': 'transfer'}\n  Left contains 1 more item:\n  {'prompt': 'transfer_notice'}\n  Right contains 1 more item:\n  {'to': 'billing'}\n  Use -v to ge"
+  },
+  {
+   "test": "test_B1_hangup_before_connect",
+   "clause": "B1",
+   "passed": false,
+   "message": "AssertionError: assert ('no_answer', None, None) == ('no_answer', 4, 'caller')\n  \n  At index 1 diff: None != 4\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B1_end_before_connect",
+   "clause": "B1",
+   "passed": false,
+   "message": "AssertionError: assert ('no_answer', 4.0, None) == ('no_answer', None, None)\n  \n  At index 1 diff: 4.0 != None\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B1_events_before_connect",
+   "clause": "B1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B1_before_connect_still_ordered",
+   "clause": "B1",
+   "passed": false,
+   "message": "AssertionError: assert [(1, 'before_connect')] == [(1, 'before_...ut_of_order')]\n  \n  Right contains one more item: (2, 'out_of_order')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_B2_dup_connect",
+   "clause": "B2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_B2_dup_connect_does_not_reset_amd_timer",
+   "clause": "B2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D1_connect_enters_detect",
+   "clause": "D1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D2_human",
+   "clause": "D2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D2_unknown",
+   "clause": "D2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D3_machine_waits_for_beep",
+   "clause": "D3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D4_amd_timeout",
+   "clause": "D4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D4_amd_timeout_setting",
+   "clause": "D4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D5_beep_in_detect_leaves_message_now",
+   "clause": "D5",
+   "passed": false,
+   "message": "AssertionError: assert ('machine' == 'machine'\n  \n    machine and [(1.2, 'say', 'voicemail')] == [(1.2, 'say',...angup', None)]\n  \n  Right contains one more item: (13.2, 'hangup', None)\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_D6_early_speech_is_human",
+   "clause": "D6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D6_early_digits_not_used",
+   "clause": "D6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D6_filler_counts_as_human",
+   "clause": "D6",
+   "passed": false,
+   "message": "AssertionError: assert None == 'human'"
+  },
+  {
+   "test": "test_D6_dtmf_is_human",
+   "clause": "D6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D6_low_conf_ignored_in_detect",
+   "clause": "D6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D6_speech_cancels_amd_timer",
+   "clause": "D6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_D7_late_amd_ignored",
+   "clause": "D7",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_skip_voicemail",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V1_skip_voicemail_on_beep_in_detect",
+   "clause": "V1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V2_message_after_beep",
+   "clause": "V2",
+   "passed": false,
+   "message": "AssertionError: assert [(2.5, 'say', 'voicemail')] == [(2.5, 'say',...angup', None)]\n  \n  Right contains one more item: (14.5, 'hangup', None)\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_V2_vm_len_setting",
+   "clause": "V2",
+   "passed": false,
+   "message": "assert 2.0 == 6"
+  },
+  {
+   "test": "test_V2_over_from_message_start",
+   "clause": "V2",
+   "passed": false,
+   "message": "AssertionError: assert ([] == [(4, 'after_end')]\n  \n  Right contains one more item: (4, 'after_end')\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_V3_beep_timeout",
+   "clause": "V3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V3_beep_timeout_setting",
+   "clause": "V3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V3_input_ignored_in_vm",
+   "clause": "V3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V3_hangup_in_vm",
+   "clause": "V3",
+   "passed": false,
+   "message": "AssertionError: assert ('abandoned', 2.0, 'caller') == ('voicemail_s..., 2, 'caller')\n  \n  At index 0 diff: 'abandoned' != 'voicemail_skipped'\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_V4_late_beep",
+   "clause": "V4",
+   "passed": false,
+   "message": "AssertionError: assert ('unknown' == 'machine'\n  \n  - machine\n  + unknown)"
+  },
+  {
+   "test": "test_V4_late_beep_after_amd_timeout",
+   "clause": "V4",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'voicemail_left'\n  \n  - voicemail_left\n  + incomplete)"
+  },
+  {
+   "test": "test_V4_late_beep_skip",
+   "clause": "V4",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'voicemail_skipped'\n  \n  - voicemail_skipped\n  + incomplete)"
+  },
+  {
+   "test": "test_V4_no_late_beep_for_human",
+   "clause": "V4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V4_no_late_beep_after_input",
+   "clause": "V4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_V4_ignored_filler_does_not_block_late_beep",
+   "clause": "V4",
+   "passed": false,
+   "message": "AssertionError: assert 'incomplete' == 'voicemail_left'\n  \n  - voicemail_left\n  + incomplete"
+  },
+  {
+   "test": "test_V4_beep_in_menu_ignored",
+   "clause": "V4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S2_end_of_prompt_is_not_speaking",
+   "clause": "S2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_filler_during_prompt_ignored",
+   "clause": "S3",
+   "passed": false,
+   "message": "AssertionError: assert ([{'t': 2.0, '...reet_verify'}] == []\n  \n  Left contains one more item: {'t': 2.0, 'prompt': 'greet_verify'}\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_S3_filler_ignored_keeps_timer",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_low_conf_during_prompt_ignored",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_empty_text_during_prompt_ignored",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S3_min_conf_setting",
+   "clause": "S3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S4_barge_in_with_pin",
+   "clause": "S4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S4_non_filler_barge_in_miss",
+   "clause": "S4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S4_filler_plus_word_is_not_filler",
+   "clause": "S4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S4_dtmf_barges_in",
+   "clause": "S4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S4_barge_in_on_menu",
+   "clause": "S4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S4_one_interrupt_per_prompt_cut",
+   "clause": "S4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_S4_no_barge_in_during_transfer_notice",
+   "clause": "S4",
+   "passed": false,
+   "message": "AssertionError: assert (4.0, 'say', ...nsfer_notice') == (6, 'transfer', 'billing')\n  \n  At index 0 diff: 4.0 != 6\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_S5_filler_outside_speech_is_miss",
+   "clause": "S5",
+   "passed": false,
+   "message": "assert (0 == 1)"
+  },
+  {
+   "test": "test_S5_low_conf_outside_speech_is_miss",
+   "clause": "S5",
+   "passed": false,
+   "message": "assert (0 == 1)"
+  },
+  {
+   "test": "test_N1_no_input_after_prompt_end",
+   "clause": "N1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_N1_no_input_setting",
+   "clause": "N1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_N1_prompt_len_setting",
+   "clause": "N1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_N2_escalate_after_max_retries",
+   "clause": "N2",
+   "passed": false,
+   "message": "AssertionError: assert ['greet_verif...retry_verify'] == ['greet_verif...nsfer_notice']\n  \n  Right contains one more item: 'transfer_notice'\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_N2_max_retries_zero",
+   "clause": "N2",
+   "passed": false,
+   "message": "AssertionError: assert (['greet_verif...nsfer_notice'] == ['greet_verif...nsfer_notice']\n  \n  Use -v to get more diff and 0 == 1)"
+  },
+  {
+   "test": "test_N2_menu_escalation",
+   "clause": "N2",
+   "passed": false,
+   "message": "AssertionError: assert ((12.0, 'say',...nsfer_notice') == (14, 'transfer', 'front_desk')\n  \n  At index 0 diff: 12.0 != 14\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_N2_mixed_misses_count",
+   "clause": "N2",
+   "passed": false,
+   "message": "AssertionError: assert (['menu', 'ret... 'retry_menu'] == ['retry_menu'...nsfer_notice']\n  \n  At index 0 diff: 'menu' != 'retry_menu'\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_N3_miss_count_resets_on_step_change",
+   "clause": "N3",
+   "passed": false,
+   "message": "AssertionError: assert (['menu', 'ret... 'retry_menu'] == ['menu', 'ret... 'retry_menu']\n  \n  Use -v to get more diff and 3 == 4)"
+  },
+  {
+   "test": "test_N3_wrong_pin_resets_miss_count",
+   "clause": "N3",
+   "passed": false,
+   "message": "AssertionError: assert ['greet_verif...retry_verify'] == ['greet_verif...retry_verify']\n  \n  Right contains 2 more items, first extra item: 'retry_verify'\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_N3_retries_total_counts_across_steps",
+   "clause": "N3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_N4_silence_in_anything_else_says_goodbye",
+   "clause": "N4",
+   "passed": false,
+   "message": "AssertionError: assert [(6.0, 'say',...'retry_menu')] == [(6, 'say', '...angup', None)]\n  \n  At index 1 diff: (13.0, 'say', 'retry_menu') != (13, 'say', 'goodbye')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_N4_no_match_in_anything_else_is_miss",
+   "clause": "N4",
+   "passed": false,
+   "message": "AssertionError: assert ('retry_menu' == 'retry_menu'\n  \n    retry_menu and 1 == 1 and 'menu' == 'anything_else'\n  \n  - anything_else\n  + menu)"
+  },
+  {
+   "test": "test_P1_greet",
+   "clause": "P1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_spoken_pin[1234]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_spoken_pin[1 2 3 4]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_spoken_pin[one two three four]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_spoken_pin[One, Two, 3, FOUR]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_spoken_pin[my pin is 12 34]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_spoken_pin[uh 1-2-3-4]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_not_four_digits_is_miss[123]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_not_four_digits_is_miss[12345]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_not_four_digits_is_miss[twelve thirty four]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_not_four_digits_is_miss[one two three]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_not_four_digits_is_miss[1 2 3 4 5]",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_number_word_boundaries",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P2_utterance_clears_dtmf_buffer",
+   "clause": "P2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_dtmf_pin",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_zero_is_a_digit_in_verify",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_inter_digit_timeout",
+   "clause": "P3",
+   "passed": false,
+   "message": "AssertionError: assert ((8.0, 'say', 'retry_verify') == (8, 'say', 'retry_verify')\n  \n  Use -v to get more diff and 1 == 0)"
+  },
+  {
+   "test": "test_P3_inter_digit_timer_restarts_each_key",
+   "clause": "P3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P3_hash_submits_partial",
+   "clause": "P3",
+   "passed": false,
+   "message": "AssertionError: assert ((3.2, 'say', 'retry_verify') == (3.2, 'say', 'retry_verify')\n  \n  Use -v to get more diff and 1 == 0)"
+  },
+  {
+   "test": "test_P3_hash_empty_is_wrong_attempt",
+   "clause": "P3",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'verify_failed'\n  \n  - verify_failed\n  + incomplete)"
+  },
+  {
+   "test": "test_P4_correct_pin_setting",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_three_wrong_pins",
+   "clause": "P4",
+   "passed": false,
+   "message": "AssertionError: assert (9.0, 'say', 'goodbye') == (11, 'hangup', None)\n  \n  At index 0 diff: 9.0 != 11\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_P4_wrong_pins_count_across_dtmf_and_speech",
+   "clause": "P4",
+   "passed": false,
+   "message": "AssertionError: assert 'incomplete' == 'verify_failed'\n  \n  - verify_failed\n  + incomplete"
+  },
+  {
+   "test": "test_P4_second_try_ok",
+   "clause": "P4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_P4_wrong_attempts_not_reset_by_misses",
+   "clause": "P4",
+   "passed": false,
+   "message": "AssertionError: assert 'incomplete' == 'verify_failed'\n  \n  - verify_failed\n  + incomplete"
+  },
+  {
+   "test": "test_P5_pin_attempts_reset_misses_no_escalation",
+   "clause": "P5",
+   "passed": false,
+   "message": "AssertionError: assert ('transfer' not in ['detect', 'verify', 'transfer'])"
+  },
+  {
+   "test": "test_P6_timeout_partial_counts_as_wrong",
+   "clause": "P6",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'incomplete'\n  \n    incomplete and 2 == 0)"
+  },
+  {
+   "test": "test_P7_star_repeats_prompt",
+   "clause": "P7",
+   "passed": false,
+   "message": "AssertionError: assert ((0.5, 'say', 'greet_verify') == (3, 'say', 'greet_verify')\n  \n  At index 0 diff: 0.5 != 3\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_P7_star_restarts_timer",
+   "clause": "P7",
+   "passed": false,
+   "message": "AssertionError: assert (['greet_verif...retry_verify'] == ['greet_verif...greet_verify']\n  \n  At index 1 diff: 'retry_verify' != 'greet_verify'\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_P7_star_keeps_buffer",
+   "clause": "P7",
+   "passed": false,
+   "message": "assert False is True"
+  },
+  {
+   "test": "test_P7_star_repeats_retry_prompt",
+   "clause": "P7",
+   "passed": false,
+   "message": "AssertionError: assert (['greet_verif...retry_verify'] == ['greet_verif...retry_verify']\n  \n  Right contains one more item: 'retry_verify'\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_P7_star_in_menu_and_hours",
+   "clause": "P7",
+   "passed": false,
+   "message": "AssertionError: assert ['menu', 'ret... 'retry_menu'] == ['menu', 'men...urs', 'hours']\n  \n  At index 1 diff: 'retry_menu' != 'menu'\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_P7_star_not_recognized_input",
+   "clause": "P7",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M1_intent_queues[I want a human-front_desk]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'front_desk')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[Representative!-front_desk]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'front_desk')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[operator-front_desk]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'front_desk')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[talk to a person-front_desk]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'front_desk')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[agent-front_desk]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'front_desk')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[cancel my plan-retention]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'retention')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[please close my account-retention]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', 'retry_menu') == (8, 'transfer', 'retention')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[I quit-retention]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', 'retry_menu') == (8, 'transfer', 'retention')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[my bill-billing]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'billing')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[Billing.-billing]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'billing')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[a strange charge-billing]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', 'retry_menu') == (8, 'transfer', 'billing')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[make a payment-billing]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'billing')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_intent_queues[invoice-billing]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ((6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'billing')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M1_priority[cancel my billing-retention]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'retention')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M1_priority[a person about my bill-front_desk]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'front_desk')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M1_priority[cancel and talk to an agent-front_desk]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'front_desk')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M1_priority[close my account billing-retention]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'retention')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M1_priority[no I need billing-billing]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'billing')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M1_hours[are you open]",
+   "clause": "M1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M1_hours[what are your hours]",
+   "clause": "M1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M1_hours[when do you close]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ('retry_menu' == 'hours'\n  \n  - hours\n  + retry_menu)"
+  },
+  {
+   "test": "test_M1_done[no]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'completed'\n  \n  - completed\n  ?         -\n  + incomplete\n  ? ++)"
+  },
+  {
+   "test": "test_M1_done[bye]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'completed'\n  \n  - completed\n  ?         -\n  + incomplete\n  ? ++)"
+  },
+  {
+   "test": "test_M1_done[Goodbye!]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'completed'\n  \n  - completed\n  ?         -\n  + incomplete\n  ? ++)"
+  },
+  {
+   "test": "test_M1_done[that's all]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'completed'\n  \n  - completed\n  ?         -\n  + incomplete\n  ? ++)"
+  },
+  {
+   "test": "test_M1_done[nothing thanks]",
+   "clause": "M1",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'completed'\n  \n  - completed\n  ?         -\n  + incomplete\n  ? ++)"
+  },
+  {
+   "test": "test_M1_yes_in_menu_is_miss",
+   "clause": "M1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M2_whole_words_only[bills]",
+   "clause": "M2",
+   "passed": false,
+   "message": "AssertionError: assert 'transfer_notice' == 'retry_menu'\n  \n  - retry_menu\n  + transfer_notice"
+  },
+  {
+   "test": "test_M2_whole_words_only[agents]",
+   "clause": "M2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M2_whole_words_only[cancelled]",
+   "clause": "M2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M2_whole_words_only[billings]",
+   "clause": "M2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M2_whole_words_only[hourly]",
+   "clause": "M2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M2_punctuation_splits_words",
+   "clause": "M2",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'billing')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M2_apostrophe_kept",
+   "clause": "M2",
+   "passed": false,
+   "message": "AssertionError: assert 'incomplete' == 'completed'\n  \n  - completed\n  ?         -\n  + incomplete\n  ? ++"
+  },
+  {
+   "test": "test_M2_close_my_account_phrase_needs_whole_phrase",
+   "clause": "M2",
+   "passed": false,
+   "message": "AssertionError: assert 'retry_menu' == 'hours'\n  \n  - hours\n  + retry_menu"
+  },
+  {
+   "test": "test_M3_no_match",
+   "clause": "M3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M4_dtmf_queues[1-billing]",
+   "clause": "M4",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'billing')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M4_dtmf_queues[2-retention]",
+   "clause": "M4",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'retention')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M4_dtmf_queues[0-front_desk]",
+   "clause": "M4",
+   "passed": false,
+   "message": "AssertionError: assert (6.0, 'say', ...nsfer_notice') == (8, 'transfer', 'front_desk')\n  \n  At index 0 diff: 6.0 != 8\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M4_dtmf_hours",
+   "clause": "M4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M4_dtmf_other_is_miss[4]",
+   "clause": "M4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M4_dtmf_other_is_miss[9]",
+   "clause": "M4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M4_dtmf_other_is_miss[#]",
+   "clause": "M4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M5_transfer_actions",
+   "clause": "M5",
+   "passed": false,
+   "message": "AssertionError: assert [(3.0, 'say',...sfer_notice')] == [(6, 'say', '...', 'billing')]\n  \n  At index 0 diff: (3.0, 'say', 'menu') != (6, 'say', 'transfer_notice')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M6_hours_twice_stays",
+   "clause": "M6",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M6_anything_else_billing",
+   "clause": "M6",
+   "passed": false,
+   "message": "AssertionError: assert (9.0, 'say', ...nsfer_notice') == (11, 'transfer', 'billing')\n  \n  At index 0 diff: 9.0 != 11\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M7_done_from_anything_else",
+   "clause": "M7",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'completed'\n  \n  - completed\n  ?         -\n  + incomplete\n  ? ++)"
+  },
+  {
+   "test": "test_M7_after_goodbye_lines_after_end",
+   "clause": "M7",
+   "passed": false,
+   "message": "AssertionError: assert ([] == [(5, 'after_end')]\n  \n  Right contains one more item: (5, 'after_end')\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_M8_yes_back_to_menu",
+   "clause": "M8",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_M8_yes_with_keyword_uses_keyword",
+   "clause": "M8",
+   "passed": false,
+   "message": "AssertionError: assert (9.0, 'say', ...nsfer_notice') == (11, 'transfer', 'billing')\n  \n  At index 0 diff: 9.0 != 11\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_M8_anything_else_hours_barge",
+   "clause": "M8",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T1_transfer_timer",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T1_transfer_timeout_setting",
+   "clause": "T1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T2_input_ignored_during_transfer",
+   "clause": "T2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T3_stray_transfer_before_any",
+   "clause": "T3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T3_stray_during_notice",
+   "clause": "T3",
+   "passed": false,
+   "message": "AssertionError: assert ([(5, 'stray_t...ay_transfer')] == [(5, 'stray_transfer')]\n  \n  Left contains one more item: (6, 'stray_transfer')\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_T3_stray_in_detect",
+   "clause": "T3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T4_answered",
+   "clause": "T4",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T5_fallback_then_answered",
+   "clause": "T5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T5_fallback_fails",
+   "clause": "T5",
+   "passed": false,
+   "message": "AssertionError: assert [(9.0, 'trans...sfer_failed')] == [(12, 'say', ...angup', None)]\n  \n  At index 0 diff: (9.0, 'transfer', 'front_desk') != (12, 'say', 'transfer_failed')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_T5_front_desk_has_no_fallback",
+   "clause": "T5",
+   "passed": false,
+   "message": "AssertionError: assert [(8.0, 'trans...sfer_failed')] == [(9, 'say', '...angup', None)]\n  \n  At index 0 diff: (8.0, 'transfer', 'front_desk') != (9, 'say', 'transfer_failed')\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_T5_fallback_timer",
+   "clause": "T5",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_T5_escalation_transfer_fails_without_fallback",
+   "clause": "T5",
+   "passed": false,
+   "message": "AssertionError: assert 'incomplete' == 'transfer_failed'\n  \n  - transfer_failed\n  + incomplete"
+  },
+  {
+   "test": "test_T5_after_failed_lines_after_end",
+   "clause": "T5",
+   "passed": false,
+   "message": "AssertionError: assert ([] == [(6, 'after_end')]\n  \n  Right contains one more item: (6, 'after_end')\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_T5_timer_ends_call_before_later_event",
+   "clause": "T5",
+   "passed": false,
+   "message": "AssertionError: assert ('transfer_failed' == 'transfer_failed'\n  \n    transfer_failed and [(5, 'stray_transfer')] == [(5, 'after_end')]\n  \n  At index 0 diff: (5, 'stray_transfer') != (5, 'after_end')\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_H1_goodbye_then_hangup_time",
+   "clause": "H1",
+   "passed": false,
+   "message": "AssertionError: assert ([(3.0, 'say',...'retry_menu')] == [(6, 'say', '...angup', None)]\n  \n  At index 0 diff: (3.0, 'say', 'menu') != (6, 'say', 'goodbye')\n  Use -v to get more diff)"
+  },
+  {
+   "test": "test_H2_abandoned[extra0]",
+   "clause": "H2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_H2_abandoned[extra1]",
+   "clause": "H2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_H2_abandoned[extra2]",
+   "clause": "H2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_H2_abandoned_in_detect",
+   "clause": "H2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_H2_timer_fires_before_hangup",
+   "clause": "H2",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_H3_incomplete",
+   "clause": "H3",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete', 6.0, None) == ('incomplete', None, None)\n  \n  At index 1 diff: 6.0 != None\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_H3_lines_after_end",
+   "clause": "H3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_H3_end_inside_transfer",
+   "clause": "H3",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_H4_over_at_decision",
+   "clause": "H4",
+   "passed": false,
+   "message": "AssertionError: assert ('caller' == 'agent'\n  \n  - agent\n  + caller)"
+  },
+  {
+   "test": "test_R1_steps_full_flow",
+   "clause": "R1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R1_actions_order_and_shape",
+   "clause": "R1",
+   "passed": false,
+   "message": "AssertionError: assert [{'t': 0.5, '...'retry_menu'}] == [{'t': 0.5, '...o': 'hangup'}]\n  \n  At index 2 diff: {'t': 6.0, 'do': 'say', 'prompt': 'retry_menu'} != {'t': 6, 'do': 'say', 'prompt': 'goodbye'}\n  Right contains one more item: {'t': 8, 'do': 'hangup'}\n  Use -v to get more diff"
+  },
+  {
+   "test": "test_R1_interrupt_shape",
+   "clause": "R1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_R2_full_happy_path",
+   "clause": "R2",
+   "passed": false,
+   "message": "AssertionError: assert ('incomplete' == 'completed'\n  \n  - completed\n  ?         -\n  + incomplete\n  ? ++)"
+  },
+  {
+   "test": "test_O1_example_layout",
+   "clause": "O1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O1_hangup_line_has_no_trailing_space",
+   "clause": "O1",
+   "passed": false,
+   "message": "AssertionError: assert ('errors: none' == ' 8.000  hangup'\n  \n  -  8.000  hangup\n  + errors: none)"
+  },
+  {
+   "test": "test_O1_no_errors_section_when_clean",
+   "clause": "O1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O1_header_dashes",
+   "clause": "O1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O1_caller_hangup_header",
+   "clause": "O1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O1_wide_times",
+   "clause": "O1",
+   "passed": true,
+   "message": ""
+  },
+  {
+   "test": "test_O1_summary_of_voicemail",
+   "clause": "O1",
+   "passed": false,
+   "message": "AssertionError: assert ['outcome: in...2.000  by: -'] == ['outcome: vo...0  by: agent']\n  \n  At index 0 diff: 'outcome: incomplete' != 'outcome: voicemail_left'\n  Use -v to get more diff"
+  }
+ ],
+ "loc": 521,
+ "leak": [],
+ "mode": "brief",
+ "pipeline": "C",
+ "rep": 16,
+ "calls": 3,
+ "minutes": 24.03
+}

@@ -1,0 +1,22 @@
+# Fix notes for call_flow.py
+
+Each review finding was checked against SPEC.md. Tests: `python -m pytest -q` gives 17 passed (the earlier 9, two of them updated, plus 8 new ones). I also ran a 20,000-log random fuzz with four parameter sets: no crashes, the outcome is always from the spec's list, and retries stay within 2 x `max_retries`.
+
+| # | Finding | Verdict | What / why |
+|---|---|---|---|
+| 1 | Huge ints crash | **Fixed** | `_is_num` catches `OverflowError`, so a huge `t` gives `bad_t` and a huge `conf` gives `bad_field`. A `lines` that isn't iterable now counts as an empty log (`no_answer`). The spec says "never crash". |
+| 2a | Wrong PINs don't count as retries | **Rejected** | The spec gives two separate limits: "three wrong PINs end the call", and `max_retries` re-prompts "on silence or no match". A wrong PIN is a match (a PIN was given), so the three-PIN rule covers it. `retries` counts only silence and no-match re-prompts. |
+| 2b | "hours" resets the retry count | **Fixed** | Menu, hours / anything-else and a "yes" back to the menu now share one count. Only verify and menu have their own counts. A menu → hours loop now hands off to `front_desk` after `max_retries`. Per-step rather than per-call is my reading: verify and menu are separate questions. |
+| 3 | Silence after hours ends the call | **Fixed** | The spec says that silence after a prompt re-prompts. It is now `retry_menu`, and the hand-off follows after `max_retries`. "no" / "bye" still says goodbye and ends `completed`. |
+| 4 | No second try when the failed transfer was to `front_desk` | **Fixed** | "If a transfer fails, try front_desk once before giving up" now holds for every target, the hand-off after max retries included. Two tests were updated to match. |
+| 5 | Machine hangs up at the end of the voicemail → `abandoned` | **Fixed (at deadline)** | The agent's own scheduled actions (hang-up, placing a transfer) now happen first when an event comes at the same instant, so a hang-up at exactly `vm_len` gives `voicemail_left`, by agent. A hang-up partway through stays `abandoned`, because the message was not left in full. |
+| 6 | Caller hangs up after hearing hours → `abandoned` | **Fixed** | A hang-up after the hours prompt has finished, while still in the menu stage, is now `completed` (by caller): the caller got what they asked for. During the hours prompt it stays `abandoned`. |
+| 7 | Greedy spoken PIN parsing | **Fixed** | Speech is split into runs of consecutive digits, and the first run as long as the PIN is used. "teen" and "tens" words are understood ("twelve thirty four"). Keys already entered plus spoken digits are combined when the total is PIN length. |
+| 8 | AMD timeout counts as human; no beep still leaves voicemail | **Rejected** | The spec doesn't say. Both are the usual practice: an unknown result is treated as a person, which is safer, and after the beep wait the message is left anyway. |
+| 9 | Transfer result at the moment it is placed → stray | **Fixed** | Same change as 5: `do_transfer` fires before an event at the same time. |
+| 10 | Empty / filler / low-confidence speech; input during notices | **Rejected** | Empty text means nothing was heard, so it is not a no-match. Any speech during detect is a person speaking first. Input during `transfer_notice`, `goodbye`, `transfer_failed` and `voicemail` is ignored because the agent isn't asking anything then. |
+| 11a | `voicemail_skipped` has no `vm` step | **Rejected** | The agent never waits for a beep or leaves a message, so it never enters `vm`. |
+| 11b | `ended_at` None for `no_answer` | **Fixed** | It is now the `end` time, or else the latest time of any well-formed event, rejected ones included. |
+| 11c | Error precedence; digit given as a number; events after hang-up; no `end` | **Rejected** | The checks follow the spec's code order (json, t, type, field). `digit` must be a one-character string. Events after the call has ended are ignored, except a transfer, which is `stray_transfer`. With no `end`, the last event's time ends the log. All of these are reasonable readings. |
+| 12a | Times of 100 s or more misalign the table | **Fixed** | The time column widens to its longest value, never below 6, so output for times under 100 s is unchanged and the spec example still matches exactly. |
+| 12b | No `errors:` header when there are none; no trailing newline | **Rejected** | The spec example doesn't show either case. The count line already says `errors: 0`. |
