@@ -1,0 +1,17 @@
+[
+ {"id": "m1_tie_timer_first", "old": "self.timer[0] <= t if inclusive else self.timer[0] < t", "new": "self.timer[0] <= t"},
+ {"id": "m2_end_exclusive", "old": "self.timer[0] <= t if inclusive else self.timer[0] < t", "new": "self.timer[0] < t"},
+ {"id": "m3_zero_escape_in_verify", "old": "            if self.step == \"verify\":\n                if d == \"#\":", "new": "            if d == \"0\":\n                self.do_intent(t, \"agent\")\n                return\n            if self.step == \"verify\":\n                if d == \"#\":"},
+ {"id": "m4_no_fallback", "old": "if self.pending != \"front_desk\" and not self.fallback:", "new": "if False:"},
+ {"id": "m5_escalate_at_max", "old": "if self.miss > self.s[\"max_retries\"]:", "new": "if self.miss >= self.s[\"max_retries\"]:"},
+ {"id": "m6_filler_barges", "old": "if self.speaking(t) and (conf < self.s[\"min_conf\"] or _is_filler(ev[\"text\"])):", "new": "if self.speaking(t) and conf < self.s[\"min_conf\"]:"},
+ {"id": "m7_no_late_beep", "old": "if self.step == \"verify\" and self.res[\"amd\"] == \"unknown\" and not self.any_input:", "new": "if False:"},
+ {"id": "m8_cancel_before_agent", "old": "    (\"agent\", [\"agent\", \"human\", \"person\", \"representative\", \"operator\"]),\n    (\"cancel\", [\"cancel\", \"close my account\", \"quit\"]),", "new": "    (\"cancel\", [\"cancel\", \"close my account\", \"quit\"]),\n    (\"agent\", [\"agent\", \"human\", \"person\", \"representative\", \"operator\"]),"},
+ {"id": "m9_silence_anything_else_miss", "old": "            if self.step == \"anything_else\":\n                self.agent_hangup(deadline, \"goodbye\", \"completed\")\n            elif", "new": "            if"},
+ {"id": "m10_wrong_pin_is_miss", "old": "        self.pin_fails += 1\n", "new": "        self.pin_fails += 1\n        self.res[\"retries\"] += 1\n"},
+ {"id": "m11_after_end_after_json", "old": "        if c.over or c.ended:\n            c.res[\"errors\"].append((i, \"after_end\"))\n            continue\n        try:\n            ev = json.loads(line)\n        except (ValueError, RecursionError):\n            c.res[\"errors\"].append((i, \"bad_json\"))\n            continue", "new": "        try:\n            ev = json.loads(line)\n        except (ValueError, RecursionError):\n            c.res[\"errors\"].append((i, \"bad_json\"))\n            continue\n        if c.over or c.ended:\n            c.res[\"errors\"].append((i, \"after_end\"))\n            continue"},
+ {"id": "m12_transfer_no_notice", "old": "        self.say(t, \"transfer_notice\")\n        self.transfer_at = t + self.s[\"prompt_len\"]", "new": "        self.transfer_at = t"},
+ {"id": "m13_substring_keywords", "old": "        if any(\" \" + k + \" \" in padded for k in kws):", "new": "        if any(k in padded for k in kws):"},
+ {"id": "m14_steps_dup_anything_else", "old": "            if self.step != \"anything_else\":\n                self.enter(\"anything_else\")", "new": "            self.enter(\"anything_else\")"},
+ {"id": "m15_summary_no_rstrip", "old": "{a['do']:<8s}  {detail}\".rstrip())", "new": "{a['do']:<8s}  {detail}\")"}
+]

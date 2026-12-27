@@ -1,0 +1,748 @@
+[
+ {
+  "build": "call_flow-A-1",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "call_flow-A-2",
+  "hidden_long_lines": 369,
+  "shared": 0,
+  "shared_not_spec": 0,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-1-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-10-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-11-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-12-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-13-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-14-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-15-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 2,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [(a[\"t\"], a[\"do\"], a.get(\"prompt\") or a.get(\"to\")) for a in r[\"actions\"]]",
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-16-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-17-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-18-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 2,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [a[\"prompt\"] for a in r[\"actions\"] if a[\"do\"] == \"say\"]",
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-19-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-2-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-20-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-21-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-22-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-23-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-24-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-25-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 2,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [(a[\"t\"], a[\"do\"], a.get(\"prompt\") or a.get(\"to\")) for a in r[\"actions\"]]",
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-26-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-27-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 2,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [a[\"prompt\"] for a in r[\"actions\"] if a[\"do\"] == \"say\"]",
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-28-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-29-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 2,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [(a[\"t\"], a[\"do\"], a.get(\"prompt\") or a.get(\"to\")) for a in r[\"actions\"]]",
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-3-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-30-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-4-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-5-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-6-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-7-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-8-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-C-9-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-1-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-10-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-11-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-12-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-13-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-14-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-15-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-16-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-17-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-18-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-19-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-2-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-20-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-21-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-22-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-23-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-24-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-25-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-26-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-27-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-28-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-29-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-3-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-30-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-4-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-5-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-6-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-7-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-8-v",
+  "hidden_long_lines": 369,
+  "shared": 2,
+  "shared_not_spec": 2,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "assert r[\"errors\"] == [(2, \"bad_field\")] and r[\"amd\"] == \"human\"",
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ },
+ {
+  "build": "call_flow-D-9-v",
+  "hidden_long_lines": 369,
+  "shared": 1,
+  "shared_not_spec": 1,
+  "names": 0,
+  "hidden_names": 171,
+  "examples": [
+   "return [e if isinstance(e, str) else json.dumps(e) for e in evs]"
+  ],
+  "flag": false
+ }
+]

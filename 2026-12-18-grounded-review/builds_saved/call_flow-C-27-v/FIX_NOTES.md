@@ -1,0 +1,22 @@
+# Fix notes: call_flow.py
+
+Tests: `python -m pytest -q` runs 14 tests and all pass. The earlier engineer's 5 tests are unchanged
+and still pass. Nine regression tests were added, one per fixed finding (`test_f*`). A 20,000-log random
+fuzz of `run_call` and `summary` raised no exceptions.
+
+| # | Finding | Verdict | What changed, or why not |
+|---|---|---|---|
+| 1 | Huge int `t`/`conf` raises OverflowError | **Fixed** | `_finite()` treats an int too big for a float as not finite. The line gets `bad_t` or `bad_field`. |
+| 2 | First keyword wins: "one more thing" goes to billing, "open a billing dispute" goes to hours, negation ignored | **Fixed** | Spoken key numbers count only in a bare answer ("two", "press two"). Negated words are skipped: "not", "don't", etc. cover 4 words, "nothing" 3, a bare "no" 1, all within the clause. Precedence: billing/cancel/"hours" first, then agent words, then weak hours words ("open"). |
+| 2/12 | "ok thanks" / "thank you" after hours gives retry_menu | **Fixed** | Thanks after "anything else?" with no request in it means goodbye. A yes word still wins ("yes thanks" goes to the menu). |
+| 3 | Silence after hours says goodbye, but the spec says re-prompt | **Fixed** | Followed the spec literally: silence there is a no-match, so `retry_menu`, then the `front_desk` hand-off after `max_retries`. |
+| 4 | Wrong-PIN re-prompts don't count toward `max_retries` | **Fixed** | A wrong PIN is re-prompted through the same no-match path, so it counts. The third wrong PIN is checked first and always ends with `verify_failed`. If `max_retries` < 2, the hand-off comes first, since the spec's two rules conflict there. **Rejected sub-point:** the counter still resets after a successful choice (menu, then hours). That is the usual consecutive no-match rule. |
+| 5 | No `front_desk` retry when the first target was `front_desk`; a late "answered" is credited to `front_desk` | **Rejected** | I read "try front_desk once" as a fallback to front_desk, and front_desk was already tried. The log's transfer events carry no target, and after the first attempt is given up, the only live transfer is `front_desk`. |
+| 6 | Filler, empty or low-confidence speech during detect counts as human | **Fixed** | The noise rule used for barge-in now applies during detect too (empty, fillers only, conf < `min_conf`), and AMD keeps waiting. **Rejected sub-point:** speech before the greeting is not used as a PIN answer, because the agent had not asked yet. |
+| 7 | Spoken PIN parsing is narrow | **Fixed** | Added "oh" for 0, teens and tens ("twelve thirty four"), and homophones ("for", "to", "won", "ate"). Homophones are used only when the strict reading isn't PIN length. A wrong-length entry (spoken "12", or keyed "12#", or a partial before a timeout) is now a no-match, not a wrong PIN. |
+| 8 | Hang-up 2 s into a 12 s voicemail gives `voicemail_left` | **Fixed** | A hang-up while the voicemail is playing gives `abandoned`. A hang-up during goodbye or the transfer_failed notice keeps the outcome already decided. That part is deliberate. |
+| 9 | A beep before the AMD result is ignored | **Fixed** | An early beep is remembered. When `amd: machine` arrives, the voicemail starts at once. |
+| 10 | `end` replays timers, and does so inclusively | **Rejected** | `end` marks how far the log's time ran, so playing out due timers is the point of a replay. Without `end`, the log is truncated and the outcome is `incomplete`. A timer due exactly at `end` still fires, by choice; it is documented in the module docstring. |
+| 11 | Error precedence; silent drops | **Rejected** | The spec doesn't rank codes. The most specific structural code wins (bad_json, then bad_t, then bad_type, then bad_field, then after_end, then out_of_order), and the existing test pins this. Out-of-range `conf` and negative `t` are bad values. A dropped beep or amd outside its step, or input after the call is over, matches none of the spec's codes. |
+| 12 | Other reporting details | **Rejected** (apart from thanks, above) | `verified` stays a bool. `voicemail_skipped` never enters `vm`. Keyed DTMF over a prompt is barge-in. `conf == min_conf` counts as confident, since "low" means below. |
+| 13 | `%6.3f` grows at t >= 100 and breaks the columns | **Fixed** | The time column widens to the longest time, and the header widens with it. For t < 100 the output is byte-identical to the spec example. |

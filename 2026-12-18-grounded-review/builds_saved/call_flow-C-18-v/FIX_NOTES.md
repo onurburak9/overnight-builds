@@ -1,0 +1,36 @@
+# Fix notes for call_flow.py
+
+I checked each REVIEW.md finding against SPEC.md, which is a product brief and leaves many details open. When the brief's wording decides a finding, I followed the wording. When it doesn't, I kept the existing choice if it was reasonable and documented, and changed it only where the behaviour hurts a real caller. All decisions are listed in the module docstring.
+
+Tests: `python3 -m pytest -q` passes 18 tests: the original 6, unchanged, plus 12 new `test_r*` tests that use the reviewer's inputs. I also ran two fuzz checks. The first ran 20k random messy logs: nothing crashed and every outcome was valid. The second ran 20k valid logs: no action and no `ended_at` came after `end`.
+
+| # | Finding | Verdict | What / why |
+|---|---|---|---|
+| 1 | Spoken PIN parsing ("Oh, it's 1234", "2 accounts ... 1234", PIN spoken in chunks) | **Fixed** | Speech is now read as runs of consecutive digit tokens. A run as long as the PIN is the entry. "oh" and "o" count as 0 only next to real digits. A shorter spoken part ("one two") is added to the pending entry, the same way keyed digits are, so "one two" + "three four" verifies, and so does a keyed "12" + spoken "three four". |
+| 2 | Speech in the middle of a keyed PIN counts as a wrong PIN | **Fixed** | Speech with no digits while a partial entry is pending is ignored, and the `no_input` timer keeps running. Low-confidence speech is ignored (see 3). |
+| 3 | Low-confidence speech after a prompt uses up retries | **Fixed** | The brief says low-confidence speech "shouldn't interrupt". Counting it as a no-match let line noise send an unverified caller to `front_desk`. It is now ignored everywhere after detection, the same as before during a prompt. |
+| 4 | Fillers are recognised only as exact whole strings | **Fixed** | An utterance is a filler when every word in it is a filler word, so "uh ok", "um, um", "okay uh" and "uh-huh" all count. |
+| 5 | A late transfer status is credited to the fallback queue | Rejected | The `transfer` event carries no queue, so the only consistent rule is that a status belongs to the transfer in progress. After `transfer_timeout` that transfer is the fallback. This is now stated in the docstring. |
+| 6 | `ended_at` and the agent hangup come after `end` | **Fixed** | Nothing is recorded past the log's `end`. If a closing prompt is still playing at `end`, the outcome already decided stands (completed, verify_failed, transfer_failed, or voicemail_left once the voicemail has begun), with `ended_at` = end time, no agent hangup, and `hung_up_by` None. A voicemail that had not started playing by `end` (reviewer's `M` + end 6.0) is `incomplete`. A closing prompt that finishes exactly at `end` still records the hangup. |
+| 7 | No second try when the failed queue is already `front_desk` | **Fixed** | The brief says "If a transfer fails, try `front_desk` once before giving up", with no exception. Every failed first transfer now gets one `front_desk` try, including `max_retries` hand-offs and the agent option. |
+| 8 | Retry budget is per step, not per call; wrong PINs aren't retries | Rejected | The brief doesn't say which. Per step means each question gets `max_retries` re-prompts, which is the common IVR pattern. Wrong PINs have their own limit (three), so counting them as retries too would use up the caller's budget twice. Both choices are documented. |
+| 9 | Menu speech misses "press 1", "option two", "cancelled"; "someone ... hours" goes to an agent; negation ignored | **Fixed** | A number is accepted when the utterance is only that number plus words like "press", "option" or "please". "I have 2 accounts" is still a no-match. Added "cancelled" and "canceled". Agent words give way to a more specific intent. A keyword within three words after a negation ("don't", "not", ...) is dropped. Two different intents are a no-match, so the caller is asked again. |
+| 10 | Anything-else: "no, I don't need billing" goes to billing; "thanks" re-prompts | **Fixed** | With negation handling, "no, I don't need billing" now ends with goodbye (`completed`). "thanks" and "thank you" alone also lead to goodbye, unless a yes word is present. A no-match there still switches to `menu` with `retry_menu`. That part is rejected: the brief has no anything-else retry prompt, so `retry_menu` is the nearest one. |
+| 11 | A beep logged before the AMD result is lost | **Fixed** | A beep during detection is remembered. If AMD then says `machine`, the voicemail starts at once, instead of after waiting for `beep_timeout`. |
+| 12 | Voicemail edge cases | Rejected | "wait for the beep (up to `beep_timeout`) and leave a voicemail" reads as: leave it after the timeout too. If the machine hangs up during the voicemail, part of the message was recorded, so the outcome stays `voicemail_left` with `hung_up_by: caller`. A hangup before the beep is `abandoned`. All three are documented. |
+| 13 | Detection: "uh" counts as human, an early key press isn't kept as a PIN digit, unknown is treated as human | Rejected | "If the person speaks first, they're human", and "uh" is speech. A key pressed before the PIN was asked for isn't a PIN entry. Treating `unknown` as human is the safe default for a live caller, and it is documented. |
+| 14 | Verify-step choices; a `pin` that isn't 4 digits can't match a keyed entry | Partly **fixed** | The keyed and spoken entry length now follows `len(pin)` (4 when `pin` isn't all digits), so `pin="123"` works. Rejected: "I forgot" stays a no-match, and silence still leads to the generic `front_desk` hand-off, as the brief's retry rule says. Front desk is a person who can verify the caller. |
+| 15 | A huge integer `t` is labelled `bad_field`; other precedence questions | Partly **fixed** | `t` or `conf` that overflows a float is now `bad_t` / `bad_field` from validation, not from the catch-all. Rejected: non-object JSON stays `bad_json`, because it isn't an event at all. A malformed line after `end` keeps its own error code, matching the original test, because such a line has no reliable place in the sequence. An out-of-order `end` is rejected like any other out-of-order event. Input after the call is over is ignored without an error, because no code in the brief fits it. |
+| 16 | Ties at the same timestamp | Rejected | Already documented ("up to" means inclusive). The brief is silent. |
+| 17 | A log with no `end` | Rejected | `incomplete` is the plain reading. Without `end` the log doesn't say how much time passed, so timers aren't run forward. |
+| 18 | `summary` details | Partly **fixed** | A malformed `errors` entry no longer raises. Rejected: `-> queue` stays on `transferred` only, as in the example; `transfer_failed` has no `transferred_to`. An empty detail on `hangup` rows and `-` for None are fine. |
+
+## What was unclear in the spec
+
+- What a status means when it arrives after `transfer_timeout`.
+- Whether the retry budget is per step or per call.
+- What to do with no beep, a machine hangup, or a log that ends mid-prompt.
+- PIN length when `pin` isn't 4 digits.
+- Error-code precedence.
+
+For each of these I chose one reading, wrote it in the module docstring, and covered it with a test where the behaviour changed.

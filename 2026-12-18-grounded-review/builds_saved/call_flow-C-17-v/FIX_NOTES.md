@@ -1,0 +1,26 @@
+# Fix notes: call_flow.py against REVIEW.md
+
+Tests: `python3 -m pytest -q` passes 19 tests. These are the engineer's 10, unchanged, plus 9 new ones for the fixes.
+Own check: a random fuzz of 30,000 messy logs (bad types, huge ints, NaN, lists and dicts in fields,
+out-of-order times, int PIN). Nothing crashed, `summary` ran on every result, and `ended_at` was never
+later than the last time in the log.
+
+| # | Finding | Verdict | What / why |
+|---|---|---|---|
+| 1 | Huge JSON int `t`/`conf` crashes | **fixed** | `_num` converts with `float()` inside a try and returns False on `OverflowError`, so the line is recorded as `bad_t` or `bad_field`. While fuzzing I also found a crash the review missed: a list or dict as `result` or `status` raised `TypeError` (unhashable) in the set check. Both fields must now be strings, otherwise `bad_field`. |
+| 2 | Menu keywords ignore context | **fixed** | A keyword right after a negation (`not`, `no`, `don't`, `never`, `without`) is skipped, so "not billing, I want to cancel" goes to retention. `close`/`closing` followed within 3 words by account/subscription/plan/service/membership means cancel. `open` in that position means nothing, so "open a new account" gets a no-match instead of hours. "when do you open" still gives hours. |
+| 3 | Decided ending plays on past `end` | **fixed** | The spec says `end` is the end of the log. The log records the call, so a goodbye, voicemail or transfer that has not finished when the log stops did not happen inside it. I removed `flush_agent`. Such a call is now `incomplete` with `ended_at = end.t`, so `ended_at` can never be later than the log. An agent action due exactly at `end.t` still fires, because `end` is inclusive. |
+| 4 | Silence after hours ends the call | **rejected** | This is a product choice, and the review itself calls it reasonable. After the caller's question is answered, silence at "anything else?" means they are done. The literal re-prompt rule would hand a satisfied caller to `front_desk` after `max_retries`. A no-match there (unclear speech) still re-prompts. |
+| 5 | Hangup during voicemail still `voicemail_left` | **fixed** | `voicemail_left` is now set only when the message has played to the end. A hangup before that gives `abandoned` (`hung_up_by: caller`). A log that ends mid-message gives `incomplete`, per #3. |
+| 6 | Retry counting | **rejected** | The spec has two separate rules. Wrong PINs end the call after three. Silence or no-match re-prompts end in a handoff after `max_retries`. If wrong PINs counted toward `max_retries`, the third wrong PIN would be a handoff and contradict "three wrong PINs end the call". So `retries` counts silence and no-match re-prompts for the whole call. The handoff limit is per step, so a caller who verifies starts the menu fresh. Handing a caller who stays silent during verify to `front_desk` follows the literal rule, and a person can verify them there. |
+| 7 | Late status credited to the fallback | **rejected** | A status event carries no queue. Once the first attempt has timed out, the only transfer in progress is the fallback, so the status belongs to it. |
+| 8 | Status after the call ended dropped silently | **fixed** | `finish()` now clears the pending transfer, so a status that arrives after a hangup is recorded as `stray_transfer`. Other events after the call is over are still ignored without an error, because the spec has no code for them and they are not malformed. |
+| 9 | Filler and low-confidence edges | **partly fixed** | Added `huh` to the fillers, so "uh huh" no longer interrupts or counts as a no-match. Rejected: treating "okay" as yes, because the spec names "ok" as a filler. Also rejected: ignoring low-confidence speech after a prompt. The spec only says it shouldn't *interrupt*. Speech that is heard but not understood is a no-match and gets a re-prompt. |
+| 10 | What counts as speaking first in detect | **partly fixed** | A `user` event with empty text no longer counts as the person speaking. A beep that arrives during detect is remembered, so if the detector then says machine, the voicemail starts at once instead of after the full `beep_timeout`. Kept: DTMF during detect counts as human (a machine does not press keys), fillers and low-confidence speech count as speech, and speech during `vm` is ignored (that is the machine's greeting). |
+| 11 | "agent" during verify not honoured | **rejected** | The spec says to verify first, then show the menu. Letting a caller skip the PIN is a security choice the spec does not make. |
+| 12 | Format and validation details | **partly fixed** | `summary` keeps the 6-wide time column and widens it only when a time needs more (100 s or longer), so every row stays aligned. Output for the spec example is byte-identical. Rejected: the error-code order (first failing check wins, and the review calls it reasonable), strict `digit` strings, `conf` limited to 0..1 (it is a probability), and steps that drop only consecutive repeats (`steps` is the path the call took). |
+
+## Unclear in the spec, and how I decided
+- **What `end` means for prompts still playing:** I took the log as the record of the call (see #3).
+- **When the voicemail counts as left:** when the message has played in full (see #5).
+- **Whether wrong PINs count as retries:** they do not (see #6).

@@ -1,0 +1,23 @@
+# Fix notes: REVIEW.md findings
+
+Tests: `python3 -m pytest -q` (15 pass: the 6 original tests unchanged, plus 9 regression tests
+for the fixes). Each review input was also rerun by hand.
+
+| # | Finding | Decision | Why / what changed |
+|---|---|---|---|
+| 1 | Huge int `t`/`conf` crashes | **Fixed** | "Never crash" is explicit. `_is_number` catches `OverflowError`, so these are `bad_t` / `bad_field`. |
+| 2 | Leading "oh" read as zero | **Fixed** | A caller who says the right PIN must pass. `_digits(text, want)` drops a leading or trailing "oh"/"o" only when the utterance has more digits than expected (PIN length, or 1 in the menu). "one oh two three" still gives 1023. |
+| 3 | Keys before the greeting dropped | **Fixed** (keys only) | The brief says PINs can be keyed, so losing a pressed digit is a bug. The first key now starts the PIN buffer; the silence timer still runs from the end of the greeting. Speech before the AMD result only marks the caller as human. It is not used as a PIN, because the greeting hasn't asked for one yet. |
+| 4 | Any digit = PIN attempt; keyed auto-submit fixed at 4 | **Fixed**, with one part kept | Spoken: only an utterance with exactly `len(pin)` digits is a PIN attempt. Others ("my pin is 12") are no match and re-prompt. Keyed: entry now auto-submits at `len(pin)` digits instead of 4. Kept as before: `#` after a short keyed entry is a wrong PIN, because `#` is an explicit submit. |
+| 5 | Wrong PINs vs `max_retries`; `retries` count | **Rejected** | The brief gives two separate limits: three wrong PINs end the call, and `max_retries` silence/no-match re-prompts hand off. Keeping their counters separate matches that. `retries` counts every re-prompt said, including `retry_verify` after a wrong PIN. That is the plain reading, and it matches the original test (3 wrong PINs -> retries 2). |
+| 6 | Hang-up during voicemail recording = `abandoned` | **Fixed** | Made consistent with hang-ups during `goodbye`/`transfer_failed`: a hang-up while the voicemail plays gives `voicemail_left`, `hung_up_by: caller`. A hang-up before the beep is still `abandoned`. |
+| 7 | No `end` line: pending timers never fire | **Rejected** | A log with no `end` is truncated. We can't know whether the caller hung up or what happened after the last event, so running timers forward would invent events. Kept as `incomplete`, `ended_at` = last event time. |
+| 8 | First queue front_desk fails -> gives up | **Rejected** | "Try front_desk once before giving up": front_desk has then already been tried once. Retrying the queue that just failed adds nothing. The same applies to a max-retries hand-off. |
+| 9 | Loose menu keywords, first match wins | **Fixed** | "open", "opening", "person", "human" and "someone" are now weak words: they pick an option only when no other option word is in the utterance. A keyword right after "not"/"don't"/"never" is ignored. "when are you open" still means hours. |
+| 10 | Silence after `hours` hands off to front_desk | **Rejected** | The brief's re-prompt / hand-off rule is generic ("on silence ... after a prompt"), and `retry_menu` is the only listed re-prompt that fits. Noted as a product choice to revisit. |
+| 11 | AMD timeout -> `amd: unknown`, greet | **Rejected** | "unknown" is one of the detector results in the brief. A timeout is an unknown result, and greeting is the safe default for a possible human. |
+| 12 | Beep timeout leaves voicemail; early beep ignored | **Partly fixed** | Beep timeout still leaves the voicemail ("wait up to"). A beep heard before the AMD result is now remembered: a later `machine` result starts the voicemail at once. |
+| 13 | Low-confidence/filler speech doesn't reset silence | **Rejected** | The brief treats such speech as noise. Noise isn't an answer, so the silence re-prompt still runs. |
+| 14 | Error-code precedence, dropped post-close events, `run_call(5)` | **Mostly rejected; `run_call(5)` fixed** | A parse error after `end` keeps its more specific code (the original test expects this). Events after the call closed have no code in the brief's list, except a stray transfer. Lines rejected as `before_connect`/`dup_connect` don't move the ordering clock. Negative `t` and `conf: null` are bad values. A non-iterable `lines` now gives an empty log (`no_answer`) instead of raising. |
+| 15 | Unicode digits | **Fixed** | Any Unicode decimal digit becomes its ASCII digit, so full-width "１２３４" matches 1234. |
+| 16 | Summary layout | **Fixed** (width only) | The `t` column is 6 wide as in the brief's example and widens to fit times >= 100 s, so the header stays aligned. Kept: no `errors:` block when there are none, and `-> queue` only when the call was transferred. |

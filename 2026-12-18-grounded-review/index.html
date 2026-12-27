@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounded review on a voice agent spec</title>
+<meta name="claude:search" content="An experiment report on AI code review. Thirty agents each built a voice agent call-flow module from a short brief, then each build went through either a usual review and fix or a review that had to quote the spec. Hidden tests score every build; the page shows per-run bars of tests gained and lost, key figures and the lessons. Like a lab notebook or an A/B test write-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecee);--soft:light-dark(#4a5058,#a9b4b8);--rule:light-dark(#d9dcdf,#26343a);--teal:light-dark(#0b5d63,#4fb3b9);--tealbg:light-dark(#e4f0f0,#122a2d);--grey:light-dark(#7b828a,#7f8c92);--greybg:light-dark(#f1f2f3,#172126);--loss:light-dark(#b23a2e,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:24ch}
+h2{font-size:clamp(24px,3vw,34px);max-width:32ch}
+h3{font-size:17px;margin:1.2em 0 .3em}
+p{max-width:68ch;margin:.5em 0}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.figs{border-top:2px solid var(--ink)}
+.fig{border-bottom:1px solid var(--rule);padding:12px 0}
+.fig b{display:block;font:400 34px/1.1 "Libre Caslon Text",Georgia,serif}
+.fig.g b{color:var(--teal)}
+.fig span{color:var(--soft);font-size:14px}
+.note{font-size:14px;color:var(--soft)}
+.chart{margin-top:18px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:6px 0 10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;font-size:13px;padding:1px 0}
+.row .lab{color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.half{position:relative;height:14px;background:linear-gradient(to right,transparent calc(50% - .5px),var(--rule) calc(50% - .5px),var(--rule) calc(50% + .5px),transparent calc(50% + .5px))}
+.bar{position:absolute;top:2px;height:10px;border-radius:2px}
+.bar.c{background:var(--grey)}.bar.d{background:var(--teal)}
+.bar.neg{opacity:.85}
+.colh{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:13px;font-weight:600;margin-bottom:4px}
+.colh span{text-align:center}
+.axis{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:12px;color:var(--soft)}
+.axis div{display:flex;justify-content:space-between}
+.grey{background:var(--greybg)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.gl{margin:10px 0}
+.gl .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.gl .t{height:18px;border-radius:2px}
+.gl .n{font-variant-numeric:tabular-nums;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.quote{border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin:12px 0;max-width:68ch}
+.quote.g{border-color:var(--grey)}
+code{font-size:14px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--greybg);padding:12px;border-radius:4px;font-size:13px}
+ul{padding-left:1.2em;max-width:70ch}li{margin:.3em 0}
+a{color:var(--teal)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;padding-block:10px;border-bottom:1px solid var(--rule)}
+.links a{flex:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<p class="note">Follow-up to Factory Floor (Dec 16) · Dec 18, 2026 · stand-in spec, written by Claude</p>
+<div class="top">
+<div>
+<h1>A review held to the spec's words gained a little almost every time. The usual review swung both ways.</h1>
+<p class="lede">Thirty agents each built a voice agent call-flow module from the same 408-word brief. Each build was then copied: one copy got a usual review and fix, the other a grounded one, where every finding had to quote the sentence it breaks. 243 hidden tests scored every build.</p>
+<div class="chart" aria-label="Net tests gained or lost per run">
+<div class="legend"><span><i class="sw" style="background:var(--grey)"></i>Usual review + fix</span><span><i class="sw" style="background:var(--teal)"></i>Grounded review + fix</span><span>Each row is one solo build; bars show tests gained or lost over it</span></div>
+<div class="colh"><span></span><span>Usual</span><span>Grounded</span></div>
+<div id="bars"></div>
+<div class="axis"><span></span><div><span>-12</span><span>0</span><span>+12</span></div><div><span>-12</span><span>0</span><span>+12</span></div></div>
+</div>
+</div>
+<div class="figs">
+<div class="fig g"><b>+25</b><span>Grounded, net over 30 runs. 22 up, 6 down, 2 level (sign test p ≈ 0.004).</span></div>
+<div class="fig"><b>−14</b><span>Usual, net over 30 runs. 16 up, 9 down, 5 level (p ≈ 0.23).</span></div>
+<div class="fig g"><b>±1.2</b><span>Grounded run-to-run spread (standard deviation of the net), against ±4.8 for the usual review.</span></div>
+<div class="fig"><b>144–162</b><span>Solo builds from the brief, of 243 tests. Two solo builds from the full 2,144-word spec passed all 243.</span></div>
+<div class="fig g"><b>53 s</b><span>Mean grounded fix time, against 203 s for the usual fix (pairs 21–30).</span></div>
+<div class="fig"><b>14 of 17</b><span>Grounded losses on pairs 11–30 that came from one sentence of the brief, which was wrong (below).</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="band grey" style="padding-block:6px">
+<div class="wrap links scroll" style="border:0">
+<a href="#means">What it means</a><a href="#tests">Test by test</a><a href="#n4">Where grounded lost</a><a href="#agents">What the agents did</a><a href="#before">Against Factory Floor</a><a href="#setup">Setup</a><a href="#caveats">Caveats</a><a href="#files">Files</a>
+</div>
+</nav>
+
+<section class="band" id="means">
+<div class="wrap">
+<h2>What it means for a voice agent team</h2>
+<ul>
+<li><b>If you have a spec, review against it.</b> A grounded review made small, safe gains in almost every run: it found the crashes the spec rules out ("never crash") and left everything else alone. The fixer finished in about a minute.</li>
+<li><b>A grounded review enforces the spec, mistakes included.</b> The brief said silence after any prompt gets a re-prompt. The intended behaviour after "anything else?" is to say goodbye. 14 of 20 solo builders guessed that right, and every grounded fixer that saw it "corrected" it back to the brief's wording. Check a spec's general rules for exceptions before you make it the judge.</li>
+<li><b>A usual review is a coin flip with long tails.</b> Usual reviewers listed about 12 to 24 findings each, most of them about things the brief never settles. Fixers then picked a different guess. Some runs ended 7 tests up, others 10 to 12 down.</li>
+<li><b>Neither review comes close to writing the spec.</b> Review moved scores by about 1 test on average. Runs of the same pipeline differed by up to 18. The full spec took a solo build from about 152 to 243.</li>
+</ul>
+<p class="note">The spec, brief and tests are a stand-in I wrote for a typical outbound voice agent (voicemail detection, PIN check, menu, transfer with fallback, barge-in, retries). No real product spec was used.</p>
+</div>
+</section>
+
+<section class="band grey" id="tests">
+<div class="wrap">
+<h2>Test by test, the usual review traded gains for losses</h2>
+<p>For pairs 11 to 30, every final build was compared with its own solo build, test by test. Pairs 1 to 10 have net changes only (see Caveats).</p>
+<div class="cols">
+<div>
+<h3>Tests gained and lost, pairs 11–30</h3>
+<div class="gl" id="gl"></div>
+<p class="note">Same 20 solo builds under both reviews.</p>
+</div>
+<div>
+<h3>Which spec clauses moved</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Review</th><th>Gained mostly in</th><th>Lost mostly in</th></tr></thead>
+<tbody>
+<tr><td>Usual</td><td>huge-number crash (17), never raises (13), low-confidence speech in detection (13), PIN parsing (18 across cases)</td><td>filler means human (9), silence after "anything else?" (7), "close my account" phrase (7), retry counts (4), transfer timeout (4), and 43 more across other clauses</td></tr>
+<tr><td>Grounded</td><td>huge-number crash (17), never raises (15), two others</td><td>silence after "anything else?" (14), transfer timeout (2), one other</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<h3>Per run</h3>
+<div class="scroll"><table class="stack" id="tbl">
+<thead><tr><th>Pair</th><th>Solo</th><th>Usual final</th><th>Usual gained / lost</th><th>Grounded final</th><th>Grounded gained / lost</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="note">Scores are tests passed of 243. A dash means the per-test solo snapshot was lost; only the net is known.</p>
+</div>
+</section>
+
+<section class="band" id="n4">
+<div class="wrap">
+<h2>Grounded review lost where the brief itself was wrong</h2>
+<div class="cols">
+<div>
+<p>The brief has one general rule for silence:</p>
+<div class="quote">"On silence (<code>no_input</code> after a prompt) or no match, re-prompt; after <code>max_retries</code> re-prompts, hand off to <code>front_desk</code>."</div>
+<p>The full spec, which the hidden tests follow, has an exception:</p>
+<div class="quote g">"N4: In <code>anything_else</code>, the no-input timer firing is not a miss: the agent says <code>goodbye</code> and hangs up (outcome <code>completed</code>)."</div>
+</div>
+<div>
+<p>The brief left that exception out. That is my mistake as the spec writer, and a realistic one: a product brief states the rule and forgets the edge case.</p>
+<p>Most builders filled the gap the sensible way. 14 of the 20 solo builds in pairs 11 to 30 said goodbye after silence at "anything else?".</p>
+<p>Grounded reviewers then quoted the brief's sentence and called that a contradiction. Grounded fixers changed it in all 14 builds. Only 2 of 30 grounded finals kept the right behaviour, against 10 of 30 usual finals.</p>
+<p>Without this one test, grounded review gained 34 tests and lost 3 on pairs 11 to 30.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band grey" id="agents">
+<div class="wrap">
+<h2>The grounded agents changed far less, in a quarter of the fix time</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Stage</th><th>Usual</th><th>Grounded</th></tr></thead>
+<tbody>
+<tr><td>Review findings</td><td>about 12 to 24 per review, most of them behaviour the brief doesn't settle</td><td>1 to 4 quoted contradictions, plus about 15 to 20 "open questions (spec silent)" left alone</td></tr>
+<tr><td>Fixes made</td><td>2 to 16 per build: PIN parsing, menu wording and negation, wrong-PIN retry counting, front_desk retries, summary column widths</td><td>1 to 4 per build: the huge-number crash, list or object values that crashed, silence after "hours", filler spellings</td></tr>
+<tr><td>Review time (pairs 21–30)</td><td class="num">about 160–210 s</td><td class="num">139–321 s, mean 194 s</td></tr>
+<tr><td>Fix time (pairs 21–30)</td><td class="num">122–350 s, mean 203 s</td><td class="num">30–91 s, mean 53 s</td></tr>
+<tr><td>Tokens per agent</td><td class="num">about 195k–213k</td><td class="num">about 175k–203k</td></tr>
+</tbody></table></div>
+<p class="note">Most of each agent's tokens are the shared starting context, so tokens differ less than time does.</p>
+<p>Grounded and usual finals came out level when compared pair by pair: grounded scored higher in 11 pairs, usual in 12, and 7 tied. The difference is in the risk. Grounded never lost more than 2 tests; the usual review ended 10 to 12 tests down on three pairs.</p>
+</div>
+</section>
+
+<section class="band" id="before">
+<div class="wrap">
+<h2>The same pattern as Factory Floor, at a larger n</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Factory Floor (turn replay brief)</th><th>This test (call flow brief)</th></tr></thead>
+<tbody>
+<tr><td>Usual review</td><td class="num">18 runs: +49 / −59</td><td class="num">30 runs: net −14; pairs 11–30 +82 / −74</td></tr>
+<tr><td>Grounded review</td><td class="num">10 runs: +7 / −2</td><td class="num">30 runs: net +25; pairs 11–30 +34 / −17</td></tr>
+<tr><td>Solo spread from the brief</td><td class="num">100–124 of 167</td><td class="num">144–162 of 243</td></tr>
+<tr><td>Same wrong change, many fixers</td><td>7 usual fixers counted agent audio as a reply; 1 grounded fixer did too</td><td>14 grounded fixers followed the brief's missing exception; 7 usual fixers did too</td></tr>
+</tbody></table></div>
+<p>Factory Floor's grounded result was a hint from 10 runs. With 30 runs on a different task, the direction held and the sign test now clears p &lt; 0.01. The usual review still leans slightly negative, and still isn't conclusive either way.</p>
+</div>
+</section>
+
+<section class="band grey" id="setup">
+<div class="wrap">
+<h2>Setup</h2>
+<div class="cols">
+<div>
+<ul>
+<li><b>Task:</b> <code>call_flow.py</code>, which replays one outbound call's JSONL event log: answering-machine detection and voicemail, PIN check (spoken or keyed, <code>#</code> submits, three wrong PINs end the call), menu, transfer with one <code>front_desk</code> fallback, barge-in with fillers ignored, no-input retries, bad-line error codes and a fixed summary layout.</li>
+<li><b>Full spec:</b> 2,144 words in lettered clauses. The reference passes 243 of 243 hidden tests, and all 15 mutants are caught.</li>
+<li><b>Brief:</b> 408 words, the way a product owner might write it. Builders, reviewers and fixers saw only the brief.</li>
+<li><b>Calibration:</b> two solo builds from the full spec scored 243 of 243.</li>
+</ul>
+</div>
+<div>
+<ul>
+<li><b>Pipelines:</b> 30 solo builds. Each was copied after the solo stage, so the usual (C) and grounded (D) runs start from the same code.</li>
+<li><b>Review prompts:</b> the usual reviewer lists every way the code differs from the spec, or might. The grounded reviewer must quote the sentence each finding breaks, and puts silent points under "Open questions (spec silent)".</li>
+<li><b>Fix prompts:</b> the usual fixer decides each finding against the spec. The grounded fixer fixes only quoted contradictions.</li>
+<li><b>Isolation:</b> the hidden tests, reference and full spec sat in a locked folder during every agent stage.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="caveats">
+<div class="wrap">
+<h2>Caveats</h2>
+<ul>
+<li><b>Stand-in spec.</b> I wrote the spec, brief and tests myself. A real team's spec would have different gaps. The one brief mistake above is mine, not something I planted, and it drives most of the grounded losses.</li>
+<li><b>Lost per-test data for pairs 1–10.</b> I re-ran their solo snapshots after the fixes, which overwrote them. Their solo totals were recovered from earlier output, so nets are right, but gains and losses can't be split. The snapshot tool now refuses to overwrite.</li>
+<li><b>One model, one task.</b> Every agent was the same model with the same tools. The sign test treats runs as independent, which they are in setup, though they share a model.</li>
+<li><b>Agents outside their folders.</b> Several agents wrote small scratch or backup files in <code>/tmp</code> against the rules, and most said so. I removed what was left. Files written in that one folder don't reach other builds, but reads can't be ruled out from file access times.</li>
+<li><b>Leak audit:</b> 0 of 62 builds flagged. No build contains a hidden test name; the most any build shares with the hidden suite is 2 generic helper lines.</li>
+</ul>
+</div>
+</section>
+
+<section class="band grey" id="files">
+<div class="wrap">
+<h2>Files</h2>
+<p>This folder holds the harness, prompts, brief, full spec, hidden tests, reference, mutants, every score file and the 62 finished builds.</p>
+<pre>python3 validate_suites.py                                # reference passes, every mutant caught
+python3 score.py call_flow builds_saved/call_flow-D-11-v   # score one saved build
+python3 analyze.py                                        # results/analysis.json
+python3 leak_audit.py                                     # results/leak_audit.json</pre>
+<p class="note">README.md · runner.py · score.py · analyze.py · leak_audit.py · pipelines/ · briefs/call_flow.md · specs/call_flow.md · hidden/test_call_flow.py · reference/call_flow.py · mutants/ · results/ · builds_saved/</p>
+</div>
+</section>
+
+<script>
+{
+const R=[{"p": 1, "s": 162, "c": 157, "d": 164, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 2, "s": 153, "c": 157, "d": 155, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 3, "s": 148, "c": 150, "d": 150, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 4, "s": 152, "c": 153, "d": 153, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 5, "s": 161, "c": 149, "d": 163, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 6, "s": 150, "c": 152, "d": 149, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 7, "s": 146, "c": 146, "d": 145, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 8, "s": 156, "c": 153, "d": 157, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 9, "s": 151, "c": 146, "d": 150, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 10, "s": 151, "c": 145, "d": 152, "cg": null, "cl": null, "dg": null, "dl": null}, {"p": 11, "s": 147, "c": 150, "d": 148, "cg": 5, "cl": 2, "dg": 2, "dl": 1}, {"p": 12, "s": 150, "c": 151, "d": 151, "cg": 3, "cl": 2, "dg": 2, "dl": 1}, {"p": 13, "s": 149, "c": 153, "d": 150, "cg": 4, "cl": 0, "dg": 2, "dl": 1}, {"p": 14, "s": 153, "c": 151, "d": 153, "cg": 2, "cl": 4, "dg": 1, "dl": 1}, {"p": 15, "s": 151, "c": 153, "d": 152, "cg": 3, "cl": 1, "dg": 2, "dl": 1}, {"p": 16, "s": 150, "c": 152, "d": 151, "cg": 4, "cl": 2, "dg": 2, "dl": 1}, {"p": 17, "s": 162, "c": 152, "d": 163, "cg": 2, "cl": 12, "dg": 2, "dl": 1}, {"p": 18, "s": 149, "c": 146, "d": 148, "cg": 1, "cl": 4, "dg": 0, "dl": 1}, {"p": 19, "s": 148, "c": 151, "d": 149, "cg": 7, "cl": 4, "dg": 2, "dl": 1}, {"p": 20, "s": 152, "c": 154, "d": 154, "cg": 7, "cl": 5, "dg": 2, "dl": 0}, {"p": 21, "s": 148, "c": 149, "d": 147, "cg": 1, "cl": 0, "dg": 0, "dl": 1}, {"p": 22, "s": 145, "c": 152, "d": 148, "cg": 9, "cl": 2, "dg": 3, "dl": 0}, {"p": 23, "s": 155, "c": 155, "d": 155, "cg": 4, "cl": 4, "dg": 2, "dl": 2}, {"p": 24, "s": 144, "c": 146, "d": 146, "cg": 5, "cl": 3, "dg": 2, "dl": 0}, {"p": 25, "s": 152, "c": 152, "d": 153, "cg": 4, "cl": 4, "dg": 2, "dl": 1}, {"p": 26, "s": 160, "c": 148, "d": 162, "cg": 4, "cl": 16, "dg": 2, "dl": 0}, {"p": 27, "s": 153, "c": 153, "d": 154, "cg": 3, "cl": 3, "dg": 2, "dl": 1}, {"p": 28, "s": 151, "c": 151, "d": 149, "cg": 2, "cl": 2, "dg": 0, "dl": 2}, {"p": 29, "s": 149, "c": 150, "d": 150, "cg": 3, "cl": 2, "dg": 2, "dl": 1}, {"p": 30, "s": 148, "c": 155, "d": 150, "cg": 9, "cl": 2, "dg": 2, "dl": 0}];
+const M=12;
+const pos=(v)=>Math.max(-M,Math.min(M,v));
+const bar=(v,k)=>{const w=Math.abs(pos(v))/M*50;const l=v<0?50-w:50;return `<div class="half"><div class="bar ${k}${v<0?' neg':''}" style="left:${l}%;width:${Math.max(w,v===0?0:.8)}%"></div></div>`};
+document.getElementById('bars').innerHTML=R.map(r=>`<div class="row" title="Pair ${r.p}: solo ${r.s}, usual ${r.c-r.s>=0?'+':''}${r.c-r.s}, grounded ${r.d-r.s>=0?'+':''}${r.d-r.s}"><span class="lab">${r.p}</span>${bar(r.c-r.s,'c')}${bar(r.d-r.s,'d')}</div>`).join('');
+const sum=(k)=>R.reduce((a,r)=>a+(r[k]||0),0);
+const g=[['Usual gained',sum('cg'),'var(--grey)'],['Usual lost',sum('cl'),'var(--loss)'],['Grounded gained',sum('dg'),'var(--teal)'],['Grounded lost',sum('dl'),'var(--loss)']];
+const mx=Math.max(...g.map(x=>x[1]));
+document.getElementById('gl').innerHTML=g.map(([n,v,c])=>`<div class="r"><span>${n}</span><div class="t" style="width:${v/mx*100}%;background:${c}"></div><span class="n">${v}</span></div>`).join('');
+const sg=(v)=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+const gl=(a,b)=>a==null?'–':`+${a} / −${b}`;
+document.querySelector('#tbl tbody').innerHTML=R.map(r=>`<tr><td>${r.p}</td><td class="num">${r.s}</td><td class="num">${r.c} (${sg(r.c-r.s)})</td><td class="num">${gl(r.cg,r.cl)}</td><td class="num">${r.d} (${sg(r.d-r.s)})</td><td class="num">${gl(r.dg,r.dl)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
