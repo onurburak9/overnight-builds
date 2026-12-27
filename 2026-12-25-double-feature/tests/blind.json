@@ -1,0 +1,1857 @@
+[
+ {
+  "name": "arthouse week by day",
+  "date": "2026-12-26",
+  "text": "Skip to content\nThe Larkspur\nNow Showing\nCalendar\nMembership\nRent the Theater\nDonate\n\nThis Week at the Larkspur\n\nSaturday, December 26\nA Paper Orchard\nDir. Ilse Marchetti, 2026, 112 min, DCP\n1:30 PM\n4:15 PM\n7:00 PM\nThe Salt Clerk\nDir. Tomas Avelar, 2025, 94 min, DCP\n9:30 PM\n\nSunday, December 27\nA Paper Orchard\nDir. Ilse Marchetti, 2026, 112 min, DCP\n2:00 PM\n7:15 PM\nWinter Kitchen\nDir. Hanne Rusk, 1968, 81 min, 35mm\n5:00 PM\n\nMonday, December 28\nClosed\n\nTuesday, December 29\nThe Salt Clerk\nDir. Tomas Avelar, 2025, 94 min, DCP\n6:30 PM\n8:45 PM\n\nGeneral admission $15 / Members $9 / Seniors $11\nBox office opens 30 minutes before the first show.\n2118 Alder Street\n© 2026 Larkspur Film Society",
+  "expect": [
+   {
+    "title": "A Paper Orchard",
+    "d": "2026-12-26",
+    "t": "13:30",
+    "runtime": 112,
+    "soldOut": false
+   },
+   {
+    "title": "A Paper Orchard",
+    "d": "2026-12-26",
+    "t": "16:15",
+    "runtime": 112,
+    "soldOut": false
+   },
+   {
+    "title": "A Paper Orchard",
+    "d": "2026-12-26",
+    "t": "19:00",
+    "runtime": 112,
+    "soldOut": false
+   },
+   {
+    "title": "A Paper Orchard",
+    "d": "2026-12-27",
+    "t": "14:00",
+    "runtime": 112,
+    "soldOut": false
+   },
+   {
+    "title": "A Paper Orchard",
+    "d": "2026-12-27",
+    "t": "19:15",
+    "runtime": 112,
+    "soldOut": false
+   },
+   {
+    "title": "The Salt Clerk",
+    "d": "2026-12-26",
+    "t": "21:30",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "The Salt Clerk",
+    "d": "2026-12-29",
+    "t": "18:30",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "The Salt Clerk",
+    "d": "2026-12-29",
+    "t": "20:45",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "Winter Kitchen",
+    "d": "2026-12-27",
+    "t": "17:00",
+    "runtime": 81,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "single day with blurbs and buy buttons",
+  "date": "2026-12-27",
+  "text": "Home  Movies  Food & Drink  Gift Cards  Sign In\n\nShowtimes for Sunday, Dec 27\n\nHarbor Lights Forever\nPG-13 | 2 hr 4 min | Romance, Drama\nWhen a lighthouse keeper's daughter returns home for the holidays, she finds an old letter that changes everything. Starring Dena Coyle and Marcus Ibe.\nWatch Trailer\n11:20 AM\nBuy tickets\n2:10 PM\nBuy tickets\n5:00 PM\nBuy tickets\n8:05 PM\nBuy tickets\n\nCaptain Biscuit Saves the Moon\nPG | 1 hr 31 min | Animation, Family\nEveryone's favorite space dog is back. This time, the moon has gone missing.\nWatch Trailer\n10:00 AM\nBuy tickets\n12:15 PM\nSold out\n2:30 PM\nBuy tickets\n4:45 PM\nBuy tickets\n\nDead Reckoner\nR | 1 hr 58 min | Thriller\nA retired navigator has 24 hours to find a ship that does not exist.\nWatch Trailer\n7:20 PM\nBuy tickets\n10:10 PM\nBuy tickets\n\nJoin our mailing list\nPrivacy Policy | Terms | Accessibility",
+  "expect": [
+   {
+    "title": "Harbor Lights Forever",
+    "d": "2026-12-27",
+    "t": "11:20",
+    "runtime": 124,
+    "soldOut": false
+   },
+   {
+    "title": "Harbor Lights Forever",
+    "d": "2026-12-27",
+    "t": "14:10",
+    "runtime": 124,
+    "soldOut": false
+   },
+   {
+    "title": "Harbor Lights Forever",
+    "d": "2026-12-27",
+    "t": "17:00",
+    "runtime": 124,
+    "soldOut": false
+   },
+   {
+    "title": "Harbor Lights Forever",
+    "d": "2026-12-27",
+    "t": "20:05",
+    "runtime": 124,
+    "soldOut": false
+   },
+   {
+    "title": "Captain Biscuit Saves the Moon",
+    "d": "2026-12-27",
+    "t": "10:00",
+    "runtime": 91,
+    "soldOut": false
+   },
+   {
+    "title": "Captain Biscuit Saves the Moon",
+    "d": "2026-12-27",
+    "t": "12:15",
+    "runtime": 91,
+    "soldOut": true
+   },
+   {
+    "title": "Captain Biscuit Saves the Moon",
+    "d": "2026-12-27",
+    "t": "14:30",
+    "runtime": 91,
+    "soldOut": false
+   },
+   {
+    "title": "Captain Biscuit Saves the Moon",
+    "d": "2026-12-27",
+    "t": "16:45",
+    "runtime": 91,
+    "soldOut": false
+   },
+   {
+    "title": "Dead Reckoner",
+    "d": "2026-12-27",
+    "t": "19:20",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "Dead Reckoner",
+    "d": "2026-12-27",
+    "t": "22:10",
+    "runtime": 118,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "one film page with many dates",
+  "date": "2026-12-28",
+  "text": "Films / The Glass Ferryman\n\nThe Glass Ferryman\nDirected by Oriol Vance\nIceland, 2026. 137 minutes. In Icelandic with English subtitles.\n\n\"A slow, luminous marvel.\" - The Evening Ledger\n\"I have not stopped thinking about it.\" - Rosa Pell, Reel Notes\n\nAn aging ferryman makes one last crossing with a passenger who refuses to say where she is going. Oriol Vance's third feature was shot over two winters on a single fjord.\n\nSelect a showtime\n\nMon, Dec 28\n3:45 pm\n6:45 pm\nTue, Dec 29\n3:45 pm\n6:45 pm\nWed, Dec 30\n1:00 pm\n6:45 pm\nThu, Dec 31\n1:00 pm\n4:00 pm\nFri, Jan 1\n4:00 pm\n7:00 pm\nSat, Jan 2\n12:30 pm\n3:45 pm\n7:00 pm\nSun, Jan 3\n12:30 pm\n3:45 pm\n\nYou may also like\nThe Quiet Ropewalk\nEleven Bridges\n\nVisit\nTickets & Pricing\nJobs",
+  "expect": [
+   {
+    "title": "The Glass Ferryman",
+    "d": "2026-12-28",
+    "t": "15:45",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2026-12-28",
+    "t": "18:45",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2026-12-29",
+    "t": "15:45",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2026-12-29",
+    "t": "18:45",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2026-12-30",
+    "t": "13:00",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2026-12-30",
+    "t": "18:45",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2026-12-31",
+    "t": "13:00",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2026-12-31",
+    "t": "16:00",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2027-01-01",
+    "t": "16:00",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2027-01-01",
+    "t": "19:00",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2027-01-02",
+    "t": "12:30",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2027-01-02",
+    "t": "15:45",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2027-01-02",
+    "t": "19:00",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2027-01-03",
+    "t": "12:30",
+    "runtime": 137,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Ferryman",
+    "d": "2027-01-03",
+    "t": "15:45",
+    "runtime": 137,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "film by day grid table",
+  "date": "2026-12-26",
+  "text": "Weekend schedule\n\nFilm\tSat 12/26\tSun 12/27\tMon 12/28\nNorthbound (96 min)\t2:00 PM, 7:00 PM\t2:00 PM, 5:30 PM\t7:00 PM\nThe Beekeeper's Alibi (108 min)\t4:30 PM, 9:15 PM\t7:45 PM\t—\nPocket Dragon (84 min)\t11:00 AM\t11:00 AM\t4:00 PM\n\nMatinees before 5 PM are $8. All other shows $11.\nCash and cards accepted. Free parking behind the building.",
+  "expect": [
+   {
+    "title": "Northbound",
+    "d": "2026-12-26",
+    "t": "14:00",
+    "runtime": 96,
+    "soldOut": false
+   },
+   {
+    "title": "Northbound",
+    "d": "2026-12-26",
+    "t": "19:00",
+    "runtime": 96,
+    "soldOut": false
+   },
+   {
+    "title": "Northbound",
+    "d": "2026-12-27",
+    "t": "14:00",
+    "runtime": 96,
+    "soldOut": false
+   },
+   {
+    "title": "Northbound",
+    "d": "2026-12-27",
+    "t": "17:30",
+    "runtime": 96,
+    "soldOut": false
+   },
+   {
+    "title": "Northbound",
+    "d": "2026-12-28",
+    "t": "19:00",
+    "runtime": 96,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Alibi",
+    "d": "2026-12-26",
+    "t": "16:30",
+    "runtime": 108,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Alibi",
+    "d": "2026-12-26",
+    "t": "21:15",
+    "runtime": 108,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Alibi",
+    "d": "2026-12-27",
+    "t": "19:45",
+    "runtime": 108,
+    "soldOut": false
+   },
+   {
+    "title": "Pocket Dragon",
+    "d": "2026-12-26",
+    "t": "11:00",
+    "runtime": 84,
+    "soldOut": false
+   },
+   {
+    "title": "Pocket Dragon",
+    "d": "2026-12-27",
+    "t": "11:00",
+    "runtime": 84,
+    "soldOut": false
+   },
+   {
+    "title": "Pocket Dragon",
+    "d": "2026-12-28",
+    "t": "16:00",
+    "runtime": 84,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "uk 24-hour listings",
+  "date": "2026-12-29",
+  "text": "Cookie settings\nWHAT'S ON\nCAFE BAR\nYOUR VISIT\nSUPPORT US\n\nWhat's on\nToday | Tomorrow | This week | All films\n\nTuesday 29 December 2026\n\nThe Understudy's Winter (12A)\n1h 49m\nScreen 1\n13:10  Book\n18:00  Book\n20:30  Sold out\n\nMudlark (15)\n2h 6m\nScreen 2\n14:20  Book\n20:15  Book\n\nRelaxed Screening: Hullabaloo at Pemberley Zoo (U)\n1h 22m\nScreen 2\n10:30  Book\n\nWednesday 30 December 2026\n\nThe Understudy's Winter (12A)\n1h 49m\nScreen 1\n15:00  Book\n20:40  Book\n\nMudlark (15)\n2h 6m\nScreen 2\n17:45  Sold out\n\nBooking fee of 80p per ticket applies online.\nRegistered charity no. 0000000",
+  "expect": [
+   {
+    "title": "The Understudy's Winter",
+    "d": "2026-12-29",
+    "t": "13:10",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "The Understudy's Winter",
+    "d": "2026-12-29",
+    "t": "18:00",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "The Understudy's Winter",
+    "d": "2026-12-29",
+    "t": "20:30",
+    "runtime": 109,
+    "soldOut": true
+   },
+   {
+    "title": "The Understudy's Winter",
+    "d": "2026-12-30",
+    "t": "15:00",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "The Understudy's Winter",
+    "d": "2026-12-30",
+    "t": "20:40",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Mudlark",
+    "d": "2026-12-29",
+    "t": "14:20",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "Mudlark",
+    "d": "2026-12-29",
+    "t": "20:15",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "Mudlark",
+    "d": "2026-12-30",
+    "t": "17:45",
+    "runtime": 126,
+    "soldOut": true
+   },
+   {
+    "title": "Hullabaloo at Pemberley Zoo",
+    "d": "2026-12-29",
+    "t": "10:30",
+    "runtime": 82,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "month calendar cells",
+  "date": "2026-12-27",
+  "text": "December 2026\n‹ Prev   Next ›\nSUN\tMON\tTUE\tWED\tTHU\tFRI\tSAT\n27\n2:00 pm Tin Moon\n4:30 pm Tin Moon\n7:00 pm Letters to Ondine\n28\n7:00 pm Letters to Ondine\n29\n6:00 pm Tin Moon\n8:15 pm The Long Hallway\n30\n7:00 pm The Long Hallway\n31\n3:00 pm Tin Moon\n5:30 pm Letters to Ondine\nJanuary 2027\n1\nClosed for New Year's Day\n2\n2:00 pm Letters to Ondine\n7:00 pm The Long Hallway\n\nSubscribe to calendar\nContact   Newsletter   Volunteer",
+  "expect": [
+   {
+    "title": "Tin Moon",
+    "d": "2026-12-27",
+    "t": "14:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Tin Moon",
+    "d": "2026-12-27",
+    "t": "16:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Tin Moon",
+    "d": "2026-12-29",
+    "t": "18:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Tin Moon",
+    "d": "2026-12-31",
+    "t": "15:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Letters to Ondine",
+    "d": "2026-12-27",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Letters to Ondine",
+    "d": "2026-12-28",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Letters to Ondine",
+    "d": "2026-12-31",
+    "t": "17:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Letters to Ondine",
+    "d": "2027-01-02",
+    "t": "14:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Long Hallway",
+    "d": "2026-12-29",
+    "t": "20:15",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Long Hallway",
+    "d": "2026-12-30",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Long Hallway",
+    "d": "2027-01-02",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "multiplex with formats",
+  "date": "2026-12-26",
+  "text": "Find a Theater\nMovies\nRewards\nCineplaza Brookfield 14\nSaturday, Dec 26, 2026\nFilter by: All Formats\n\nSTARFALL PROTOCOL\n2 HR 31 MIN  PG-13\nIMAX with Laser\nReserved Seating • Closed Caption • Audio Description\n12:00pm  3:30pm  7:00pm  10:30pm\nDolby\nReserved Seating • Recliners\n1:15pm  4:45pm  8:15pm\nStandard\n11:15am  2:30pm  6:00pm  9:30pm\n\nGRANDMA'S HEIST\n1 HR 44 MIN  PG\nStandard\nReserved Seating • Closed Caption\n10:45am  1:20pm  4:00pm  6:40pm  9:15pm\nOpen Caption (On-screen Subtitles)\n3:10pm\n\nTHE HOLLOW BELOW\n1 HR 37 MIN  R\nStandard\nReserved Seating\n5:20pm  7:50pm  10:20pm\n\nGet the app\nHelp Center\nCareers",
+  "expect": [
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "12:00",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "15:30",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "19:00",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "22:30",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "13:15",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "16:45",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "20:15",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "11:15",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "14:30",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "18:00",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "STARFALL PROTOCOL",
+    "d": "2026-12-26",
+    "t": "21:30",
+    "runtime": 151,
+    "soldOut": false
+   },
+   {
+    "title": "GRANDMA'S HEIST",
+    "d": "2026-12-26",
+    "t": "10:45",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "GRANDMA'S HEIST",
+    "d": "2026-12-26",
+    "t": "13:20",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "GRANDMA'S HEIST",
+    "d": "2026-12-26",
+    "t": "16:00",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "GRANDMA'S HEIST",
+    "d": "2026-12-26",
+    "t": "18:40",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "GRANDMA'S HEIST",
+    "d": "2026-12-26",
+    "t": "21:15",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "GRANDMA'S HEIST",
+    "d": "2026-12-26",
+    "t": "15:10",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "THE HOLLOW BELOW",
+    "d": "2026-12-26",
+    "t": "17:20",
+    "runtime": 97,
+    "soldOut": false
+   },
+   {
+    "title": "THE HOLLOW BELOW",
+    "d": "2026-12-26",
+    "t": "19:50",
+    "runtime": 97,
+    "soldOut": false
+   },
+   {
+    "title": "THE HOLLOW BELOW",
+    "d": "2026-12-26",
+    "t": "22:20",
+    "runtime": 97,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "series names above titles",
+  "date": "2026-12-28",
+  "text": "FILM ARCHIVE AT KESTREL HALL\nUpcoming Screenings\n\nMONDAY, DECEMBER 28, 2026\n7:00 PM\nSnowbound Noir\nThe Iron Muffler\nLeopold Strand, United States, 1949\n35mm. 88 mins.\nIntroduced by Margit Oyelaran\n\nTUESDAY, DECEMBER 29, 2026\n7:00 PM\nThe Films of Yuki Tannhauser\nPersimmon Road\nYuki Tannhauser, Japan, 1957\n35mm. 119 mins.\n\nWEDNESDAY, DECEMBER 30, 2026\n4:30 PM\nFamily Matinees\nThe Clockmaker's Goose\nPavel Drozd, Czechoslovakia, 1962\nDCP. 73 mins.\n7:00 PM\nSnowbound Noir\nAlibi for a Snowplow\nLeopold Strand, United States, 1951\n16mm. 79 mins.\n\nSATURDAY, JANUARY 2, 2027\n5:00 PM\nThe Films of Yuki Tannhauser\nDaughters of the Lantern Maker\nYuki Tannhauser, Japan, 1960\n35mm. 134 mins.\n8:00 PM\nSnowbound Noir\nNobody Shovels Twice\nRita Colquhoun, United States, 1953\n35mm. 91 mins.\n\nPlan your visit\nResearch\nPress",
+  "expect": [
+   {
+    "title": "The Iron Muffler",
+    "d": "2026-12-28",
+    "t": "19:00",
+    "runtime": 88,
+    "soldOut": false
+   },
+   {
+    "title": "Persimmon Road",
+    "d": "2026-12-29",
+    "t": "19:00",
+    "runtime": 119,
+    "soldOut": false
+   },
+   {
+    "title": "The Clockmaker's Goose",
+    "d": "2026-12-30",
+    "t": "16:30",
+    "runtime": 73,
+    "soldOut": false
+   },
+   {
+    "title": "Alibi for a Snowplow",
+    "d": "2026-12-30",
+    "t": "19:00",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Daughters of the Lantern Maker",
+    "d": "2027-01-02",
+    "t": "17:00",
+    "runtime": 134,
+    "soldOut": false
+   },
+   {
+    "title": "Nobody Shovels Twice",
+    "d": "2027-01-02",
+    "t": "20:00",
+    "runtime": 91,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "one line per show, time first",
+  "date": "2026-12-30",
+  "text": "Upcoming at the Tamarack Microcinema (48 seats, BYO cushion)\n\nWed 12/30\n7:00 PM – Goat Parade (2024, 76 min)\n9:00 PM – Static Bloom (1983, 102 min)\n\nThu 12/31\n6:00 PM – Goat Parade (2024, 76 min) – SOLD OUT\n8:00 PM – Ballroom of the Unemployed (1935, 68 min)\n\nSat 1/2\n4:00 PM – Ballroom of the Unemployed (1935, 68 min)\n6:00 PM – Static Bloom (1983, 102 min)\n8:30 PM – Vampires of Route Nine (1974, 87 min)\n\nSuggested donation $10. Nobody turned away.\nFollow us @tamarackmicro",
+  "expect": [
+   {
+    "title": "Goat Parade",
+    "d": "2026-12-30",
+    "t": "19:00",
+    "runtime": 76,
+    "soldOut": false
+   },
+   {
+    "title": "Goat Parade",
+    "d": "2026-12-31",
+    "t": "18:00",
+    "runtime": 76,
+    "soldOut": true
+   },
+   {
+    "title": "Static Bloom",
+    "d": "2026-12-30",
+    "t": "21:00",
+    "runtime": 102,
+    "soldOut": false
+   },
+   {
+    "title": "Static Bloom",
+    "d": "2027-01-02",
+    "t": "18:00",
+    "runtime": 102,
+    "soldOut": false
+   },
+   {
+    "title": "Ballroom of the Unemployed",
+    "d": "2026-12-31",
+    "t": "20:00",
+    "runtime": 68,
+    "soldOut": false
+   },
+   {
+    "title": "Ballroom of the Unemployed",
+    "d": "2027-01-02",
+    "t": "16:00",
+    "runtime": 68,
+    "soldOut": false
+   },
+   {
+    "title": "Vampires of Route Nine",
+    "d": "2027-01-02",
+    "t": "20:30",
+    "runtime": 87,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "single day table with screen and status",
+  "date": "2027-01-02",
+  "text": "Box Office - Saturday 2 January 2027\nStart\tFilm\tCert\tLength\tScreen\tAvailability\n10:15\tMoppet and the Snow Train\tU\t79 mins\t3\tAvailable\n11:00\tThe Governor's Wig\tPG\t115 mins\t1\tAvailable\n13:00\tMoppet and the Snow Train\tU\t79 mins\t3\tSold Out\n14:00\tThe Governor's Wig\tPG\t115 mins\t1\tLimited\n15:30\tCold Copper\t15\t127 mins\t2\tAvailable\n17:15\tThe Governor's Wig\tPG\t115 mins\t1\tSold Out\n18:45\tCold Copper\t15\t127 mins\t2\tAvailable\n20:30\tNight Bus to Tallow\t18\t98 mins\t3\tAvailable\n21:20\tCold Copper\t15\t127 mins\t2\tLimited\nTrailers run for approx. 15 mins before each film.",
+  "expect": [
+   {
+    "title": "Moppet and the Snow Train",
+    "d": "2027-01-02",
+    "t": "10:15",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Moppet and the Snow Train",
+    "d": "2027-01-02",
+    "t": "13:00",
+    "runtime": 79,
+    "soldOut": true
+   },
+   {
+    "title": "The Governor's Wig",
+    "d": "2027-01-02",
+    "t": "11:00",
+    "runtime": 115,
+    "soldOut": false
+   },
+   {
+    "title": "The Governor's Wig",
+    "d": "2027-01-02",
+    "t": "14:00",
+    "runtime": 115,
+    "soldOut": false
+   },
+   {
+    "title": "The Governor's Wig",
+    "d": "2027-01-02",
+    "t": "17:15",
+    "runtime": 115,
+    "soldOut": true
+   },
+   {
+    "title": "Cold Copper",
+    "d": "2027-01-02",
+    "t": "15:30",
+    "runtime": 127,
+    "soldOut": false
+   },
+   {
+    "title": "Cold Copper",
+    "d": "2027-01-02",
+    "t": "18:45",
+    "runtime": 127,
+    "soldOut": false
+   },
+   {
+    "title": "Cold Copper",
+    "d": "2027-01-02",
+    "t": "21:20",
+    "runtime": 127,
+    "soldOut": false
+   },
+   {
+    "title": "Night Bus to Tallow",
+    "d": "2027-01-02",
+    "t": "20:30",
+    "runtime": 98,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "small town theater with day ranges",
+  "date": "2026-12-26",
+  "text": "THE ROXANNE THEATRE\nDowntown since 1938\n\nNow Playing Dec 26 - Dec 31\n\nUpstairs\nTINSEL AND THUNDER  (PG)  Run time: 101 min\nSat & Sun: 1:00 PM, 4:00 PM, 7:00 PM\nMon - Thu: 7:00 PM\n\nDownstairs\nA MAN CALLED WEDNESDAY  (R)  Run time: 118 min\nSat & Sun: 4:15 PM, 7:15 PM\nMon - Wed: 7:15 PM\nThu: 5:00 PM\n\nAdults $9  Kids $6  Popcorn refills always free\nCall the movie line: 555-0142",
+  "expect": [
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-26",
+    "t": "13:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-26",
+    "t": "16:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-26",
+    "t": "19:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-27",
+    "t": "13:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-27",
+    "t": "16:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-27",
+    "t": "19:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-28",
+    "t": "19:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-29",
+    "t": "19:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-30",
+    "t": "19:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "TINSEL AND THUNDER",
+    "d": "2026-12-31",
+    "t": "19:00",
+    "runtime": 101,
+    "soldOut": false
+   },
+   {
+    "title": "A MAN CALLED WEDNESDAY",
+    "d": "2026-12-26",
+    "t": "16:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "A MAN CALLED WEDNESDAY",
+    "d": "2026-12-26",
+    "t": "19:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "A MAN CALLED WEDNESDAY",
+    "d": "2026-12-27",
+    "t": "16:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "A MAN CALLED WEDNESDAY",
+    "d": "2026-12-27",
+    "t": "19:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "A MAN CALLED WEDNESDAY",
+    "d": "2026-12-28",
+    "t": "19:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "A MAN CALLED WEDNESDAY",
+    "d": "2026-12-29",
+    "t": "19:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "A MAN CALLED WEDNESDAY",
+    "d": "2026-12-30",
+    "t": "19:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "A MAN CALLED WEDNESDAY",
+    "d": "2026-12-31",
+    "t": "17:00",
+    "runtime": 118,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "late shows past midnight",
+  "date": "2027-01-01",
+  "text": "Moonraker Cinema & Bar\nMenu\nEvents\nPrivate Parties\n\nFriday, January 1\n\nLobster Telephone\n1hr 33min\n5:30 PM\n7:45 PM\n\nMidnight Madness\nChainsaw Carolers\n1hr 26min\n10:00 PM\n12:15 AM\n\nSaturday, January 2\n\nLobster Telephone\n1hr 33min\n3:15 PM\n5:30 PM\n7:45 PM\n\nMidnight Madness\nChainsaw Carolers\n1hr 26min\n10:00 PM\n12:15 AM\n\nLate shows are 21+. Shows after midnight are listed under the evening they belong to.\nKitchen closes at 11 PM.",
+  "expect": [
+   {
+    "title": "Lobster Telephone",
+    "d": "2027-01-01",
+    "t": "17:30",
+    "runtime": 93,
+    "soldOut": false
+   },
+   {
+    "title": "Lobster Telephone",
+    "d": "2027-01-01",
+    "t": "19:45",
+    "runtime": 93,
+    "soldOut": false
+   },
+   {
+    "title": "Lobster Telephone",
+    "d": "2027-01-02",
+    "t": "15:15",
+    "runtime": 93,
+    "soldOut": false
+   },
+   {
+    "title": "Lobster Telephone",
+    "d": "2027-01-02",
+    "t": "17:30",
+    "runtime": 93,
+    "soldOut": false
+   },
+   {
+    "title": "Lobster Telephone",
+    "d": "2027-01-02",
+    "t": "19:45",
+    "runtime": 93,
+    "soldOut": false
+   },
+   {
+    "title": "Chainsaw Carolers",
+    "d": "2027-01-01",
+    "t": "22:00",
+    "runtime": 86,
+    "soldOut": false
+   },
+   {
+    "title": "Chainsaw Carolers",
+    "d": "2027-01-01",
+    "t": "00:15",
+    "runtime": 86,
+    "soldOut": false
+   },
+   {
+    "title": "Chainsaw Carolers",
+    "d": "2027-01-02",
+    "t": "22:00",
+    "runtime": 86,
+    "soldOut": false
+   },
+   {
+    "title": "Chainsaw Carolers",
+    "d": "2027-01-02",
+    "t": "00:15",
+    "runtime": 86,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "berlin kino, dotted dates",
+  "date": "2026-12-27",
+  "text": "Kino Silberfaden\nProgramm | Tickets | Gutscheine | Kontakt\n\nDie Uhrmacherin\nAT/DE 2026, 104 Min., Regie: Jutta Breitenfeld\nSo 27.12.  16:00  20:15\nMo 28.12.  18:00\nDi 29.12.  20:15\nMi 30.12.  18:00  20:30\n\nKaltes Wasser (OmU)\nNO 2025, 91 Min., Regie: Sindre Aasvik\nSo 27.12.  18:15\nMo 28.12.  20:15\nSa 02.01.  17:30\n\nDer kleine Maulwurfkönig\nDE 2026, 72 Min., ab 6 Jahren\nSo 27.12.  11:00  14:00\nSa 02.01.  15:00\n\nEintritt 10 €, ermäßigt 8 €. Montag ist Kinotag: 7 €.\nImpressum\nDatenschutz",
+  "expect": [
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-27",
+    "t": "16:00",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-27",
+    "t": "20:15",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-28",
+    "t": "18:00",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-29",
+    "t": "20:15",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-30",
+    "t": "18:00",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-30",
+    "t": "20:30",
+    "runtime": 104,
+    "soldOut": false
+   },
+   {
+    "title": "Kaltes Wasser",
+    "d": "2026-12-27",
+    "t": "18:15",
+    "runtime": 91,
+    "soldOut": false
+   },
+   {
+    "title": "Kaltes Wasser",
+    "d": "2026-12-28",
+    "t": "20:15",
+    "runtime": 91,
+    "soldOut": false
+   },
+   {
+    "title": "Kaltes Wasser",
+    "d": "2027-01-02",
+    "t": "17:30",
+    "runtime": 91,
+    "soldOut": false
+   },
+   {
+    "title": "Der kleine Maulwurfkönig",
+    "d": "2026-12-27",
+    "t": "11:00",
+    "runtime": 72,
+    "soldOut": false
+   },
+   {
+    "title": "Der kleine Maulwurfkönig",
+    "d": "2026-12-27",
+    "t": "14:00",
+    "runtime": 72,
+    "soldOut": false
+   },
+   {
+    "title": "Der kleine Maulwurfkönig",
+    "d": "2027-01-02",
+    "t": "15:00",
+    "runtime": 72,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "all caps with bare hour times",
+  "date": "2026-12-29",
+  "text": "CALENDAR   SHOP   ABOUT   ♥ GIVE\n\nDEC 29\nTUE\nVELVET ACCOUNTANT\n7PM\nTickets\nThe cult 1986 office musical on a battered but beautiful print.\n\nDEC 30\nWED\nTHE UNFINISHED STAIRCASE\n6:30PM\nTickets\nA documentary about one contractor, one house, and nineteen years.\n\nDEC 30\nWED\nVELVET ACCOUNTANT\n9PM\nTickets\nThe cult 1986 office musical on a battered but beautiful print.\n\nJAN 2\nSAT\nCROCODILE SUNDAY SCHOOL\n2PM\nSold Out\nFree cartoons and cereal in the lobby from 1PM.\n\nJAN 3\nSUN\nTHE UNFINISHED STAIRCASE\n4PM\nTickets\nA documentary about one contractor, one house, and nineteen years.\n\nLoad more events",
+  "expect": [
+   {
+    "title": "VELVET ACCOUNTANT",
+    "d": "2026-12-29",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "VELVET ACCOUNTANT",
+    "d": "2026-12-30",
+    "t": "21:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "THE UNFINISHED STAIRCASE",
+    "d": "2026-12-30",
+    "t": "18:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "THE UNFINISHED STAIRCASE",
+    "d": "2027-01-03",
+    "t": "16:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "CROCODILE SUNDAY SCHOOL",
+    "d": "2027-01-02",
+    "t": "14:00",
+    "runtime": null,
+    "soldOut": true
+   }
+  ]
+ },
+ {
+  "name": "titles with numbers and colons",
+  "date": "2026-12-26",
+  "text": "Marlowe Street Cinemas\nSat Dec 26\n\n48 Umbrellas\nPG-13 • 99 min\n1:05 PM • 3:25 PM • 8:10 PM\n\nRidgewalker 3: Ashes of the Summit\nPG-13 • 142 min\n12:30 PM • 4:00 PM • 7:30 PM\n\n1911\nR • 121 min\n2:45 PM • 9:00 PM\n\nSun Dec 27\n\n48 Umbrellas\nPG-13 • 99 min\n1:05 PM • 5:45 PM\n\nRidgewalker 3: Ashes of the Summit\nPG-13 • 142 min\n12:30 PM • 4:00 PM • 7:30 PM\n\nThe 5:40 from Dunmore\nNR • 87 min\n6:15 PM\n\nQuestions? Email the box office",
+  "expect": [
+   {
+    "title": "48 Umbrellas",
+    "d": "2026-12-26",
+    "t": "13:05",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "48 Umbrellas",
+    "d": "2026-12-26",
+    "t": "15:25",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "48 Umbrellas",
+    "d": "2026-12-26",
+    "t": "20:10",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "48 Umbrellas",
+    "d": "2026-12-27",
+    "t": "13:05",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "48 Umbrellas",
+    "d": "2026-12-27",
+    "t": "17:45",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "Ridgewalker 3: Ashes of the Summit",
+    "d": "2026-12-26",
+    "t": "12:30",
+    "runtime": 142,
+    "soldOut": false
+   },
+   {
+    "title": "Ridgewalker 3: Ashes of the Summit",
+    "d": "2026-12-26",
+    "t": "16:00",
+    "runtime": 142,
+    "soldOut": false
+   },
+   {
+    "title": "Ridgewalker 3: Ashes of the Summit",
+    "d": "2026-12-26",
+    "t": "19:30",
+    "runtime": 142,
+    "soldOut": false
+   },
+   {
+    "title": "Ridgewalker 3: Ashes of the Summit",
+    "d": "2026-12-27",
+    "t": "12:30",
+    "runtime": 142,
+    "soldOut": false
+   },
+   {
+    "title": "Ridgewalker 3: Ashes of the Summit",
+    "d": "2026-12-27",
+    "t": "16:00",
+    "runtime": 142,
+    "soldOut": false
+   },
+   {
+    "title": "Ridgewalker 3: Ashes of the Summit",
+    "d": "2026-12-27",
+    "t": "19:30",
+    "runtime": 142,
+    "soldOut": false
+   },
+   {
+    "title": "1911",
+    "d": "2026-12-26",
+    "t": "14:45",
+    "runtime": 121,
+    "soldOut": false
+   },
+   {
+    "title": "1911",
+    "d": "2026-12-26",
+    "t": "21:00",
+    "runtime": 121,
+    "soldOut": false
+   },
+   {
+    "title": "The 5:40 from Dunmore",
+    "d": "2026-12-27",
+    "t": "18:15",
+    "runtime": 87,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "q&a and special guests",
+  "date": "2026-12-29",
+  "text": "Special Events\n\nThe Orchard Thieves + Q&A\nTuesday, December 29 at 7:30 PM\nDirector Benedikt Sorrel in person for a Q&A moderated by critic Lucia Fenn.\nRunning time: 98 minutes\nGet tickets\n\nThe Orchard Thieves\nWednesday, December 30 at 5:15 PM\nRunning time: 98 minutes\nGet tickets\n\nSing-Along: Tulips! The Musical\nSaturday, January 2 at 1:00 PM\nCostumes encouraged. Lyrics on screen, prizes at intermission.\nRunning time: 116 minutes\nTickets no longer available - this event is sold out\n\nHollis Grange: A Life in Miniatures\nSunday, January 3 at 3:00 PM\nPost-film conversation with editor Priya Dunmore-Hale. The discussion will last about 30 minutes.\nRunning time: 71 minutes\nGet tickets\n\nBecome a member and skip the booking fee",
+  "expect": [
+   {
+    "title": "The Orchard Thieves",
+    "d": "2026-12-29",
+    "t": "19:30",
+    "runtime": 98,
+    "soldOut": false
+   },
+   {
+    "title": "The Orchard Thieves",
+    "d": "2026-12-30",
+    "t": "17:15",
+    "runtime": 98,
+    "soldOut": false
+   },
+   {
+    "title": "Tulips! The Musical",
+    "d": "2027-01-02",
+    "t": "13:00",
+    "runtime": 116,
+    "soldOut": true
+   },
+   {
+    "title": "Hollis Grange: A Life in Miniatures",
+    "d": "2027-01-03",
+    "t": "15:00",
+    "runtime": 71,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "date strip, times for selected day only",
+  "date": "2026-12-31",
+  "text": "Your cinema: Westgate Quay\nChange\n\nSAT\n26\nSUN\n27\nMON\n28\nTUE\n29\nWED\n30\nTHU\n31\nFRI\n1\nSAT\n2\n\nThursday 31 December\n\nThe Pudding Conspiracy\nPG\n103 mins\nMild threat, mild language\nMore info\n2D\n11:40\n14:10\n16:50\nSubtitled\n13:00\n\nIronmonger\n15\n131 mins\nStrong violence\nMore info\n2D\n12:20\n15:40\n18:10\nSuperscreen\n17:00\n\nBadger Post\nU\n77 mins\nVery mild threat\nMore info\n2D\n10:10\n12:05\n\nWe close early at 21:00 on New Year's Eve.\nGift cards\nStudent offers\nFollow us",
+  "expect": [
+   {
+    "title": "The Pudding Conspiracy",
+    "d": "2026-12-31",
+    "t": "11:40",
+    "runtime": 103,
+    "soldOut": false
+   },
+   {
+    "title": "The Pudding Conspiracy",
+    "d": "2026-12-31",
+    "t": "14:10",
+    "runtime": 103,
+    "soldOut": false
+   },
+   {
+    "title": "The Pudding Conspiracy",
+    "d": "2026-12-31",
+    "t": "16:50",
+    "runtime": 103,
+    "soldOut": false
+   },
+   {
+    "title": "The Pudding Conspiracy",
+    "d": "2026-12-31",
+    "t": "13:00",
+    "runtime": 103,
+    "soldOut": false
+   },
+   {
+    "title": "Ironmonger",
+    "d": "2026-12-31",
+    "t": "12:20",
+    "runtime": 131,
+    "soldOut": false
+   },
+   {
+    "title": "Ironmonger",
+    "d": "2026-12-31",
+    "t": "15:40",
+    "runtime": 131,
+    "soldOut": false
+   },
+   {
+    "title": "Ironmonger",
+    "d": "2026-12-31",
+    "t": "18:10",
+    "runtime": 131,
+    "soldOut": false
+   },
+   {
+    "title": "Ironmonger",
+    "d": "2026-12-31",
+    "t": "17:00",
+    "runtime": 131,
+    "soldOut": false
+   },
+   {
+    "title": "Badger Post",
+    "d": "2026-12-31",
+    "t": "10:10",
+    "runtime": 77,
+    "soldOut": false
+   },
+   {
+    "title": "Badger Post",
+    "d": "2026-12-31",
+    "t": "12:05",
+    "runtime": 77,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "doors and show times",
+  "date": "2026-12-30",
+  "text": "THE OLD FIREHOUSE\nFilms • Music • Weddings\n\nWednesday, December 30th\nKettle & Crow\nDoors 6:30 PM / Film 7:00 PM\n$12 advance, $15 at the door\nTwo rival tea shops, one very clever bird.\n\nThursday, December 31st\nChampagne for Mr. Tuttle\nDoors 8:00 PM / Film 8:30 PM\n$25 includes a toast at midnight\nSOLD OUT\n\nFriday, January 1st\nKettle & Crow\nDoors 3:30 PM / Film 4:00 PM\n$12 advance, $15 at the door\nTwo rival tea shops, one very clever bird.\n\nSunday, January 3rd\nThe Weathervane\nDoors 5:30 PM / Film 6:00 PM\n$12 advance, $15 at the door\nSilent comedy with live piano by Augie Moreau.\n\nAll ages unless noted. No refunds, exchanges up to 24 hours before.",
+  "expect": [
+   {
+    "title": "Kettle & Crow",
+    "d": "2026-12-30",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Kettle & Crow",
+    "d": "2027-01-01",
+    "t": "16:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Champagne for Mr. Tuttle",
+    "d": "2026-12-31",
+    "t": "20:30",
+    "runtime": null,
+    "soldOut": true
+   },
+   {
+    "title": "The Weathervane",
+    "d": "2027-01-03",
+    "t": "18:00",
+    "runtime": null,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "films with numeric date rows",
+  "date": "2027-01-01",
+  "text": "NOW PLAYING\n\nSugar Beet Blues\nRated PG-13 | 110 minutes | Drama\nCast: Joss Everard, Nina Pallister\nFri 1/1: 1:15, 4:15, 7:15 PM\nSat 1/2: 10:30 AM, 1:15, 4:15, 7:15 PM\nSun 1/3: 1:15, 4:15 PM\n\nZero Gravity Nannies\nRated PG | 95 minutes | Comedy\nCast: Theo Quill, Bea Lomax\nFri 1/1: 12:45, 3:00, 5:15 PM\nSat 1/2: 10:15 AM, 12:45, 3:00, 5:15 PM\nSun 1/3: 12:45, 3:00 PM\n\nCOMING SOON\n\nMarigold Express\nOpens 1/15\n\nBargain Tuesday: all seats $7",
+  "expect": [
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-01",
+    "t": "13:15",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-01",
+    "t": "16:15",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-01",
+    "t": "19:15",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-02",
+    "t": "10:30",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-02",
+    "t": "13:15",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-02",
+    "t": "16:15",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-02",
+    "t": "19:15",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-03",
+    "t": "13:15",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Sugar Beet Blues",
+    "d": "2027-01-03",
+    "t": "16:15",
+    "runtime": 110,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-01",
+    "t": "12:45",
+    "runtime": 95,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-01",
+    "t": "15:00",
+    "runtime": 95,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-01",
+    "t": "17:15",
+    "runtime": 95,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-02",
+    "t": "10:15",
+    "runtime": 95,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-02",
+    "t": "12:45",
+    "runtime": 95,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-02",
+    "t": "15:00",
+    "runtime": 95,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-02",
+    "t": "17:15",
+    "runtime": 95,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-03",
+    "t": "12:45",
+    "runtime": 95,
+    "soldOut": false
+   },
+   {
+    "title": "Zero Gravity Nannies",
+    "d": "2027-01-03",
+    "t": "15:00",
+    "runtime": 95,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "start and end times",
+  "date": "2027-01-03",
+  "text": "Museum Cinema\nExhibitions   Cinema   Learn   Shop\n\nSunday 3 January\n\n11:00 – 12:24\nLittle Ferris and the Wind\nFamily film\nCinema 1\nFree, booking required\nFully booked\n\n13:30 – 15:42\nThe Cartographer's Debt\nNew release\nCinema 1\n£9 / £7 concessions\nBook now\n\n14:00 – 15:35\nPeat\nArtists' film\nCinema 2\n£9 / £7 concessions\nBook now\n\n16:30 – 18:42\nThe Cartographer's Debt\nNew release, captioned\nCinema 1\n£9 / £7 concessions\nBook now\n\nGetting here\nOpen daily 10:00 – 18:00, Fridays until 21:00",
+  "expect": [
+   {
+    "title": "Little Ferris and the Wind",
+    "d": "2027-01-03",
+    "t": "11:00",
+    "runtime": null,
+    "soldOut": true
+   },
+   {
+    "title": "The Cartographer's Debt",
+    "d": "2027-01-03",
+    "t": "13:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Cartographer's Debt",
+    "d": "2027-01-03",
+    "t": "16:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Peat",
+    "d": "2027-01-03",
+    "t": "14:00",
+    "runtime": null,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "listing with full date on each show",
+  "date": "2026-12-26",
+  "text": "Results: 9 screenings\nSort by: Date\n\nBramble House\n2026-12-26 18:00\nStudio\nAdd to basket\n\nThe Second Violinist\n2026-12-26 20:30\nMain House\nAdd to basket\n\nBramble House\n2026-12-27 15:00\nStudio\nAdd to basket\n\nThe Second Violinist\n2026-12-27 17:30\nMain House\nSold out\n\nUmber\n2026-12-28 19:00\nStudio\nAdd to basket\n\nBramble House\n2026-12-29 18:00\nStudio\nAdd to basket\n\nUmber\n2026-12-30 21:00\nStudio\nSold out\n\nThe Second Violinist\n2027-01-02 20:30\nMain House\nAdd to basket\n\nUmber\n2027-01-03 16:00\nStudio\nAdd to basket\n\n1 2 3 Next",
+  "expect": [
+   {
+    "title": "Bramble House",
+    "d": "2026-12-26",
+    "t": "18:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Bramble House",
+    "d": "2026-12-27",
+    "t": "15:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Bramble House",
+    "d": "2026-12-29",
+    "t": "18:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Second Violinist",
+    "d": "2026-12-26",
+    "t": "20:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Second Violinist",
+    "d": "2026-12-27",
+    "t": "17:30",
+    "runtime": null,
+    "soldOut": true
+   },
+   {
+    "title": "The Second Violinist",
+    "d": "2027-01-02",
+    "t": "20:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Umber",
+    "d": "2026-12-28",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Umber",
+    "d": "2026-12-30",
+    "t": "21:00",
+    "runtime": null,
+    "soldOut": true
+   },
+   {
+    "title": "Umber",
+    "d": "2027-01-03",
+    "t": "16:00",
+    "runtime": null,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "now playing then coming soon",
+  "date": "2026-12-28",
+  "text": "Search\nLog in\nCart (0)\n\nMonday, December 28\nHours today: 12:30 PM - 11:00 PM\n\nNOW PLAYING\n\nGhost Notes\nTense and unexpectedly funny, this jazz-club mystery follows a drummer who hears a murder in a recording.\nRuntime: 1:47\nRating: R\nShowtimes: 1:00 PM | 3:50 PM | 6:40 PM | 9:20 PM\n\nWhat the Fjord\nThree sisters, one rented van, no map.\nRuntime: 1:32\nRating: PG-13\nShowtimes: 2:15 PM | 4:35 PM | 7:10 PM\n\nCOMING SOON\n\nThe Emperor's Dentist\nOpens Friday, January 8\nRuntime: 2:05\n\nSister Ampersand\nOpens Friday, January 15\n\nSign up for text alerts",
+  "expect": [
+   {
+    "title": "Ghost Notes",
+    "d": "2026-12-28",
+    "t": "13:00",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Ghost Notes",
+    "d": "2026-12-28",
+    "t": "15:50",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Ghost Notes",
+    "d": "2026-12-28",
+    "t": "18:40",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Ghost Notes",
+    "d": "2026-12-28",
+    "t": "21:20",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "What the Fjord",
+    "d": "2026-12-28",
+    "t": "14:15",
+    "runtime": 92,
+    "soldOut": false
+   },
+   {
+    "title": "What the Fjord",
+    "d": "2026-12-28",
+    "t": "16:35",
+    "runtime": 92,
+    "soldOut": false
+   },
+   {
+    "title": "What the Fjord",
+    "d": "2026-12-28",
+    "t": "19:10",
+    "runtime": 92,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "double feature repertory",
+  "date": "2027-01-01",
+  "text": "THE ALCAZAR\nDouble Features Nightly - One Ticket, Two Pictures\n\nFRI JAN 1\nDynamite Bouquet (1971) - 7:30pm - 35mm - 92 min\nThe Getaway Florist (1973) - 9:25pm - 35mm - 89 min\n\nSAT JAN 2\nDynamite Bouquet (1971) - 3:30pm & 7:30pm - 35mm - 92 min\nThe Getaway Florist (1973) - 5:25pm & 9:25pm - 35mm - 89 min\n\nSUN JAN 3\nPilgrims in Pajamas (1940) - 2:00pm & 6:00pm - 35mm - 84 min\nMiss Pettibone Objects (1941) - 3:45pm & 7:45pm - 35mm - 97 min\n\nTickets are sold at the door only. Cash preferred.\nDoors open half an hour before the first picture.",
+  "expect": [
+   {
+    "title": "Dynamite Bouquet",
+    "d": "2027-01-01",
+    "t": "19:30",
+    "runtime": 92,
+    "soldOut": false
+   },
+   {
+    "title": "Dynamite Bouquet",
+    "d": "2027-01-02",
+    "t": "15:30",
+    "runtime": 92,
+    "soldOut": false
+   },
+   {
+    "title": "Dynamite Bouquet",
+    "d": "2027-01-02",
+    "t": "19:30",
+    "runtime": 92,
+    "soldOut": false
+   },
+   {
+    "title": "The Getaway Florist",
+    "d": "2027-01-01",
+    "t": "21:25",
+    "runtime": 89,
+    "soldOut": false
+   },
+   {
+    "title": "The Getaway Florist",
+    "d": "2027-01-02",
+    "t": "17:25",
+    "runtime": 89,
+    "soldOut": false
+   },
+   {
+    "title": "The Getaway Florist",
+    "d": "2027-01-02",
+    "t": "21:25",
+    "runtime": 89,
+    "soldOut": false
+   },
+   {
+    "title": "Pilgrims in Pajamas",
+    "d": "2027-01-03",
+    "t": "14:00",
+    "runtime": 84,
+    "soldOut": false
+   },
+   {
+    "title": "Pilgrims in Pajamas",
+    "d": "2027-01-03",
+    "t": "18:00",
+    "runtime": 84,
+    "soldOut": false
+   },
+   {
+    "title": "Miss Pettibone Objects",
+    "d": "2027-01-03",
+    "t": "15:45",
+    "runtime": 97,
+    "soldOut": false
+   },
+   {
+    "title": "Miss Pettibone Objects",
+    "d": "2027-01-03",
+    "t": "19:45",
+    "runtime": 97,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "film cards with relative days and captions",
+  "date": "2026-12-26",
+  "text": "Skip to main content\nFernhill Picture House\nTickets\nFood\nLoyalty\nShowing 3 films\n\nThe Lamplighter Sisters\nDrama · 2h 12m · PG-13\nDirector: Colm Aldous\nStarring: Freya Okonjo, Basil Thorne\nToday, Dec 26\n12:40 PM\n3:40 PM (Open Captions)\n6:50 PM\nSold Out\nTomorrow, Dec 27\n12:40 PM\n6:50 PM\nFew seats left\nMon, Dec 28\n6:50 PM (Open Captions)\n\nHot Dog Diplomacy\nComedy · 1h 38m · R\nDirector: Wanda Iverson\nStarring: Gus Pellerin\nToday, Dec 26\n5:10 PM\n9:40 PM\nTomorrow, Dec 27\n9:40 PM\n\nFernhill Classics\nMister Gallagher's Umbrella\nComedy · 1h 29m · NR\nDirector: Edwin Stroud\nStarring: Dot Farraday\nTomorrow, Dec 27\n10:30 AM\nSold Out\n\nAssistive listening devices are available at the box office.\nTerms of Use\nDo Not Sell My Info",
+  "expect": [
+   {
+    "title": "The Lamplighter Sisters",
+    "d": "2026-12-26",
+    "t": "12:40",
+    "runtime": 132,
+    "soldOut": false
+   },
+   {
+    "title": "The Lamplighter Sisters",
+    "d": "2026-12-26",
+    "t": "15:40",
+    "runtime": 132,
+    "soldOut": false
+   },
+   {
+    "title": "The Lamplighter Sisters",
+    "d": "2026-12-26",
+    "t": "18:50",
+    "runtime": 132,
+    "soldOut": true
+   },
+   {
+    "title": "The Lamplighter Sisters",
+    "d": "2026-12-27",
+    "t": "12:40",
+    "runtime": 132,
+    "soldOut": false
+   },
+   {
+    "title": "The Lamplighter Sisters",
+    "d": "2026-12-27",
+    "t": "18:50",
+    "runtime": 132,
+    "soldOut": false
+   },
+   {
+    "title": "The Lamplighter Sisters",
+    "d": "2026-12-28",
+    "t": "18:50",
+    "runtime": 132,
+    "soldOut": false
+   },
+   {
+    "title": "Hot Dog Diplomacy",
+    "d": "2026-12-26",
+    "t": "17:10",
+    "runtime": 98,
+    "soldOut": false
+   },
+   {
+    "title": "Hot Dog Diplomacy",
+    "d": "2026-12-26",
+    "t": "21:40",
+    "runtime": 98,
+    "soldOut": false
+   },
+   {
+    "title": "Hot Dog Diplomacy",
+    "d": "2026-12-27",
+    "t": "21:40",
+    "runtime": 98,
+    "soldOut": false
+   },
+   {
+    "title": "Mister Gallagher's Umbrella",
+    "d": "2026-12-27",
+    "t": "10:30",
+    "runtime": 89,
+    "soldOut": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+// AC5: made-up listings in the general layouts people copy from cinema pages. node --test tests/
+const test = require('node:test'), A = require('node:assert'), { Paste: P } = require('../src/paste.js'), { Engine: E } = require('../src/engine.js');
+const go = (t, c = 'metrograph') => P.parse(t, { date: '2026-12-28', cinema: c }), S = r => r.shows.map(s => `${s.d.slice(5)} ${s.t} ${s.title} ${s.runtime ?? '?'}${s.soldOut ? ' X' : ''}${s.oc ? ' OC' : ''}`);
+test('title, slash line, times', () => A.deepEqual(S(go('THE LAMP KEEPER\nAna Ruiz / 1971 / 104min / 35mm\n2:15pm\n\nPaper Boats\nJ. Oduya / 2004 / 88min / DCP\n5:00pm\n9:45pm')), ['12-28 14:15 THE LAMP KEEPER 104', '12-28 17:00 Paper Boats 88', '12-28 21:45 Paper Boats 88']));
+test('days as headings, all times on one line', () => A.deepEqual(S(go('Tue Dec 29\nThe Lamp Keeper\n10:35 AM 12:50 PM 9:35 PM\nPaper Boats\n11:30 AM\nWed Dec 30\nThe Lamp Keeper\n4:25 PM', 'ifc')), ['12-29 10:35 The Lamp Keeper ?', '12-29 12:50 The Lamp Keeper ?', '12-29 21:35 The Lamp Keeper ?', '12-29 11:30 Paper Boats ?', '12-30 16:25 The Lamp Keeper ?']));
+test('title: times on the same line', () => A.deepEqual(S(go('Paper Boats (88 min): 1:00 PM, 3:30 PM (OC)')), ['12-28 13:00 Paper Boats 88', '12-28 15:30 Paper Boats 88 OC']));
+test('minutes on their own line, buttons in between', () => A.deepEqual(S(go('Paper Boats\n145 minutes\nBuy tickets\n12:15 PM\n3:15 PM\nSold out\nThe Lamp Keeper\n1h 44m\n6:15 PM', 'flc')), ['12-28 12:15 Paper Boats 145', '12-28 15:15 Paper Boats 145 X', '12-28 18:15 The Lamp Keeper 104']));
+test('January goes to 2027, long weekday heading', () => A.deepEqual(go('Saturday, January 2\nPaper Boats\n7:45 PM', 'roxy').shows.map(s => s.d), ['2027-01-02']));
+test('director line between title and times', () => A.deepEqual(S(go('Paper Boats\nDirected by J. Oduya\n2004, 88 min, 16mm\n7:00 PM')), ['12-28 19:00 Paper Boats 88']));
+test('noon and midnight', () => A.deepEqual(go('Paper Boats\n12:05 PM\n11:59 PM\n12:15 AM').shows.map(s => s.t), ['12:05', '23:59', '00:15']));
+test('titles with numbers survive', () => A.deepEqual(S(go('Room 1408 Revisited\n90 min\n7:00 PM\n8 Lamps\n9:00 PM')), ['12-28 19:00 Room 1408 Revisited 90', '12-28 21:00 8 Lamps ?']));
+test('nothing to read', () => { A.equal(go('Hello\nabout us').shows.length, 0); A.equal(go('').shows.length, 0); });
+
+const day = { walk: { 'bam|quad': 90, 'quad|bam': 90, 'moma|quad': 20, 'quad|moma': 20 }, pairs: { 'quad|bam': [[600, 630, 0, 604], [620, 650, 0, 624]], 'bam|quad': [], 'quad|moma': [[600, 640, 0, 610]], 'moma|quad': [] }, pats: [[['D', 'A', 'B']]] };
+const f = (title, cinema, start, runtime) => ({ title, cinema, start, runtime });
+const o = { ...E.DEF, trailers: { bam: 10, quad: 0, moma: 0 }, exit: 0, tightMove: 10 };
+test('first train at or after leaving, last boundary, none left', () => { A.equal(E.trip(day, 'quad', 'bam', 600, o).arr, 630); A.equal(E.trip(day, 'quad', 'bam', 601, o).arr, 650); A.equal(E.trip(day, 'quad', 'bam', 621, o), null); });
+test('walking wins when quicker', () => A.deepEqual(E.trip(day, 'quad', 'moma', 600, o), { arr: 620, kind: 'walk', walk: 20 }));
+test('ok, tight, late and no', () => A.deepEqual([640, 630, 625, 619].map(t => E.link(day, f('a', 'quad', 500, 100), f('b', 'bam', t, 90), o).state), ['ok', 'tight', 'late', 'no']));
+test('same film never twice, accents and case ignored', () => A.equal(E.chains(day, [f('Émile!', 'quad', 500, 60), f('EMILE', 'quad', 600, 60)], 2, o).length, 0));
+test('bills: one entry per set of films', () => A.equal(E.best(E.chains(day, [f('a', 'quad', 500, 60), f('b', 'quad', 600, 60), f('a', 'quad', 700, 60)], 2, o)).length, 1));
+test('bare weekday and "Today" headings', () => A.deepEqual(S(go('Monday\nPaper Boats\n7:00 PM\nTomorrow, December 29\nThe Lamp Keeper\n8:00 PM\nSaturday\nPaper Boats\n1:00 PM')), ['12-28 19:00 Paper Boats ?', '12-29 20:00 The Lamp Keeper ?', '01-02 13:00 Paper Boats ?']));
+test('date and time on one line under a title', () => A.deepEqual(S(go('Paper Boats\n88 min\nMon, Dec 28 at 7:30 PM\nTue, Dec 29 at 9:00 PM')), ['12-28 19:30 Paper Boats 88', '12-29 21:00 Paper Boats 88']));
+test('7pm, 19:30 and bare times', () => A.deepEqual(S(go('Paper Boats\n7pm\nThe Lamp Keeper\n19:30\nThird Light\n11:00 1:30 4:15 7:00 9:40')), ['12-28 19:00 Paper Boats ?', '12-28 19:30 The Lamp Keeper ?', '12-28 11:00 Third Light ?', '12-28 13:30 Third Light ?', '12-28 16:15 Third Light ?', '12-28 19:00 Third Light ?', '12-28 21:40 Third Light ?']));
+test('a range is one showing', () => A.deepEqual(S(go('Paper Boats\n7:00 PM - 8:28 PM')), ['12-28 19:00 Paper Boats 88']));
+test('venue and guest lines are not titles', () => A.deepEqual(S(go('Paper Boats\nWalter Reade Theater\nIntroduced by A. Person\n7:00 PM\nThe Lamp Keeper\nTheater 2\n9:00 PM')), ['12-28 19:00 Paper Boats ?', '12-28 21:00 The Lamp Keeper ?']));
+test('two plans of your own never block a film', () => { const p = (a, b) => ({ station: 0, start: a, end: b }), x = { ...day, kind: 'wk', stations: { cinemas: ['quad'], to: { wk: { 20: [[10]] } }, from: { wk: { 13: [[10]] } } } }; const v = E.evening(x, [f('a', 'quad', 700, 90)], [p(1080, 1140), p(1140, 1200)], o); A.equal(v.state, 'ok'); });
+test('extra minutes make you miss a train', () => A.equal(E.link(day, f('a', 'quad', 500, 100), f('b', 'bam', 645, 90), { ...o, extra: 1 }).t.arr, 650));
+test('Claude\'s answer: only what the text backs up', () => { const t = 'Snow Noir\nThe Iron Muffler\n88 mins\n7:00 PM\n<b>x</b>', r = P.checked({ shows: [{ title: 'The Iron Muffler', date: '2026-12-28', time: '19:00', runtime: 88 }, { title: 'The Iron Muffler', date: '2026-12-28', time: '21:00', runtime: 88 }, { title: 'Made Up', date: '2026-12-28', time: '19:00' }, { title: 'Snow Noir', date: '2027-03-01', time: '19:00' }, { title: 'The Iron Muffler', date: '2026-12-28', time: '19:00' }, null, { title: 5 }] }, t, { cinema: 'roxy' });
+  A.deepEqual(S(r), ['12-28 19:00 The Iron Muffler 88']); A.equal(r.unread.length, 5); for (const x of [null, {}, { shows: 'no' }, []]) A.equal(P.checked(x, t, {}).shows.length, 0); });
+test('a running time that is not in the text is dropped', () => A.equal(P.checked({ shows: [{ title: 'A', date: '2026-12-28', time: '19:00', runtime: 97 }] }, 'A\n7pm', {}).shows[0].runtime, null));

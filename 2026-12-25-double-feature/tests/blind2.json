@@ -1,0 +1,1164 @@
+[
+ {
+  "name": "rep-house-by-day",
+  "date": "2026-12-26",
+  "text": "Skip to content\nTHE LANTERN\nA nonprofit repertory cinema since 1938\nCalendar\nMembership\nRent the Theater\nAbout\nDonate\nNow Playing & Upcoming\nSaturday, December 26\nWinter Noir\nThe Glass Harbor\n1949 / 94 min / 35mm\nDir. Edwin Marlowe\nA harbor pilot takes one last job and finds the fog is hiding more than ships.\n4:30 PM\n9:15 PM\nWinter Noir\nNobody Calls Collect\n1952 / 81 min / 35mm\nDir. Ida Fenn\nA switchboard operator overhears a murder being planned, and recognizes the voice.\n7:00 PM\nSOLD OUT\nSunday, December 27\nFamily Matinee\nPim and the Paper Moon Boat\n2003 / 76 min / DCP\nDir. Sanna Lind\nAll ages. $6 for kids under 12.\n11:00 AM\nWinter Noir\nThe Glass Harbor\n1949 / 94 min / 35mm\nDir. Edwin Marlowe\nA harbor pilot takes one last job and finds the fog is hiding more than ships.\n2:00 PM\n6:45 PM\nMonday, December 28\nClosed for a private event\nTuesday, December 29\nMembers' Pick\nSalt Year\n1987 / 112 min / DCP\nDir. Teodor Vasik\nChosen by member Ruth P. Free for members, $14 general admission.\n7:30 PM\nThe Lantern\n418 Alder Street\nBox office opens 30 minutes before the first show.\n© 2026 Lantern Film Society\nInstagram\nNewsletter",
+  "expect": [
+   {
+    "title": "The Glass Harbor",
+    "d": "2026-12-26",
+    "t": "16:30",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Harbor",
+    "d": "2026-12-26",
+    "t": "21:15",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Harbor",
+    "d": "2026-12-27",
+    "t": "14:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "The Glass Harbor",
+    "d": "2026-12-27",
+    "t": "18:45",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "Nobody Calls Collect",
+    "d": "2026-12-26",
+    "t": "19:00",
+    "runtime": 81,
+    "soldOut": true
+   },
+   {
+    "title": "Pim and the Paper Moon Boat",
+    "d": "2026-12-27",
+    "t": "11:00",
+    "runtime": 76,
+    "soldOut": false
+   },
+   {
+    "title": "Salt Year",
+    "d": "2026-12-29",
+    "t": "19:30",
+    "runtime": 112,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "uk-multiplex-one-day",
+  "date": "2026-12-28",
+  "text": "Vantage Cinemas\nFilms\nCinemas\nOffers\nVantage Pass\nSign in\nVantage Wexborough\nChange cinema\nMon 28 Dec\nTue 29 Dec\nWed 30 Dec\nThu 31 Dec\nFri 1 Jan\nAll films\nFamily\nAccessible\nToday, Monday 28 December\nStarfall Brigade: Last Orbit\n12A\n2h 28m\nAction, Sci-Fi\nView film details\nIMAX\n11:30\nScreen 1\n14:50\nScreen 1\n18:10\nScreen 1\nSold out\n21:30\nScreen 1\n2D\n12:15\nScreen 4\n15:45\nScreen 4\n19:20\nScreen 4\n3D\n16:40\nScreen 7\nHedgerow Heroes 2\nU\n1h 34m\nAnimation, Family\nView film details\n2D\n10:00\nScreen 3\n12:20\nScreen 3\n14:40\nScreen 3\n17:00\nScreen 3\nAutism Friendly\n10:30\nScreen 6\nA Very Quiet Divorce\n15\n1h 51m\nComedy, Drama\nView film details\n2D\n18:00\nScreen 6\nSubtitled\n20:35\nScreen 6\nLast few seats\nTickets from £6.99 online. A 75p booking fee applies.\nHelp & FAQs\nCareers\nGift cards\nPrivacy policy\n© Vantage Cinemas Ltd 2026",
+  "expect": [
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2026-12-28",
+    "t": "11:30",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2026-12-28",
+    "t": "14:50",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2026-12-28",
+    "t": "18:10",
+    "runtime": 148,
+    "soldOut": true
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2026-12-28",
+    "t": "21:30",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2026-12-28",
+    "t": "12:15",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2026-12-28",
+    "t": "15:45",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2026-12-28",
+    "t": "19:20",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2026-12-28",
+    "t": "16:40",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Hedgerow Heroes 2",
+    "d": "2026-12-28",
+    "t": "10:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "Hedgerow Heroes 2",
+    "d": "2026-12-28",
+    "t": "12:20",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "Hedgerow Heroes 2",
+    "d": "2026-12-28",
+    "t": "14:40",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "Hedgerow Heroes 2",
+    "d": "2026-12-28",
+    "t": "17:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "Hedgerow Heroes 2",
+    "d": "2026-12-28",
+    "t": "10:30",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "A Very Quiet Divorce",
+    "d": "2026-12-28",
+    "t": "18:00",
+    "runtime": 111,
+    "soldOut": false
+   },
+   {
+    "title": "A Very Quiet Divorce",
+    "d": "2026-12-28",
+    "t": "20:35",
+    "runtime": 111,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "calendar-cells",
+  "date": "2026-12-27",
+  "text": "December 2026 – January 2027\n< Prev\nNext >\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n27\n2:00p Orchard of Wolves\n5:00p Orchard of Wolves\n7:45p The Cartographer's Wife\n28\n7:00p The Cartographer's Wife\n29\n7:00p Orchard of Wolves\n9:20p Neon Abattoir\n30\n4:15p The Cartographer's Wife\n7:00p Orchard of Wolves\n31\n6:00p Champagne for Miss Tully\n9:00p Champagne for Miss Tully (sold out)\n1\nCLOSED\nHappy New Year!\n2\n1:00p Champagne for Miss Tully\n4:00p Orchard of Wolves\n9:30p Neon Abattoir\nClick a title for tickets and details.\nGeneral $13 | Students & Seniors $10 | Members $8\nBijou on Third, 77 Third Ave.",
+  "expect": [
+   {
+    "title": "Orchard of Wolves",
+    "d": "2026-12-27",
+    "t": "14:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Orchard of Wolves",
+    "d": "2026-12-27",
+    "t": "17:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Orchard of Wolves",
+    "d": "2026-12-29",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Orchard of Wolves",
+    "d": "2026-12-30",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Orchard of Wolves",
+    "d": "2027-01-02",
+    "t": "16:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Cartographer's Wife",
+    "d": "2026-12-27",
+    "t": "19:45",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Cartographer's Wife",
+    "d": "2026-12-28",
+    "t": "19:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Cartographer's Wife",
+    "d": "2026-12-30",
+    "t": "16:15",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Neon Abattoir",
+    "d": "2026-12-29",
+    "t": "21:20",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Neon Abattoir",
+    "d": "2027-01-02",
+    "t": "21:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Champagne for Miss Tully",
+    "d": "2026-12-31",
+    "t": "18:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Champagne for Miss Tully",
+    "d": "2026-12-31",
+    "t": "21:00",
+    "runtime": null,
+    "soldOut": true
+   },
+   {
+    "title": "Champagne for Miss Tully",
+    "d": "2027-01-02",
+    "t": "13:00",
+    "runtime": null,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "german-week-table",
+  "date": "2026-12-28",
+  "text": "Startseite\nProgramm\nVorschau\nGutscheine\nKontakt\nKino am Mühlbach\nSpielwoche vom 28.12. bis 03.01.\nFilm\tMo 28.12.\tDi 29.12.\tMi 30.12.\tDo 31.12.\tFr 01.01.\tSa 02.01.\tSo 03.01.\nDie Uhrmacherin\n118 Min. | FSK 12\t17:30\t20:15\t17:30\t–\t20:15\t17:30\n20:15\t11:00\nBruder Fuchs reist ans Meer\n79 Min. | FSK 0\t15:00\t15:00\t15:00\t13:30\t15:00\t15:00\t15:00\nNachtzug nach Triest (OmU)\n102 Min. | FSK 16\t20:15\t–\t20:15\t–\t–\t22:45\t20:15\nEintritt: 9,50 € / ermäßigt 7,50 €. Montag ist Kinotag: alle Plätze 6,50 €.\nKasse öffnet 30 Minuten vor Vorstellungsbeginn. Reservierung unter 05555 / 20 14 0\nImpressum\nDatenschutz",
+  "expect": [
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-28",
+    "t": "17:30",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-29",
+    "t": "20:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2026-12-30",
+    "t": "17:30",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2027-01-01",
+    "t": "20:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2027-01-02",
+    "t": "17:30",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2027-01-02",
+    "t": "20:15",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "Die Uhrmacherin",
+    "d": "2027-01-03",
+    "t": "11:00",
+    "runtime": 118,
+    "soldOut": false
+   },
+   {
+    "title": "Bruder Fuchs reist ans Meer",
+    "d": "2026-12-28",
+    "t": "15:00",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Bruder Fuchs reist ans Meer",
+    "d": "2026-12-29",
+    "t": "15:00",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Bruder Fuchs reist ans Meer",
+    "d": "2026-12-30",
+    "t": "15:00",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Bruder Fuchs reist ans Meer",
+    "d": "2026-12-31",
+    "t": "13:30",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Bruder Fuchs reist ans Meer",
+    "d": "2027-01-01",
+    "t": "15:00",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Bruder Fuchs reist ans Meer",
+    "d": "2027-01-02",
+    "t": "15:00",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Bruder Fuchs reist ans Meer",
+    "d": "2027-01-03",
+    "t": "15:00",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Nachtzug nach Triest",
+    "d": "2026-12-28",
+    "t": "20:15",
+    "runtime": 102,
+    "soldOut": false
+   },
+   {
+    "title": "Nachtzug nach Triest",
+    "d": "2026-12-30",
+    "t": "20:15",
+    "runtime": 102,
+    "soldOut": false
+   },
+   {
+    "title": "Nachtzug nach Triest",
+    "d": "2027-01-02",
+    "t": "22:45",
+    "runtime": 102,
+    "soldOut": false
+   },
+   {
+    "title": "Nachtzug nach Triest",
+    "d": "2027-01-03",
+    "t": "20:15",
+    "runtime": 102,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "single-film-page",
+  "date": "2026-12-29",
+  "text": "Home / Films / The Beekeeper's Daughter Returns\nThe Beekeeper's Daughter Returns\nWatch trailer\nDirected by\nAmara Osei-Lund\nStarring\nJoan Tilbury, Marcus Quaye, Bea Sorrell\nYear\n2026\nRunning time\n126 minutes\nCountry\nIreland, Denmark\nLanguage\nEnglish and Danish with English subtitles\nRated\nR\nTwenty years after leaving the island, Nell comes home to sell the hives. The bees have other plans. Osei-Lund's second feature won the audience award in Galway and has been called \"a slow, golden ache of a film.\"\nShowtimes\nTue, Dec 29\n3:40 pm\n6:30 pm\nWed, Dec 30\n3:40 pm\n6:30 pm\n9:10 pm\nThu, Dec 31\n1:00 pm\n3:40 pm\nFri, Jan 1\n4:00 pm\n7:00 pm\nSat, Jan 2\n1:15 pm\n4:00 pm\n7:00 pm — Sold Out\nYou may also like\nOrchard Street Blues\nThe Long Thaw\nSmall Hours, Large Rooms\nMeridian Film Center\n2200 Canal Road\nFree parking after 5 pm in the Canal Road garage.\nSign up for our weekly email",
+  "expect": [
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2026-12-29",
+    "t": "15:40",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2026-12-29",
+    "t": "18:30",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2026-12-30",
+    "t": "15:40",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2026-12-30",
+    "t": "18:30",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2026-12-30",
+    "t": "21:10",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2026-12-31",
+    "t": "13:00",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2026-12-31",
+    "t": "15:40",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2027-01-01",
+    "t": "16:00",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2027-01-01",
+    "t": "19:00",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2027-01-02",
+    "t": "13:15",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2027-01-02",
+    "t": "16:00",
+    "runtime": 126,
+    "soldOut": false
+   },
+   {
+    "title": "The Beekeeper's Daughter Returns",
+    "d": "2027-01-02",
+    "t": "19:00",
+    "runtime": 126,
+    "soldOut": true
+   }
+  ]
+ },
+ {
+  "name": "french-art-et-essai",
+  "date": "2026-12-30",
+  "text": "Aller au contenu\nCinéma Le Phare\nÀ l'affiche\nProchainement\nJeune public\nTarifs\nInfos pratiques\nSemaine du 30 décembre au 3 janvier\nLes Marées de Lucie\nDrame de Hélène Vasseur\nFrance, 2026, 1h47\nAvec Clara Montel, Idir Benamar\nLucie revient dans le port de son enfance pour vider la maison de son père.\nMer. 30 déc. : 14h30, 20h45\nJeu. 31 déc. : 16h\nSam. 2 janv. : 18h15, 20h45\nDim. 3 janv. : 14h30\nLe Dernier Tramway de Lisbonne\nComédie dramatique de Rui Falcão\nPortugal, 2025, 1h32, VOSTF\nAvec Tomás Leal, Inês Couto\nUn conducteur refuse de rendre sa casquette le jour de sa retraite.\nMer. 30 déc. : 18h30\nVen. 1er janv. : 20h30\nDim. 3 janv. : 17h\nPilou le petit ours polaire\nAnimation de Karin Dahl\nSuède, 2026, 0h52, VF\nDès 3 ans\nMer. 30 déc. : 10h30, 16h45\nSam. 2 janv. : 10h30\nDim. 3 janv. : 10h30 (complet)\nTarif plein 8,50 €\nTarif réduit 6,50 €\nMoins de 14 ans 5 €\nCinéma Le Phare, 3 quai des Sardiniers\nMentions légales",
+  "expect": [
+   {
+    "title": "Les Marées de Lucie",
+    "d": "2026-12-30",
+    "t": "14:30",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Les Marées de Lucie",
+    "d": "2026-12-30",
+    "t": "20:45",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Les Marées de Lucie",
+    "d": "2026-12-31",
+    "t": "16:00",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Les Marées de Lucie",
+    "d": "2027-01-02",
+    "t": "18:15",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Les Marées de Lucie",
+    "d": "2027-01-02",
+    "t": "20:45",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Les Marées de Lucie",
+    "d": "2027-01-03",
+    "t": "14:30",
+    "runtime": 107,
+    "soldOut": false
+   },
+   {
+    "title": "Le Dernier Tramway de Lisbonne",
+    "d": "2026-12-30",
+    "t": "18:30",
+    "runtime": 92,
+    "soldOut": false
+   },
+   {
+    "title": "Le Dernier Tramway de Lisbonne",
+    "d": "2027-01-01",
+    "t": "20:30",
+    "runtime": 92,
+    "soldOut": false
+   },
+   {
+    "title": "Le Dernier Tramway de Lisbonne",
+    "d": "2027-01-03",
+    "t": "17:00",
+    "runtime": 92,
+    "soldOut": false
+   },
+   {
+    "title": "Pilou le petit ours polaire",
+    "d": "2026-12-30",
+    "t": "10:30",
+    "runtime": 52,
+    "soldOut": false
+   },
+   {
+    "title": "Pilou le petit ours polaire",
+    "d": "2026-12-30",
+    "t": "16:45",
+    "runtime": 52,
+    "soldOut": false
+   },
+   {
+    "title": "Pilou le petit ours polaire",
+    "d": "2027-01-02",
+    "t": "10:30",
+    "runtime": 52,
+    "soldOut": false
+   },
+   {
+    "title": "Pilou le petit ours polaire",
+    "d": "2027-01-03",
+    "t": "10:30",
+    "runtime": 52,
+    "soldOut": true
+   }
+  ]
+ },
+ {
+  "name": "microcinema-doors-times",
+  "date": "2026-12-26",
+  "text": "SPLICE ROOM\nmicrocinema + bar\nshows\nbar\nzine\ncontact\nupcoming shows\nSAT DEC 26\nTrash Compactor Presents:\nMUTANT SKI PATROL (1986)\nDoors 7:00 PM / Film 8:00 PM\n$10 / 88 min / 21+\nThe gnarliest ski-resort creature feature ever shot in somebody's uncle's condo. From the only known VHS master.\nTICKETS\nSUN DEC 27\nQuiet Sundays:\nFERRY TO NOWHERE (1974)\nDoors 5:30 PM / Film 6:00 PM\n$8 / 103 min / all ages\nA nearly wordless drift across a frozen lake. Tea will be served.\nTICKETS\nWED DEC 30\nTrash Compactor Presents:\nCHAINSAW PROM (1991) + director Q&A\nDoors 7:30 PM / Film 8:30 PM\n$15 / 84 min / 21+\nDirector Lou Pagano joins us after the film with stories and, he says, the original chainsaw.\nSOLD OUT\nTHU DEC 31\nNYE BASH: THE DISCO THAT ATE CLEVELAND (1979)\nDoors 9:00 PM / Film 10:00 PM\n$25 / 97 min / 21+\nTicket includes a glass of something fizzy at midnight.\nTICKETS\nSplice Room is a volunteer-run space with 48 seats. No late seating.\n@spliceroom",
+  "expect": [
+   {
+    "title": "MUTANT SKI PATROL",
+    "d": "2026-12-26",
+    "t": "20:00",
+    "runtime": 88,
+    "soldOut": false
+   },
+   {
+    "title": "FERRY TO NOWHERE",
+    "d": "2026-12-27",
+    "t": "18:00",
+    "runtime": 103,
+    "soldOut": false
+   },
+   {
+    "title": "CHAINSAW PROM",
+    "d": "2026-12-30",
+    "t": "20:30",
+    "runtime": 84,
+    "soldOut": true
+   },
+   {
+    "title": "THE DISCO THAT ATE CLEVELAND",
+    "d": "2026-12-31",
+    "t": "22:00",
+    "runtime": 97,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "uk-arts-centre-whats-on",
+  "date": "2026-12-27",
+  "text": "What's on\nVisit us\nLearn\nSupport us\nBasket (0)\nFilter by: Film\nShowing 6 events\nFilm\nThe Lamplighters of Leith (PG)\nSun 27 Dec, 2.30pm\nMain Auditorium\n£9 (£7 concessions)\nFour sisters keep the lamps burning through the winter of 1916.\nBook now\nFilm\nThe Lamplighters of Leith (PG)\nMon 28 Dec, 7.30pm\nMain Auditorium\n£9 (£7 concessions)\nBook now\nRelaxed Screening\nWombat Express (U)\nTue 29 Dec, 11am\nStudio\n£5\nLights stay low and the sound is turned down. Come and go as you please.\nBook now\nFilm + Q&A\nTidewrack (15) + Q&A with director Morag Skene\nTue 29 Dec, 7.45pm\nStudio\n£12 (£10 concessions)\nA marine biologist and a smuggler share a bothy for one long weekend.\nSold out\nSilver Screen\nTea for Mr Pemberton (PG)\nWed 30 Dec, 2pm\nMain Auditorium\n£6 including tea and a biscuit\nBook now\nFilm\nTidewrack (15)\nSat 2 Jan, 8pm\nStudio\n£9 (£7 concessions)\nBook now\nCafé open daily 10am–6pm\nBox office 01632 960 417\nKilbrannan Arts Centre is a registered charity",
+  "expect": [
+   {
+    "title": "The Lamplighters of Leith",
+    "d": "2026-12-27",
+    "t": "14:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "The Lamplighters of Leith",
+    "d": "2026-12-28",
+    "t": "19:30",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Wombat Express",
+    "d": "2026-12-29",
+    "t": "11:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Tidewrack",
+    "d": "2026-12-29",
+    "t": "19:45",
+    "runtime": null,
+    "soldOut": true
+   },
+   {
+    "title": "Tidewrack",
+    "d": "2027-01-02",
+    "t": "20:00",
+    "runtime": null,
+    "soldOut": false
+   },
+   {
+    "title": "Tea for Mr Pemberton",
+    "d": "2026-12-30",
+    "t": "14:00",
+    "runtime": null,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "dine-in-start-and-end",
+  "date": "2027-01-02",
+  "text": "Copper Kettle Cinema & Kitchen\nShowtimes\nMenu\nPrivate Events\nRewards\nLog In\nLocation: Riverside\nSaturday, January 2, 2027\nPrevious day\nNext day\nStarfall Brigade: Last Orbit\nPG-13 | 2 hr 28 min\n11:15 AM - 2:03 PM\nReserve\n2:45 PM - 5:33 PM\nReserve\n6:15 PM - 9:03 PM\nSold Out\n9:45 PM - 12:33 AM\nReserve\nMostly Harmless Neighbors\nR | 1 hr 42 min\n12:30 PM - 2:32 PM\nReserve\n5:20 PM - 7:22 PM\nReserve\n10:10 PM - 12:12 AM\nReserve\nBrunch Club: Eleven Letters to Paris\nPG | 1 hr 56 min\n10:30 AM - 12:46 PM\nSold Out\nTry our new winter menu: truffle popcorn $9, short rib sliders $17, hot buttered rum $13.\nGuests under 18 must be accompanied by an adult after 6:00 PM.\nTerms of Use\nAccessibility",
+  "expect": [
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2027-01-02",
+    "t": "11:15",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2027-01-02",
+    "t": "14:45",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2027-01-02",
+    "t": "18:15",
+    "runtime": 148,
+    "soldOut": true
+   },
+   {
+    "title": "Starfall Brigade: Last Orbit",
+    "d": "2027-01-02",
+    "t": "21:45",
+    "runtime": 148,
+    "soldOut": false
+   },
+   {
+    "title": "Mostly Harmless Neighbors",
+    "d": "2027-01-02",
+    "t": "12:30",
+    "runtime": 102,
+    "soldOut": false
+   },
+   {
+    "title": "Mostly Harmless Neighbors",
+    "d": "2027-01-02",
+    "t": "17:20",
+    "runtime": 102,
+    "soldOut": false
+   },
+   {
+    "title": "Mostly Harmless Neighbors",
+    "d": "2027-01-02",
+    "t": "22:10",
+    "runtime": 102,
+    "soldOut": false
+   },
+   {
+    "title": "Eleven Letters to Paris",
+    "d": "2027-01-02",
+    "t": "10:30",
+    "runtime": 116,
+    "soldOut": true
+   }
+  ]
+ },
+ {
+  "name": "late-night-after-midnight",
+  "date": "2026-12-31",
+  "text": "The Orpheline Theatre\nTonight & This Weekend\nTHURSDAY 12/31\nVelvet Static — 5:15pm, 7:30pm\nThe Countdown Murders — 9:50pm, 12:10am\nFRIDAY 1/1\nVelvet Static — 3:00pm, 5:15pm, 7:30pm\nMidnight Snack: Creepers from the Car Wash — 11:59pm\nSATURDAY 1/2\nVelvet Static — 12:45pm, 5:15pm, 7:30pm (SOLD OUT)\nLaundromat Kings — 3:00pm, 9:45pm\nMidnight Snack: Creepers from the Car Wash — 12:15am\nSUNDAY 1/3\nVelvet Static — 3:00pm, 5:15pm\nLaundromat Kings — 7:30pm\nLate shows are listed under the night they belong to, so a 12:15am show on Saturday means you come out Saturday night.\nAll seats $12. Matinees before 4pm $9.\nFilm info\nVelvet Static\nDir. Nico Arden, 2026, 109 min. A radio host starts getting requests from a listener who died in 1983.\nThe Countdown Murders\nDir. Paul Vetch, 1981, 91 min. Ten guests, one ballroom, nine minutes to midnight.\nLaundromat Kings\nDir. Desi Alcaraz, 2026, 98 min. Two cousins, sixteen dryers, one very bad loan.\nCreepers from the Car Wash\nDir. unknown, 1988, 79 min. It's in the wax.",
+  "expect": [
+   {
+    "title": "Velvet Static",
+    "d": "2026-12-31",
+    "t": "17:15",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2026-12-31",
+    "t": "19:30",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2027-01-01",
+    "t": "15:00",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2027-01-01",
+    "t": "17:15",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2027-01-01",
+    "t": "19:30",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2027-01-02",
+    "t": "12:45",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2027-01-02",
+    "t": "17:15",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2027-01-02",
+    "t": "19:30",
+    "runtime": 109,
+    "soldOut": true
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2027-01-03",
+    "t": "15:00",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "Velvet Static",
+    "d": "2027-01-03",
+    "t": "17:15",
+    "runtime": 109,
+    "soldOut": false
+   },
+   {
+    "title": "The Countdown Murders",
+    "d": "2026-12-31",
+    "t": "21:50",
+    "runtime": 91,
+    "soldOut": false
+   },
+   {
+    "title": "The Countdown Murders",
+    "d": "2026-12-31",
+    "t": "00:10",
+    "runtime": 91,
+    "soldOut": false
+   },
+   {
+    "title": "Creepers from the Car Wash",
+    "d": "2027-01-01",
+    "t": "23:59",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Creepers from the Car Wash",
+    "d": "2027-01-02",
+    "t": "00:15",
+    "runtime": 79,
+    "soldOut": false
+   },
+   {
+    "title": "Laundromat Kings",
+    "d": "2027-01-02",
+    "t": "15:00",
+    "runtime": 98,
+    "soldOut": false
+   },
+   {
+    "title": "Laundromat Kings",
+    "d": "2027-01-02",
+    "t": "21:45",
+    "runtime": 98,
+    "soldOut": false
+   },
+   {
+    "title": "Laundromat Kings",
+    "d": "2027-01-03",
+    "t": "19:30",
+    "runtime": 98,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "spanish-cartelera",
+  "date": "2027-01-01",
+  "text": "Cines Alameda\nCartelera\nPróximos estrenos\nPrecios\nClub Alameda\nCartelera del viernes 1 de enero de 2027\nEl faro de los ausentes\nDuración: 121 min.\nCalificación: No recomendada para menores de 12 años\nDirector: Julián Arrieta\nGénero: Drama\nSala 1\n17:00\n19:30\n22:00\nComprar entradas\nMi abuela es un robot\nDuración: 88 min.\nCalificación: Apta para todos los públicos\nDirector: Paz Quiroga\nGénero: Animación\nSala 2\n12:00\n16:15\n18:10\nComprar entradas\nVuelo nocturno a Ushuaia\nDuración: 105 min.\nCalificación: No recomendada para menores de 16 años\nDirector: Gonzalo Ferrer\nGénero: Suspense\nSala 2\n20:20\nAgotado\n22:30\nComprar entradas\nSala 3 (V.O.S.E.)\n18:45\nComprar entradas\nPrecio general 8,90 €. Día del espectador (miércoles) 6 €.\nTaquilla abierta desde las 11:30.\nAviso legal\nPolítica de cookies",
+  "expect": [
+   {
+    "title": "El faro de los ausentes",
+    "d": "2027-01-01",
+    "t": "17:00",
+    "runtime": 121,
+    "soldOut": false
+   },
+   {
+    "title": "El faro de los ausentes",
+    "d": "2027-01-01",
+    "t": "19:30",
+    "runtime": 121,
+    "soldOut": false
+   },
+   {
+    "title": "El faro de los ausentes",
+    "d": "2027-01-01",
+    "t": "22:00",
+    "runtime": 121,
+    "soldOut": false
+   },
+   {
+    "title": "Mi abuela es un robot",
+    "d": "2027-01-01",
+    "t": "12:00",
+    "runtime": 88,
+    "soldOut": false
+   },
+   {
+    "title": "Mi abuela es un robot",
+    "d": "2027-01-01",
+    "t": "16:15",
+    "runtime": 88,
+    "soldOut": false
+   },
+   {
+    "title": "Mi abuela es un robot",
+    "d": "2027-01-01",
+    "t": "18:10",
+    "runtime": 88,
+    "soldOut": false
+   },
+   {
+    "title": "Vuelo nocturno a Ushuaia",
+    "d": "2027-01-01",
+    "t": "20:20",
+    "runtime": 105,
+    "soldOut": true
+   },
+   {
+    "title": "Vuelo nocturno a Ushuaia",
+    "d": "2027-01-01",
+    "t": "22:30",
+    "runtime": 105,
+    "soldOut": false
+   },
+   {
+    "title": "Vuelo nocturno a Ushuaia",
+    "d": "2027-01-01",
+    "t": "18:45",
+    "runtime": 105,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "festival-programme",
+  "date": "2026-12-26",
+  "text": "Northlight Silent Film Days\n26–28 December 2026\nProgramme\nPasses\nVenue\nArchive\nAll films are shown with live music at the Old Corn Exchange.\nDay 1: Saturday 26 December\n13:00\nThe Ice Queen's Ransom\nNorway 1921, 68'\nLive piano: Agnes Holm\nPrint courtesy of the Bergen archive, newly tinted.\n15:30\nTwo Tickets to Tangier\nUK 1927, 85'\nLive score by the Pelham Trio\n20:00\nOpening Gala\nThe Clockwork Bride\nGermany 1924, 112'\nLive score by the Northlight Chamber Orchestra\nSold out, returns only on the door\nDay 2: Sunday 27 December\n11:00\nSlapstick for Small People\nBuster's Runaway Goat\nUSA 1923, 24'\nLive piano: Agnes Holm\nFree entry, suitable for ages 4 and up.\n14:15\nThe Weaver of Ghent\nBelgium 1919, 74'\nLive organ: Piet Claes\n19:30\nStorm over Skagen\nDenmark 1926, 97'\nLive score by the Pelham Trio\nDay 3: Monday 28 December\n14:00\nTwo Tickets to Tangier\nUK 1927, 85'\nLive piano: Agnes Holm\n19:00\nClosing Night\nThe Moon Is a Liar\nFrance 1928, 101'\nLive score by the Northlight Chamber Orchestra\nDay pass £28, full pass £70, single tickets £11\nSupported by the Exchange Trust",
+  "expect": [
+   {
+    "title": "The Ice Queen's Ransom",
+    "d": "2026-12-26",
+    "t": "13:00",
+    "runtime": 68,
+    "soldOut": false
+   },
+   {
+    "title": "Two Tickets to Tangier",
+    "d": "2026-12-26",
+    "t": "15:30",
+    "runtime": 85,
+    "soldOut": false
+   },
+   {
+    "title": "Two Tickets to Tangier",
+    "d": "2026-12-28",
+    "t": "14:00",
+    "runtime": 85,
+    "soldOut": false
+   },
+   {
+    "title": "The Clockwork Bride",
+    "d": "2026-12-26",
+    "t": "20:00",
+    "runtime": 112,
+    "soldOut": true
+   },
+   {
+    "title": "Buster's Runaway Goat",
+    "d": "2026-12-27",
+    "t": "11:00",
+    "runtime": 24,
+    "soldOut": false
+   },
+   {
+    "title": "The Weaver of Ghent",
+    "d": "2026-12-27",
+    "t": "14:15",
+    "runtime": 74,
+    "soldOut": false
+   },
+   {
+    "title": "Storm over Skagen",
+    "d": "2026-12-27",
+    "t": "19:30",
+    "runtime": 97,
+    "soldOut": false
+   },
+   {
+    "title": "The Moon Is a Liar",
+    "d": "2026-12-28",
+    "t": "19:00",
+    "runtime": 101,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "small-town-single-screen",
+  "date": "2026-12-29",
+  "text": "THE RIALTO\nMain Street, Harlow Springs\nYour hometown theater since 1926!\nNOW SHOWING\nHEDGEROW HEROES 2\nRated G • 1 hr. 34 min.\nTuesday, December 29 through Thursday, December 31\nDaily at 1:00 PM and 4:00 PM\nDUST ON THE PIANO\nRated PG-13 • 2 hrs. 5 min.\nTuesday, December 29 and Wednesday, December 30 at 7:00 PM\nFriday, January 1 at 7:00 PM\nSaturday, January 2 at 4:00 PM and 7:00 PM\nSunday, January 3 at 2:00 PM\nNo evening show New Year's Eve. Go home and be with your people!\nCOMING SOON\nThe Mapmaker's Apprentice\nStarfall Brigade: Last Orbit\nADMISSION\nAdults $8.00\nChildren 12 and under $6.00\nSeniors $6.00\nCash or check only\nCONCESSIONS\nSmall popcorn $3.00\nLarge popcorn $5.00\nMovie line: 555-0142",
+  "expect": [
+   {
+    "title": "HEDGEROW HEROES 2",
+    "d": "2026-12-29",
+    "t": "13:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "HEDGEROW HEROES 2",
+    "d": "2026-12-29",
+    "t": "16:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "HEDGEROW HEROES 2",
+    "d": "2026-12-30",
+    "t": "13:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "HEDGEROW HEROES 2",
+    "d": "2026-12-30",
+    "t": "16:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "HEDGEROW HEROES 2",
+    "d": "2026-12-31",
+    "t": "13:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "HEDGEROW HEROES 2",
+    "d": "2026-12-31",
+    "t": "16:00",
+    "runtime": 94,
+    "soldOut": false
+   },
+   {
+    "title": "DUST ON THE PIANO",
+    "d": "2026-12-29",
+    "t": "19:00",
+    "runtime": 125,
+    "soldOut": false
+   },
+   {
+    "title": "DUST ON THE PIANO",
+    "d": "2026-12-30",
+    "t": "19:00",
+    "runtime": 125,
+    "soldOut": false
+   },
+   {
+    "title": "DUST ON THE PIANO",
+    "d": "2027-01-01",
+    "t": "19:00",
+    "runtime": 125,
+    "soldOut": false
+   },
+   {
+    "title": "DUST ON THE PIANO",
+    "d": "2027-01-02",
+    "t": "16:00",
+    "runtime": 125,
+    "soldOut": false
+   },
+   {
+    "title": "DUST ON THE PIANO",
+    "d": "2027-01-02",
+    "t": "19:00",
+    "runtime": 125,
+    "soldOut": false
+   },
+   {
+    "title": "DUST ON THE PIANO",
+    "d": "2027-01-03",
+    "t": "14:00",
+    "runtime": 125,
+    "soldOut": false
+   }
+  ]
+ },
+ {
+  "name": "indie-grouped-by-film-inline",
+  "date": "2026-12-30",
+  "text": "Parkway Triplex\nTickets\nGift Cards\nLoyalty\nWED 30\nTHU 31\nFRI 1\nSAT 2\nSUN 3\nWednesday, Dec 30\nThe Understudy Problem\nComedy\n1h 39m\nNR\nAn understudy with stage fright learns the lead has skipped town. \"The funniest hour and a half of the winter.\" —Tri-County Courier\n12:40 PM\n2:50 PM\n5:00 PM\n7:15 PM\n9:25 PM\nLow Tide, High Street\nDrama\n2h 11m\nR\nOpen Captions: 1:30 PM\n4:20 PM\n7:05 PM\nNational Stage on Screen: The Orchard Keepers\nTheatre\n3h 5m\nNR\nBroadcast includes one 15-minute intermission.\n6:30 PM\nSold Out\nTeeth of the Meadow\nHorror\n1h 28m\nR\nSomething is wrong with the sheep.\n9:50 PM\nPrices: $13.50 evening, $10.50 before 5 PM, $7 Tuesdays\nParking validated for 3 hours\nContact\nJobs\n© Parkway Triplex",
+  "expect": [
+   {
+    "title": "The Understudy Problem",
+    "d": "2026-12-30",
+    "t": "12:40",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "The Understudy Problem",
+    "d": "2026-12-30",
+    "t": "14:50",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "The Understudy Problem",
+    "d": "2026-12-30",
+    "t": "17:00",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "The Understudy Problem",
+    "d": "2026-12-30",
+    "t": "19:15",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "The Understudy Problem",
+    "d": "2026-12-30",
+    "t": "21:25",
+    "runtime": 99,
+    "soldOut": false
+   },
+   {
+    "title": "Low Tide, High Street",
+    "d": "2026-12-30",
+    "t": "13:30",
+    "runtime": 131,
+    "soldOut": false
+   },
+   {
+    "title": "Low Tide, High Street",
+    "d": "2026-12-30",
+    "t": "16:20",
+    "runtime": 131,
+    "soldOut": false
+   },
+   {
+    "title": "Low Tide, High Street",
+    "d": "2026-12-30",
+    "t": "19:05",
+    "runtime": 131,
+    "soldOut": false
+   },
+   {
+    "title": "The Orchard Keepers",
+    "d": "2026-12-30",
+    "t": "18:30",
+    "runtime": 185,
+    "soldOut": true
+   },
+   {
+    "title": "Teeth of the Meadow",
+    "d": "2026-12-30",
+    "t": "21:50",
+    "runtime": 88,
+    "soldOut": false
+   }
+  ]
+ }
+]

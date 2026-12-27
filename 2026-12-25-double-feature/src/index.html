@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Double Feature</title>
+<meta name="claude:search" content="A film planner for one week in New York. Shows every screening at five cinemas on a day board; pick a film and the board marks which others can still be reached after it by subway, then builds double and triple bills. Curtain red and marquee yellow, with a timetable-style board. Also known as a movie marathon planner or repertory cinema calendar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0a0d);--ink:light-dark(#25090e,#fbeeee);--soft:light-dark(#735058,#c5a2a8);--line:light-dark(#ecd9dc,#46222a);--red:#a50f27;--lamp:#ffcb2e;--lampink:#2b1500;--bar:light-dark(#f6e5e7,#3a1a21);--field:light-dark(#fff7f7,#26101a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-bottom:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:32px}h3{font-size:22px;font-weight:700}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding-block:26px;padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{background:var(--red);color:#fff;border-bottom:6px solid var(--lamp)}
+header p{margin-top:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid light-dark(#0b57d0,#9cc2ff);outline-offset:2px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px;margin-bottom:-6px}
+.days button{flex:none;min-width:76px;min-height:52px;border:2px solid #ffffff66;border-radius:6px;background:none;color:#fff;font-weight:600;line-height:1.15;padding:6px 10px}
+.days button small{display:block;font-size:13px;font-weight:400}.days .np:empty{display:none}.days .np{font-weight:600}
+.days button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:var(--lampink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:10px 0 14px}
+.key[hidden]{display:none}.key .i-no{border:1.5px solid var(--soft)}.key i{display:inline-block;width:26px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.board{overflow-x:auto;position:relative}
+.grid{position:relative;width:max(100%,860px);padding-top:26px}
+.hour{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-size:13px;color:var(--soft);padding-left:4px;white-space:nowrap}
+.row{position:relative;margin-bottom:8px}
+.row>b{position:sticky;left:0;display:block;width:fit-content;line-height:26px;font-size:14px;background:var(--bg);padding-right:8px;z-index:1}
+.lane{position:relative;height:34px}
+.s{position:absolute;top:1px;height:31px;border:1.5px solid transparent;border-radius:4px;background:var(--bar);font-size:13px;line-height:1;text-align:left;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.s:hover{border-color:var(--ink)}
+.i-pick{background:var(--red);color:#fff;font-weight:600}
+.i-ok{background:var(--lamp);color:var(--lampink)}
+.i-tight{background:repeating-linear-gradient(135deg,light-dark(#ffe9a8,#6b5210) 0 6px,light-dark(#fff8e0,#3d2c08) 6px 12px);border-color:light-dark(#b98500,#ffcb2e);color:var(--ink)}
+.i-late{background:none;border:1.5px dashed light-dark(#9c7600,#d9b23c);color:var(--ink)}
+.i-no{background:none;color:light-dark(#8a6d73,#a27f86);border-color:var(--line)}
+.i-plan{background:var(--ink);color:var(--bg)}
+aside{border-top:6px solid var(--red);padding-top:12px}
+.trip{list-style:none;margin:10px 0;padding:0}
+.trip li{padding:8px 0}.trip .go{color:var(--soft);font-size:15px;border-left:3px dotted var(--red);padding-left:12px;margin-left:6px}
+.trip .film{display:flex;justify-content:space-between;gap:10px;align-items:start;font-weight:600}
+.trip small,.meta{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.x{border:0;background:none;min-width:44px;min-height:44px;margin:-8px -8px 0 0;font-size:20px}
+.btn{min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--red);background:none;font-weight:600}
+.btn.main{background:var(--red);color:#fff}
+.warn{font-weight:600}
+.alt{background:var(--field)}
+@media(max-width:600px){.ctl{row-gap:0!important}.ctl .chk{flex:1 1 100%}}form,.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+label{font-size:14px;font-weight:500}label>select,label>input:not([type=checkbox]),textarea{display:block;margin-top:4px;min-height:44px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);padding:8px 10px;font-size:16px;max-width:100%}
+textarea{width:100%;min-height:140px}
+.chk[hidden]{display:none!important}.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--red)}
+.bills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:0 32px;list-style:none;margin:0;padding:0}
+.bills li{border-top:2px solid var(--line);padding:14px 0;display:flex;flex-direction:column;gap:4px}
+.bills strong{font-weight:600}.bills .btn{align-self:start;margin-top:6px}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.links{list-style:none;padding:0;margin:12px 0}.links li{border-top:1px solid var(--line);padding:10px 0}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+.nums{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.nums input{width:92px}
+footer{font-size:14px;color:var(--soft)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}.acts{display:flex;align-items:center;gap:18px;font-weight:600}.seg{display:flex}.seg button{min-height:44px;padding:0 16px;border:2px solid var(--red);background:none;font-weight:600}.seg button:first-child{border-radius:6px 0 0 6px;border-right:0}.seg button:last-child{border-radius:0 6px 6px 0}.seg [aria-pressed=true]{background:var(--red);color:#fff}
+.s small{font-size:13px}.now{position:absolute;top:0;bottom:0;border-left:2px solid var(--red);z-index:2;pointer-events:none;font-size:13px;font-weight:600;padding-left:3px}.now::first-line{background:var(--bg)}
+.times{list-style:none;margin:10px 0 12px;padding:0}.times li{border-top:1px solid var(--line)}.times button{display:grid;grid-template-columns:10px 76px minmax(0,1fr);gap:10px;width:100%;border:0;background:none;text-align:left;padding:10px 0;min-height:56px;align-items:start}.times i{align-self:stretch;border-radius:3px}.times b{font-weight:600}.times small{display:block;font-size:14px;color:var(--soft)}.times em{display:block;font-style:normal;font-weight:400;font-size:14px;margin-top:2px}.times [aria-pressed=true]{font-weight:600}
+.ask{background:var(--field);padding:14px;margin-bottom:18px;border-radius:6px}.ask p{margin:6px 0 12px}.ask .btn{margin-bottom:6px}
+#nearF{margin:10px 0 0}#nearL[hidden]{display:none}#nearF:has(#nearL[hidden]){display:none}.acts{flex-wrap:wrap}#nerr .btn,#perr .btn{margin:4px 0;text-align:left}.ti{flex:1 1 180px;min-height:44px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);padding:6px 10px;font-size:16px}.links .chk{flex-wrap:wrap}
+.seg button+button{border-left:0}#fseg button:not(:first-child):not(:last-child){border-right:0}#fseg button[aria-pressed=true]+button{border-left:0}
+.tms{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tm{min-height:44px;padding:4px 12px;border:1.5px solid var(--soft);border-radius:6px;background:none;font-size:15px}.tm[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.dy{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.dy span{width:58px;font-size:14px;color:var(--soft)}.bills details{border:0;padding:0}
+.bills .tms .btn{margin:0}.want[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:var(--lampink)}
+.wk{background:var(--field);padding:16px;border-radius:6px;margin-bottom:20px}.wk .bills{margin:12px 0}
+#asksec{padding-bottom:0}#askF{display:block;margin:0}#askF label{font-weight:600;font-size:16px}.aq{display:flex;gap:8px;margin-top:6px}.aq input{flex:1;min-height:48px;border:2px solid var(--red);border-radius:6px;background:var(--bg);padding:8px 12px;font-size:16px}#ahint{margin-top:6px}#moreF{display:block;margin:0 0 12px}#moreF label{font-weight:600}#moreF .aq{max-width:640px}#amw{margin:6px 0 0}#amw:empty{display:none}#moreF .btn{margin-top:0}#moreF .aq{align-items:stretch;margin-bottom:10px}#moreF{margin-top:14px}#moreF .aq .btn{margin:0;flex:none;padding-inline:12px}#moreF .aq input{padding-inline:10px}#aout:not(:empty){background:var(--field);border-radius:6px;padding:16px;margin-top:14px}#aout h2{font-size:24px;margin:2px 0 6px}#aout h3{margin:4px 0 6px}#aout>h3{margin-top:14px}.st{border:0;padding:6px 0 0;font-size:15px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#aout .bills{margin:10px 0}#aout .btn{margin:6px 6px 0 0}
+#bar{display:none}
+@media(max-width:900px){#bar:not([hidden]){display:flex;position:sticky;bottom:0;z-index:5;background:var(--red);color:#fff;align-items:center;gap:12px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}#bar span{flex:1;font-size:15px;line-height:1.3;max-height:3.9em;overflow:hidden}#bar button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--lamp);color:var(--lampink);font-weight:600}}
+@media(max-width:900px){.two,.half{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.s{transition:background-color .15s}}
+.acts .fl{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px}.acts .fl select{margin:0}details.fold{border:0;padding:4px 0}details.fold>summary{min-height:44px;line-height:44px;text-decoration:underline;text-underline-offset:3px}#plansec{margin-top:6px}#plansec form{margin-top:8px}#plans{margin:0 0 8px}#wgo{margin:8px 0}.s{text-overflow:ellipsis}#fseg{flex-wrap:wrap}#fseg button{flex:1 0 auto}@media(max-width:900px){#side.idle{display:none}}
+</style></head><body>
+<header class="band"><h1>Double Feature</h1>
+<p id="sub">Loading the week’s screenings and the subway timetable.</p>
+<nav class="days" id="days" aria-label="Day"></nav></header>
+<main>
+<section class="band" id="asksec" hidden><form id="askF"><label for="aq">Ask in your own words</label><div class="aq"><input id="aq" maxlength="400" autocomplete="off" enterkeyhint="search" placeholder="Two films tomorrow after 2, dinner at 7 near Union Sq"><button class="btn main" id="ago">Ask</button></div></form>
+<p class="meta" id="ahint">Claude only works out what you’re asking for. The films and trains come from this page.</p><p id="asr" class="sr" role="status"></p><div id="aout" tabindex="-1" role="region" aria-label="Answer"></div></section>
+<section class="band"><div class="two"><div>
+<div class="top"><h2 id="h">Pick a film</h2><div class="acts"><a href="#allfilms">Find a film</a><a href="#bills">Two in a day</a><label class="fl">From<select id="lfrom"></select></label><div class="seg" role="group" aria-label="View"><button type="button" id="vl">List</button><button type="button" id="vb">Board</button></div></div></div>
+<p id="thin" class="meta"></p><form id="nearF"><label id="nearL">Where are you now?<input id="near" list="st" autocomplete="off" placeholder="Nearest station"></label><button type="button" class="btn" id="nearX" hidden>Clear</button></form><p id="nerr" class="warn" role="alert"></p>
+<details class="fold" id="plansec"><summary>Add dinner or another plan</summary><p class="meta">Dinner, friends, a train. Films then have to fit around it, travel included.</p>
+<form id="plan"><label>What<input id="pw" maxlength="30" value="Dinner"></label><label>Day<select id="pd"></select></label><label>Nearest station<input id="ps" list="st" autocomplete="off" placeholder="Start typing"></label><datalist id="st"></datalist>
+<label>From<input id="pa" type="time" value="20:00"></label><label>Until<input id="pb" type="time" value="21:30"></label><button class="btn main">Add</button></form><p id="perr" class="warn" role="alert"></p></details><ul class="links" id="plans"></ul>
+<div class="key" id="key"><span><i class="i-pick"></i>Your pick</span><span><i class="i-ok"></i>You can make it</span><span><i class="i-tight"></i>Tight</span><span><i class="i-late"></i>Arrive during trailers</span><span><i class="i-no"></i>Can’t</span></div>
+<div class="board" id="board" tabindex="-1"></div></div>
+<aside aria-live="polite" id="side" tabindex="-1" aria-label="Your evening"></aside></div></section>
+<section class="band" id="allfilms"><h2>Films this week</h2>
+<p id="fcount"></p>
+<div class="ctl"><div class="seg" id="fseg" role="group" aria-label="Which films"><button type="button" data-f="once">Once only</button><button type="button" data-f="film">35mm</button><button type="button" data-f="all">All</button><button type="button" data-f="mine">My list</button></div><label>Find a film or director<input id="ffind" type="search" autocomplete="off"></label></div>
+<div class="wk" id="week" hidden><h3 id="wh"></h3><details class="fold"><summary>Films a day, hours and tight changes</summary><div class="ctl"><label>Films a day, at most<select id="wper"><option value="1">One</option><option value="2">Two</option><option value="3">Three</option></select></label><label>Not before<select id="wfrom"></select></label><label>Out by<select id="wto"></select></label><label class="chk"><input type="checkbox" id="wspread">Spread them over more days</label><label class="chk"><input type="checkbox" id="wrisky">Tight changes are fine</label></div></details><p><button type="button" class="btn main" id="wgo">Fit them in</button></p><div id="wout" role="status"></div></div>
+<ul class="bills" id="films"></ul><button class="btn" id="fmore" type="button">Show more</button></section>
+<section class="band alt" id="bills"><h2>Two or three in a day</h2>
+<p>Different films you can see back to back without a tight change. Easy gaps and short trips come first.</p>
+<div class="ctl"><label>Films<select id="n"><option value="2">Two</option><option value="3">Three</option></select></label>
+<label>Not before<select id="from"></select></label><label>Out by<select id="to"></select></label>
+<label class="chk" id="aroundL" hidden><input type="checkbox" id="around">One before and one after my plans</label></div><details class="fold"><summary>More choices</summary><div class="ctl"><label class="chk"><input type="checkbox" id="film35">At least one on 35mm</label><label class="chk"><input type="checkbox" id="move">Two different cinemas</label><label class="chk" id="freshL"><input type="checkbox" id="fresh">Skip what my home cinemas had lately</label></div></details>
+<p id="count" class="meta" role="status"></p><ul class="bills" id="list"></ul><button class="btn" id="more" type="button">Show more</button></section>
+<section class="band"><details><summary>Walking, trailers and change times</summary><p class="meta">A change of cinema counts as tight under 20 minutes to spare: below that, 10 extra minutes of trailers plus a 10-minute train delay would make you miss most of them. Trips to and from your plans use the slowest train of that hour, so 10 minutes is enough there. Add extra time per trip if you walk slowly, want a coffee, or it snows. Minutes of ads and trailers before the film are my guess, not something the cinemas publish. A film ends at its start time plus these plus its running time.</p><div class="nums" id="nums"></div></details>
+<details class="fold"><summary>Add another cinema by hand</summary>
+<p>These cinemas’ terms don’t allow automated reading, or their times don’t load for me, so their films aren’t here. Open one, copy the day’s listing, paste it below.</p>
+<ul class="links" id="ext"></ul>
+<form id="paste"><label>Cinema<select id="pc"></select></label><label style="flex:1 1 100%">Listing text<textarea id="pt"></textarea></label><button class="btn main" id="pgo">Read it</button></form>
+<p class="meta" id="phow">Copy only the films and times, not the whole page: the simple reader mistakes menus for titles.</p><div id="pout" role="status"></div></details></section>
+</main>
+<div id="bar" role="region" aria-label="So far" hidden><span id="barText"></span><button type="button" id="barGo">See plan</button></div>
+<footer class="band alt" id="foot"></footer>
+<script src="engine.js"></script><script src="paste.js"></script><script src="week.js"></script><script src="ask.js"></script><script src="app.js"></script>
+</body></html>
