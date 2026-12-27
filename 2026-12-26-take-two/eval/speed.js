@@ -1,0 +1,3 @@
+// node eval/speed.js WAV [minutes] : time and memory for two long takes, engine only.
+const TT = require('../src/engine.js'), { read } = require('./wav.js'), x = read(process.argv[2]), n = (+process.argv[3] || 8) * 60 * TT.SR, y = Float32Array.from({ length: n }, (_, i) => x[i % x.length]); let t = Date.now(); const lap = k => { console.log(k, Date.now() - t, 'ms, rss', process.memoryUsage().rss >> 20, 'MB'); t = Date.now(); };
+const a = TT.features(y); lap('read one'); const b = TT.features(y.slice(0, n - 5000)); lap('read two'); TT.summary([a, b]); lap('line up'); TT.summary([a, b, TT.features(y.slice(3000))]); lap('a third added');

@@ -1,0 +1,5 @@
+// node eval/capo_part.js SET... : half a minute of the second take, played with a capo two frets up. Known as the same song, and is the move noticed? ENGINE= another engine.js.
+const TT = require(process.env.ENGINE || '../src/engine.js'), { execSync } = require('child_process'), fs = require('fs'), { read } = require('./wav.js'); let n = 0, same = 0, seen = 0;
+for (const d of process.argv.slice(2)) for (const r of JSON.parse(fs.readFileSync(d + '/truth.json'))) { const f = `${d}/${String(r.id).padStart(2, '0')}`, sr = +execSync(`ffprobe -v error -show_entries stream=sample_rate -of csv=p=0 ${f}1.wav`), b = execSync(`ffmpeg -v error -i ${f}1.wav -af asetrate=${sr}*1.122462,aresample=${sr},atempo=0.890899 -ss 15 -t 30 -ar 11025 -ac 1 -f f32le -`, { maxBuffer: 1e9 });
+  const c = TT.compareAny(TT.features(read(f + '0.wav')), TT.features(new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)))); n++; if (c.fit <= .42) { same++; if (c.moved === 2) seen++; } }
+console.log(`same song ${same} of ${n}, move of two noticed in ${seen}`);

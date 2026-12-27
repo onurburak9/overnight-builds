@@ -1,0 +1,6 @@
+// node eval/clean.js SET... : every mark that isn't at a planted place, with how alike the two rounds are by the written notes and how loosely the takes fit.
+const TT = require('../src/engine.js'), { read } = require('./wav.js'), fs = require('fs'); let by = {}, min = 0;
+for (const d of process.argv.slice(2)) for (const r of JSON.parse(fs.readFileSync(d + '/truth.json'))) { const F = [0, 1].map(k => TT.features(read(`${d}/${String(r.id).padStart(2, '0')}${k}.wav`))), S = TT.summary(F); min += (F[0].dur + F[1].dur) / 60; if (S.different) { console.log(d, r.id, 'called different songs', r.alike.join()); by.different = (by.different || 0) + 1; continue; }
+  const near = (e, x) => e.at > x.at - 2.5 && e.at < (x.resume || x.at + (x.len || 0)) + 2.5, ev = S.spots.filter(s => !s.shared).flatMap(s => s.items).filter(e => !r.takes[e.take].events.some(x => near(e, x))); const loose = S.loose?.some(Boolean); const c = by[loose ? 'loose' : 'fits'] ||= { pairs: 0, marks: 0, min: 0 }; c.pairs++; c.marks += ev.length; c.min += (F[0].dur + F[1].dur) / 60;
+  if (ev.length) console.log(d.split('/').pop(), r.id, r.alike.join('/'), loose ? 'LOOSE' : '', ev.map(e => `${e.kind}${e.busy ? ' busy' : ''}${e.maybe ? ' maybe' : ''} t${e.take} ${e.at.toFixed(1)} ${(e.len || e.back).toFixed(1)}s`).join(' | ')); }
+console.log(JSON.stringify(by), min.toFixed(0), 'min');

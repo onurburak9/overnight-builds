@@ -1,0 +1,5 @@
+// node eval/costs.js DIR... : how well pairs of takes of one song fit (the worse of the two directions), sorted.
+const TT = require('../src/engine.js'), { read } = require('./wav.js'), fs = require('fs');
+const { execFileSync } = require('child_process');
+if (process.env.ONE) { const d = process.argv[2], R = JSON.parse(fs.readFileSync(d + '/truth.json')), o = []; for (const r of R) { const F = r.takes.map((_, k) => TT.features(read(`${d}/${String(r.id).padStart(2, '0')}${k}.wav`))); for (let a = 0; a < F.length; a++) for (let b = a + 1; b < F.length; b++) { const c = TT.compare(F[a], F[b]); o.push(Math.max(c.ab.cost, c.ba.cost)); } } console.log(JSON.stringify(o)); }
+else Promise.all(process.argv.slice(2).map(d => new Promise(r => { const c = require('child_process').spawn('node', [__filename, d], { env: { ...process.env, ONE: 1 } }); let s = ''; c.stdout.on('data', x => s += x); c.on('close', () => { const v = JSON.parse(s).sort((a, b) => a - b), q = p => v[Math.min(v.length - 1, Math.floor(p * v.length))].toFixed(3); console.log(d, 'n', v.length, 'min', q(0), 'median', q(.5), '90%', q(.9), 'max', q(1)); r(); }); })));

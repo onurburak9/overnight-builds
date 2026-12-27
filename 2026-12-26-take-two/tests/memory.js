@@ -1,0 +1,10 @@
+// node tests/memory.js OUTDIR FILE N : adds one file N times; the page's memory after, and its longest freeze at a quarter of the speed.
+const pp = require(process.env.PP || '/tmp/pp/node_modules/puppeteer'), http = require('http'), fs = require('fs'), path = require('path'), { execSync } = require('child_process'), [, , dir, file, n] = process.argv;
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(dir, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': { html: 'text/html', js: 'text/javascript' }[f.split('.').pop()] || '' }); r.end(fs.readFileSync(f)); }).listen(0);
+  const b = await pp.launch({ args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--js-flags=--expose-gc'] }), p = await b.newPage(), c = await p.createCDPSession(); await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction('TTpage.sum && !TTpage.busy');
+  const rss = () => { const L = execSync('ps -eo pid,ppid,rss,args').toString().split('\n').filter(l => /--type=renderer/.test(l) && !/grep/.test(l)); return Math.max(...L.map(l => +l.trim().split(/\s+/)[2])) / 1024; };
+  await c.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await p.evaluate(() => { self.worst = 0; let t = performance.now(); (function f() { const n = performance.now(); worst = Math.max(worst, n - t); t = n; setTimeout(f, 20); })(); });
+  let peak = 0; const tm = setInterval(() => peak = Math.max(peak, rss()), 500); const t = Date.now(); await (await p.$('#add')).uploadFile(...Array(+n).fill(file)); await new Promise(r => setTimeout(r, 300)); await p.waitForFunction('!TTpage.demo && !TTpage.busy && TTpage.sum', { timeout: 100000 }); const ms = Date.now() - t; clearInterval(tm);
+  const w = await p.evaluate('Math.round(worst)'); await p.evaluate('gc()'); await new Promise(r => setTimeout(r, 1500)); await p.evaluate('gc()'); console.log(`${n} takes in ${ms} ms, longest freeze ${w} ms, memory after ${Math.round(rss())} MB, peak ${Math.round(peak)} MB`); await b.close(); srv.close();
+})().catch(e => { console.error(String(e)); process.exit(1); });
