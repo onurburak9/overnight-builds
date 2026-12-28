@@ -110,3 +110,5 @@ Recomputed and identical: all grids, HD, first hearing, results/held_parakeet.tx
 
 Held-out before and after: results/second_held_before_last_review.txt, results/second_held.txt. Phone-line figures for names, codes and numbers are identical. Unknown callers at 10,000 records matched to a stranger: 2.2 -> 1.2 per 100.
 Left: "555-0134, area code 415" is read back in the wrong order, so the caller has to correct it. AN4 has no such phrasing, which is why no measurement showed these bugs.
+
+The 129 names with sound were run again on the fixed code, both ways, 4 calls at a time (results/calls_held_twelfth.json). Two recognisers first: 12 wrong, against 11 before; set beside the OLD read-back run (19) that gap was 5.4 [-0.8 to 11.6], no longer clear. The old read-back had been run on a busier machine, so it was run again too, with the decision to report it either way made first: 20 wrong. Gap 6.2 [1.5 to 11.5], as in the first run. About ten names change sides from one run to the next, because the caller's noticing is drawn by chance. Twenty numbers: 19 taken without a read-back and right, 1 given up.
