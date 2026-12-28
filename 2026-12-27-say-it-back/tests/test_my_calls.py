@@ -14,6 +14,9 @@ def test_two_recognisers(tmp_path, capsys):
     assert "415 / 419" in out and "FMITH / FMITH, really SMITH" in out and "line 6: no truth" in out, out
 def test_two_that_never_agree(tmp_path, capsys):
     p = tmp_path / "c.csv"; p.write_text("truth,text,text2\nVANCE,B A N C E,V A N C E\n"); M.main(p); assert "they never agreed" in capsys.readouterr().out
+def test_new_calls_still_get_the_name_list():
+    from evals import calls, name_list
+    assert calls.load is name_list.load
 def test_the_calls_kept_here_give_the_saved_reports():
     import subprocess, sys
     for env, name in (({}, "calls_held"), ({"NOTICE": "0.8"}, "calls_held_missed"), ({"SECOND": "kroko"}, "calls_held_kroko")):

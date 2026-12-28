@@ -36,3 +36,5 @@ eleventh freeze: "single or double?" in place of "once or twice in a row?", aske
 
 4:40 AM: read_words (off by default) added to flow.py; every default behaviour is unchanged. Chosen on development speakers: letters that rhyme with B, plus F S M N
 (all of the gain of a word on every letter, for about half the extra seconds; results/words_back_dev.txt). Then held-out was run once with that choice.
+
+5:40 AM, twelfth freeze: wrong values named by a last outside review, none of them tuned: no agreement on a number with digits before "area code" or a correction word in it, nor on a name that was not spelled; an unclear answer never picks a record; "single, not double" and "five, not nine"; a leading 1 dropped from eleven digits when ten are expected; ordinary words no longer counted as digits. Held-out simulations run again: names and codes on the phone line identical, look-ups of unknown callers slightly better.

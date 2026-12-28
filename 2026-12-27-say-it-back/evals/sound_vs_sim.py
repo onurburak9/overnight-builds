@@ -4,9 +4,9 @@ usage: NOTICE=0.8 python -m evals.sound_vs_sim held"""
 import sys, zlib, numpy as np
 from evals.simulate import World, Caller
 from evals.first_hearing import boot
-from evals.calls import NOTICE, load
+from evals.calls import NOTICE, kept
 if __name__ == "__main__":
-    which = sys.argv[1]; S = load(which)
+    which = sys.argv[1]; S = kept(which)
     W = World("parakeet", which=which, second="whisper"); I = {it["u"]["id"]: it for it in W.items}; C = Caller(notice=NOTICE, cues=1, which_ok=1); bad = lambda r: r["status"] not in ("unresolved", "stuck") and not r["right"]
     G = {}
     for kind in ("letters", "digits", "mixed"):

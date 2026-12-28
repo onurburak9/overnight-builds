@@ -3,14 +3,14 @@
     c = Capture(kind="code", policy="doubt+readback")
     step = c.start()                     # Step(say="...", expect="value")
     step = c.on_answer("R Q Z 8 4", ...)  # what speech-to-text wrote, plus tokens/times/log probabilities if it has them
-    ... until step.done; then step.value and step.status ("confirmed", "matched", "accepted" "typed" or "unresolved")
+    ... until step.done; then step.value and step.status ("confirmed", "matched", "accepted", "typed" or "unresolved")
 """
 from __future__ import annotations
 import re
 from difflib import SequenceMatcher
 from dataclasses import dataclass, field
 from .doubt import Heard, RIVALS, GROUPS, heard, score, weights
-from .spoken import NATO, REPEAT, TEENS, TENS, UNITS, _SKIP, chatter, cue_words, parse, _tokens
+from .spoken import NATO, OOPS, REPEAT, TEENS, TENS, UNITS, _SKIP, chatter, cue_words, parse, _tokens
 
 # The words the agent offers ("S as in Seattle"). Callers echo them, so they were picked for surviving a phone line and speech-to-text
 # (evals/alphabet_check.py: 96 of 104 written correctly on voices not used to pick them, against 78 for the NATO alphabet).
@@ -140,12 +140,18 @@ class Capture:
     _kept: set = field(default_factory=set)
     _missed: set = field(default_factory=set)
     _then_read: bool = False
+    _unclear: bool = False           # an answer about one letter that settled nothing
     _doubled: bool = False
     _first: list = field(default_factory=list)
     _doubts: list = field(default_factory=list)
     _at: tuple | None = None
     _part: int = 0
     _parts: list = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        def upper(d): return d if not d or next(iter(d)).isupper() else {k.upper(): d[k] for k in d} if isinstance(d, dict) else {k.upper() for k in d}
+        if self.known and not isinstance(self.known, dict): self.known = dict.fromkeys(self.known, 1.0)      # a plain list of names will do
+        self.known, self.directory = upper(self.known), upper(self.directory)
 
     # ---- public -----------------------------------------------------------------------------------------------------
     def start(self) -> Step:
@@ -196,7 +202,8 @@ class Capture:
             for h in hs: h.char = "0" if h.char == "O" else h.char
             self._stray = any(not h.char.isdigit() for h in hs)      # "four B five": dropped, but not something to be sure about
             hs = [h for h in hs if h.char.isdigit()]
-        self.value = "".join(h.char for h in hs); self._doubts = []
+            if self.length == 10 and len(hs) == 11 and hs[0].char == "1": hs = hs[1:]      # "one, four one five ...": the country code
+        self.value = "".join(h.char for h in hs); self._doubts = []; self._unclear = False
         if not self.value: return self._again("Sorry, I didn't catch that")
         p = self.policy
         if p == "accept": return self._finish("accepted")
@@ -212,7 +219,7 @@ class Capture:
             if near and p == "lookup": self.value = self._offered = near; return self._readback()
         if p.startswith("second"):
             other = self._other_value()
-            if other == self.value and not self._stray and p != "second+all" and self.tries == 0 and self._complete(): return self._finish("agreed")
+            if other == self.value and not self._stray and p != "second+all" and self.tries == 0 and self._complete() and self._plain(text, second=self._second): return self._finish("agreed")
             if p != "second" and other and not cued:
                 self._queue = self._differences(other)
                 if self._queue: self._then_read = True; return self._ask_next()
@@ -244,6 +251,7 @@ class Capture:
             got = self._read if self._read and (self._read in offered or alike(self._read, old)) else self._one(text, old, alt)
             if got and got not in offered and got in (self.value[max(0, i - 1):i] + self.value[i + 1:i + 2]):
                 got = None                                            # they answered about the letter next door: leave this one alone
+            self._unclear |= got is None
             if got: self.value = self.value[:i] + got + self.value[i + 1:]
             if got == old: self._kept.add((i, self.value)); self._missed.add((self.tries, alt))
         return self._ask_next() if self._queue else self._after_doubt()
@@ -292,8 +300,13 @@ class Capture:
         if not self._second: return ""
         cued = cue_words(self._second, CUES, self.tries > 0) if self.kind != "digits" else None
         v = cued or parse(self._second, self.kind != "digits")
-        if self.kind == "digits": v = v.replace("O", "0"); self._stray |= any(not c.isdigit() for c in v); v = "".join(c for c in v if c.isdigit())
+        if self.kind == "digits": v = v.replace("O", "0"); self._stray |= any(not c.isdigit() for c in v); v = "".join(c for c in v if c.isdigit()); v = v[1:] if self.length == 10 and len(v) == 11 and v[0] == "1" else v
         return v
+
+    def _plain(self, text: str, second: str) -> bool:
+        """Said straight through? A number put right halfway or with its area code last, or a name said but not spelled, is read back."""
+        if self.kind == "name": return any(len(re.findall(r"\b[a-z]\b", t.lower())) >= 2 or cue_words(t, CUES) for t in (text, second))
+        return not any((OOPS | {"mean", "wait", "instead"}) & set(_tokens(t)[0]) or parse(t.lower().partition("area code")[0] if "area code" in t.lower() else "", False) for t in (text, second))
 
     def _complete(self) -> bool:
         """May two recognisers that agree be believed? Never on half a value, and not on a letter that rhymes with B outside the name list: on a
@@ -343,6 +356,8 @@ class Capture:
     def _two(text: str, c: str) -> bool | None:
         """Double (True), single (False) or not clear. Speech-to-text turns a bare "twice" into "why?" or "wife" half the time (evals/once_twice.py)."""
         t = " ".join(_tokens(text)[0])
+        t = re.sub(r"\b(?:not|isn't|no)(?: an?)? (?:double|doubled|twice)\b", "single", t)
+        if re.search(r"\b(single|once|just one)\b", t) and not re.search(r"\bnot(?: an?)? (single|once|just one)\b", t): return False
         if re.search(r"\b(double|doubled|twice)\b", t): return True
         if re.search(r"\b(single|once|just one)\b", t): return False
         if re.search(r"\b(two|both|to|too)\b", t) or parse(text, False).count(c) >= 2: return True
@@ -350,8 +365,8 @@ class Capture:
 
     def _after_doubt(self) -> Step:
         if "lookup" in self.policy:
-            if self.value in (self.directory or ()): return self._finish("matched")
-            near = self._nearest()
+            if self.value in (self.directory or ()) and not self._unclear: return self._finish("matched")
+            near = self._nearest() if self.value not in (self.directory or ()) else None
             if near: self.value = self._offered = near
             return self._readback()
         back, self._then_read = self._then_read, False
@@ -393,7 +408,7 @@ class Capture:
             if {"second", "latter"} & set(tok): return r
         if not (old.isalpha() or (r or "").isalpha()):
             if yes_no(text) is True: return old
-            s = parse(text, keep_words=False); return s[-1] if s else None
+            s = parse(re.sub(r"(?i)\bnot(?: an?)? \w+", " ", text), keep_words=False); return s[-1] if s else None      # "five, not nine" is five
         if "8" in (old, r) and {"eight", "8"} & set(tok): return "8"
         known = [CUES[w] for w in tok if len(w) > 2 and w in CUES]
         for c in known:

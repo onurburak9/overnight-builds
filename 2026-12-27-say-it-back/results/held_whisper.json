@@ -52,7 +52,7 @@
   "lo": 15.346795668382745,
   "hi": 29.843780281007753,
   "unresolved": 0.0,
-  "sec": 12.383709050740261,
+  "sec": 12.384565196243821,
   "n": 129
  },
  "letters|takes the offered word|doubt+readback +list": {
@@ -60,7 +60,7 @@
   "lo": 9.767307692307693,
   "hi": 19.009186934138114,
   "unresolved": 2.7131782945736433,
-  "sec": 22.355975109358972,
+  "sec": 22.35683125486253,
   "n": 129
  },
  "letters|uses their own word, model reads|accept": {
@@ -116,7 +116,7 @@
   "lo": 27.55534351145038,
   "hi": 39.61712598425196,
   "unresolved": 0.0,
-  "sec": 12.301577267794526,
+  "sec": 12.302433413298086,
   "n": 129
  },
  "letters|uses their own word, model reads|doubt+readback +list": {
@@ -124,7 +124,7 @@
   "lo": 19.05921994274809,
   "hi": 27.44186046511628,
   "unresolved": 3.953488372093023,
-  "sec": 24.45423201494753,
+  "sec": 24.45508816045109,
   "n": 129
  },
  "mixed|takes the offered word|accept": {

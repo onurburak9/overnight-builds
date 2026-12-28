@@ -28,9 +28,10 @@ from sayback.livekit_task import SayItBackTask, read_with      # LiveKit Agents 
 phone = await SayItBackTask(kind="digits", length=10, policy="second+ask", second=other_stt)      # a second livekit STT, streaming or not
 name = await SayItBackTask(kind="name", known=common_names, policy="second+ask", second=other_stt, reader=read_with(llm))
 ```
+`known` can be a plain list. A name counts as agreed only when it was spelled, and a number put right halfway, or with its area code last, is always read back. `read_words=BLURRED` needs `from sayback.flow import BLURRED`.
 Set `length`: when a caller pauses halfway, both recognisers agree on half a number, so without it the agent always reads back.
 Silence: `quiet_wait=7.0`, `max_quiet=2` (0 turns it off). After a sound without words it asks again after 2 s.
-`result.status`: confirmed (after a plain yes), agreed (two recognisers, complete value), matched, accepted, typed or unresolved.
+`result.status`: confirmed (after a plain yes), agreed (two recognisers, complete value), matched, accepted or unresolved. It doesn't listen for key presses; LiveKit's GetDtmfTask does.
 
 **A whole agent**: `example/agent.py` takes a callback number and a surname on LiveKit Inference (Deepgram Nova-3 first, AssemblyAI second) with Prometheus counters: `python -m example.agent console`. Run here only with scripted models and recognisers; it needs a LiveKit test project. The second recogniser costs about a tenth of a cent per value at list prices.
 

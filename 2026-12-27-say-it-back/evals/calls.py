@@ -116,7 +116,7 @@ async def tapes(ids):
     json.dump(out, open("results/calls/tapes.json", "w"), indent=0)
 
 SHIPPED = {"": ("",), "n0.8_": ("_missed_readback", "_missed_second"), "kroko_": ("_kroko",), "n0.8_words_": ("_words",)}      # the runs kept with this folder: results/calls_held*.json
-def load(which):
+def kept(which):
     """Every call of this kind of run: your own new ones if there are any, otherwise the ones kept with this folder."""
     if L := [json.loads(l) for g in sorted(glob.glob(f"results/calls/{which}_{TAG}[rs]e*.jsonl")) for l in open(g)]: return L
     F = [f"results/calls_{which}{n}.json" for n in SHIPPED.get(TAG, ()) if which == "held" or not n]
@@ -124,7 +124,7 @@ def load(which):
 
 def report(which):
     from evals.first_hearing import boot
-    R = load(which)
+    R = kept(which)
     for kind in ("letters", "digits", "mixed"):
         P = {}
         for pol in ("readback", "second+ask"):

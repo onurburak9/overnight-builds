@@ -1,7 +1,7 @@
 """Say It Back as a LiveKit Agents (1.8+) task. No model takes part: speech-to-text -> fixed rules -> text-to-speech.
 
     result = await SayItBackTask(kind="name", known=names)      # inside another agent's tool or on_enter
-    result.value, result.status                                  # "confirmed", "agreed", "matched", "accepted", "typed" or "unresolved"
+    result.value, result.status                                  # "confirmed", "agreed", "matched", "accepted" or "unresolved"
 
 Per-word confidence is used when the speech-to-text plugin gives it (SpeechData.words[i].confidence); without it the doubt score
 falls back to which letters sound alike, which finds far fewer mistakes.
@@ -61,6 +61,7 @@ class SayItBackTask(AgentTask[SaidBack]):
                  second_wait: float = 1.0, quiet_wait: float = 7.0, max_quiet: int = 2, keep_history: bool = True, **capture) -> None:
         super().__init__(instructions="Collect one value with fixed rules.")
         self._capture = Capture(**capture)
+        if self._capture.policy == "keypad": raise ValueError("this task doesn't listen for key presses; use LiveKit's GetDtmfTask, or Capture.on_keypad with your own")
         if self._capture.policy.startswith("second") and second is None: raise ValueError("the second policies need second=, another speech-to-text")
         self._second, self._second_wait = second, second_wait       # how long to wait for it once the turn is over; late or broken means a read-back
         self._second_stream: stt.RecognizeStream | None = None
@@ -163,7 +164,7 @@ class SayItBackTask(AgentTask[SaidBack]):
     async def _second_heard(self, first: str) -> str | None:
         """What the second recogniser wrote for this turn, or None when it is late, silent or broken. A miss costs nothing but its use, so it is easy to overlook."""
         c = self._capture
-        if not c.policy.startswith("second") or not self._second or c.length and len(parse(first)) != c.length: return None
+        if not c.policy.startswith("second") or not self._second or c.length and len(self._count(first)) != c.length: return None
         text = await self._second_in_time(first); self._second_state = self._second_state or ("heard" if text else "missed")
         if not text: logging.getLogger("sayback").info("second speech-to-text had nothing after %.1f s; reading back instead", self._second_wait)
         return text
@@ -181,7 +182,7 @@ class SayItBackTask(AgentTask[SaidBack]):
                 except Exception: pass
             while True:                                              # a number may come in pieces: until it is as long as the first one's, or no more comes
                 text = " ".join(self._second_text); left = end - asyncio.get_running_loop().time()
-                if text and len(parse(text)) >= len(parse(first)) or left <= 0: break
+                if text and len(self._count(text)) >= len(self._count(first)) or left <= 0: break
                 self._second_new.clear()
                 try: await asyncio.wait_for(self._second_new.wait(), min(left, 0.3) if text else left)
                 except asyncio.TimeoutError: break
@@ -241,7 +242,13 @@ class SayItBackTask(AgentTask[SaidBack]):
         except Exception: logging.getLogger("sayback").warning("reader failed; using the rules alone", exc_info=True)
 
     def _digits_so_far(self) -> str:
-        return parse(" ".join(self._held))
+        return self._count(" ".join(self._held))
+
+    def _count(self, text: str) -> str:
+        """Characters of the kind asked for, so "call me at 415" counts as three."""
+        if self._capture.kind != "digits": return parse(text)
+        v = re.sub(r"\D", "", parse(text, False).replace("O", "0"))
+        return v[1:] if self._capture.length == 10 and len(v) == 11 and v[0] == "1" else v
 
     async def _flush_later(self) -> None:
         await asyncio.sleep(self._late_wait)

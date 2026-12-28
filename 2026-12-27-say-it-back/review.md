@@ -94,3 +94,19 @@ Left: "Z as in zebra" came back as "Vibra", "Hebrew" and "Deborah" in the synthe
 | README: 20 wrong per 100 for callers not in the records; the result file and the page say 19 | low | Corrected |
 
 Recomputed and identical: all grids, HD, first hearing, results/held_parakeet.txt, the phone part of results/second_held.txt, data.json and the clips.
+
+# Last outside review (5:35 AM, sub-agent driving the code with everyday phrasings)
+
+| Finding | Severity | Done |
+| --- | --- | --- |
+| "555-0134, area code 415" saved as 5550134415, and "415-555-0523, sorry, area code 510" as 4155550510, both `agreed` with no read-back: two recognisers share one parser, so they agree on its mistake | high | Read back whenever digits come before "area code" or a correction word is heard. Tests |
+| A name said but not spelled ("It's Reed", "Hey", "Okay") was `agreed` when it is in the surname list | high | Agreement on a name needs spelling. Tests |
+| With look-up, "no" or "What?" to "B or F?" gave the first record as `matched` | high | An unclear answer leads to a read-back. Tests |
+| "Single, not double" was taken as double; "five, not nine" as nine | medium | Fixed, tests |
+| "Call me at 415 ..." counted ordinary words as digits: cut the caller off, and skipped the second recogniser without a sign | medium | Only digits count. Tests in a session |
+| `policy="keypad"` could never finish in the LiveKit task | medium | Refused with a clear error; README corrected |
+| Capital letters needed in `known`; "1-415-..." refused | low | Both accepted now |
+| (own check) this run's first fix to evals/calls.py broke `calls run` for ten minutes | high | Renamed, tested |
+
+Held-out before and after: results/second_held_before_last_review.txt, results/second_held.txt. Phone-line figures for names, codes and numbers are identical. Unknown callers at 10,000 records matched to a stranger: 2.2 -> 1.2 per 100.
+Left: "555-0134, area code 415" is read back in the wrong order, so the caller has to correct it. AN4 has no such phrasing, which is why no measurement showed these bugs.
