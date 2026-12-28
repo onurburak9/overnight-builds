@@ -1,0 +1,215 @@
+[
+{
+"id": "cen6-mscg2-b",
+"spk": "mscg2",
+"kind": "digits",
+"ref": "15226",
+"policy": "readback",
+"turns": 2,
+"status": "confirmed",
+"value": "15226",
+"right": true,
+"sec": 7.0,
+"lines": [
+{
+"at": 0.14,
+"who": "AGENT",
+"text": "Please say the number, digit by digit.",
+"len": 1.72
+},
+{
+"at": 2.68,
+"who": "CALLER",
+"text": "[clip]",
+"len": 2.9
+},
+{
+"at": 6.73,
+"who": "heard",
+"text": "One five two two six"
+},
+{
+"at": 6.88,
+"who": "AGENT",
+"text": "I have one, five, two; two, six. Is that right?",
+"len": 3.08
+},
+{
+"at": 10.65,
+"who": "CALLER",
+"text": "[YES]",
+"len": 1.0
+},
+{
+"at": 12.59,
+"who": "heard",
+"text": "Yes."
+}
+],
+"clip": "clips/live-0.mp3"
+},
+{
+"id": "cen6-mscg2-b",
+"spk": "mscg2",
+"kind": "digits",
+"ref": "15226",
+"policy": "second+ask",
+"turns": 1,
+"status": "agreed",
+"value": "15226",
+"right": true,
+"sec": 1.4,
+"lines": [
+{
+"at": 0.11,
+"who": "AGENT",
+"text": "Please say the number, digit by digit.",
+"len": 1.71
+},
+{
+"at": 2.68,
+"who": "CALLER",
+"text": "[clip]",
+"len": 2.9
+},
+{
+"at": 6.68,
+"who": "heard",
+"text": "One five two two six"
+}
+],
+"clip": "clips/live-1.mp3"
+},
+{
+"id": "cen4-mema-b",
+"spk": "mema",
+"kind": "letters",
+"ref": "EASTENDAVE",
+"policy": "readback",
+"turns": 3,
+"status": "confirmed",
+"value": "EASTENDAVE",
+"right": true,
+"sec": 15.7,
+"lines": [
+{
+"at": 0.11,
+"who": "AGENT",
+"text": "Please spell your last name, letter by letter.",
+"len": 2.02
+},
+{
+"at": 2.7,
+"who": "CALLER",
+"text": "[clip]",
+"len": 3.7
+},
+{
+"at": 7.6,
+"who": "heard",
+"text": "East End A B E"
+},
+{
+"at": 7.79,
+"who": "AGENT",
+"text": "I have E, A, S; T, E, N; D, A; B, E. Is that right?",
+"len": 3.82
+},
+{
+"at": 12.81,
+"who": "CALLER",
+"text": "No, it's V as in Virginia.",
+"len": 1.76
+},
+{
+"at": 15.59,
+"who": "heard",
+"text": "No, its B is in Virginia."
+},
+{
+"at": 15.76,
+"who": "AGENT",
+"text": "Thanks. I have E, A, S; T, E, N; D, A; V, E. Is that right?",
+"len": 3.78
+},
+{
+"at": 20.2,
+"who": "CALLER",
+"text": "[YES]",
+"len": 1.0
+},
+{
+"at": 22.14,
+"who": "heard",
+"text": "Yes."
+}
+],
+"clip": "clips/live-2.mp3"
+},
+{
+"id": "cen4-mema-b",
+"spk": "mema",
+"kind": "letters",
+"ref": "EASTENDAVE",
+"policy": "second+ask",
+"turns": 3,
+"status": "confirmed",
+"value": "EASTENDAVE",
+"right": true,
+"sec": 16.2,
+"lines": [
+{
+"at": 0.11,
+"who": "AGENT",
+"text": "Please spell your last name, letter by letter.",
+"len": 1.95
+},
+{
+"at": 2.75,
+"who": "CALLER",
+"text": "[clip]",
+"len": 3.7
+},
+{
+"at": 7.62,
+"who": "heard",
+"text": "East End A B E"
+},
+{
+"at": 8.27,
+"who": "AGENT",
+"text": "I have E, A, S; T, E, N; D, A; B, E. Is that right?",
+"len": 3.55
+},
+{
+"at": 13.07,
+"who": "CALLER",
+"text": "No, it's V as in Virginia.",
+"len": 1.47
+},
+{
+"at": 15.53,
+"who": "heard",
+"text": "No, it's D is in Virginia."
+},
+{
+"at": 15.73,
+"who": "AGENT",
+"text": "Thanks. I have E, A, S; T, E, N; D, A; V, E. Is that right?",
+"len": 4.49
+},
+{
+"at": 20.72,
+"who": "CALLER",
+"text": "[YES]",
+"len": 1.0
+},
+{
+"at": 22.64,
+"who": "heard",
+"text": "Yes."
+}
+],
+"clip": "clips/live-3.mp3"
+}
+]

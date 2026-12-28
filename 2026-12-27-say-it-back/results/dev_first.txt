@@ -1,0 +1,22 @@
+kroko     phone   digits   right 126/165 =  76% [69-83]  swap 2.0 drop 3.1 extra 2.7 per 100 chars
+kroko     phone   letters  right 121/199 =  61% [54-67]  swap 2.8 drop 4.9 extra 0.5 per 100 chars
+kroko     phone   mixed    right  36/ 67 =  54% [42-67]  swap 4.6 drop 4.8 extra 2.2 per 100 chars
+nemotron  phone   digits   right  76/106 =  72% [63-80]  swap 0.4 drop 9.4 extra 0.7 per 100 chars
+nemotron  phone   letters  right  42/ 85 =  49% [39-60]  swap 2.6 drop 13.1 extra 0.2 per 100 chars
+nemotron  phone   mixed    right  14/ 35 =  40% [21-59]  swap 2.2 drop 13.8 extra 0.0 per 100 chars
+parakeet  phone   digits   right 158/165 =  96% [92-99]  swap 0.6 drop 0.9 extra 0.0 per 100 chars
+parakeet  phone   letters  right 135/199 =  68% [61-74]  swap 4.5 drop 1.2 extra 2.0 per 100 chars
+parakeet  phone   mixed    right  56/ 67 =  84% [75-92]  swap 2.2 drop 0.4 extra 0.2 per 100 chars
+parakeet  poor    digits   right  29/ 66 =  44% [30-59]  swap 27.5 drop 2.0 extra 46.7 per 100 chars
+parakeet  poor    letters  right   4/ 80 =   5% [1-10]  swap 33.5 drop 5.3 extra 19.1 per 100 chars
+parakeet  poor    mixed    right   1/ 26 =   4% [0-15]  swap 46.3 drop 1.2 extra 42.0 per 100 chars
+parakeet  studio  digits   right 159/165 =  96% [93-99]  swap 0.1 drop 1.7 extra 0.0 per 100 chars
+parakeet  studio  letters  right 175/199 =  88% [84-92]  swap 0.3 drop 1.3 extra 1.6 per 100 chars
+parakeet  studio  mixed    right  65/ 67 =  97% [92-100]  swap 0.2 drop 0.0 extra 0.7 per 100 chars
+whisper   phone   digits   right 156/165 =  95% [91-98]  swap 0.4 drop 0.7 extra 2.0 per 100 chars
+whisper   phone   letters  right 110/199 =  55% [48-62]  swap 7.3 drop 0.7 extra 2.4 per 100 chars
+whisper   phone   mixed    right  50/ 67 =  75% [64-85]  swap 4.8 drop 1.3 extra 0.7 per 100 chars
+whisper   studio  digits   right 159/165 =  96% [92-99]  swap 0.6 drop 0.3 extra 2.3 per 100 chars
+whisper   studio  letters  right 173/199 =  87% [81-92]  swap 1.6 drop 0.5 extra 3.8 per 100 chars
+whisper   studio  mixed    right  56/ 67 =  84% [75-91]  swap 1.7 drop 2.0 extra 0.4 per 100 chars
+[('S>F', 53), ('P>T', 48), ('B>D', 28), ('N>M', 13), ('F>S', 12), ('V>D', 11), ('V>B', 10), ('M>N', 10), ('D>T', 10), ('T>C', 10), ('0>O', 9), ('B>P', 9), ('D>C', 9), ('G>T', 9), ('B>E', 8), ('Z>V', 8), ('E>D',

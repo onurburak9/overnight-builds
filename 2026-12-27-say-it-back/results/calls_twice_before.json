@@ -1,0 +1,5 @@
+[
+{"id": "cen1-mema-b", "spk": "mema", "kind": "letters", "policy": "second+ask", "turns": 3, "second": [["heard", 0.54]], "status": "confirmed", "right": false, "sec": 12.4},
+{"id": "cen2-mmdg-b", "spk": "mmdg", "kind": "letters", "policy": "second+ask", "turns": 3, "second": [["heard", 0.95]], "status": "confirmed", "right": true, "sec": 13.1},
+{"id": "cen5-ftmj-b", "spk": "ftmj", "kind": "letters", "policy": "second+ask", "turns": 3, "second": [["heard", 0.9]], "status": "confirmed", "right": false, "sec": 14.3}
+]

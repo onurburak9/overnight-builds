@@ -1,0 +1,7 @@
+82 numbers from 68 people, 36 from held-out speakers
+hd    everyone  right: Parakeet 78/82, Whisper 75/82. Agree on ten digits: 72 (88%), right 72, wrong 0 []; at least 94.9 in 100. Agree on another length: 1
+hd    held-out  right: Parakeet 34/36, Whisper 32/36. Agree on ten digits: 30 (83%), right 30, wrong 0 []; at least 88.6 in 100. Agree on another length: 0
+phone everyone  right: Parakeet 76/82, Whisper 72/82. Agree on ten digits: 66 (80%), right 66, wrong 0 []; at least 94.5 in 100. Agree on another length: 0
+phone held-out  right: Parakeet 34/36, Whisper 30/36. Agree on ten digits: 28 (78%), right 28, wrong 0 []; at least 87.9 in 100. Agree on another length: 0
+poor  everyone  right: Parakeet 70/82, Whisper 63/82. Agree on ten digits: 59 (72%), right 58, wrong 1 [('4406581464', '4406581454')]; at least 91.0 in 100. Agree on another length: 0
+poor  held-out  right: Parakeet 31/36, Whisper 25/36. Agree on ten digits: 24 (67%), right 23, wrong 1 [('4406581464', '4406581454')]; at least 79.8 in 100. Agree on another length: 0

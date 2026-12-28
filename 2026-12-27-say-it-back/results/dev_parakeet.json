@@ -1,0 +1,393 @@
+{
+ "letters|takes the offered word|accept": {
+  "wrong": 31.959798994974875,
+  "lo": 25.42578564464112,
+  "hi": 38.40835232703478,
+  "unresolved": 0.0,
+  "sec": 0.058912516932502254,
+  "n": 199
+ },
+ "letters|takes the offered word|readback": {
+  "wrong": 18.79396984924623,
+  "lo": 14.598184079601989,
+  "hi": 23.25,
+  "unresolved": 4.42211055276382,
+  "sec": 8.45223737698496,
+  "n": 199
+ },
+ "letters|takes the offered word|chunks": {
+  "wrong": 17.839195979899497,
+  "lo": 13.799871794871796,
+  "hi": 21.71777476255088,
+  "unresolved": 5.477386934673366,
+  "sec": 12.040138867248821,
+  "n": 199
+ },
+ "letters|takes the offered word|doubt": {
+  "wrong": 21.35678391959799,
+  "lo": 15.799329896907215,
+  "hi": 27.041412833790236,
+  "unresolved": 0.0,
+  "sec": 5.388026653597817,
+  "n": 199
+ },
+ "letters|takes the offered word|doubt+readback": {
+  "wrong": 13.819095477386934,
+  "lo": 10.197836957345254,
+  "hi": 17.700102040816326,
+  "unresolved": 3.3165829145728645,
+  "sec": 13.837746734596344,
+  "n": 199
+ },
+ "letters|takes the offered word|doubt shuffled": {
+  "wrong": 30.050251256281406,
+  "lo": 23.888681592039802,
+  "hi": 35.982187724335965,
+  "unresolved": 0.0,
+  "sec": 5.527392753151961,
+  "n": 199
+ },
+ "letters|takes the offered word|doubt +list": {
+  "wrong": 18.542713567839193,
+  "lo": 13.743264248704662,
+  "hi": 23.46821671810831,
+  "unresolved": 0.0,
+  "sec": 5.644955540674602,
+  "n": 199
+ },
+ "letters|takes the offered word|doubt+readback +list": {
+  "wrong": 11.85929648241206,
+  "lo": 8.673050563508985,
+  "hi": 15.323464336608414,
+  "unresolved": 3.2663316582914574,
+  "sec": 13.957019579046625,
+  "n": 199
+ },
+ "letters|uses their own word, model reads|accept": {
+  "wrong": 31.909547738693465,
+  "lo": 25.37679066976674,
+  "hi": 38.31133740166164,
+  "unresolved": 0.0,
+  "sec": 0.06721904959581884,
+  "n": 199
+ },
+ "letters|uses their own word, model reads|readback": {
+  "wrong": 19.195979899497488,
+  "lo": 15.150806090461263,
+  "hi": 23.807406320944825,
+  "unresolved": 5.778894472361809,
+  "sec": 8.82611898968989,
+  "n": 199
+ },
+ "letters|uses their own word, model reads|chunks": {
+  "wrong": 19.497487437185928,
+  "lo": 15.299409547738692,
+  "hi": 24.050272842639593,
+  "unresolved": 5.628140703517588,
+  "sec": 12.368341791640939,
+  "n": 199
+ },
+ "letters|uses their own word, model reads|doubt": {
+  "wrong": 25.829145728643216,
+  "lo": 20.50492424242424,
+  "hi": 30.855049989530986,
+  "unresolved": 0.0,
+  "sec": 5.367368164964784,
+  "n": 199
+ },
+ "letters|uses their own word, model reads|doubt+readback": {
+  "wrong": 17.889447236180906,
+  "lo": 14.292389980204051,
+  "hi": 21.989802264189258,
+  "unresolved": 3.618090452261306,
+  "sec": 15.09686075767197,
+  "n": 199
+ },
+ "letters|uses their own word, model reads|doubt shuffled": {
+  "wrong": 32.311557788944725,
+  "lo": 26.464646464646464,
+  "hi": 37.981043279380714,
+  "unresolved": 0.0,
+  "sec": 5.526727799105585,
+  "n": 199
+ },
+ "letters|uses their own word, model reads|doubt +list": {
+  "wrong": 23.668341708542716,
+  "lo": 19.02984693877551,
+  "hi": 28.101480099502492,
+  "unresolved": 0.0,
+  "sec": 5.633263979378677,
+  "n": 199
+ },
+ "letters|uses their own word, model reads|doubt+readback +list": {
+  "wrong": 16.281407035175878,
+  "lo": 13.095177664974619,
+  "hi": 19.596159615961597,
+  "unresolved": 3.618090452261306,
+  "sec": 15.215206882513076,
+  "n": 199
+ },
+ "mixed|takes the offered word|accept": {
+  "wrong": 16.666666666666664,
+  "lo": 7.936507936507936,
+  "hi": 25.717980295566495,
+  "unresolved": 0.0,
+  "sec": 0.0,
+  "n": 66
+ },
+ "mixed|takes the offered word|readback": {
+  "wrong": 9.393939393939393,
+  "lo": 4.482758620689655,
+  "hi": 15.200281690140843,
+  "unresolved": 0.9090909090909091,
+  "sec": 7.004980685618968,
+  "n": 66
+ },
+ "mixed|takes the offered word|chunks": {
+  "wrong": 10.151515151515152,
+  "lo": 4.900623885918003,
+  "hi": 16.209812373225148,
+  "unresolved": 1.0606060606060608,
+  "sec": 9.725546064378799,
+  "n": 66
+ },
+ "mixed|takes the offered word|doubt": {
+  "wrong": 8.93939393939394,
+  "lo": 3.5711839530332674,
+  "hi": 15.149334733893555,
+  "unresolved": 0.0,
+  "sec": 6.056755131731796,
+  "n": 66
+ },
+ "mixed|takes the offered word|doubt+readback": {
+  "wrong": 5.909090909090909,
+  "lo": 2.5,
+  "hi": 10.15390625,
+  "unresolved": 1.2121212121212122,
+  "sec": 13.001767822457337,
+  "n": 66
+ },
+ "mixed|takes the offered word|doubt shuffled": {
+  "wrong": 15.0,
+  "lo": 7.453526645768024,
+  "hi": 22.504960317460313,
+  "unresolved": 0.0,
+  "sec": 5.930826785811769,
+  "n": 66
+ },
+ "mixed|uses their own word, model reads|accept": {
+  "wrong": 16.666666666666664,
+  "lo": 7.936507936507936,
+  "hi": 25.717980295566495,
+  "unresolved": 0.0,
+  "sec": 0.0,
+  "n": 66
+ },
+ "mixed|uses their own word, model reads|readback": {
+  "wrong": 10.454545454545453,
+  "lo": 5.072234452394056,
+  "hi": 16.668103448275858,
+  "unresolved": 1.9696969696969695,
+  "sec": 7.090524315969208,
+  "n": 66
+ },
+ "mixed|uses their own word, model reads|chunks": {
+  "wrong": 9.545454545454547,
+  "lo": 4.4925037481259364,
+  "hi": 15.397321428571429,
+  "unresolved": 2.727272727272727,
+  "sec": 10.120222168795838,
+  "n": 66
+ },
+ "mixed|uses their own word, model reads|doubt": {
+  "wrong": 15.909090909090908,
+  "lo": 10.499038461538461,
+  "hi": 21.618872549019606,
+  "unresolved": 0.0,
+  "sec": 6.083770283246946,
+  "n": 66
+ },
+ "mixed|uses their own word, model reads|doubt+readback": {
+  "wrong": 10.454545454545453,
+  "lo": 6.895706558485464,
+  "hi": 13.913578047042051,
+  "unresolved": 0.7575757575757576,
+  "sec": 14.24202569158871,
+  "n": 66
+ },
+ "mixed|uses their own word, model reads|doubt shuffled": {
+  "wrong": 18.333333333333332,
+  "lo": 10.819672131147541,
+  "hi": 26.19480519480519,
+  "unresolved": 0.0,
+  "sec": 5.978670624623414,
+  "n": 66
+ },
+ "digits|takes the offered word|accept": {
+  "wrong": 3.067484662576687,
+  "lo": 0.6659235668789809,
+  "hi": 6.061529933481152,
+  "unresolved": 0.6134969325153374,
+  "sec": 0.051391100123794546,
+  "n": 163
+ },
+ "digits|takes the offered word|readback": {
+  "wrong": 1.4110429447852761,
+  "lo": 0.3184713375796179,
+  "hi": 2.9224634740259736,
+  "unresolved": 2.392638036809816,
+  "sec": 6.234451537218614,
+  "n": 163
+ },
+ "digits|takes the offered word|chunks": {
+  "wrong": 1.4723926380368098,
+  "lo": 0.2352597179222566,
+  "hi": 3.2467946066672178,
+  "unresolved": 2.331288343558282,
+  "sec": 7.322911950838532,
+  "n": 163
+ },
+ "digits|takes the offered word|keypad": {
+  "wrong": 2.638036809815951,
+  "lo": 1.4814266929651547,
+  "hi": 4.187602919161677,
+  "unresolved": 0.6134969325153374,
+  "sec": 6.735812447163692,
+  "n": 163
+ },
+ "gap|letters|takes the offered word|readback|accept": [
+  -13.165829145728644,
+  -16.404195899885558,
+  -10.050518134715027
+ ],
+ "gap|letters|takes the offered word|doubt|accept": [
+  -10.603015075376884,
+  -15.381396975033667,
+  -6.3308668341708545
+ ],
+ "gap|letters|takes the offered word|doubt|readback": [
+  2.562814070351759,
+  -2.3479099761732103,
+  7.3135867056470225
+ ],
+ "gap|letters|takes the offered word|doubt+readback|readback": [
+  -4.974874371859297,
+  -8.623305665549804,
+  -1.6334309192340555
+ ],
+ "gap|letters|takes the offered word|doubt|doubt shuffled": [
+  -8.693467336683417,
+  -12.80819754957686,
+  -4.825321919812701
+ ],
+ "gap|letters|takes the offered word|chunks|readback": [
+  -0.9547738693467337,
+  -2.686760498027995,
+  0.9142619589407612
+ ],
+ "gap|letters|takes the offered word|doubt +list|doubt": [
+  -2.814070351758794,
+  -5.153721873364731,
+  -0.9137055837563453
+ ],
+ "gap|letters|uses their own word, model reads|readback|accept": [
+  -12.71356783919598,
+  -16.05,
+  -9.65
+ ],
+ "gap|letters|uses their own word, model reads|doubt|accept": [
+  -6.080402010050251,
+  -10.454661410018552,
+  -2.23335804392622
+ ],
+ "gap|letters|uses their own word, model reads|doubt|readback": [
+  6.633165829145729,
+  2.346346114203257,
+  10.555555555555555
+ ],
+ "gap|letters|uses their own word, model reads|doubt+readback|readback": [
+  -1.306532663316583,
+  -5.10393142028385,
+  1.8878249060818357
+ ],
+ "gap|letters|uses their own word, model reads|doubt|doubt shuffled": [
+  -6.482412060301508,
+  -10.102811302185849,
+  -3.1832953459304467
+ ],
+ "gap|letters|uses their own word, model reads|chunks|readback": [
+  0.3015075376884422,
+  -1.2385709234188726,
+  1.8274111675126905
+ ],
+ "gap|letters|uses their own word, model reads|doubt +list|doubt": [
+  -2.1608040201005023,
+  -4.205329949238578,
+  -0.5553482587064679
+ ],
+ "gap|mixed|takes the offered word|readback|accept": [
+  -7.2727272727272725,
+  -11.913077731092436,
+  -2.757836990595612
+ ],
+ "gap|mixed|takes the offered word|doubt|accept": [
+  -7.727272727272727,
+  -14.307291666666666,
+  -1.9717155391364583
+ ],
+ "gap|mixed|takes the offered word|doubt|readback": [
+  -0.45454545454545453,
+  -6.25,
+  5.658755060728744
+ ],
+ "gap|mixed|takes the offered word|doubt+readback|readback": [
+  -3.4848484848484853,
+  -8.29119206598586,
+  0.5
+ ],
+ "gap|mixed|takes the offered word|doubt|doubt shuffled": [
+  -6.0606060606060606,
+  -11.210057471264367,
+  -1.4701138519924102
+ ],
+ "gap|mixed|takes the offered word|chunks|readback": [
+  0.7575757575757576,
+  -1.5637600806451613,
+  3.847014925373134
+ ],
+ "gap|mixed|uses their own word, model reads|readback|accept": [
+  -6.212121212121212,
+  -10.149490642027954,
+  -2.542305622814098
+ ],
+ "gap|mixed|uses their own word, model reads|doubt|accept": [
+  -0.7575757575757576,
+  -6.61769884009942,
+  4.427060256978288
+ ],
+ "gap|mixed|uses their own word, model reads|doubt|readback": [
+  5.454545454545454,
+  0.8329918032786885,
+  10.0
+ ],
+ "gap|mixed|uses their own word, model reads|doubt+readback|readback": [
+  0.0,
+  -4.385511064278187,
+  3.872678396871944
+ ],
+ "gap|mixed|uses their own word, model reads|doubt|doubt shuffled": [
+  -2.4242424242424243,
+  -6.616666666666666,
+  1.7245127436281857
+ ],
+ "gap|mixed|uses their own word, model reads|chunks|readback": [
+  -0.9090909090909091,
+  -1.9049369747899163,
+  -0.12187500000000284
+ ],
+ "doubt": [
+  0.9012764598788077,
+  77,
+  108
+ ]
+}
