@@ -1,0 +1,8 @@
+mixed 66 recordings
+mixed notice 0.80 accept                 wrong  16.7  unresolved  0.0  right 83.3  +0.0 s
+mixed notice 0.80 readback               wrong   9.1  unresolved  1.8  right 89.1  +7.0 s
+mixed notice 0.80 chunks                 wrong  10.1  unresolved  1.5  right 88.4  +9.5 s
+mixed notice 0.80 doubt                  wrong   9.3  unresolved  0.0  right 90.7  +6.1 s
+mixed notice 0.80 doubt+readback         wrong   5.6  unresolved  1.5  right 92.9  +13.3 s
+mixed notice 0.80 doubt shuffled         wrong  15.2  unresolved  0.0  right 84.8  +5.9 s
+mixed notice 0.80 doubt+readback shuffled wrong  10.6  unresolved  0.8  right 88.6  +13.2 s

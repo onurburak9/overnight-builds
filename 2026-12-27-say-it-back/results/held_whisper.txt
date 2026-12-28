@@ -1,0 +1,68 @@
+letters takes the offered word  accept                 wrong/100  39.5 [31-47] unresolved  0.0  +0.0 s  (129 recordings)
+letters takes the offered word  readback               wrong/100  21.5 [16-26] unresolved  6.0  +9.4 s  (129 recordings)
+letters takes the offered word  chunks                 wrong/100  21.3 [16-26] unresolved  7.6  +12.9 s  (129 recordings)
+letters takes the offered word  doubt                  wrong/100  28.1 [20-36] unresolved  0.0  +12.4 s  (129 recordings)
+letters takes the offered word  doubt+readback         wrong/100  18.1 [13-23] unresolved  2.8  +22.8 s  (129 recordings)
+letters takes the offered word  doubt shuffled         wrong/100  33.6 [26-41] unresolved  0.0  +12.6 s  (129 recordings)
+letters takes the offered word  doubt +list            wrong/100  22.3 [15-30] unresolved  0.0  +12.4 s  (129 recordings)
+letters takes the offered word  doubt+readback +list   wrong/100  14.1 [10-19] unresolved  2.7  +22.4 s  (129 recordings)
+letters uses their own word, m  accept                 wrong/100  39.5 [31-47] unresolved  0.0  +0.0 s  (129 recordings)
+letters uses their own word, m  readback               wrong/100  21.3 [16-26] unresolved  6.4  +9.9 s  (129 recordings)
+letters uses their own word, m  chunks                 wrong/100  20.6 [16-25] unresolved  7.8  +13.7 s  (129 recordings)
+letters uses their own word, m  doubt                  wrong/100  37.7 [31-44] unresolved  0.0  +12.3 s  (129 recordings)
+letters uses their own word, m  doubt+readback         wrong/100  26.3 [22-31] unresolved  4.1  +24.9 s  (129 recordings)
+letters uses their own word, m  doubt shuffled         wrong/100  40.2 [34-47] unresolved  0.0  +12.6 s  (129 recordings)
+letters uses their own word, m  doubt +list            wrong/100  33.4 [28-40] unresolved  0.0  +12.3 s  (129 recordings)
+letters uses their own word, m  doubt+readback +list   wrong/100  23.1 [19-27] unresolved  4.0  +24.5 s  (129 recordings)
+mixed   takes the offered word  accept                 wrong/100  34.1 [18-52] unresolved  0.0  +0.0 s  (44 recordings)
+mixed   takes the offered word  readback               wrong/100  22.5 [12-34] unresolved  5.0  +8.8 s  (44 recordings)
+mixed   takes the offered word  chunks                 wrong/100  19.8 [10-30] unresolved  8.0  +12.1 s  (44 recordings)
+mixed   takes the offered word  doubt                  wrong/100  30.5 [16-47] unresolved  0.0  +11.3 s  (44 recordings)
+mixed   takes the offered word  doubt+readback         wrong/100  23.9 [12-38] unresolved  2.5  +21.6 s  (44 recordings)
+mixed   takes the offered word  doubt shuffled         wrong/100  31.4 [17-47] unresolved  0.0  +11.1 s  (44 recordings)
+mixed   uses their own word, m  accept                 wrong/100  34.1 [18-52] unresolved  0.0  +0.0 s  (44 recordings)
+mixed   uses their own word, m  readback               wrong/100  21.1 [11-33] unresolved  4.3  +8.8 s  (44 recordings)
+mixed   uses their own word, m  chunks                 wrong/100  18.2 [10-28] unresolved  5.9  +12.2 s  (44 recordings)
+mixed   uses their own word, m  doubt                  wrong/100  28.0 [19-39] unresolved  0.0  +11.3 s  (44 recordings)
+mixed   uses their own word, m  doubt+readback         wrong/100  21.8 [15-30] unresolved  1.6  +21.8 s  (44 recordings)
+mixed   uses their own word, m  doubt shuffled         wrong/100  33.2 [19-48] unresolved  0.0  +11.1 s  (44 recordings)
+digits  takes the offered word  accept                 wrong/100   6.0 [3-10] unresolved  0.0  +0.0 s  (117 recordings)
+digits  takes the offered word  readback               wrong/100   2.0 [0-4] unresolved  1.9  +6.6 s  (117 recordings)
+digits  takes the offered word  chunks                 wrong/100   1.6 [0-3] unresolved  2.2  +7.5 s  (117 recordings)
+digits  takes the offered word  keypad                 wrong/100   2.1 [1-3] unresolved  0.0  +6.7 s  (117 recordings)
+paired gaps (first minus second, per 100)
+letters takes the offered word  readback - accept: -18.1 [-23.1 to -13.8]
+letters takes the offered word  doubt - accept: -11.5 [-16.1 to -6.6]
+letters takes the offered word  doubt - readback: +6.6 [+1.2 to +13.0]
+letters takes the offered word  doubt+readback - readback: -3.4 [-7.3 to +0.5]  no difference shown
+letters takes the offered word  doubt - doubt shuffled: -5.6 [-9.3 to -2.2]
+letters takes the offered word  chunks - readback: -0.2 [-2.2 to +2.0]  no difference shown
+letters takes the offered word  doubt +list - doubt: -5.7 [-9.2 to -2.3]
+letters takes the offered word  doubt+readback +list - readback: -7.4 [-11.7 to -2.8]
+letters takes the offered word  doubt +list - readback: +0.9 [-5.2 to +8.0]  no difference shown
+letters takes the offered word  doubt+readback +list - doubt+readback: -4.0 [-6.4 to -1.5]
+letters takes the offered word  doubt+readback +list - chunks: -7.2 [-11.4 to -2.8]
+letters uses their own word, m  readback - accept: -18.2 [-23.5 to -13.4]
+letters uses their own word, m  doubt - accept: -1.9 [-6.4 to +2.8]  no difference shown
+letters uses their own word, m  doubt - readback: +16.4 [+11.0 to +22.3]
+letters uses their own word, m  doubt+readback - readback: +5.0 [+0.6 to +8.9]
+letters uses their own word, m  doubt - doubt shuffled: -2.6 [-6.6 to +1.0]  no difference shown
+letters uses their own word, m  chunks - readback: -0.7 [-2.3 to +1.0]  no difference shown
+letters uses their own word, m  doubt +list - doubt: -4.3 [-7.0 to -1.4]
+letters uses their own word, m  doubt+readback +list - readback: +1.8 [-2.7 to +6.2]  no difference shown
+letters uses their own word, m  doubt +list - readback: +12.1 [+5.9 to +18.5]
+letters uses their own word, m  doubt+readback +list - doubt+readback: -3.2 [-5.3 to -1.0]
+letters uses their own word, m  doubt+readback +list - chunks: +2.5 [-1.9 to +6.6]  no difference shown
+mixed   takes the offered word  readback - accept: -11.6 [-18.4 to -5.7]
+mixed   takes the offered word  doubt - accept: -3.6 [-11.5 to +2.9]  no difference shown
+mixed   takes the offered word  doubt - readback: +8.0 [+0.4 to +16.8]
+mixed   takes the offered word  doubt+readback - readback: +1.4 [-4.2 to +7.3]  no difference shown
+mixed   takes the offered word  doubt - doubt shuffled: -0.9 [-6.9 to +4.3]  no difference shown
+mixed   takes the offered word  chunks - readback: -2.7 [-5.4 to -0.9]
+mixed   uses their own word, m  readback - accept: -13.0 [-21.8 to -5.6]
+mixed   uses their own word, m  doubt - accept: -6.1 [-17.0 to +3.9]  no difference shown
+mixed   uses their own word, m  doubt - readback: +6.8 [-1.7 to +15.2]  no difference shown
+mixed   uses their own word, m  doubt+readback - readback: +0.7 [-7.0 to +7.1]  no difference shown
+mixed   uses their own word, m  doubt - doubt shuffled: -5.2 [-13.0 to +2.4]  no difference shown
+mixed   uses their own word, m  chunks - readback: -3.0 [-6.0 to -0.7]
+doubt score: auc 0.76, top 10% of characters hold 20 of 116 wrong ones

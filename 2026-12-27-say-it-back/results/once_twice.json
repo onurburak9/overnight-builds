@@ -1,0 +1,1602 @@
+[
+{
+"want": "two",
+"form": "Twice.",
+"letter": "S",
+"voice": 0,
+"text": "Why?",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "L",
+"voice": 1,
+"text": "Wait.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "T",
+"voice": 2,
+"text": "Quite.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "E",
+"voice": 3,
+"text": "Twice.",
+"got": true
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "N",
+"voice": 4,
+"text": "Why?",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "S",
+"voice": 5,
+"text": "Five.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "L",
+"voice": 6,
+"text": "Why",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "T",
+"voice": 7,
+"text": "Why?",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "E",
+"voice": 8,
+"text": "Twice.",
+"got": true
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "N",
+"voice": 9,
+"text": "Twice.",
+"got": true
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "S",
+"voice": 50,
+"text": "Wife.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "L",
+"voice": 51,
+"text": "Why?",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "T",
+"voice": 52,
+"text": "Voice.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "E",
+"voice": 53,
+"text": "Voice.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "N",
+"voice": 54,
+"text": "Twice.",
+"got": true
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "S",
+"voice": 55,
+"text": "Quite.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "L",
+"voice": 56,
+"text": "White.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "T",
+"voice": 57,
+"text": "Vice.",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "E",
+"voice": 58,
+"text": "Why?",
+"got": null
+},
+{
+"want": "two",
+"form": "Twice.",
+"letter": "N",
+"voice": 59,
+"text": "White.",
+"got": null
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "S",
+"voice": 0,
+"text": "Two",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "L",
+"voice": 1,
+"text": "Two",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "T",
+"voice": 2,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "E",
+"voice": 3,
+"text": "Two",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "N",
+"voice": 4,
+"text": "Do.",
+"got": null
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "S",
+"voice": 5,
+"text": "",
+"got": null
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "L",
+"voice": 6,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "T",
+"voice": 7,
+"text": "Two",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "E",
+"voice": 8,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "N",
+"voice": 9,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "S",
+"voice": 50,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "L",
+"voice": 51,
+"text": "Two",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "T",
+"voice": 52,
+"text": "Two",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "E",
+"voice": 53,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "N",
+"voice": 54,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "S",
+"voice": 55,
+"text": "Q.",
+"got": null
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "L",
+"voice": 56,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "T",
+"voice": 57,
+"text": "",
+"got": null
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "E",
+"voice": 58,
+"text": "Two.",
+"got": true
+},
+{
+"want": "two",
+"form": "Two.",
+"letter": "N",
+"voice": 59,
+"text": "Two",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "S",
+"voice": 0,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "L",
+"voice": 1,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "T",
+"voice": 2,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "E",
+"voice": 3,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "N",
+"voice": 4,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "S",
+"voice": 5,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "L",
+"voice": 6,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "T",
+"voice": 7,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "E",
+"voice": 8,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "N",
+"voice": 9,
+"text": "Turbo.",
+"got": null
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "S",
+"voice": 50,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "L",
+"voice": 51,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "T",
+"voice": 52,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "E",
+"voice": 53,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "N",
+"voice": 54,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "S",
+"voice": 55,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "L",
+"voice": 56,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "T",
+"voice": 57,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "E",
+"voice": 58,
+"text": "Double.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double.",
+"letter": "N",
+"voice": 59,
+"text": "Double",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "S",
+"voice": 0,
+"text": "Double ad.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "L",
+"voice": 1,
+"text": "Double L",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "T",
+"voice": 2,
+"text": "Double T.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "E",
+"voice": 3,
+"text": "Double E.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "N",
+"voice": 4,
+"text": "Double And.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "S",
+"voice": 5,
+"text": "Civilized.",
+"got": null
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "L",
+"voice": 6,
+"text": "Double out.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "T",
+"voice": 7,
+"text": "Double teeth.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "E",
+"voice": 8,
+"text": "Double E.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "N",
+"voice": 9,
+"text": "Double N.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "S",
+"voice": 50,
+"text": "Double last.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "L",
+"voice": 51,
+"text": "Double L.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "T",
+"voice": 52,
+"text": "Double T.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "E",
+"voice": 53,
+"text": "Double E.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "N",
+"voice": 54,
+"text": "Double N.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "S",
+"voice": 55,
+"text": "Double F.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "L",
+"voice": 56,
+"text": "Double L.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "T",
+"voice": 57,
+"text": "Double T.",
+"got": true
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "E",
+"voice": 58,
+"text": "W",
+"got": null
+},
+{
+"want": "two",
+"form": "Double S.",
+"letter": "N",
+"voice": 59,
+"text": "Double N",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "S",
+"voice": 0,
+"text": "It's a double S.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "L",
+"voice": 1,
+"text": "It's a double L.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "T",
+"voice": 2,
+"text": "It's a double teeth.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "E",
+"voice": 3,
+"text": "It's a double E.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "N",
+"voice": 4,
+"text": "The doubling.",
+"got": null
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "S",
+"voice": 5,
+"text": "It's a double S.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "L",
+"voice": 6,
+"text": "The double L.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "T",
+"voice": 7,
+"text": "It's a double T.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "E",
+"voice": 8,
+"text": "It's a double E.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "N",
+"voice": 9,
+"text": "It's a double n.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "S",
+"voice": 50,
+"text": "It's a double F.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "L",
+"voice": 51,
+"text": "It can double out.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "T",
+"voice": 52,
+"text": "It's a double T.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "E",
+"voice": 53,
+"text": "It's a doubling.",
+"got": null
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "N",
+"voice": 54,
+"text": "It's a double end.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "S",
+"voice": 55,
+"text": "It's a double S.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "L",
+"voice": 56,
+"text": "It's a double L.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "T",
+"voice": 57,
+"text": "It's a double T.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "E",
+"voice": 58,
+"text": "It's a double league.",
+"got": true
+},
+{
+"want": "two",
+"form": "It's a double S.",
+"letter": "N",
+"voice": 59,
+"text": "It's a double end.",
+"got": true
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "S",
+"voice": 0,
+"text": "What?",
+"got": null
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "L",
+"voice": 1,
+"text": "What's it",
+"got": null
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "T",
+"voice": 2,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "E",
+"voice": 3,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "N",
+"voice": 4,
+"text": "Once.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "S",
+"voice": 5,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "L",
+"voice": 6,
+"text": "What?",
+"got": null
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "T",
+"voice": 7,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "E",
+"voice": 8,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "N",
+"voice": 9,
+"text": "Once.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "S",
+"voice": 50,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "L",
+"voice": 51,
+"text": "Once.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "T",
+"voice": 52,
+"text": "What?",
+"got": null
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "E",
+"voice": 53,
+"text": "",
+"got": null
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "N",
+"voice": 54,
+"text": "What?",
+"got": null
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "S",
+"voice": 55,
+"text": "Once.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "L",
+"voice": 56,
+"text": "Once.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "T",
+"voice": 57,
+"text": "Once.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "E",
+"voice": 58,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "Once.",
+"letter": "N",
+"voice": 59,
+"text": "Once.",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "S",
+"voice": 0,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "L",
+"voice": 1,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "T",
+"voice": 2,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "E",
+"voice": 3,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "N",
+"voice": 4,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "S",
+"voice": 5,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "L",
+"voice": 6,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "T",
+"voice": 7,
+"text": "",
+"got": null
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "E",
+"voice": 8,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "N",
+"voice": 9,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "S",
+"voice": 50,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "L",
+"voice": 51,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "T",
+"voice": 52,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "E",
+"voice": 53,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "N",
+"voice": 54,
+"text": "1",
+"got": null
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "S",
+"voice": 55,
+"text": "One.",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "L",
+"voice": 56,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "T",
+"voice": 57,
+"text": "One",
+"got": false
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "E",
+"voice": 58,
+"text": "",
+"got": null
+},
+{
+"want": "one",
+"form": "One.",
+"letter": "N",
+"voice": 59,
+"text": "1.",
+"got": null
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "S",
+"voice": 0,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "L",
+"voice": 1,
+"text": "Singles.",
+"got": null
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "T",
+"voice": 2,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "E",
+"voice": 3,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "N",
+"voice": 4,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "S",
+"voice": 5,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "L",
+"voice": 6,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "T",
+"voice": 7,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "E",
+"voice": 8,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "N",
+"voice": 9,
+"text": "",
+"got": null
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "S",
+"voice": 50,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "L",
+"voice": 51,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "T",
+"voice": 52,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "E",
+"voice": 53,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "N",
+"voice": 54,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "S",
+"voice": 55,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "L",
+"voice": 56,
+"text": "Symbols.",
+"got": null
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "T",
+"voice": 57,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "E",
+"voice": 58,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single.",
+"letter": "N",
+"voice": 59,
+"text": "Single.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "S",
+"voice": 0,
+"text": "Single air.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "L",
+"voice": 1,
+"text": "Single El.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "T",
+"voice": 2,
+"text": "Single T.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "E",
+"voice": 3,
+"text": "Single E.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "N",
+"voice": 4,
+"text": "Single end.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "S",
+"voice": 5,
+"text": "Single S.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "L",
+"voice": 6,
+"text": "Single L.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "T",
+"voice": 7,
+"text": "Single T.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "E",
+"voice": 8,
+"text": "Single B.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "N",
+"voice": 9,
+"text": "Single hand.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "S",
+"voice": 50,
+"text": "Single F.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "L",
+"voice": 51,
+"text": "Single L.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "T",
+"voice": 52,
+"text": "Single T.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "E",
+"voice": 53,
+"text": "Single E.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "N",
+"voice": 54,
+"text": "Single end.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "S",
+"voice": 55,
+"text": "Single and",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "L",
+"voice": 56,
+"text": "Single L.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "T",
+"voice": 57,
+"text": "Single T.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "E",
+"voice": 58,
+"text": "Single E.",
+"got": false
+},
+{
+"want": "one",
+"form": "Single S.",
+"letter": "N",
+"voice": 59,
+"text": "Single win.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "S",
+"voice": 0,
+"text": "It's a single s.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "L",
+"voice": 1,
+"text": "It's a single ol'.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "T",
+"voice": 2,
+"text": "It's a single T.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "E",
+"voice": 3,
+"text": "It's a single E.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "N",
+"voice": 4,
+"text": "It's a single end.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "S",
+"voice": 5,
+"text": "It's a single S.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "L",
+"voice": 6,
+"text": "It's a single L.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "T",
+"voice": 7,
+"text": "It's a single T.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "E",
+"voice": 8,
+"text": "It's a single E.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "N",
+"voice": 9,
+"text": "It is single end.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "S",
+"voice": 50,
+"text": "It's a single Less.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "L",
+"voice": 51,
+"text": "It's a single L.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "T",
+"voice": 52,
+"text": "It's a single T.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "E",
+"voice": 53,
+"text": "It's a single E.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "N",
+"voice": 54,
+"text": "It's a single end.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "S",
+"voice": 55,
+"text": "It's a single ass.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "L",
+"voice": 56,
+"text": "It's a single L.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "T",
+"voice": 57,
+"text": "It's a single T.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "E",
+"voice": 58,
+"text": "It's a single E.",
+"got": false
+},
+{
+"want": "one",
+"form": "It's a single S.",
+"letter": "N",
+"voice": 59,
+"text": "It's a single ad.",
+"got": false
+}
+]

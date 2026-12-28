@@ -1,0 +1,10 @@
+letters 199 recordings
+letters notice 0.80 accept                 wrong  31.7  unresolved  0.3  right 68.0  +0.1 s
+letters notice 0.80 readback               wrong  18.4  unresolved  6.5  right 75.0  +8.4 s
+letters notice 0.80 chunks                 wrong  16.8  unresolved  6.1  right 77.1  +12.0 s
+letters notice 0.80 doubt                  wrong  19.7  unresolved  0.3  right 80.0  +5.3 s
+letters notice 0.80 doubt+readback         wrong  12.2  unresolved  3.6  right 84.2  +13.6 s
+letters notice 0.80 doubt shuffled         wrong  29.0  unresolved  0.3  right 70.7  +5.4 s
+letters notice 0.80 doubt+readback shuffled wrong  19.8  unresolved  4.4  right 75.9  +14.9 s
+letters notice 0.80 doubt +list            wrong  16.8  unresolved  0.3  right 82.8  +5.6 s
+letters notice 0.80 doubt+readback +list   wrong  10.0  unresolved  3.6  right 86.4  +13.8 s

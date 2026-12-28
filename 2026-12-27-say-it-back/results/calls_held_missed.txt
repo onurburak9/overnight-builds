@@ -1,0 +1,6 @@
+letters readback    129 calls: right 109, wrong 19, given up 1, stuck 0; median 9.1 s, mean 12.3 s, slowest 58.5 s
+letters second+ask  129 calls: right 117, wrong 11, given up 1, stuck 0; median 9.4 s, mean 12.0 s, slowest 70.4 s
+letters second+ask is 0.3 s shorter [-2.0 to 2.2], same 129 recordings
+mixed   readback    44 calls: right 38, wrong 6, given up 0, stuck 0; median 8.0 s, mean 11.3 s, slowest 43.7 s
+mixed   second+ask  44 calls: right 39, wrong 5, given up 1, stuck 0; median 9.6 s, mean 12.0 s, slowest 43.6 s
+mixed   second+ask is -0.7 s shorter [-2.7 to 1.7], same 44 recordings

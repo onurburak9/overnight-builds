@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Say it back</title>
+<meta name="claude:search" content="An interactive study of how phone agents mishear spelled names and codes. Shows 49 recorded callers spelling Pittsburgh as a wall of letter tiles you can play, a listening quiz, a chart of confirmation methods with sliders, and a spelling alphabet that survives a phone line. Also known as: read-back study, spelled name capture for voice agents.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0c15);--ink:light-dark(#2b0d1c,#fbe6ed);--pink:light-dark(#f8b9c9,#4a1a30);--tile:light-dark(#fde4eb,#64284a);--bad:light-dark(#c4140a,#ff6a55);--onbad:light-dark(#fff,#2b0d1c);--teal:light-dark(#0d5c63,#7fd6d6);--onteal:light-dark(#fff,#08282b);--line:light-dark(#e9c3cf,#64324a);--soft:light-dark(#6d4456,#d3a9b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+section,header{padding:clamp(30px,5vw,68px) max(5vw,16px)}section>*,header>*{max-width:1180px;margin-inline:auto}
+header{background:var(--pink)}
+h1{font-size:clamp(34px,6.2vw,54px);line-height:1.03;font-weight:800;font-stretch:80%;margin-block:0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.08;font-weight:800;font-stretch:82%;margin-block:0 12px;text-wrap:balance}
+p{max-width:68ch;margin-block:0 14px}header p,section>p{margin-inline:auto;max-width:1180px}header p span,section>p span{display:block;max-width:68ch}
+small,.note{font-size:14px;color:var(--soft)}header .note{color:var(--ink)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:none;border-radius:99px;cursor:pointer;font-weight:600}
+button[aria-pressed=true],.go{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:16px}.bar div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:5px 22px}
+#wall button{all:unset;cursor:pointer;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;padding:2px 0;border-radius:3px}
+#wall button:focus-visible{outline:3px solid var(--teal)}
+#wall b{height:25px;display:grid;place-items:center;font-weight:700;font-stretch:80%;font-size:17px;background:var(--tile);border-radius:2px;white-space:nowrap;overflow:hidden}
+#wall b.x{background:var(--bad);color:var(--onbad)}#wall b.long{font-size:11px;letter-spacing:-.04em}#wall .on b{box-shadow:inset 0 -4px var(--teal)}
+#score{font-size:22px;font-weight:700;margin:0}
+#more{display:none}@media(max-width:700px){#wall.cut button:nth-child(n+17){display:none}#wall.cut+#more{display:inline-block}}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 34px;margin-top:22px}.big b{display:block;font-size:46px;line-height:1;font-weight:800;font-stretch:80%}
+.teal{background:var(--teal);color:var(--onteal)}.teal :focus-visible{outline-color:var(--onteal)}.teal .note{color:inherit}.teal button{border-color:currentColor}.teal button[aria-pressed=true],.teal .go{background:var(--onteal);color:var(--teal)}
+#quiz form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#quiz input{width:11em;max-width:100%;height:48px;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0 12px;border:2px solid currentColor;border-radius:8px;background:none}
+#quizout{min-height:110px;margin-top:16px}.spell{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;align-items:center;margin-bottom:4px}.spell i{font-style:normal;display:inline-grid;place-items:center;min-width:32px;height:36px;margin-right:3px;font-weight:700;font-size:20px;border-radius:3px;background:color-mix(in srgb,currentColor 16%,transparent)}.spell i.x{background:var(--onteal);color:var(--teal);text-decoration:line-through}
+:is(#talk,#livetalk){display:grid;gap:8px;margin-top:16px}:is(#talk,#livetalk) p{max-width:min(86%,34em)}
+:is(#talk,#livetalk) p{margin:0;padding:10px 16px;border-radius:16px;justify-self:start;background:var(--tile)}:is(#talk,#livetalk) p.c{justify-self:end;background:var(--ink);color:var(--bg)}:is(#talk,#livetalk) p small{display:block;color:inherit;opacity:.85}
+:is(#talk,#livetalk) .end{font-size:20px;font-weight:700;margin-top:6px}#livetalk p{transition:box-shadow .15s}#livetalk .now{box-shadow:0 0 0 3px #e5484d}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 34px;margin-bottom:22px}label{display:block;font-weight:600}input[type=range]{width:100%;height:44px;accent-color:var(--bad)}
+.s{height:44px;width:100%;background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:0 10px}
+.row{display:grid;grid-template-columns:15em 1fr 6.5em;gap:4px 16px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.row .t{height:34px;display:flex}.row .t i{height:100%;background:var(--bad)}.row .t i+i{background:repeating-linear-gradient(45deg,var(--soft) 0 3px,transparent 3px 7px)}.row .t span{align-self:center;padding-left:8px;font-weight:700;white-space:nowrap}.row small{display:block}.per{font-style:normal}.row>b{text-align:right;font-size:20px}
+@media(max-width:700px){.row .per{display:none}.row{grid-template-columns:1fr auto}.row .t{grid-column:1/-1;grid-row:2}}
+#abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr));gap:0 26px}#abc div{display:grid;grid-template-columns:1.6em 1fr auto;align-items:baseline;border-top:1px solid var(--line);padding:6px 0}#abc b{font-size:25px;font-weight:800;font-stretch:80%}#abc strong{font-size:18px}#abc span{font-variant-numeric:tabular-nums}#abc .low{color:var(--bad);font-weight:700}
+@media(max-width:700px){#abc{grid-template-columns:1fr 1fr;gap:0 18px}#abc strong{font-size:16px}}
+ol,ul{max-width:1180px;padding-left:1.3em}li{max-width:72ch;margin-bottom:10px}
+pre{overflow-x:auto;background:var(--tile);padding:16px;border-radius:8px;font-size:14px;line-height:1.5}code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+.hd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px;margin-bottom:20px}.hd div{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--teal);color:var(--onteal);padding:18px 24px}.hd b{font-size:72px;line-height:1;font-weight:800;font-stretch:80%}.hd p{margin:0;font-size:17px;line-height:1.4}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px;margin-top:22px}.calls p{margin:0}.calls b{display:block;color:var(--ink,inherit);font-size:17px}
+#gap{font-size:19px;font-weight:600;margin-top:18px;min-height:3.1em}a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.row .t i{transition:width .25s}}
+</style></head><body>
+<header>
+<h1>49 people spell Pittsburgh. The phone line rewrites it.</h1>
+<p><span>Each row is one real person, recorded around 1991, and what speech-to-text wrote for them. Red letters are wrong. Press a row to hear it, then change the line. Parakeet and Whisper are two open speech-to-text models.</span></p>
+<p><span><b>What worked best:</b> a second speech-to-text engine on the same audio. Where both write the same complete phone number, skip the read-back. Where they differ on a name, ask about that letter, then read it back.</span></p>
+<div class="bar"><div id="line" role="group" aria-label="Line"><button data-v="studio">Studio mic</button><button data-v="hd">HD call</button><button data-v="phone">Phone call</button></div>
+<div id="sys" role="group" aria-label="Recogniser"><button data-v="parakeet">Parakeet</button><button data-v="whisper">Whisper base</button></div><p id="score" aria-live="polite"></p></div>
+<div id="wall"></div><button id="more" style="margin-top:12px">Show all 49</button>
+<p class="note" style="margin-top:14px"><span>A phone call carries sound up to about 3,400 Hz. The hiss that separates S from F sits mostly above that. The lines are simulated; the voices are not.</span></p>
+</header>
+<section><h2 id="firsth">Letters suffer. Digits barely notice.</h2>
+<p><span>Values written down fully right at the first hearing, from 33 speakers the rules were never tuned on. An HD (wideband) call brings back about half of the lost names and nearly all of the lost codes before you change any prompt.</span></p>
+<div class="big" id="first"></div></section>
+<section class="teal" id="quiz"><h2>Can you do better than the machine?</h2>
+<p><span>Six made-up codes, read by real people over the same phone line. Type what you hear.</span></p>
+<form id="qf"><button type="button" class="go" id="qplay">Play code 1 of 6</button><input id="qin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-label="What you hear"><button>Check</button><button type="button" id="qnext">Next code</button></form>
+<div id="quizout" aria-live="polite"><p class="note">Your answer, the real code and both machines appear here.</p></div></section>
+<section><h2>Same mishearing, four ways to handle it</h2>
+<p><span>One caller's real recording. Parakeet wrote T for P. Whisper wrote C, so neither was right, but they pointed at the same letter. The agent's lines come from the code; the short answers use synthetic voices, shown as speech-to-text garbled them.</span></p>
+<div class="bar"><button class="go" id="cplay">Play the caller</button><div id="calls" role="group" aria-label="Method"><button data-v="0">Two recognisers, ask where they differ</button><button data-v="1">One recogniser, ask about its doubts</button><button data-v="2">Read it back, caller corrects</button><button data-v="3">Read it back, caller just says yes</button></div></div>
+<div id="talk"></div></section>
+<section><h2>Listen to a whole call</h2>
+<p><span>Sound in, sound out, through a real LiveKit session. The first answer and the "yes" are recorded people. The agent, and the caller's corrections, are synthetic voices.</span></p>
+<div class="bar"><div id="live" role="group" aria-label="Call"><button data-v="0">Number, two recognisers agree</button><button data-v="1">Same number, read back</button><button data-v="2">Name with one letter wrong</button></div></div>
+<div id="livetalk" aria-live="off"></div>
+<div class="calls"><p class="note"><span><b>Careful callers: nothing saved wrong</b> With a caller who notices every mistake: 144 calls, 72 recordings each through both ways, all from speakers the rules never saw. 142 ended right, 2 were given up and none was saved wrong. For a caller this careful the second recogniser only saves time, about 5 seconds on numbers, and on codes it costs about 3.</span></p>
+<p class="note"><span><b>Names: 15 wrong per 100 become 9</b> With a caller who misses one clear mistake in five: 129 spelled names, each through both ways. The read-back saved 14.7 per 100 wrong. Two recognisers saved 8.5 wrong in the same time, a gap of 6 (95% interval 2 to 12). The simulator behind the chart below had predicted 16 and 9 for these same names.</span></p>
+<p class="note"><span><b>Codes: no clear gain</b> The same kind of caller, 44 codes, each through both ways. 13.6 per 100 saved wrong with a read-back, 11.4 with two recognisers, 0.7 seconds slower. That gap could be chance (95% interval from 10 fewer to 5 more), and it is smaller than the 17 to 9 the simulator predicted. Three of the five wrong codes had a letter that both recognisers misheard the same way, like V as B.</span></p>
+<p class="note"><span><b>Codes: say a word for blurred letters</b> Reading blurred letters back with a word, "V as in Virginia", did help. The same 44 codes with a plain one-recogniser read-back went from 6 saved wrong to 2, with 3 given up in place of none, and calls ran 3.7 seconds longer. This assumes a caller hears a wrong word as easily as any clear mistake, so try it on real callers first.</span></p>
+<p class="note"><span><b>The gain can vanish without a sign</b> The first time I ran those names, 12 calls shared one small machine, the second recogniser was often late, and the gap was gone: 13.2 against 14.7. The agent simply reads back when it hears nothing from the second one. With 4 calls at a time it was never late.</span></p></div></section>
+<section><h2>What each way of checking costs, and what gets past it</h2>
+<p><span>Nobody has published how often callers notice one wrong letter in a read-back, so set it yourself. The first hearings are real, from speakers the rules never saw. The callers' answers use synthetic voices, also new to the rules.</span></p>
+<div class="ctl"><label>What is collected<br><select id="kind" class="s"><option value="letters">Spelled names and places</option><option value="mixed">Codes of letters and digits</option><option value="digits">Numbers</option></select></label>
+<label>Speech-to-text<br><select id="rec" class="s"><option value="grid">Parakeet, gives confidence</option><option value="grid2">Whisper base, no confidence</option></select></label>
+<label><span id="nl"></span><input type="range" id="notice" min="0" max="8" value="6"></label><label><span id="ol"></span><input type="range" id="own" min="0" max="4" value="1"></label></div>
+<div id="map"></div><p id="gap" aria-live="polite"></p>
+<h3 style="font-size:22px;margin-bottom:10px">Three things that help more than a better read-back</h3><div class="hd" id="hd"></div>
+<p class="note"><span>The agent knows how long a number or code should be and asks again when it isn't. Red: written down wrong and accepted. Striped: the agent gave up after two tries, which can go to a person. Seconds are added after the first answer, including one second per change of speaker and half a second to wait for the second recogniser. A wrong letter that sounds like the right one is taken to be noticed 60% as often as the slider says. With 33 speakers, treat a gap under about 4 per 100 for names, or 8 for codes, as unproven. On an HD line the second recogniser's gain on names was that small: 4.5 wrong against 5.7.</span></p></section>
+<section style="background:var(--pink)"><h2>Offer words that survive the line</h2>
+<p><span>"S as in Sam" came back as "This is insane". Seattle came through every time. When the agent offers a word, callers can simply repeat it, so offer ones that speech-to-text can hear. The word does all the work: for B, D, E, P, V and Z, the letter in front of it was written right only 20 times in 564. On four synthetic voices that played no part in the choice, these words were written right 96 times in 104, first names 83 and NATO 78. The counts below add the six voices that picked the words. For doubled letters ask "single or double?". A bare "twice" was understood 3 times in 10, because it came back as "why?" or "wife", and "double" 9 times in 10.</span></p>
+<div class="bar"><div id="set" role="group" aria-label="Alphabet"><button data-v="2">Words picked here</button><button data-v="0">First names</button><button data-v="1">NATO</button></div><b id="abcs"></b></div><div id="abc"></div></section>
+<section><h2>What I would change in a LiveKit agent</h2>
+<ol id="advice"></ol>
+<pre><code>from sayback.livekit_task import SayItBackTask
+
+# other_stt: a second LiveKit STT; common_names: your list of surnames
+phone = await SayItBackTask(kind="digits", length=10, policy="second+ask", second=other_stt)
+name = await SayItBackTask(kind="name", known=common_names, policy="second+ask", second=other_stt)
+if name.status == "unresolved":
+    ...  # hand to a person, or ask for a text message</code></pre></section>
+<section style="border-top:1px solid var(--line)"><h2>How far to trust this</h2><ul>
+<li><b>Not tested with the engines you would deploy.</b> Every number here comes from Parakeet, Whisper base or Kroko. The example agent pairs Deepgram with AssemblyAI and has only run with scripted text. To check your own pair, put a few calls in a file and run <code>python -m evals.my_calls calls.csv</code>. It shows how often the two agree and how often that was right, and nothing leaves your machine.</li>
+<li>The recordings are people reading aloud on a close microphone around 1991, and some may have been in the recognisers' training data. Expect real calls to be worse. The kinds of mistake should carry over better than the rates.</li>
+<li>The idea I started with, asking about the letters one recogniser was unsure of, did not beat a read-back. The same question works when a second recogniser picks the letter. That result held with Whisper or Kroko (a small streaming model) as the second one, and with Whisper first.</li><li>The second recogniser was added last, after the other results on these 33 speakers were known. It was built on the 51 others and its rules were frozen before each of its two runs here. Its numbers were mostly short, so ten-digit ones were tested apart: 82 of them, most of them joined from two or three recordings of the same person.</li><li>The whole calls were run last and changed the rules again: the wait for a silent caller, the read-back for codes with letters like V and B, one guess, not four, about where a corrected letter belongs, and "single or double?" for doubled letters. The rule for codes was chosen after looking at these 33 speakers too, so their numbers no longer test it.</li>
+<li>Measured on real voices: the first hearing. Synthetic voices: corrections and example words. Assumed: everything a caller chooses to do, which is why there are sliders.</li>
+<li>The rules were settled on 51 speakers before the 33 others were opened. Bugs found after that changed them three times, and the 33 were run again each time. No conclusion moved.</li>
+<li>Recordings: AN4, Carnegie Mellon University, used under its licence (LICENSE-AN4.txt beside this page). They were trimmed, joined and, except in the studio version, put through a simulated phone or HD line. Synthetic voices: the Piper voice made from <a href="https://openslr.org/141/" style="color:inherit">LibriTTS-R</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</li></ul></section>
+<script>
+{const $=i=>document.getElementById(i),A=new Audio();let stopAt=1e9,liveK=null,D,line='phone',sys='parakeet';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+A.addEventListener('timeupdate',()=>{if(A.currentTime>=stopAt)A.pause();if(liveK!==null)document.querySelectorAll('#livetalk p').forEach(e=>e.classList.toggle('now',!A.paused&&A.currentTime>=+e.dataset.a&&A.currentTime<+e.dataset.b))});
+const clearOn=()=>document.querySelectorAll('#wall .on').forEach(e=>e.classList.remove('on'));A.addEventListener('pause',clearOn);
+const blobs={};                                        // whole file first, so a clip can start anywhere even if the server can't seek
+const get=src=>blobs[src]??=fetch(src).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete blobs[src];throw e});
+let turn=0;async function play(src,at=0,len=1e9){const me=++turn;A.pause();liveK=null;try{const u=await get(src);if(me!==turn)return false;if(A.src!==u){A.src=u;await new Promise((r,x)=>{A.onloadedmetadata=r;A.onerror=x})}if(me!==turn)return false;stopAt=at+len;A.currentTime=at;await A.play();return true}catch(e){return false}}
+const press=(box,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+function group(id,v,f){const b=$(id);press(b,v);b.addEventListener('click',e=>{const x=e.target.closest('button');if(x){press(b,x.dataset.v);f(x.dataset.v)}})}
+const REF='PITTSBURGH';
+function wall(){let ok=0;$('wall').innerHTML=D.pitt.map((p,i)=>{const h=p.heard[sys+'|'+line];const good=h.join('')===REF;ok+=good;
+return `<button data-i="${i}" aria-label="Caller ${i+1}, heard as ${esc(h.join(''))}. Play">`+h.map((c,j)=>`<b class="${c===REF[j]?'':'x'}${c.length>2?' long':''}">${esc(c.length>4?c.slice(0,3)+'…':c)||'·'}</b>`).join('')+'</button>'}).join('');$('score').textContent=`${ok} of ${D.pitt.length} written right`}
+$('wall').className='cut';$('more').addEventListener('click',()=>$('wall').className='');
+$('wall').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=D.pitt[b.dataset.i];clearOn();b.classList.add('on');play(`clips/pittsburgh-${line}.mp3`,p.at,p.len).then(ok=>b.classList.toggle('on',ok))});
+let q=0;const spell=(who,v,ref)=>{const n=Math.max(v.length,ref.length);return `<div class="spell"><b>${who}</b><div>${[...v].map((c,i)=>`<i class="${ref.includes(c)&&al(v,ref)[i]?'':'x'}">${esc(c)}</i>`).join('')||'nothing'}</div></div>`};
+function al(a,b){const n=a.length,m=b.length,L=[...Array(n+1)].map(()=>Array(m+1).fill(0));for(let i=n;i--;)for(let j=m;j--;)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);const r=Array(n).fill(false);let i=0,j=0;while(i<n&&j<m)a[i]===b[j]?(r[i++]=true,j++):L[i+1][j]>=L[i][j+1]?i++:j++;return r}
+const tally={you:0,parakeet:0,whisper:0,n:0},seen=new Set();
+function setq(){$('qplay').textContent=`Play code ${q+1} of ${D.quiz.length}`;$('qin').value='';$('quizout').innerHTML='<p class="note">Your answer, the real code and both machines appear here.</p>'}
+$('qplay').addEventListener('click',()=>{play(`clips/quiz-${q}.mp3`);$('qin').focus()});
+$('qnext').addEventListener('click',()=>{q=(q+1)%D.quiz.length;setq();play(`clips/quiz-${q}.mp3`);$('qin').focus()});
+$('qf').addEventListener('submit',e=>{e.preventDefault();const x=D.quiz[q],y=$('qin').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!y){$('qin').focus();return}
+if(!seen.has(q)){seen.add(q);tally.n++;tally.you+=y===x.said;tally.parakeet+=x.parakeet===x.said;tally.whisper+=x.whisper===x.said}
+$('quizout').innerHTML=spell('Said',x.said,x.said)+spell('You',y,x.said)+spell('Parakeet',x.parakeet,x.said)+spell('Whisper',x.whisper,x.said)+`<p style="margin-top:10px">Fully right so far: you ${tally.you}, Parakeet ${tally.parakeet}, Whisper ${tally.whisper}, out of ${tally.n}. These six were chosen because Parakeet got them wrong.</p>`});
+$('cplay').addEventListener('click',()=>play('clips/call.mp3'));
+function talk(k){const c=D.calls[k];$('talk').innerHTML=c.lines.map(l=>l[0]==='agent'?`<p>${esc(l[1])}</p>`:`<p class="c">${esc(l[1])}<small>written as: ${esc(l[2])}${l[3]?`<br>second recogniser: ${esc(l[3])}`:''}</small></p>`).join('')+`<div class="end">${c.value===c.truth?'Saved '+esc(c.value)+', which is right':'Saved '+esc(c.value)+' as confirmed. It is wrong, and nobody knows'}</div>`}
+function live(k){const c=D.live[k];let said='';const L=c.lines.filter(l=>l.who!=='heard').map(l=>({...l}));for(const h of c.lines.filter(l=>l.who==='heard')){const b=L.filter(l=>l.who==='CALLER'&&l.at<h.at).pop();if(b)b.heard=h.text}
+$('livetalk').innerHTML=L.map(l=>{const t=l.text==='[clip]'?[...c.ref].join(' '):l.text==='[YES]'?'Yes':l.text==='[NO]'?'No':l.text;return `<p class="${l.who==='CALLER'?'c':''}" data-a="${l.at}" data-b="${l.at+l.len}">${esc(t)}${l.heard?`<small>written as: ${esc(l.heard)}</small>`:''}</p>`}).join('')+`<div class="end">Saved ${esc(c.value)}, which is right, ${c.sec.toFixed(0)} second${c.sec.toFixed(0)==='1'?'':'s'} after the caller's first answer ended</div>`}
+$('live').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('live'),b.dataset.v);live(b.dataset.v);play(D.live[b.dataset.v].clip).then(ok=>{if(ok)liveK=b.dataset.v})});
+const N=[.2,.3,.4,.5,.6,.7,.8,.9,1],O=[0,.25,.5,.75,1],O2=['0','0.25','0.5','0.75','1.0'],NAME={accept:['Take the first hearing',''],readback:['Read it all back','"I have T, I, T... Is that right?"'],chunks:['Read it back in parts','"T, I, T?" "Yes" "T, S, B?"'],doubt:['Ask about doubtful letters','at most two, no read-back'],'doubt+readback':['Ask, then read it back','both'],'doubt+readback +list':['Both, plus a list of common names','the list only picks a question, never a letter'],'second+ask':['Two recognisers','ask where they differ; no read-back when they agree on a complete value'],keypad:['Type it on the keypad','caller mistypes 2% of the time']};
+function map(){const G=D[$('rec').value],k=$('kind').value,n=N[$('notice').value],o=k==='digits'?0:+$('own').value;$('own').disabled=k==='digits';$('nl').textContent=`Callers notice a wrong letter ${Math.round(n*100)}% of the time`;$('ol').textContent=k==='digits'?'Example words are not used for numbers':`${O[o]*100}% use their own example word, not the one offered`;
+const key=p=>`${k}|${n===1?'1.0':n}|${k==='digits'?0:O2[o]}|${p}`,R=Object.keys(NAME).filter(p=>G[key(p)]).map(p=>[p,...G[key(p)]]),mx=Math.max(24,...R.map(r=>r[1]+r[2]));
+$('map').innerHTML=R.map(r=>`<div class="row"><div><b>${NAME[r[0]][0]}</b><small>${esc(NAME[r[0]][1])}</small></div><div class="t"><i style="width:${r[1]/mx*56}%"></i><i style="width:${r[2]/mx*56}%"></i><span>${r[1].toFixed(0)} wrong${r[2]>=.5?`, ${r[2].toFixed(0)} given up`:''}<em class="per"> per 100</em></span></div><b>+${r[3].toFixed(0)} s</b></div>`).join('');
+const g=Object.fromEntries(R.map(r=>[r[0],r])),a=g.readback,b=g['second+ask'],s=Math.round(a[3])-Math.round(b[3]),sec=s?`${Math.abs(s)} second${Math.abs(s)===1?'':'s'} ${s>0?'less':'more'}`:'the same time';let t=`A second recogniser on the same audio cuts ${a[1].toFixed(0)} wrong per 100 to ${b[1].toFixed(0)}, and takes ${sec} than a read-back.`.replace('the same time than','the same time as');if(a[1]-b[1]<1)t=`Both catch nearly everything. The second recogniser needs ${b[3].toFixed(0)} second${b[3].toFixed(0)==='1'?'':'s'} where a read-back needs ${a[3].toFixed(0)}, because it only speaks up when the two disagree.`;if($('kind').value==='mixed')t+=' Whole calls with sound did not confirm this gain for codes.';$('gap').textContent=t}
+for(const i of['kind','rec','notice','own'])$(i).addEventListener('input',map);
+function abc(s){let a=0,b=0;$('abc').innerHTML=D.alpha.map(x=>{const[w,h,n]=x.w[s];a+=h;b+=n;return `<div><b>${x.l}</b><strong>${esc(w)}</strong><span class="${h/n<.75?'low':''}">${h}/${n}</span></div>`}).join('');$('abcs').textContent=`${a} of ${b} words written right`}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;wall();group('line',line,v=>{line=v;A.pause();get(`clips/pittsburgh-${v}.mp3`).catch(()=>{});wall()});group('sys',sys,v=>{sys=v;wall()});get('clips/pittsburgh-phone.mp3').catch(()=>{});setq();group('calls',0,talk);talk(0);live(0);press($('live'),0);map();const H=(c,p)=>d.hd[c+'|letters|'+p][0].toFixed(0);const L=i=>d.dir.find(x=>x[0]===1000&&x[1]===i&&x[2]==='lookup');const T2=(k,p)=>d.two[k+'|0.8|'+p];$('hd').innerHTML=`<div><b>${T2('digits','second+ask')[4].toFixed(0)} s</b><p>to be sure of a number when two recognisers hear the same audio and agree. A read-back takes ${T2('digits','readback')[4].toFixed(0)}. For names, asking where the two differ takes wrong ones from ${T2('letters','readback')[0].toFixed(0)} per 100 to ${T2('letters','second+ask')[0].toFixed(0)}.</p></div><div><b>${H('hd','readback')}</b><p>wrong names per 100 with a plain read-back on an HD line, with Parakeet. On an ordinary phone line it is about ${H('phone','readback')}.</p></div><div><b>${L(true)[3].toFixed(0)}</b><p>wrong per 100, in ${L(true)[8].toFixed(0)} seconds, on an ordinary line when the caller is one of 1,000 names in your records and the agent looks them up. For a caller who isn't in there it is ${L(false)[3].toFixed(0)}, so a new customer needs the read-back.</p></div>`;group('set',2,v=>abc(v));abc(2);
+const f=(s,c,k)=>{const x=d.first[`${s}|${c}|${k}`];return Math.round(100*x[0]/x[1])};$('first').innerHTML=[['Names and places','letters'],['Codes','mixed'],['Numbers','digits']].map(([n,k])=>`<div><b>${f('parakeet','phone',k)}%</b>${n} on a phone call. HD call ${f('parakeet','hd',k)}%, studio ${f('parakeet','studio',k)}%.<br><small>Parakeet, ${d.first['parakeet|phone|'+k][1]} recordings. Whisper base: ${f('whisper','phone',k)}%, ${f('whisper','hd',k)}%, ${f('whisper','studio',k)}%.</small></div>`).join('');
+$('advice').innerHTML=(d.advice||[]).map(x=>`<li><b>${esc(x[0])}</b> ${esc(x[1])}</li>`).join('')}).catch(e=>{$('wall').textContent='The data for this page did not load. Reload to try again.';console.error(e)})}
+</script></body></html>

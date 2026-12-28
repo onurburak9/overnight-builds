@@ -1,0 +1,38 @@
+Mon Dec 28 00:27:28 PST 2026
+0060b4cc83d3f38c44a4e5eefe600bd592951dc3
+Mon Dec 28 00:30:05 PST 2026
+a913ba6ac5362f6e0ff9dee2881437df53d406ed
+second freeze: a crash, a bare yes taken as a value, a correction fitting several letters; found on development speakers
+Mon Dec 28 00:41:17 PST 2026
+10d3ef775e024d3cf57992660e293a17aca6c07e
+third freeze, after held-out was opened once: bugs named by an outside review, plus a simulator fix (letters lost between two parts) and answer voices no rule had seen
+Mon Dec 28 00:55:19 PST 2026
+abe14916be6ab1c0e63ed01508a95304ac963c96
+fourth freeze, bugs named by a second outside review; checked on development speakers before held-out was run again
+Mon Dec 28 01:00:25 PST 2026
+fifth freeze: lookup asks which when two records fit; developed on development speakers
+Mon Dec 28 01:24:23 PST 2026
+ffaf1f34140fa157786c5b713a92a897dbf2c81c
+sixth freeze: a second recogniser on the same audio ("second" policies), written and tried on development speakers only. Main question fixed before the held-out run: spelled names, phone line, Parakeet + Whisper base, callers notice 80%, second+ask against a plain read-back.
+Mon Dec 28 01:32:06 PST 2026
+8113179364cbbc1e789984a25afd16cac4a9d90a
+seventh freeze: bugs an outside review named in the second-recogniser part (half a number agreed on, refused values, dropped letters) and one found by reading a held-out HD error ("once or twice" asked when the digit was already there twice); waiting now charged; every policy knows the length and the name list. Checked on development speakers, then held-out run again.
+Mon Dec 28 02:31:49 PST 2026
+8d1bc85c05d044bba0e523039a8a3e4750985798
+eighth freeze, before any whole call on held-out speakers: silence is asked about again, a re-spelling of the right length beats a first hearing of the wrong one, a correction whose "no" was lost gets a question, no second question about a letter just kept. All found in whole calls with development speakers (evals/calls.py).
+Mon Dec 28 02:41:13 PST 2026
+b5cba08ea8290ee8af01936eda71d730fe8dcbf2
+ninth freeze, after the first held-out whole calls and a count of agreed codes over ALL speakers: a code with a letter that rhymes with B is read back even when both recognisers agree (5 of 53 were wrong); one wrong guess about a letter's place, then the whole thing again; a sound that gave no words is asked about after 2 s. The first rule was chosen after seeing held-out codes, so held-out numbers for codes no longer test it.
+Mon Dec 28 03:04:27 PST 2026
+013f9678a58ba799efd6aa436652db97d5398b7b
+tenth freeze: four bugs named by a fourth outside review; the simulated held-out numbers did not move, the whole calls were not run again on held-out speakers
+Mon Dec 28 03:30:06 PST 2026
+no new freeze of the rules (still the tenth). Before looking: whole calls with a caller who notices 80% of clear mistakes, all held-out names and codes, one call per recording and way. Question: names saved wrong per 100, second+ask against a read-back, and whether the simulator's figures fall inside the interval of the calls with sound. Then the three sets of 32, 20 and 20 again with a streaming second recogniser (Kroko).
+Mon Dec 28 03:40:16 PST 2026
+no new freeze. The first run of those 129 names (12 calls at a time on 4 cores) gave 13.2 wrong per 100 for second+ask against 14.7 for the read-back. Its logs showed letters Whisper gets right on its own never being asked about; alone on the machine the same calls had Whisper's text in 0.5 to 0.8 s. So the second recogniser was missing its 2 s deadline. second+ask is run again with 4 calls at a time and the wait written down. The read-back run stands: it doesn't use the second recogniser. The first run is kept in results/calls_held_missed_loaded.json.
+Mon Dec 28 03:49:43 PST 2026
+2a6b00d2fc26dfd5ef1cae49cedf6d1c2d24dc6f
+eleventh freeze: "single or double?" in place of "once or twice in a row?", asked again when the answer is unclear. Seen first in two held-out calls ("Twice." written as "Why?" and taken as once), then measured and written on ten development voices (evals/once_twice.py). The simulator had assumed a perfect "twice"; it now uses the answers as speech-to-text wrote them. Held-out simulations run again; whole calls again only for the names where that question came up.
+
+4:40 AM: read_words (off by default) added to flow.py; every default behaviour is unchanged. Chosen on development speakers: letters that rhyme with B, plus F S M N
+(all of the gain of a word on every letter, for about half the extra seconds; results/words_back_dev.txt). Then held-out was run once with that choice.
