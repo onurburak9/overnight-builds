@@ -1,0 +1,18 @@
+1. calibration of the odds
+   slope 0.994 [0.970, 1.021]
+   decile predicted/actual 31/33 56/54 77/74 89/88 95/95 97/98 99/99 99/100 100/100 100/100
+   picked  0-  2% of the time: n   564 said 0.633 was 0.635 [0.595, 0.678]
+   picked  2-  5% of the time: n  1593 said 0.608 was 0.596 [0.569, 0.618]
+   picked  5- 10% of the time: n  3268 said 0.651 was 0.658 [0.637, 0.680]
+   picked 10- 30% of the time: n 17735 said 0.776 was 0.778 [0.762, 0.794]
+   picked 30- 60% of the time: n 24049 said 0.902 was 0.899 [0.891, 0.908]
+   picked 60-101% of the time: n  6658 said 0.927 was 0.910 [0.902, 0.919]
+   share of all options below 5% pick odds: 0.39, below 2%: 0.21
+2. what players pick: model's first guess right 0.529; safest 0.373 nearest 0.303
+3. net expected goals after better-than-median picks minus the rest, same zone and pressure: 0.00303 [0.00212, 0.00390] (mean net 0.00682)
+   what the player did        model value over the frame's average option 0.65 [0.58, 0.71] thousandths of a goal; frames with a real choice 1.15
+   a random teammate          model value over the frame's average option 0.00 [0.00, 0.00] thousandths of a goal; frames with a real choice 0.00
+   nearest                    model value over the frame's average option -0.93 [-0.97, -0.88] thousandths of a goal; frames with a real choice -1.20
+   safest                     model value over the frame's average option -0.95 [-1.01, -0.89] thousandths of a goal; frames with a real choice -1.42
+   most advanced              model value over the frame's average option 3.29 [3.22, 3.38] thousandths of a goal; frames with a real choice 5.15
+   what players usually do    model value over the frame's average option 0.56 [0.49, 0.63] thousandths of a goal; frames with a real choice 1.06

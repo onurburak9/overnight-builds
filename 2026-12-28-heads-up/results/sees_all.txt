@@ -1,0 +1,27 @@
+first guess right                             all  2nd too   page's   of 45618 passes, 390 of them on the page
+machine on the page                         0.633    0.836    0.500
+same, 145,000 passes to learn from          0.636    0.839    0.505
+and how everyone was moving                 0.642    0.842    0.523
+network, frozen picture                     0.645    0.843    0.518
+network, and the frame before               0.644    0.842    0.495
+network, and the frame before (short run)    0.633    0.835    0.490
+trees and network together, frozen          0.647    0.845    0.513
+trees and network together, moving          0.651    0.847    0.523
+movement, trees:    +0.5 points (0.3 to 0.8)
+  where it is known: +0.7 points (0.4 to 1.0)
+network over trees: +0.8 points (0.5 to 1.1)
+together, movement: +0.4 points (0.2 to 0.6)
+movement, network:  -0.1 points (-0.3 to 0.2)
+both over the page's machine: +1.8 points (1.6 to 2.1)
+now 1 epoch 1 tune 0.610 loss 1.0456 91s
+now 1 epoch 2 tune 0.626 loss 1.0028 206s
+now 1 epoch 3 tune 0.628 loss 0.9900 312s
+now 1 epoch 4 tune 0.634 loss 0.9757 409s
+now 1 epoch 5 tune 0.638 loss 0.9703 499s
+now 1 epoch 6 tune 0.637 loss 0.9707 545s
+now 1 GAME 0.6447 loss 0.9565 train passes 145045
+before 2 epoch 1 tune 0.611 loss 1.0379 142s
+before 2 epoch 2 tune 0.626 loss 1.0040 288s
+before 2 epoch 3 tune 0.637 loss 0.9779 490s
+before 2 epoch 4 tune 0.638 loss 0.9754 608s
+before 2 GAME 0.6441 loss 0.9621 train passes 145045

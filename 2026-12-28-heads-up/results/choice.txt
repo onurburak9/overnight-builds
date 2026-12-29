@@ -1,0 +1,7 @@
+positions only                         tune first guess 0.574 loss 1.123 | game matches 0.583 loss 1.104
+positions + what the passer just did   tune first guess 0.625 loss 1.005 | game matches 0.633 loss 0.991
+nearest                                0.324
+safest                                 0.431
+random                                 0.156
+every completed pass                   game matches 0.595 (n 63513, against 45618 with a clear receiver)
+said/was 2/2 14/14 25/24 35/36 45/46 55/58 65/68 75/78 85/88 94/96

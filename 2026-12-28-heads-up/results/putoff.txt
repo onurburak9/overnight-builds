@@ -1,0 +1,13 @@
+misses 194
+real receiver                      n  194  lifted 10+ 51%  becomes first 31%  mean lift 12.6
+teammates who didn't get it        n 1044  lifted 10+ 27%  becomes first 11%  mean lift 8.2
+  real, had 0-5%                   n   27  lifted 10+ 26%  becomes first 0%  mean lift 5.5
+  other, had 0-5%                  n  638  lifted 10+ 18%  becomes first 3%  mean lift 5.7
+  real, had 5-15%                  n   62  lifted 10+ 45%  becomes first 15%  mean lift 12.2
+  other, had 5-15%                 n  263  lifted 10+ 42%  becomes first 22%  mean lift 12.9
+  real, had 15-30%                 n   76  lifted 10+ 62%  becomes first 46%  mean lift 15.4
+  other, had 15-30%                n  118  lifted 10+ 40%  becomes first 28%  mean lift 11.5
+  real, had 30-100%                n   29  lifted 10+ 55%  becomes first 55%  mean lift 12.6
+  other, had 30-100%               n   25  lifted 10+ 32%  becomes first 28%  mean lift 7.3
+where the marked defender stands { 'marks the receiver': 73, 'in the lane': 23, elsewhere: 2 }
+lead over the next defender, points: median 16  under 5: 6 of 98

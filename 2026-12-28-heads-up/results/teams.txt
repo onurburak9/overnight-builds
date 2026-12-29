@@ -1,0 +1,12 @@
+matches 417 passes 243236 open-play xG a half 0.42
+one standard deviation more than the other side is worth, in open-play expected goals (own minus theirs):
+MAIN first half while level -> second half           n 327  surprise -0.044 [-0.117, +0.029]    forward -0.134 [-0.220, -0.044]*   arrive +0.221 [+0.147, +0.297]*
+  first-half expected goals held equal               n 327  surprise -0.050 [-0.118, +0.021]    forward -0.106 [-0.188, -0.016]*   arrive +0.175 [+0.106, +0.250]*
+  and share of the ball too                          n 327  surprise -0.015 [-0.080, +0.051]    forward -0.022 [-0.104, +0.058]    arrive +0.092 [+0.020, +0.166]*
+  tournaments only                                   n 222  surprise -0.051 [-0.132, +0.033]    forward -0.101 [-0.187, -0.010]*   arrive +0.182 [+0.099, +0.270]*
+  tournaments, first-half xG held equal              n 222  surprise -0.045 [-0.127, +0.041]    forward -0.076 [-0.160, +0.004]    arrive +0.141 [+0.062, +0.225]*
+  all first-half passes, any score                   n 414  surprise -0.050 [-0.115, +0.015]    forward -0.159 [-0.225, -0.096]*   arrive +0.248 [+0.188, +0.309]*
+whole match, cause and effect mixed                  n 417  surprise -0.145 [-0.234, -0.056]*   forward -0.290 [-0.394, -0.190]*   arrive +0.553 [+0.452, +0.652]*
+  same, share of the ball held equal                 n 417  surprise +0.008 [-0.079, +0.097]    forward +0.022 [-0.086, +0.125]    arrive +0.300 [+0.182, +0.424]*
+teams with 5+ matches 44 odd against even matches: {'surprise': np.float64(0.34), 'forward': np.float64(0.73), 'arrive': np.float64(0.59)}
+does level matter? mean by score {-1.0: {'surprise': -0.031, 'forward': 0.042, 'arrive': 0.001}, 0.0: {'surprise': -0.049, 'forward': 0.033, 'arrive': 0.005}, 1.0: {'surprise': -0.048, 'forward': 0.034, 'arrive': 0.022}}

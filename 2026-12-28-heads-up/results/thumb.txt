@@ -1,0 +1,31 @@
+0
+   cues
+   0.476 - then last to be reached
+   0.385 - then clearest lane
+   0.367 - then closest to the way they run
+1
+   cues
+   0.493 the way they are running, within 90 then last to be reached
+   0.491 the way they are running, within 75 then last to be reached
+   0.488 the way they are running, within 60 then last to be reached
+2
+   cues
+   0.494 lane clear by 1 > the way they are running, within 75 then last to be reached
+   0.494 free by 3 > the way they are running, within 90 then last to be reached
+   0.494 free by 2 > the way they are running, within 90 then last to be reached
+3
+   cues
+   0.495 free by 3 > lane clear by 1 > the way they are running, within 60 then last to be reached
+   0.495 lane clear by 1 > free by 3 > the way they are running, within 60 then last to be reached
+   0.495 free by 3 > lane clear by 2 > the way they are running, within 60 then last to be reached
+4
+   cues
+   0.496 free by 3 > lane clear by 1 > the way they are running, within 60 > over 4 yards away then last to be reached
+   0.496 lane clear by 1 > free by 3 > the way they are running, within 60 > over 4 yards away then last to be reached
+   0.495 free by 3 > lane clear by 1 > over 4 yards away > the way they are running, within 60 then last to be reached
+game matches, tested once
+   0 cues 0.485 [0.476, 0.492]
+   1 cues 0.501 [0.494, 0.508]
+   2 cues 0.504 [0.497, 0.511]
+   3 cues 0.500 [0.493, 0.507]
+   4 cues 0.501 [0.494, 0.508]
