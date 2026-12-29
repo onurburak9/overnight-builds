@@ -1,0 +1,8 @@
+distance only                            held-out log loss 0.4452  Brier 0.1377  trees 51
+distance + position                      held-out log loss 0.3321  Brier 0.1022  trees 169
+everything, free                         held-out log loss 0.2715  Brier 0.0869  trees 99
+everything, can't move the wrong way     held-out log loss 0.2780  Brier 0.0887  trees 142
+own_ok    mean actual 0.0084 predicted 0.0099  corr 0.302 trees 164
+opp_ok    mean actual 0.0008 predicted 0.0011  corr 0.042 trees 44
+own_lost  mean actual 0.0049 predicted 0.0046  corr 0.105 trees 111
+opp_lost  mean actual 0.0032 predicted 0.0036  corr 0.114 trees 167

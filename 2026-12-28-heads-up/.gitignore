@@ -1,0 +1,13 @@
+# StatsBomb match data, or tables on named players worked out from it: setup.sh rebuilds these, and they stay out of the repo
+page/moments.json
+page/before.json
+page/teams.json
+page/readers.json
+results/readable_adjusted.csv
+results/forward.txt
+results/shape.txt
+results/payoff.txt
+results/readable_checks.txt
+results/held_players.txt
+# written by node model/made_up.js
+sample/

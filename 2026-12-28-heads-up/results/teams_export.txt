@@ -1,0 +1,18 @@
+327 matches
+surprise  side with more has the better second half 48% [42, 53] of 326; clear half of the gaps 48%; r -0.07
+forward   side with more has the better second half 43% [37, 48] of 326; clear half of the gaps 43%; r -0.20
+arrive    side with more has the better second half 61% [56, 66] of 326; clear half of the gaps 64%; r 0.33
+plain     side with more has the better second half 65% [60, 70] of 326; clear half of the gaps 71%; r 0.43
+n         side with more has the better second half 64% [59, 70] of 325; clear half of the gaps 68%; r 0.42
+x1        side with more has the better second half 60% [54, 65] of 324; clear half of the gaps 62%; r 0.31
+share of the gap that is real: {'surprise': np.float64(0.21), 'forward': np.float64(0.3), 'arrive': np.float64(0.37), 'done': np.float64(0.74)}
+tournaments only: {'surprise': np.float64(0.48), 'forward': np.float64(0.44), 'arrive': np.float64(0.61), 'plain': np.float64(0.6)}
+together: arrive -0.04 [-0.16, +0.08]  plain +0.32 [+0.20, +0.45]
+together: arrive +0.09 [+0.02, +0.17]  n +0.20 [+0.13, +0.28]  x1 +0.11 [+0.03, +0.19]
+together: arrive +0.00 [-0.13, +0.14]  surprise -0.01 [-0.07, +0.07]  forward +0.01 [-0.07, +0.10]  plain +0.15 [-0.04, +0.34]  n +0.13 [+0.03, +0.24]  x1 +0.11 [+0.03, +0.19]
+left-out matches, from n + x1                 explains 19%, right side 66%
+left-out matches, from n + x1 + plain         explains 20%, right side 67%
+left-out matches, from n + x1 + arrive        explains 20%, right side 67%
+left-out matches, from arrive                 explains 10%, right side 61%
+left-out matches, from surprise               explains -0%, right side 52%
+page/teams.json 30 KB

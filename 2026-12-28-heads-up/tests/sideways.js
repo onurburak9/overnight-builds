@@ -1,0 +1,18 @@
+// node tests/sideways.js <folder with node_modules/puppeteer> [screenshot folder]: a phone held sideways, and turned in the middle of a guess
+const http = require("http"), fs = require("fs"), path = require("path"), pp = require(process.argv[2] + "/node_modules/puppeteer"), out = process.argv[3], root = path.join(__dirname, "../page");
+const srv = http.createServer((q, r) => { const f = path.join(root, q.url === "/" ? "index.html" : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": { ".html": "text/html", ".js": "text/javascript", ".json": "application/json" }[path.extname(f)] }); fs.createReadStream(f).pipe(r); }).listen(0);
+let bad = 0; const ok = (n, v) => { if (!v) bad++; console.log(v ? "ok  " : "FAIL", n); }, wait = t => new Promise(r => setTimeout(r, t));
+async function run(b, w, h) {
+  const p = await require("./tap.js")(await b.createBrowserContext()).newPage(), errs = [], size = (w, h) => p.setViewport({ width: w, height: h, hasTouch: true, isMobile: true }); p.on("pageerror", e => errs.push(e.message)); await size(w, h); await p.goto(`http://localhost:${srv.address().port}/`, { waitUntil: "domcontentloaded" }); await p.waitForSelector("#play");
+  const fits = s => p.$eval(s, e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight + 1; }), tap = async i => { const q = await p.$eval(`[data-m="${i}"]`, e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); await p.touchscreen.tap(...q); await wait(450); }, name = `${w}x${h}`;
+  let g = 1, s = 1, d = 1, hid = 1; for (let i = 0; i < 8; i++) {
+    g &= await fits("#pitch") && await fits("#play"); hid &= await p.evaluate(() => { const r = document.getElementById("pitch").getBoundingClientRect(); return [...document.querySelectorAll("[data-m]")].every(e => { const q = e.getBoundingClientRect(); return q.x + q.width / 2 > r.left && q.x + q.width / 2 < r.right && q.y + q.height / 2 > r.top && q.y + q.height / 2 < r.bottom; }); });
+    if (!i && out) await p.screenshot({ path: `${out}/side-${name}-guess.png` });
+    for (let t = 0; t < 2 && !(await p.$("#mv")); t++) { await tap((i + t) % 5); if (t) s &= await fits("#play"); await p.click("#play"); await wait(450); }
+    await p.waitForSelector("#mv"); d &= await fits("#next"); if (i === 1 && out) { await wait(1500); await p.screenshot({ path: `${out}/side-${name}-shown.png` }); } await wait(100); await p.click("#next");
+  }
+  ok(name + " pitch and button on one screen, first guess", g); ok(name + " second guess", s); ok(name + " next button after the answer", d); ok(name + " everyone inside the view", hid); ok(name + " no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await wait(200); if (out) await p.screenshot({ path: `${out}/side-${name}-end.png` });
+  await p.click("#again"); await tap(2); const rows = () => p.evaluate(() => ({ at: document.getElementById("play")?.textContent, w: document.getElementById("pitch").getBoundingClientRect().width })); const a = await rows(); await size(h, w); await wait(400); const c = await rows(); ok(name + " turning upright keeps the pick and fills the width", /Play it there/.test(a.at) && c.at === a.at && Math.abs(c.w - h) < 2); await size(w, h); await wait(400); ok(name + " and back", (await rows()).w === a.w && await fits("#pitch"));
+  ok(name + " no errors " + errs, !errs.length);
+}
+(async () => { const b = await pp.launch({ args: ["--no-sandbox"] }); await Promise.all([run(b, 844, 390), run(b, 667, 375), run(b, 932, 430)]); await b.close(); srv.close(); process.exit(bad ? 1 : 0); })().catch(e => { console.log("FAIL", e); process.exit(1); });
