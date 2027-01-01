@@ -1,0 +1,28 @@
+first sound 0.7 s after the decision, words 0.5 s after the last one; 5812 turns, 648 of them after an address or phone question; 273 with a pause over 2 s inside
+question read from the agent's line (waitfor/questions.py) as in this dataset: address 95%, phone number 99%; read into another line 16 of 5164
+LiveKit defaults                         jumped in  7.0 per 100 (groups 5.4 to 11.7; without pauses over 2 s 3.2)  wait 0.62 s, p90 0.50, over 1.5 s 6%  minus defaults +0.0 [+0.0, +0.0]
+      address 46%; phone number 13%; those answers wait 0.77 s, half under 0.50, over 2.4 s 13%
+min_delay 0.7                            jumped in  5.9 per 100 (groups 4.4 to 9.2; without pauses over 2 s 2.1)  wait 0.81 s, p90 0.70, over 1.5 s 6%  minus defaults -1.1 [-1.5, -0.7]
+      address 42%; phone number 9%; those answers wait 0.94 s, half under 0.70, over 2.4 s 13%
+min_delay 1.0                            jumped in  4.6 per 100 (groups 2.7 to 6.8; without pauses over 2 s 0.8)  wait 1.10 s, p90 1.00, over 1.5 s 7%  minus defaults -2.4 [-3.2, -1.8]
+      address 34%; phone number 5%; those answers wait 1.21 s, half under 1.00, over 2.4 s 13%
+threshold 0.5                            jumped in  4.8 per 100 (groups 3.4 to 9.6; without pauses over 2 s 1.8)  wait 0.90 s, p90 2.50, over 1.5 s 20%  minus defaults -2.2 [-2.7, -1.7]
+      address 30%; phone number 9%; those answers wait 1.15 s, half under 0.50, over 2.4 s 32%
+threshold 0.7                            jumped in  3.8 per 100 (groups 2.4 to 7.6; without pauses over 2 s 1.1)  wait 1.16 s, p90 2.50, over 1.5 s 33%  minus defaults -3.2 [-3.7, -2.5]
+      address 25%; phone number 5%; those answers wait 1.47 s, half under 0.50, over 2.4 s 48%
+4 s after those questions, always        jumped in  3.6 per 100 (groups 2.4 to 6.9; without pauses over 2 s 1.7)  wait 0.99 s, p90 4.00, over 1.5 s 16%  minus defaults -3.4 [-4.0, -2.6]
+      address 9%; phone number 2%; those answers wait 4.05 s, half under 4.00, over 2.4 s 100%
+patience.py with 2.5 s                   jumped in  4.5 per 100 (groups 2.7 to 8.3; without pauses over 2 s 1.7)  wait 0.68 s, p90 0.50, over 1.5 s 9%  minus defaults -2.4 [-3.0, -1.8]
+      address 20%; phone number 4%; those answers wait 1.28 s, half under 0.50, over 2.4 s 39%
+patience.py with 4.0 s                   jumped in  3.7 per 100 (groups 2.5 to 7.0; without pauses over 2 s 1.7)  wait 0.73 s, p90 0.50, over 1.5 s 9%  minus defaults -3.3 [-3.9, -2.6]
+      address 10%; phone number 2%; those answers wait 1.75 s, half under 0.50, over 2.4 s 39%
+patience.py with 2.0 / 4.0 s             jumped in  4.5 per 100 (groups 2.9 to 8.2; without pauses over 2 s 1.7)  wait 0.68 s, p90 0.50, over 1.5 s 9%  minus defaults -2.5 [-3.0, -1.9]
+      address 19%; phone number 3%; those answers wait 1.26 s, half under 0.50, over 2.4 s 14%
+patience.py with 2.5 / 4.0 s (default)   jumped in  4.1 per 100 (groups 2.6 to 7.8; without pauses over 2 s 1.7)  wait 0.69 s, p90 0.50, over 1.5 s 9%  minus defaults -2.9 [-3.4, -2.3]
+      address 15%; phone number 2%; those answers wait 1.38 s, half under 0.50, over 2.4 s 39%
+patience.py with 3.0 / 4.0 s             jumped in  4.0 per 100 (groups 2.6 to 7.5; without pauses over 2 s 1.7)  wait 0.70 s, p90 0.50, over 1.5 s 9%  minus defaults -3.0 [-3.5, -2.3]
+      address 14%; phone number 2%; those answers wait 1.50 s, half under 0.50, over 2.4 s 39%
+patience.py with 4.0 / 6.0 s             jumped in  3.6 per 100 (groups 2.5 to 7.0; without pauses over 2 s 1.7)  wait 0.75 s, p90 0.50, over 1.5 s 9%  minus defaults -3.4 [-3.9, -2.7]
+      address 9%; phone number 2%; those answers wait 1.89 s, half under 0.50, over 2.4 s 39%
+patience.py + threshold 0.5              jumped in  3.0 per 100 (groups 1.9 to 6.2; without pauses over 2 s 1.1)  wait 0.97 s, p90 2.50, over 1.5 s 22%  minus defaults -4.0 [-4.7, -3.3]
+      address 11%; phone number 2%; those answers wait 1.75 s, half under 2.50, over 2.4 s 52%

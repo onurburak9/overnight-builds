@@ -1,0 +1,52 @@
+5812 turns, 55 callers, reply sound 0.7 s after the decision
+
+mean decision delay 0.5 s
+silence only                           cut-ins 10.34 [8.6, 12.1]  delay 0.46 p50 0.46 p90 0.46 over 1.5s  0.0%  dropped 21.9
+what was asked + silence               cut-ins  7.07 [5.4, 8.9]  delay 0.49 p50 0.30 p90 1.00 over 1.5s  8.2%  dropped 20.7
+LiveKit detector                       cut-ins  8.04 [6.8, 9.5]  delay 0.50 p50 0.41 p90 0.41 over 1.5s  5.9%  dropped 14.9
+LiveKit detector, threshold too        cut-ins  8.33 [7.0, 9.7]  delay 0.49 p50 0.41 p90 0.85 over 1.5s  0.1%  dropped 15.3
+LiveKit detector + what was asked      cut-ins  6.68 [5.4, 7.9]  delay 0.50 p50 0.41 p90 1.00 over 1.5s  1.6%  dropped 14.7
+LiveKit detector + shuffled question   cut-ins  7.98 [6.7, 9.5]  delay 0.50 p50 0.41 p90 0.50 over 1.5s  5.0%  dropped 15.4
+smart-turn                             cut-ins  9.98 [8.2, 11.8]  delay 0.48 p50 0.40 p90 0.85 over 1.5s  0.1%  dropped 20.4
+smart-turn + what was asked            cut-ins  7.21 [5.5, 8.8]  delay 0.47 p50 0.30 p90 0.85 over 1.5s  5.1%  dropped 19.8
+   silence only minus LiveKit detector: +2.31 [+1.48, +3.40] cut-ins, -0.034 s
+   what was asked + silence minus LiveKit detector: -0.96 [-2.05, +0.48] cut-ins, -0.009 s
+   LiveKit detector, threshold too minus LiveKit detector: +0.29 [-0.22, +0.79] cut-ins, -0.002 s
+   LiveKit detector + what was asked minus LiveKit detector: -1.36 [-1.84, -0.89] cut-ins, +0.003 s
+   LiveKit detector + shuffled question minus LiveKit detector: -0.05 [-0.26, +0.15] cut-ins, +0.006 s
+   smart-turn minus LiveKit detector: +1.94 [+1.12, +2.84] cut-ins, -0.014 s
+   smart-turn + what was asked minus LiveKit detector: -0.83 [-1.81, +0.40] cut-ins, -0.026 s
+
+mean decision delay 0.8 s
+silence only                           cut-ins  7.45 [6.2, 8.7]  delay 0.79 p50 0.78 p90 0.78 over 1.5s  0.3%  dropped 13.2
+what was asked + silence               cut-ins  4.42 [3.4, 5.6]  delay 0.76 p50 0.30 p90 1.80 over 1.5s 10.2%  dropped 9.7
+LiveKit detector                       cut-ins  6.26 [5.2, 7.4]  delay 0.78 p50 0.70 p90 0.70 over 1.5s  6.1%  dropped 9.4
+LiveKit detector, threshold too        cut-ins  5.71 [4.5, 7.1]  delay 0.78 p50 0.41 p90 1.60 over 1.5s 28.6%  dropped 8.0
+LiveKit detector + what was asked      cut-ins  3.72 [2.8, 4.7]  delay 0.78 p50 0.41 p90 1.80 over 1.5s 11.2%  dropped 7.6
+LiveKit detector + shuffled question   cut-ins  6.21 [5.2, 7.2]  delay 0.78 p50 0.70 p90 1.00 over 1.5s  6.0%  dropped 10.1
+smart-turn                             cut-ins  7.73 [6.4, 9.0]  delay 0.77 p50 0.70 p90 1.04 over 1.5s  0.4%  dropped 13.2
+smart-turn + what was asked            cut-ins  4.23 [3.3, 5.2]  delay 0.78 p50 0.30 p90 1.40 over 1.5s  9.4%  dropped 8.6
+   silence only minus LiveKit detector: +1.19 [+0.38, +2.10] cut-ins, +0.002 s
+   what was asked + silence minus LiveKit detector: -1.84 [-2.69, -0.82] cut-ins, -0.024 s
+   LiveKit detector, threshold too minus LiveKit detector: -0.55 [-0.99, -0.07] cut-ins, -0.007 s
+   LiveKit detector + what was asked minus LiveKit detector: -2.55 [-3.18, -1.81] cut-ins, -0.008 s
+   LiveKit detector + shuffled question minus LiveKit detector: -0.05 [-0.48, +0.32] cut-ins, -0.005 s
+   smart-turn minus LiveKit detector: +1.46 [+0.91, +2.07] cut-ins, -0.016 s
+   smart-turn + what was asked minus LiveKit detector: -2.03 [-2.75, -1.21] cut-ins, -0.001 s
+
+mean decision delay 1.2 s
+silence only                           cut-ins  5.28 [4.3, 6.2]  delay 1.19 p50 1.18 p90 1.18 over 1.5s  1.0%  dropped 7.7
+what was asked + silence               cut-ins  2.62 [1.9, 3.4]  delay 1.18 p50 0.85 p90 3.00 over 1.5s 36.2%  dropped 4.5
+LiveKit detector                       cut-ins  4.25 [3.5, 5.0]  delay 1.17 p50 1.00 p90 1.00 over 1.5s  6.9%  dropped 5.2
+LiveKit detector, threshold too        cut-ins  3.89 [3.0, 5.0]  delay 1.19 p50 0.85 p90 2.50 over 1.5s 25.4%  dropped 4.4
+LiveKit detector + what was asked      cut-ins  2.63 [1.9, 3.4]  delay 1.16 p50 1.00 p90 2.50 over 1.5s 31.7%  dropped 4.1
+LiveKit detector + shuffled question   cut-ins  4.70 [3.8, 5.5]  delay 1.17 p50 1.00 p90 1.60 over 1.5s 10.5%  dropped 6.2
+smart-turn                             cut-ins  4.94 [4.1, 5.8]  delay 1.20 p50 1.00 p90 1.80 over 1.5s 21.9%  dropped 7.1
+smart-turn + what was asked            cut-ins  2.67 [2.0, 3.5]  delay 1.17 p50 0.85 p90 3.00 over 1.5s 30.0%  dropped 4.1
+   silence only minus LiveKit detector: +1.03 [+0.47, +1.68] cut-ins, +0.014 s
+   what was asked + silence minus LiveKit detector: -1.63 [-2.27, -0.88] cut-ins, +0.004 s
+   LiveKit detector, threshold too minus LiveKit detector: -0.36 [-0.90, +0.27] cut-ins, +0.019 s
+   LiveKit detector + what was asked minus LiveKit detector: -1.62 [-2.19, -1.03] cut-ins, -0.015 s
+   LiveKit detector + shuffled question minus LiveKit detector: +0.45 [+0.22, +0.68] cut-ins, -0.001 s
+   smart-turn minus LiveKit detector: +0.69 [+0.31, +1.12] cut-ins, +0.021 s
+   smart-turn + what was asked minus LiveKit detector: -1.58 [-2.18, -0.93] cut-ins, -0.002 s

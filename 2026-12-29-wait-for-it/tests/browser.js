@@ -1,0 +1,23 @@
+// node tests/browser.js PUPPETEER_DIR SITE_DIR SHOTS_DIR : plays a call, taps, moves every control, at three widths, light and dark
+const path = require('path'), http = require('http'), fs = require('fs'), [, , pp, site, shots] = process.argv, puppeteer = require(path.resolve(pp, 'node_modules/puppeteer'));
+const types = { html: 'text/html', js: 'text/javascript', json: 'application/json', mp3: 'audio/mpeg' }; let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(site, q.url === '/' ? 'index.html' : decodeURI(q.url.split('?')[0])); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[f.split('.').pop()] || 'text/plain' }); fs.createReadStream(f).pipe(r); }).listen(0), url = `http://127.0.0.1:${srv.address().port}/`;
+  const b = await puppeteer.launch({ args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] }); fs.mkdirSync(shots, { recursive: true });
+  await Promise.all([[1280, 900, 'light'], [390, 844, 'dark'], [720, 900, 'light'], [360, 740, 'light']].map(async ([w, h, th]) => {
+    const p = await b.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && !/ERR_|Failed to load/.test(m.text()) && errs.push(m.text()));
+    await p.setViewport({ width: w, height: h }); await p.goto(url); await p.evaluate(t => { document.documentElement.dataset.theme = t; }, th); await p.waitForSelector('#dots button'); await p.waitForFunction(() => document.querySelector('#nums b'));
+    const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(await wide() <= 0, `${w}: page wider than the screen`);
+    // call 3 is the short one: tap early, then well after the end
+    const c = await p.evaluate(() => ({ z: C[2].zero, end: C[2].words.at(-1).b, dur: C[2].dur })); await p.evaluate(() => pick(2)); await p.click('#go'); await p.waitForFunction(() => playing, { timeout: 8000 });
+    await p.evaluate(() => { audio.playbackRate = 4; }); await p.waitForFunction(t => audio.currentTime > t, {}, c.end + .4); await p.click('#go'); ok(await p.evaluate(() => tap !== null), `${w}: tap not taken`); await p.waitForFunction(() => over, { timeout: 9000 });
+    const v = await p.$eval('#verdict', e => e.textContent); ok(/You answered/.test(v), `${w}: ${v}`); ok((await p.$$eval('#strip circle', e => e.length)) >= 5, `${w}: marks missing`);
+    await p.screenshot({ path: `${shots}/${w}-call.png` });
+    const early = await p.evaluate(() => { pick(1); tap = C[1].words[0].b + .1; over = true; playing = true; finish(); return document.getElementById('verdict').textContent; }); ok(/jumped in/.test(early), `${w}: early tap said ${early}`);
+    await p.screenshot({ path: `${shots}/${w}-early.png` });
+    const num = () => p.$$eval('#nums b', e => e.map(x => x.textContent).join('|')), a = await num();
+    for (const [id, val] of [['lag', '0.2'], ['lo', '1'], ['hi', '3.5'], ['L', '0'], ['thr', '0.6']]) { const was = await num(); await p.$eval('#' + id, (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, val); ok(was !== await num(), `${w}: ${id} changed nothing`); }
+    ok(await p.$eval('#stop', e => e.disabled), `${w}: stop on with no question`); await p.click('#slow button'); await p.$eval('#hold', e => { e.value = 4; e.dispatchEvent(new Event('input', { bubbles: true })); }); const full = await num(); await p.$eval('#hold', e => { e.value = 2; e.dispatchEvent(new Event('input', { bubbles: true })); }); const h1 = await num(); await p.$eval('#hold2', e => { e.value = 6; e.dispatchEvent(new Event('input', { bubbles: true })); }); ok(h1 !== await num(), `${w}: hold2 changed nothing`); await p.$eval('#hold', e => { e.value = 4; e.dispatchEvent(new Event('input', { bubbles: true })); }); await p.click('#stop'); ok(full !== await num(), `${w}: stop changed nothing`); ok(await p.$$eval('[data-v]', e => e.length === 11 && e.every(x => /^[\d.]+$/.test(x.textContent))), `${w}: numbers missing in the text`); await p.select('#use', 'silence'); ok(await p.$eval('#hiBox', e => e.hidden), `${w}: hi still shown`); await p.select('#use', 'smart'); await p.click('#best'); const best = await num(); await p.click('#def'); ok(await num() === a && best !== a, `${w}: presets`);
+    await p.click('#best'); await p.screenshot({ path: `${shots}/${w}-full.png`, fullPage: true }); ok(await wide() <= 0, `${w}: wider after use`); ok(!errs.length, `${w}: ${errs}`); await p.close();
+  })); await b.close(); srv.close(); console.log(`${n - bad} of ${n} checks pass`); process.exit(bad ? 1 : 0);
+})();

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Overnight 2026-12-29: Wait For It</title>
+<meta name="claude:search" content="An interactive page on when a phone voice agent should start talking. Listen to real recorded calls and tap when you would reply, then see when LiveKit's turn detector and simple rules would have. Move the delays and watch how often callers get cut off. Yellow phone-book look. Also: endpointing, turn detection, turn-taking.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#17150a,#f6f1dc);--soft:light-dark(#5d5a4c,#b9b39b);--line:light-dark(#d9d5c3,#3b3829);--y:light-dark(#ffd21f,#3a3208);--yink:light-dark(#17150a,#fff3b8);--card:light-dark(#fff,#221f12);--blue:light-dark(#1238c8,#8fa8ff);--red:light-dark(#c81e1e,#ff8a7a);--mute:light-dark(#8a8673,#8d8870)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,'Arial Narrow',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:0 auto}
+.y{background:var(--y);color:var(--yink)}
+h1,h2{font-weight:800;font-stretch:80%;line-height:1.05;margin:0 0 .35em;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:19px;margin:0 0 .3em}
+p{max-width:66ch;margin:0 0 1em}.small{font-size:14px;color:var(--soft)}.y .small{color:inherit}
+button,select{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:2px solid currentColor;background:transparent;padding:6px 16px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[disabled]{opacity:.45;cursor:default}a{color:var(--blue)}
+.big{background:#17150a;color:#ffd21f;border-color:#17150a;font-weight:700;font-size:20px;min-height:60px;padding:8px 28px}
+.big.hot{background:var(--red);border-color:var(--red);color:light-dark(#fff,#200)}
+.call{background:var(--card);color:var(--ink);border-radius:10px;padding:clamp(12px,2vw,22px);margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.top{justify-content:space-between;margin-bottom:8px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:currentColor;font-family:inherit}
+.verdict{min-height:3.1em;margin:12px 0 0;font-size:18px;max-width:none}
+.dots{display:flex;flex-wrap:wrap;gap:6px}.dots button{min-width:44px;padding:0}.dots button[aria-current=true]{background:var(--ink);color:var(--card)}
+.lab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}.lab>div{order:-1}}
+label{display:block;font-weight:600;margin:14px 0 2px}label output{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-width:1.5px;padding:4px 12px}.chips button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.tick{border:0;padding:0 0 0 34px;position:relative;text-align:left;min-height:44px}.tick:before{content:'';position:absolute;left:0;top:11px;width:18px;height:18px;border:2px solid currentColor;border-radius:4px}.tick[aria-pressed=true]:after{content:'';position:absolute;left:7px;top:13px;width:8px;height:14px;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 0}@media(max-width:520px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums b{display:block;font-size:34px;font-stretch:80%;line-height:1.1;font-variant-numeric:tabular-nums}.nums span{font-size:14px;color:var(--soft)}
+.asks{display:grid;gap:4px;margin:18px 0}.ask{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 64px;gap:12px;align-items:center;min-height:34px}.bar{height:22px;background:var(--blue);border-radius:0 4px 4px 0;min-width:2px}.ask.long .bar{background:var(--red)}.ask b{text-align:right;font-variant-numeric:tabular-nums}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px;line-height:1.45;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+audio{width:min(100%,460px)}.heard{font-size:20px;line-height:1.4}
+ul{padding-left:1.1em;margin:0 0 1em;max-width:66ch}li{margin-bottom:.4em}
+</style></head><body>
+<section class="band y"><div class="in">
+<h1>When would you start talking?</h1>
+<p>Real people, recorded on the phone. You are the agent. Play the call and tap once when you think it's your turn. Then see when the machines would have spoken.</p>
+<div class="call">
+ <div class="row top"><div class="dots" id="dots"></div><div id="tally" class="small"></div></div>
+ <div id="strip"></div>
+ <p class="small" id="key" hidden>Blue: the reply is heard. Red cross: it is heard while the caller still has more to say. Hollow: the agent began a reply, the caller went on before it was heard, and it was dropped. Machines need another 0.7 s after they decide.</p>
+ <p class="verdict" id="verdict" aria-live="polite">Listen for the end of the caller's answer. The space bar works too.</p>
+ <div class="row"><button class="big" id="go">Play call 1</button><button id="next">Next call</button></div>
+</div></div></section>
+<section class="band"><div class="in"><h2 id="labTitle">Every setting has a price</h2><p>5,812 answers from 55 callers, replayed with each setting. With LiveKit's defaults the agent starts before the caller has finished in <span data-v="dcut"></span> of 100 answers. Holding on while an address or a phone number is half given brings that to <span data-v="bcut"></span>.</p><p>It costs those callers time: their average wait goes from <span data-v="dnum"></span> to <span data-v="bnum"></span> seconds. <span data-v="half"></span>% of them still get their reply as fast as before, and <span data-v="full"></span>% wait 2.5 seconds or more, against <span data-v="dfull"></span>% now.</p>
+<div class="lab"><form id="ctl" onsubmit="return false">
+ <label for="use">What decides</label><select id="use"><option value="livekit">LiveKit's local turn detector</option><option value="smart">Pipecat's smart-turn v3.2</option><option value="silence">Silence only</option></select>
+ <label for="lo">Wait when it sounds finished <output id="loO"></output></label><input id="lo" type="range" min="0.26" max="2" step="0.02">
+ <div id="thrBox"><label for="thr">How sure it must be to call it finished <output id="thrO"></output></label><input id="thr" type="range" min="0.05" max="0.95" step="0.05"></div>
+ <div id="hiBox"><label for="hi">Wait when it sounds unfinished <output id="hiO"></output></label><input id="hi" type="range" min="0.3" max="4" step="0.1"></div>
+ <label id="slowL">Wait longer after asking for</label><div class="chips" id="slow" role="group" aria-labelledby="slowL"></div>
+ <label for="hold">Then, when it sounds finished <output id="holdO"></output></label><input id="hold" type="range" min="0.5" max="4" step="0.1">
+ <div id="hold2Box"><label for="hold2">Then, when it sounds unfinished <output id="hold2O"></output></label><input id="hold2" type="range" min="0.5" max="6" step="0.1"></div>
+ <button type="button" class="tick" id="stop" aria-pressed="false">Only from the first digit until the whole number is heard</button>
+ <label for="lag">Words arrive after <output id="lagO"></output></label><input id="lag" type="range" min="0" max="1" step="0.1">
+ <label for="L">From decision to first sound <output id="LO"></output></label><input id="L" type="range" min="0" max="1.5" step="0.1">
+ <div class="chips" style="margin-top:14px"><button type="button" id="def">LiveKit's defaults</button><button type="button" id="best">Suggested</button></div>
+</form><div><div id="chart"></div><div class="nums" id="nums"></div></div></div></div></section>
+<section class="band y"><div class="in"><h2 id="askTitle">What you just asked decides how long people pause</h2><p>Two answers in three to “what is your address” hold a pause of over a second. All 31 callers who gave five or more addresses paused longer there than in their other answers. With the defaults the agent jumps in early on <span data-v="dadr"></span>% of addresses, with the longer wait on <span data-v="badr"></span>%.</p><div class="asks" id="asks"></div><p class="small">Share of caller turns with a pause of more than a second in the middle, by what the agent had just asked.</p></div></section>
+<section class="band"><div class="in two"><div><h2>It holds with real speech-to-text</h2><p>The longer wait ends when the whole number is heard, so it depends on what the recogniser writes. Three free ones heard the same 648 answers. This is how often the agent still jumped in early on addresses.</p><div class="asks" id="ears"></div><p>The wait costs more than with clean words, 1.5 to 1.6 seconds on average after these questions, because 20 to 27% of the whole numbers are never recognised as whole and then wait their full time.</p></div>
+<div><h2>Ask about double digits</h2><p>“Seven four four three” often comes back as “seven four three”. Half of the numbers in these calls hold such a pair. The two streaming recognisers lost one of the two digits in more than a quarter of those.</p><div class="asks" id="pairs"></div><p class="small">Every digit right, in the 506 answers that held a whole number.</p><p>So when a phone number stops at nine digits, don't call it invalid. Ask “is one of those a double?” With a streaming recogniser a lost double was behind two in three of the answers that stopped one digit short. In one in five the caller had really said too few. <code>one_short()</code> in the folder says when to ask.</p></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Let it hear the whole number</h2><p>LiveKit cuts the audio at every pause for a recogniser that can't stream, and adds the texts up. This caller gives a phone number with five pauses in it.</p>
+<p><audio controls preload="none" src="clips/whole.mp3" aria-label="A caller gives a phone number, 9 seconds"></audio></p>
+<div class="two"><div><h3>Cut at each pause</h3><p class="heard">“It is four. Three two. A” “Five four. Nines breaks.” “Eight, seven.”</p></div><div><h3>The whole answer, sent again at each pause</h3><p class="heard">“It is four three two eight five four nine six eight seven.”</p></div></div>
+<div class="two"><div><p>Same recogniser (Parakeet), same 506 whole numbers: every digit right in 70% when cut and in 89% when it hears everything since the answer began.</p><p>Live in a LiveKit session, 80 answers with a pause in them: <b>70 numbers fully right, against 56</b> when cut (74 against 48 on an earlier draw). The callers wait longer while the recogniser works: on this shared 4-core machine it needed 1.8 seconds each time, and half of them waited 2.8 seconds or more. With a recogniser that needs a quarter of a second, the replay gives an average of 1.2.</p></div><div><pre>ears = WholeAnswer(stt=my_stt, vad=vad)
+session = AgentSession(stt=ears, ...)
+ears.follow(session)</pre><p>This takes the place of LiveKit's StreamAdapter. After a question for an address or a phone number it hands the text over once, when the number is whole or after 3 seconds of silence. LiveKit doesn't end a turn it has no text for, so the longer wait comes with it. Set <code>hold</code> above your recogniser’s slowest answer: what comes later than that arrives as a second piece. It sent 1.2 times as much audio to the recogniser, and would send 3.9 times as much if every pause were sent.</p></div></div></div></section>
+<section class="band y"><div class="in two"><div><h2>What to change</h2><p>Copy the <code>waitfor/</code> folder into your agent. It reads which number the agent just asked for from the agent's own line, or you say so:</p><pre>patience = Patience(session)   # logs only
+
+with patience.asking("address"):
+    address = await GetAddressTask()</pre><p>From the caller's first digit it waits 2.5 seconds if the caller sounds finished and 4 if not, until ten digits or a zip code are in. Then LiveKit's ordinary wait is back, so the agent never answers sooner than with your own settings. “Yes”, “why do you need it?” and every other question are answered as fast as now. Your own delays, a task's delays and what LiveKit's dynamic mode has learned stay as they are.</p><p>Read its log for a few days of calls first. <code>live=True</code> turns it on.</p><p>If you want one setting and no code, ask LiveKit's detector to be surer: a threshold of 0.5 gives 4.8 in 100, but one caller in five then waits over 1.5 seconds, whatever they were asked.</p></div>
+<div><h2>How far to trust it</h2><ul><li>These callers were playing a part and read made-up details from a screen. Real callers may pause less over their own address. Check the size on your own calls with <code>evals/own_calls.py</code>, which runs on your machine.</li><li>More than half of the early starts come from callers who went quiet for over 2 seconds and then went on. Leave those answers out and it is <span data-v="dshort"></span> in 100 with the defaults and <span data-v="bshort"></span> with the longer wait.</li><li>The 2.5 and 4 seconds were picked on these same calls. Tuned on some callers and scored on others, at the same average wait of 0.8 s, knowing what was asked takes LiveKit's detector from 6.3 in 100 to 3.7, and from 5.7 if its threshold is tuned as well.</li><li>It counts US and Canadian phone numbers and US zip codes. Many made-up numbers in these calls start with 0 or 1, which no real one does, so they are never counted as complete here.</li><li>This is LiveKit's local detector. The one in LiveKit's cloud also reads the agent's last line and could not be run here.</li></ul><p class="small">Recordings: <a href="https://github.com/cricketclub/gridspace-stanford-harper-valley">Gridspace-Stanford Harper Valley</a> by Mike Wu, Jonathan Nafziger, Anthony Scodary and Andrew Maas (<a href="https://arxiv.org/abs/2010.13929">paper</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cut and mixed for this page. LiveKit Agents 1.9.7.</p></div></div></section>
+<script src="core.js"></script><script src="app.js"></script></body></html>

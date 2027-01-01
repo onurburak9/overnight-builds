@@ -1,0 +1,509 @@
+# 5:43 AM, the same answers, WholeAnswer alone, final code
+WholeAnswer    every digit right in one turn 65 of 80; right once all turns are put together 69; jumped in early 1; wait after the last word 2.66 s, median 2.59; no turn after the last word 0; audio sent 12 s an answer; one recognition 1.78 s, slowest 4.26
+
+# 4:37 AM, all three side by side, before the sixth review
+80 answers with a pause inside and a whole number, all of them also given whole by the person who typed them
+31 callers
+StreamAdapter  every digit right in one turn 3 of 80; right once all turns are put together 56; jumped in early 26; wait after the last word 0.75 s, median 0.51; no turn after the last word 1; audio sent 10 s an answer; one recognition 0.56 s, slowest 1.91
+with Patience  every digit right in one turn 54 of 80; right once all turns are put together 56; jumped in early 5; wait after the last word 1.55 s, median 1.13; no turn after the last word 0; audio sent 10 s an answer; one recognition 0.56 s, slowest 1.71
+WholeAnswer    every digit right in one turn 65 of 80; right once all turns are put together 70; jumped in early 1; wait after the last word 2.72 s, median 2.80; no turn after the last word 0; audio sent 12 s an answer; one recognition 1.77 s, slowest 4.60
+every digit right, WholeAnswer minus Patience on pieces: +18 per 100 [+5, +33]; only the whole 22, only the pieces 8
+6ddb9a42f8a84a6e:2  59691006
+   pieces ['The address is five nine six First Street. Forest Ranch, California.', 'Nine one zero zero six.']
+   whole  ['The address is 596 First Street, Forest Ranch, California, 91006.']
+94fafe0f64b4492d:1  4328549687
+   pieces ['It is four.', 'Three two. A', 'Five four. Nines breaks.', 'Eight, seven.']
+   whole  ['It is four three two eight five four nine six eight seven.']
+de6e39536c314488:3  45695726
+   pieces ['The address is 456.', 'Sixth First Streak.', 'Harper Valley.', 'California.', 'Nine five seven two six.']
+   whole  ['The address is 456 First Street, Harper Valley, California.', 'Nine five seven two six']
+099f482838ef469e:2  45943236
+   pieces ['The address is four five nine.', 'First Street. Forest Ranch.', 'California.', 'Four three two', 'Three segs.']
+   whole  ['The address is four five nine.', 'First Street, Forest Ranch, California four three two three six']
+c1135c97d74640e9:1  3591480976
+   pieces ['My phone number is', 'One, four, eight.', '0976']
+   whole  ['My phone number is 359-148-0976.']
+6b165841df134b5d:3  40769
+   pieces ['The zip code is four zero seven.', 'Six nine']
+   whole  ['The zip code is four zero seven six nine.']
+0f9b6b19a234407a:4  64747
+   pieces ["Yeah, of course. It's six-four-seven.", 'Four seven.']
+   whole  ["Yeah, of course. It's six four seven four seven."]
+42c90e3299244cc4:1  2628135296
+   pieces ['That my phone number is two six two.', 'Eight one three', 'Five two', 'Nine six.']
+   whole  ['That my phone number is two six two eight one three five two nine six.']
+309e018c05094386:2  92620
+   pieces ['Charm.', 'Um it was nine two six two zero.']
+   whole  ['Charm.', 'Um it was nine two six two zero.']
+9cdd9505f15f46f9:1  9814999643
+   pieces ['My phone number is 981499 Nice. Six, four, three.']
+   whole  ['My phone number is 9814999643.']
+c1c1da0004d74ff2:3  19710873
+   pieces ['The address is One nine seven', 'Main Street.', 'Harper Valley?', 'California', 'One zero.', 'Eight seven three']
+   whole  ['The address is 197 Main Street, Harper Valley?', 'California one zero eight seven three']
+6b165841df134b5d:2  18540769
+   pieces ['The address is one eight five. Main Street. In Harper Valley. Organized.', 'Four zero seven six nine.']
+   whole  ['The address is one eight five Main Street in Harper Valley, Oregon four zero seven six nine.']
+9dca21d153c64450:2  38220550
+   pieces ['The company address is', 'Three eight two Main Street', 'Fewer ranch. California.', 'two zero five five zero']
+   whole  ['The company address is', 'Three eight two Main Street', 'Ford Ranch. California.', 'two zero five five zero']
+e5d7bee3da2648f5:1  3508871777
+   pieces ['Three five zero Eight eight seven', 'One seven seven seven']
+   whole  ['three five zero eight eight seven one seven seven seven']
+29cfc984729c4f4c:3  82420
+   pieces ['Um Eight to four.', 'Two zero.']
+   whole  ['Um', 'Eight two four two zero.']
+ee34f34e93b64a6f:2  07332007
+   pieces ['The address is zero seven three First Street.', 'Harper Valley, Oregon.', 'Three to zero.', 'zero seven']
+   whole  ['The address is zero seven three First Street, Harper Valley, Oregon three two zero zero seven']
+03fccf2cf2254435:2  05418
+   pieces ['zero five four', 'One eight.']
+   whole  ['zero five four one eight']
+636ef6361ef3447d:2  35529097
+   pieces ['Three fifty five First Street.', 'Forest Ranch.', 'California?', '29097.']
+   whole  ['355 First Street Forest Ranch, California 29097.']
+a87b0c9e1a1f4f52:2  03855434
+   pieces ['Zero. Three eight', 'Main Street, Harper Valley, California, five five four three four.']
+   whole  ['Zero three eight Main Street, Harper Valley, California, five five four three four']
+7846f7b9d786467d:2  90661084
+   pieces ['My address. is 906 Main street.', 'Forest Ranch.', 'Oregon', '61084']
+   whole  ['My address is 906 Main Street, Forest Ranch, Oregon, 61084.']
+54c5515662134ea7:4  88894
+   pieces ["Yeah. Yeah, it's eight eight eight", 'Nine four']
+   whole  ["Yeah, it's eight eight eight nine four."]
+a0ad43203a5c40f0:1  80424315
+   pieces ['My dresses', 'Eight oh four.', 'First Street.', 'Harper Valley', 'Oregon.', 'Two for three', 'One five']
+   whole  ['My address is eight oh four First Street']
+4341434d26154ba8:2  39232519
+   pieces ['The address is three nine two Main Street.', 'Bois Ranch Organ.', 'Three two five one nine']
+   whole  ['The address is 392 Main Street, Forest Ranch, Oregon 32519.']
+18f42b7f472c4587:5  23375
+   pieces ['Two', 'Three three seven five']
+   whole  ['Two, three, three, seven, five.']
+3be000b399e54c2e:1  4351971666
+   pieces ['My phone number is', 'Four three five', '197', 'One six.', 'Fix six.']
+   whole  ['My phone number is 435-197-1666.']
+feb80666630a4b94:1  5901481670
+   pieces ['My phone number is. Five nine zero. One. Four, eight. One Six.', 'Seven, zero.']
+   whole  ['My phone number is five nine zero one four eight one six seven zero.']
+b7f850be27384a8c:1  6856499890
+   pieces ['My phone number is...', 'Six eight five', 'Six four nine', 'Nine eight', 'Nine zero.']
+   whole  ['My phone number is 685-649-9890.']
+366ae3b0dd9e4c3e:4  27432669
+   pieces ['The address is two seven four. First st First street Harper Valley. Oregon', 'Three two six six nine']
+   whole  ['The address is 274 First Street, Harper Valley, Oregon 32669.']
+3a0816e7820f4547:3  26131527
+   pieces ['Yes.', 'That is', 'Two six one Main Street.', 'Forest Ranch, California.', 'Three one five two seven']
+   whole  ['Yes.', 'That is two six one Main Street, Forest Ranch, California, three one five two seven.']
+01cefd6f5c044a6f:2  7151390787
+   pieces ['Seven one five', 'One three nine', 'zero seven eight seven']
+   whole  ['seven one five one three nine zero seven eight seven']
+02e41649e7c441fd:2  70023
+   pieces ["Sure, I'm sorry, it's seven. Two", 'Three.']
+   whole  ["Sure, I'm sorry, it's 7, 0, 0, 2, 3."]
+60ca473a9a174c05:2  05770104
+   pieces ['Zero five seven Means street. Forest Runch. California', 'Seven zero one zero four']
+   whole  ['zero five seven main street']
+4bb57b0d1a114b11:1  04659310
+   pieces ["It's 046", 'Main Street.', 'Harper Valley.', 'Oregon?', 'Five nine three one zero.']
+   whole  ["It's 046 Main Street."]
+4c5b2bd7af914753:1  4620842619
+   pieces ['Uh my phone number is four six two. 084 Two six one nine.']
+   whole  ['Uh my phone number is four six two zero eight four two six one nine.']
+7c5d6f0ca8dd4d83:1  46715781
+   pieces ['Four six seven.', 'Part', 'Pepper Valley', 'Are you again And the dip? And One Bye.', 'Seven, eight, one.']
+   whole  ['four six seven third street pepper valley oregon and the dip is one five seven eight one']
+833a5c4ddf524e36:2  33641695
+   pieces ["The address is 336 Main Street That's in Harper Valley.", 'Organ.', 'And the zip code is 416?']
+   whole  ["The address is 336 Main Street. That's in Harper Valley, Oregon. And the zip code is 41695."]
+57fd086178b0442a:3  82741
+   pieces ['Eight two. Seven four', 'One.']
+   whole  ['Eight two seven four one']
+e2c3f7e7cea642d4:1  1002420089
+   pieces ['My address is one hundred and twenty-four First', 'Free.', 'Forest Ranch, California.', 'Two', 'zero zero eight nine']
+   whole  ['My address is 124 First Street Forest Ranch, California.']
+5dcf0d4256e04c2a:3  85531481
+   pieces ["The address is A. Main Street The city is Harper Valley. That's in California in the zip code.", "It's three one four eight one."]
+   whole  ["The address is 855 Main Street. The city is Harper Valley. That's in California. And the zip code is 31481."]
+57fd086178b0442a:2  54582741
+   pieces ['Five four five First Street.', 'Harper Valley, California. H2', 'Seven four one']
+   whole  ['Five four five First Street Harper Valley California eight two seven four one']
+9e5db65a113841d8:2  10159954
+   pieces ['The address is 101. First Street Harper Valley Or again. 59954']
+   whole  ['The address is 101 First Street, Harper Valley, Oregon, 59954.']
+7e4d91035dca43ac:1  09111023
+   pieces ["My address is zero nine one First Street That's in Forest Ranch, California.", 'And the zip is one one zero two three.']
+   whole  ["My address is 091 First Street. That's in Forest Ranch, California and the zip is 11023."]
+07c275cd57b84685:1  8806360492
+   pieces ['My phone number is 880', 'Six three six', 'zero four nine two']
+   whole  ['My phone number is 880-636-0492.']
+97073eb94e004260:1  092215058
+   pieces ['My address is zero nine two.', "First street, that's two words.", 'Forest Ranch.', 'Oregon.', 'One five zero five eight']
+   whole  ["My address is zero nine two First Street, that's two words, Forest Ranch, Oregon, one five zero five eight."]
+a98496363d844726:1  2902312518
+   pieces ['Um my phone number is two nine zero. Two, three, one. To five', 'One A']
+   whole  ['Um my phone number is two nine zero two three one two five one eight.']
+3cf5cb84cab24fb5:1  2753034542
+   pieces ['My phone number is Two seven five Three zero three Forty five.', 'Forty two.']
+   whole  ['My phone number is 275-303-4542.']
+6fd795ddfac1415c:1  92588325
+   pieces ['My address is 925 Main Street.', 'Harper Valley', 'California', '88325.']
+   whole  ['My address is 925 Main Street, Harper Valley, California, 88325.']
+15c21ca0ce024fbe:2  15350900
+   pieces ['The address is 153 Main Street.', 'Harper Valley', 'Oregon.', '50900.']
+   whole  ['The address is 153 Main Street, Harper Valley, Oregon.', '50900.']
+89d9634760d54200:2  7562158284
+   pieces ["Uh-huh. It's seven five six Two one five", 'Eight two eight four.']
+   whole  ["Uh-huh. It's seven five six two one five eight two eight four."]
+806b185628a04abf:3  94032729
+   pieces ['The address is nine four zero. Main Street', 'The city is Forest Ranch.', 'Organ.', 'And the zip is 32729.']
+   whole  ['The address is nine four zero Main Street.']
+f752f5e5b7f34adf:1  30779949
+   pieces ['It is 307 Main Street.', 'Forest Ranch, California.', '79949']
+   whole  ['It is 307 Main Street.']
+f26820c2fd1445bd:1  85562961
+   pieces ['My address is 855 Main Street. Forest Ranch, Oregon.', 'Six two nine six one.']
+   whole  ['My address is 855 Main Street, Forest Ranch, Oregon, 62961.']
+0224c92b64d144d4:1  2454969863
+   pieces ["My phone number is It's two, four, five. Four nine six Nine eight six", 'Three.']
+   whole  ['My phone number is 245-496-9863.']
+f53f80ae25164926:1  9290532089
+   pieces ['Nine two nine', 'Zero five C.', 'Two zero eight nine']
+   whole  ['Nine two nine zero five six two zero eight nine']
+8edb0f2db96e4b74:2  83472017
+   pieces ['The address is eight thirty four Main Street. Forest Rance, Oregon.']
+   whole  ['The address is eight thirty four Main Street, Forest Ranch, Oregon, seven two oh one seven.']
+829c4b00e771411e:2  58759326
+   pieces ['The address is 587 First Street. Forest Ranch. Oregon', 'Five nine three two six.']
+   whole  ['The address is 587 First Street, Forest Ranch, Oregon, 59326.']
+93d34d72300b43f3:1  93647990
+   pieces ['My address is Nine thirty six Main Street', 'Harper Valley, Oregon', 'Four seven nine nine zero.']
+   whole  ['My address is nine thirty six Main Street, Harper Valley, Oregon, four seven nine nine zero.']
+81bdcb567c784595:1  88826006
+   pieces ['My address is 888 Main Street.', 'Forest Ranch, California.', '26006.']
+   whole  ['My address is 888 Main Street, Forest Ranch, California, 26006.']
+c8f689a95a2a4235:1  49525791
+   pieces ['Uh my address is four nine five Main Street. Haber Valley', 'California.', 'And the dip is. Two Two, five', 'Seven, nine, one']
+   whole  ['Uh my address is 495 Main Street, Happer Valley, California and the dip is 25791.']
+853defda4c2f4136:2  68815
+   pieces ["Yes, it's six A A"]
+   whole  ["Yes, it's six eight eight one five."]
+5718f70f22d6431c:1  64096788
+   pieces ['My address is', 'Six forty?', 'Mm', 'Treat.', 'Upper Valley. Oregon. Nine s Six, seven.', 'Eight, eight.']
+   whole  ['My address is 640 Main Street Harper Valley']
+c1f4f57688504916:3  8068066160810
+   pieces ['Eight zero six', 'But my phone number is 806 Six one six']
+   whole  ['806 my phone number is 8066160810.']
+516c951846414484:2  32150556
+   pieces ['Three, two. It to one.', 'First Street.', 'Forest Ranch, Oregon.', 'Five zero five five six.']
+   whole  ['three two one First Street Forest Ranch, Oregon five zero five five six.']
+11b38e8874044684:2  94014308
+   pieces ['Okay, the address is Nine forty', 'Main Street', 'Harper Valley, California', 'One fourth']
+   whole  ['Okay, the address is 940 Main Street, Harper Valley, California, 14308.']
+6de71eda43474a97:1  700909454
+   pieces ['My address is 709 First.', 'Straight.', 'Forest Ranch', 'Oregon.', '09454.']
+   whole  ['My address is 709 First Street, Forest Ranch, Oregon, 09454.']
+a594044b42fc41a7:1  94965644
+   pieces ['My address is 949 Main Street.', 'Harper Valley. Oregon. Nick Pie.', 'Six four four']
+   whole  ['My address is 949 Main Street, Harper Valley, Oregon, 65644.']
+06f5d96bd7e64511:2  8845907443
+   pieces ['Hello. Yes, my phone number? Eight, eight, four. Five nine zero', 'Seven, four, four, three.']
+   whole  ['Yes, my phone number is eight eight four five nine zero seven four four three.']
+e75ecea804264b50:2  29125
+   pieces ['Two nine', 'One two five.']
+   whole  ['Two nine, one two five']
+aa1687a4edfb46c3:1  70997995
+   pieces ['My address is', 'First tree.', 'Harper Valley.', 'Oregon.', 'Nine seven nine', 'Nine five']
+   whole  ['My address is seven zero nine First Street, Harper Valley, Oregon nine seven nine nine five']
+9a9a0911d3f64de4:1  4058776527
+   pieces ['My phone number is... Four zero five Eight seven seven Six five', 'Two seven.']
+   whole  ['My phone number is 405-877-6527.']
+9d73e4ee8fb1425c:1  64405591
+   pieces ['My address is six. Four, four. Main Street Harper Valley', 'Oregon']
+   whole  ['My address is 644 Main Street Harper Valley Oregon 05591.']
+f070581705744ace:1  84811245
+   pieces ['First Street Harper Valley Oregon', 'My zip code is 11245.']
+   whole  ['848, First Street, Harper Valley, Oregon My zip code is 11245.']
+034a32d3b6e4435a:4  07663453
+   pieces ['The address is Zero', 'Seven, six.', 'First Street.', 'Harper Valley California.', 'Six three four', 'Five three.']
+   whole  ['The address is zero seven six First Street, Harper Valley, California, six three four five three.']
+baaf10de0223430c:1  8258452647
+   pieces ['My phone number is Eight 825 Eight, four, five Two six Four is seven.']
+   whole  ['My phone number is 825-845-2647.']
+0c78f55cf0e3449f:2  32097882
+   pieces ['The address is three twenty', 'First Street.', 'For threads.', 'Oregon.', 'Nine seven eight eight two']
+   whole  ['The address is three twenty First Street, Forest Ranch, Oregon nine seven eight eight two.']
+522507a4750d4f5c:1  6563537089
+   pieces ['My phone number is good.', 'Six five six.', '353.', 'Seven zero eight nine']
+   whole  ['My phone number is 656-353-7089.']
+34d4ad8d33c04ca8:2  93229552
+   pieces ['The address is Nine three two', 'First Street.', 'Forest Ranch.', 'California.', 'Two nine five five two']
+   whole  ['The address is nine three two First Street Forest Ranch California two nine five five two']
+6a17abf3451348ca:4  10369
+   pieces ['One zero three', 'Six nine.']
+   whole  ['One zero three six nine']
+beffb3d54798461b:1  31470166
+   pieces ['My address is', 'Three, one, four.', 'First Street. Harper Valley. Oregon.', 'zip code is', 'Seven zero one six six.']
+   whole  ['My address is three one four First Street Harper Valley Oregon. zip code is seven zero one six six']
+9094b6900b204ba0:1  93407938
+   pieces ['My address is Nine thirty four Main Street', 'Forest Ranch, California.', 'zero seven nine three eight']
+   whole  ['My address is 934 Main Street, Forest Ranch, California.']
+
+# 4:55 AM, the same answers, WholeAnswer alone, before the sixth review
+80 answers with a pause inside and a whole number, all of them also given whole by the person who typed them
+31 callers
+WholeAnswer    every digit right in one turn 66 of 80; right once all turns are put together 71; jumped in early 1; wait after the last word 2.66 s, median 2.70; no turn after the last word 0; audio sent 13 s an answer; one recognition 1.63 s, slowest 4.49
+
+# ---- before the fifth review, another draw of 80 answers (20 in common)
+# waitfor/whole.py as it was then, alone (--whole), so with less load on the machine
+80 answers with a pause inside and a whole number, all of them also given whole by the person who typed them
+31 callers
+WholeAnswer    every digit right in one turn 70 of 80; right once all turns are put together 73; jumped in early 4; wait after the last word 2.12 s, median 2.10; no turn after the last word 0; audio sent 13 s an answer; one recognition 1.20 s, slowest 2.74
+
+# all three side by side, with whole.py one revision earlier (before the second reader's fixes)
+80 answers with a pause inside and a whole number, all of them also given whole by the person who typed them
+31 callers
+StreamAdapter  every digit right in one turn 2 of 80; right once all turns are put together 48; jumped in early 18; wait after the last word 0.82 s, median 0.53; no turn after the last word 1; audio sent 10 s an answer; one recognition 0.57 s, slowest 1.92
+with Patience  every digit right in one turn 46 of 80; right once all turns are put together 48; jumped in early 4; wait after the last word 1.82 s, median 1.22; no turn after the last word 0; audio sent 10 s an answer; one recognition 0.62 s, slowest 1.83
+WholeAnswer    every digit right in one turn 70 of 80; right once all turns are put together 74; jumped in early 3; wait after the last word 2.66 s, median 2.59; no turn after the last word 0; audio sent 12 s an answer; one recognition 1.67 s, slowest 4.07
+every digit right, WholeAnswer minus Patience on pieces: +32 per 100 [+18, +48]; only the whole 28, only the pieces 2
+baaf10de0223430c:1  8258452647
+   pieces ['My phone number is Eight 825 Eight, four, five Two six Four is seven.']
+   whole  ['My phone number is 825-845-2647.']
+ebaedc3fce1f4532:2  01043640
+   pieces ['The address is zero one zero. Main Street. Forest Ranch.', 'California.', 'Four three six four zero']
+   whole  ['The address is zero one zero Main Street, Forest Ranch, California four three six four zero.']
+c1135c97d74640e9:1  3591480976
+   pieces ['My phone number is', 'One, four, eight.', '0976']
+   whole  ['My phone number is 359-148-0976.']
+d4345d60df984c3e:1  31300529
+   pieces ["Okay, it's going to be 313.", 'First street.', 'Harper Valley, Oregon.', '00539']
+   whole  ["Okay, it's going to be 313 First Street, Harper Valley, Oregon, 00529."]
+f26820c2fd1445bd:1  85562961
+   pieces ['My address is 855 Main Street. Forest Ranch, Oregon.', 'Six two nine six one.']
+   whole  ['My address is 855 Main Street, Forest Ranch, Oregon, 62961.']
+5789b1eabc284dad:3  82181218
+   pieces ['Yes, it is. This is 821 Main Street. Harper Valley, California.', '81218.']
+   whole  ['Yes, it is 821 Main Street, Harper Valley, California, 81218.']
+5718f70f22d6431c:1  64096788
+   pieces ['My address is', 'Six forty?', 'Mm', 'Treat.', 'Upper Valley. Oregon. Nine s Six, seven.', 'Eight, eight.']
+   whole  ['My address is six hundred forty Main Street Harper Valley Oregon nine six seven eight eight.']
+d4c6c9e8a0dc40c1:1  5264979184
+   pieces ['My phone number is 526. 497', 'Nine one eight four.']
+   whole  ['My phone number is 526-497-9184.']
+c4f7b548283745da:1  7348229401
+   pieces ['734', 'Eight two two', 'Nine four to zero one']
+   whole  ['Seven three four eight two two nine four zero one']
+fb743318c40c4e6f:1  2359727426
+   pieces ['My phone number is two three five Nine seven two', 'Seven four two six']
+   whole  ['My phone number is 235927426.']
+5718f70f22d6431c:2  96788
+   pieces ["It's Nine six seven", 'Eight eight']
+   whole  ["It's nine six seven eight eight."]
+22bbed2fb6f14a78:1  101796773
+   pieces ['One', "No, I'm sorry. Um 017 Her street Harper Valley Oregon Nine six", '773']
+   whole  ["One no, I'm sorry, um 017 First Street, Harper Valley, Oregon, nine six seven seven three"]
+b99375041f8240b5:2  27010001
+   pieces ['The address is 270.', 'First street.', 'Harper Valley Oregon?', 'One zero zero', 'zero one']
+   whole  ['The address is 270 First Street, Harper Valley, Oregon, 10001.']
+8113bf48659d4f74:1  6894334203
+   pieces ['My phone number is', 'Six eight nine Four three three', 'Four two zero three']
+   whole  ['My phone number is 689-433-4203.']
+3c1220d324254192:6  94680967
+   pieces ["It's 946 Main Street", 'Harper Valley, California.', '80967']
+   whole  ["It's 946 Main Street, Harper Valley, California, 80967."]
+2204a853ecf144e4:1  8978152434
+   pieces ['My phone number is eight nine seven. 815', 'Two, four, three, four.']
+   whole  ['My phone number is 897-815-2434.']
+e11c7e2a8fd449b6:1  7076302449
+   pieces ['My phone number is 707. Six three zero Two four four nine']
+   whole  ['My phone number is 707-630-2449.']
+0bc276cb4aa24507:2  79656325
+   pieces ['Seven nine six Main Street. Hapa Valley California', 'And the zip code is five six three three five.']
+   whole  ['seven nine six Main Street Hapa Valley California and the zip code is five six three three five']
+f51ec0c7d714424b:1  44097213
+   pieces ['My address is', 'Four four zero Main Street.', 'Harper Valley, Oregon.', 'Nine seven two one three']
+   whole  ['My address is 440 Main Street, Harper Valley, Oregon 97213.']
+a2f80d5ae9034e56:3  28328
+   pieces ['All right. It is two eight three two.', 'Two eight.']
+   whole  ['All right, it is two eight three two eight.']
+fb980cb8c7694f3f:1  6972504
+   pieces ['My address is 469 First Street. Fourth French. Oregon.', '72504.']
+   whole  ['My address is 469 First Street, Forest Ranch, Oregon, 72504.']
+42c90e3299244cc4:1  2628135296
+   pieces ['That my phone number is two six two. Eight one three Five two', 'Nine six.']
+   whole  ['That my phone number is two six two eight one three five two nine six.']
+06a919ed8b2d47e4:1  5704480374
+   pieces ['Five seven zero Four four eight', 'zero three seven four']
+   whole  ['5704480374']
+d99e1b7b64934550:2  41086540
+   pieces ['Four one zero', 'Main Street.', 'Forest Ranch.', 'Oregon', 'Eight, six, five']
+   whole  ['four one zero main street forest ranch oregon eight six five four zero']
+153ac012507e490e:3  03970
+   pieces ['zero three nine', 'Seven zero.']
+   whole  ['zero three nine seven zero']
+141a91d6758747b7:1  9624145882
+   pieces ['Nine six two Four one four', '5882']
+   whole  ['9624145882.']
+0b41e7d162844d45:1  5070001892
+   pieces ['Yeah. Uh so my phone number is Five to zero seven. zero zero zero One eight nine two. Yeah. Not one.', 'Um']
+   whole  ['Yeah, so my phone number is five zero seven zero zero zero one eight nine two.']
+697be093ab274d32:2  38252711
+   pieces ['My address is', 'Forest Ranch, Oregon.', 'Five two seven one one']
+   whole  ['My address is 382 Main Street, Forest Ranch, Oregon 52711.']
+f668f0034b4f4e97:2  44954
+   pieces ['Yes.', 'Four four nine five']
+   whole  ['Yes, four four nine five four']
+099f482838ef469e:3  43236
+   pieces ['Four three two', 'Three six']
+   whole  ['Four three two three six']
+c0458915afad401d:1  665329416
+   pieces ['My address is 653 Main Street Forest Ranch. California Two nine four one six']
+   whole  ['Six uh my address is six five three Main Street, Forest Ranch, California, two nine four one six.']
+8988d247ab294428:3  57825
+   pieces ['Five seven H two. Five.']
+   whole  ['Five seven eight two five']
+b4ef1ad133ae4cf3:2  53906897
+   pieces ['The address is 539 Main Street Forest Rance, Oregon.', 'zero six eight nine seven']
+   whole  ['The address is 539 Main Street Forest Ranch, Oregon 06897.']
+f4c37b256cc2495a:1  5103592829
+   pieces ['iPhone number is', 'One', 'Three', 'Five Five, nine, Two eight', 'Two nine']
+   whole  ['My phone number is 5103592829.']
+57fd086178b0442a:2  54582741
+   pieces ['Five four five First Street', 'Harper Valley, California. H2', 'Seven four one']
+   whole  ['Five four five First Street Harper Valley California eight two seven four one']
+d7e26ee5723a4bc5:2  96118215
+   pieces ['The address is 961 Main Street', 'Harper Valley, California.', '18215']
+   whole  ['The address is 961 Main Street, Harper Valley, California, 18215.']
+67f9d7ca83914317:1  35520941
+   pieces ['My address is 355 First', 'Street.', 'Forest Ranch Oregon.', '209', 'Four one']
+   whole  ['My address is 355 First Street, Forest Ranch, Oregon.', 'Two zero nine four one']
+7ca9c78c16874c15:1  10119397
+   pieces ['My address is 101 Main Street. Forest Ranch, California. One', 'Three nine seven.', 'Come on,']
+   whole  ['My address is 101 Main Street, Forest Ranch, California 19397.']
+d26dfb6bfcb34356:2  25928
+   pieces ["Absolutely, it's two five Nine"]
+   whole  ["Absolutely. It's 25928."]
+02e41649e7c441fd:2  70023
+   pieces ["Sure, I'm sorry, it's seven. Two", 'Three.']
+   whole  ["Sure, I'm sorry, it's 7, 0, 0, 2, 3."]
+1e5176a3c04742fa:1  7225741878
+   pieces ['My phone number is 722', 'One eight seven eight.']
+   whole  ['My phone number is 722-574-1878.']
+bd8441a13c134ed1:2  71992510
+   pieces ['No problem. It uh Seven one nine', 'First?', 'Fi R F T Street?', 'Forest Ranch. California?', '92510']
+   whole  ["No problem. It's a seven one nine First FIRST Street Forest Ranch, California, nine two five one zero."]
+762a74216bdf4c32:2  64071
+   pieces ['Sixth War Zero', 'Seven one.']
+   whole  ["Okay, it's", '64071.']
+a87b0c9e1a1f4f52:2  03855434
+   pieces ['Zero. Three eight', 'Main Street, Harper Valley, California, five five four three four.']
+   whole  ['zero three eight main street harper valley california five five four three four']
+e79ddd02ccdf4552:1  5508083681
+   pieces ['My phone number is 550.', '808', 'Three, six', 'X81']
+   whole  ['My phone number is 550-808-3681.']
+1d7820e0c2b74e3d:1  2673766783
+   pieces ['My phone number is Two six seven. Three seven six Six seven', 'Eight three']
+   whole  ['My phone number is two six seven three seven six six seven eight three']
+6ddb9a42f8a84a6e:2  59691006
+   pieces ['The address is five nine six First Street. Forest Ranch, California.', 'Nine one zero zero six.']
+   whole  ['The address is 596 First Street, Forest Ranch, California, 91006.']
+853defda4c2f4136:2  68815
+   pieces ["Yes, it's six A A"]
+   whole  ["Yes, it's six eight eight one five."]
+666e447383954cf0:1  8103343072
+   pieces ['My phone number is is 810 Three, three, four.', 'Three zero seven two']
+   whole  ['My phone number is eight one zero three three four three zero seven two.']
+7c36363c76a747fc:2  35009723
+   pieces ['The address is three fifty Main Street. Forest Ranch, Oregon']
+   whole  ['The address is three fifty Main Street, Forest Ranch, Oregon, zero nine seven two three.']
+16fa4dc5c741486e:2  48662305
+   pieces ['For eight feet? Mainstream Treats Harper Bali?', 'California.', 'Six to three zero five']
+   whole  ['four eight six Main Street Harper Valley California six two three zero five']
+ecbc3d17d459474c:2  8427915728
+   pieces ['Eight four two 791 Five seven two eight']
+   whole  ['842-791-5728']
+2f3a96971eb7453f:2  46145507
+   pieces ['The address is four six one Main Street.', 'Harper Valley', 'Oregon.', 'Four five five', 'Zero seven.']
+   whole  ['The address is four six one Main Street.', 'Harper Valley, Oregon.', 'Four five five zero seven.']
+a554d05175f64f1f:2  82343778
+   pieces ['It is 823 Main Street Harper Valley California Four three', 'Seven seven eight.']
+   whole  ['It is 823 Main Street, Harper Valley, California 43778.']
+7c5d6f0ca8dd4d83:1  46715781
+   pieces ['Four six seven. Part', 'Pepper Valley', 'Are you again', 'And the dip? And One Bye.', 'Seven, eight, one.']
+   whole  ['four six seven third street pepper valley oregon and the dip is one five seven eight one']
+9ee1bd479c7c4925:1  2226779460
+   pieces ['My phone number is Two choo choo. Dick Seven seven Nine four']
+   whole  ['My phone number is 2226779460.']
+15fc3e787b204722:4  98621
+   pieces ["Yes, it's", 'Nine eight six', 'Two one.']
+   whole  ["Yes, it's nine eight six two one."]
+06f5d96bd7e64511:1  8845907443
+   pieces ['My phone number is 884', 'Five nine zero', 'Seven four four three']
+   whole  ['My phone number is 884590-7443.']
+01cefd6f5c044a6f:2  7151390787
+   pieces ['Seven one five', 'One three nine', 'zero seven eight seven']
+   whole  ['seven one five one three nine zero seven eight seven']
+6295d98699ba4c80:1  2120723703
+   pieces ["It's 212", 'zero seven two', 'Three seven zero three.']
+   whole  ["It's 2-1-2", '072', 'Three seven zero three.']
+60ca473a9a174c05:2  05770104
+   pieces ['Zero five seven Means street. Forest Runch. California', 'Seven zero one zero four']
+   whole  ['zero five seven main street forest ranch california seven zero one zero four']
+0f9b6b19a234407a:4  64747
+   pieces ["Yeah, of course. It's six-four-seven.", 'Four seven.']
+   whole  ["Yeah, of course. It's six four seven four seven."]
+c1c1da0004d74ff2:3  19710873
+   pieces ['The address is One nine seven', 'Main Street.', 'Harper Valley?', 'California', 'One zero.', 'Eight seven three']
+   whole  ['The address is 197 Main Street, Harper Valley, California 10873.']
+9d73e4ee8fb1425c:1  64405591
+   pieces ['My address is six. Four, four. Main Street Harper Valley', 'Oregon']
+   whole  ['My address is 644 Main Street Harper Valley Oregon 05591.']
+a3980352013548b8:2  83313324
+   pieces ['The address is 833. Main Street', 'Forest.', 'Ranch.', 'California', 'One three three two four']
+   whole  ['The address is eight three three Main Street.', 'Forest Ranch, California.', 'One three three two four']
+aa1687a4edfb46c3:1  70997995
+   pieces ['My address is', 'First tree.', 'Harper Valley.', 'Oregon.', 'Nine seven nine', 'Nine five']
+   whole  ['My address is seven zero nine First Street, Harper Valley, Oregon nine seven nine nine five']
+1aae0815c5674b3b:3  20790
+   pieces ["Yeah, it's It's two zero Seven Nine zeros."]
+   whole  ["Yeah, it's two zero seven nine zeros."]
+ed8a6f3e91ec4b1a:2  24918136
+   pieces ['The address is 249 Main Street Forest Ranch.', 'California.', 'The zip is one eight one three six.']
+   whole  ['The address is 249 Main Street, Forest Ranch, California and the zip is 18136.']
+57fd086178b0442a:3  82741
+   pieces ['Eight two.', 'Seven four', 'One.']
+   whole  ['Eight two seven four one']
+72da2d85ddbd4a4d:1  8080480395
+   pieces ['My phone number is 808.', '048', 'zero three nine five']
+   whole  ['My phone number is 808-048-0395.']
+8cee43b11a144b7d:2  76980968
+   pieces ['The address is seven six nine', 'First Street.', 'Harper Valley', 'Organ.', 'Eight zero nine', 'Six eight.']
+   whole  ['The address is seven six nine First Street, Harper Valley, Oregon eight zero nine six eight']
+1f51347aeabe4f39:4  34036523
+   pieces ['Three forty First Street', 'Harper Valley', 'California', 'Three sexes. Six, five, six.', 'Two, three.']
+   whole  ['Three forty First Street, Harper Valley, California, three six five two three.']
+8335c1916f0f4a52:1  7097605014
+   pieces ['My phone number is seven zero nine.', 'Seven six zero', 'Five zero one four']
+   whole  ['My phone number is seven zero nine seven six zero five zero one four.']
+8baa1955cc7344a9:1  3010208711
+   pieces ['Three zero one Zero two zero.']
+   whole  ['301 0200711']
+a8ac1e4444e34a26:2  21755540
+   pieces ['Um 217', 'Main Street Forest Ranch, California.', 'Bye by five.', 'Five four zero']
+   whole  ['217 Main Street, Forest Branch, California, 55540.']
+34d4ad8d33c04ca8:2  93229552
+   pieces ['The address is Nine three two', 'First Street.', 'Forest Ranch.', 'California.', 'Two nine five five two']
+   whole  ['The address is nine three two First Street Forest Ranch California two nine five five two']
+3a0816e7820f4547:4  31527
+   pieces ['Three one. Five', 'Two seven.']
+   whole  ['Three, one, five, two, seven.']
+6b165841df134b5d:2  18540769
+   pieces ['The address is one eight five. Main Street. In Harper Valley. Organized.', 'Four zero seven six nine.']
+   whole  ['The address is one eight five Main Street in Harper Valley, Oregon four zero seven six nine.']
+29cfc984729c4f4c:2  87282420
+   pieces ['The address is Eight seven two Main Street Harper Valley.', 'California', 'Eight two? Four two', 'Zero.']
+   whole  ['The address is Eight Seven Two Main Street Harper Valley California eight two four two zero']
+03fccf2cf2254435:1  42105418
+   pieces ['My address is four two one.', 'First Street. Harper Valley.', 'California. zero five four', 'Yeah.']
+   whole  ['My address is four two one First Street Harper Valley California zero five four one eight']
