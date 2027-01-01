@@ -1,0 +1,272 @@
+{
+ "tv|off": {
+  "calls": 18,
+  "callers": 12,
+  "turns": 19,
+  "done": 1,
+  "per_call": 0.06,
+  "finished": 0,
+  "extra": 0,
+  "early": 3,
+  "first": 1.33,
+  "took": 22.3,
+  "answered": [
+   5.3,
+   0.0,
+   15.0
+  ],
+  "room": [
+   289.2,
+   235.7,
+   363.5
+  ],
+  "lost": [
+   23.4,
+   14.2,
+   31.6
+  ]
+ },
+ "tv|own": {
+  "calls": 18,
+  "callers": 12,
+  "turns": 27,
+  "done": 11,
+  "per_call": 0.61,
+  "finished": 0,
+  "extra": 1,
+  "early": 1,
+  "first": 2.34,
+  "took": 9.2,
+  "answered": [
+   40.7,
+   22.7,
+   58.1
+  ],
+  "room": [
+   564.7,
+   419.1,
+   754.0
+  ],
+  "lost": [
+   16.3,
+   9.7,
+   23.6
+  ]
+ },
+ "tv|gate": {
+  "calls": 18,
+  "callers": 12,
+  "turns": 74,
+  "done": 69,
+  "per_call": 3.83,
+  "finished": 9,
+  "extra": 8,
+  "early": 8,
+  "first": 1.76,
+  "took": 5.4,
+  "answered": [
+   93.2,
+   89.2,
+   97.3
+  ],
+  "room": [
+   106.8,
+   83.1,
+   131.7
+  ],
+  "lost": [
+   31.0,
+   20.0,
+   42.9
+  ]
+ },
+ "tv|gate,turn=1": {
+  "calls": 18,
+  "callers": 12,
+  "turns": 74,
+  "done": 72,
+  "per_call": 4.0,
+  "finished": 10,
+  "extra": 4,
+  "early": 9,
+  "first": 1.72,
+  "took": 5.2,
+  "answered": [
+   97.3,
+   93.4,
+   100.0
+  ],
+  "room": [
+   45.7,
+   32.5,
+   59.6
+  ],
+  "lost": [
+   42.6,
+   27.0,
+   56.7
+  ]
+ },
+ "person|off": {
+  "calls": 12,
+  "callers": 10,
+  "turns": 37,
+  "done": 32,
+  "per_call": 2.67,
+  "finished": 2,
+  "extra": 0,
+  "early": 4,
+  "first": 1.92,
+  "took": 8.2,
+  "answered": [
+   86.5,
+   77.3,
+   96.8
+  ],
+  "room": [
+   77.7,
+   53.4,
+   107.1
+  ],
+  "lost": [
+   9.0,
+   3.8,
+   17.1
+  ]
+ },
+ "person|gate": {
+  "calls": 12,
+  "callers": 10,
+  "turns": 44,
+  "done": 41,
+  "per_call": 3.42,
+  "finished": 5,
+  "extra": 3,
+  "early": 5,
+  "first": 2.0,
+  "took": 6.0,
+  "answered": [
+   93.2,
+   85.7,
+   100.0
+  ],
+  "room": [
+   77.7,
+   47.3,
+   113.7
+  ],
+  "lost": [
+   8.9,
+   6.1,
+   12.1
+  ]
+ },
+ "noise|off": {
+  "calls": 12,
+  "callers": 10,
+  "turns": 44,
+  "done": 42,
+  "per_call": 3.5,
+  "finished": 7,
+  "extra": 0,
+  "early": 5,
+  "first": 1.85,
+  "took": 5.5,
+  "answered": [
+   95.5,
+   86.5,
+   100.0
+  ],
+  "room": [
+   22.2,
+   14.5,
+   32.0
+  ],
+  "lost": [
+   21.6,
+   12.1,
+   40.2
+  ]
+ },
+ "noise|gate": {
+  "calls": 12,
+  "callers": 10,
+  "turns": 45,
+  "done": 42,
+  "per_call": 3.5,
+  "finished": 7,
+  "extra": 0,
+  "early": 4,
+  "first": 1.97,
+  "took": 5.3,
+  "answered": [
+   93.3,
+   84.8,
+   100.0
+  ],
+  "room": [
+   17.6,
+   14.2,
+   20.9
+  ],
+  "lost": [
+   21.3,
+   11.8,
+   39.9
+  ]
+ },
+ "clean|off": {
+  "calls": 12,
+  "callers": 10,
+  "turns": 46,
+  "done": 45,
+  "per_call": 3.75,
+  "finished": 8,
+  "extra": 0,
+  "early": 4,
+  "first": 1.94,
+  "took": 5.4,
+  "answered": [
+   97.8,
+   91.2,
+   100.0
+  ],
+  "room": [
+   9.7,
+   7.1,
+   12.9
+  ],
+  "lost": [
+   7.7,
+   4.9,
+   11.6
+  ]
+ },
+ "clean|gate": {
+  "calls": 12,
+  "callers": 10,
+  "turns": 46,
+  "done": 45,
+  "per_call": 3.75,
+  "finished": 8,
+  "extra": 0,
+  "early": 3,
+  "first": 1.89,
+  "took": 5.4,
+  "answered": [
+   97.8,
+   91.2,
+   100.0
+  ],
+  "room": [
+   11.4,
+   7.3,
+   17.4
+  ],
+  "lost": [
+   8.9,
+   4.7,
+   14.9
+  ]
+ }
+}

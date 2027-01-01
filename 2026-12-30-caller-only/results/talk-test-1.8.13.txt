@@ -1,0 +1,10 @@
+tv     LiveKit as it comes         18 calls, 0 of 18 answered = 0% (0 to 0), 0.0 a call, 0 calls finished | first sound after 2.84 s, answer over after 0.0 s | begun too early 1, nobody asked 0 | words: room +244%, lost 21%
+tv     The best LiveKit settings tried 18 calls, 6 of 23 answered = 26% (6 to 45), 0.33 a call, 0 calls finished | first sound after 2.66 s, answer over after 16.7 s | begun too early 0, nobody asked 0 | words: room +474%, lost 17%
+tv     With the add-on             18 calls, 59 of 60 answered = 98% (95 to 100), 3.28 a call, 5 calls finished | first sound after 2.95 s, answer over after 6.9 s | begun too early 2, nobody asked 4 | words: room +107%, lost 39%
+clean  LiveKit as it comes         12 calls, 46 of 46 answered = 100% (100 to 100), 3.83 a call, 8 calls finished | first sound after 1.91 s, answer over after 5.4 s | begun too early 4, nobody asked 0 | words: room +10%, lost 8%
+clean  With the add-on             12 calls, 45 of 46 answered = 98% (91 to 100), 3.75 a call, 8 calls finished | first sound after 2.01 s, answer over after 5.5 s | begun too early 3, nobody asked 0 | words: room +13%, lost 10%
+clean  gate,agc=1                      12 calls | 45 of 46 answered, said again 4 | nobody asked 0, begun too early 3 | words of 100: room +13, lost 10 | calls finished 8
+clean  off,agc=1                       12 calls | 46 of 46 answered, said again 4 | nobody asked 0, begun too early 4 | words of 100: room +10, lost 8 | calls finished 8
+tv     gate,agc=1                      18 calls | 59 of 60 answered, said again 11 | nobody asked 4, begun too early 2 | words of 100: room +107, lost 39 | calls finished 5
+tv     off,agc=1                       18 calls | 0 of 18 answered, said again 36 | nobody asked 0, begun too early 1 | words of 100: room +244, lost 21 | calls finished 0
+tv     own,agc=1                       18 calls | 6 of 23 answered, said again 10 | nobody asked 0, begun too early 0 | words of 100: room +474, lost 17 | calls finished 0

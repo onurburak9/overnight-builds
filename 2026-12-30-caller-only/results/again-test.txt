@@ -1,0 +1,12 @@
+== the add-on (final code)
+clean  gate,agc=1                      12 calls | 45 of 47 answered, said again 4 | nobody asked 0, begun too early 4 | words of 100: room +10, lost 10 | calls finished 8
+noise  gate,agc=1                      12 calls | 43 of 45 answered, said again 7 | nobody asked 0, begun too early 3 | words of 100: room +14, lost 20 | calls finished 7
+person gate,agc=1                      12 calls | 41 of 45 answered, said again 1 | nobody asked 0, begun too early 4 | words of 100: room +66, lost 12 | calls finished 5
+tv     gate,agc=1                      18 calls | 61 of 66 answered, said again 15 | nobody asked 2, begun too early 4 | words of 100: room +111, lost 36 | calls finished 7
+== hush(turn='end')
+clean  gate,agc=1                      12 calls | 48 of 49 answered, said again 1 | nobody asked 0, begun too early 4 | words of 100: room +11, lost 9 | calls finished 8
+noise  gate,agc=1                      12 calls | 43 of 45 answered, said again 6 | nobody asked 0, begun too early 5 | words of 100: room +12, lost 23 | calls finished 7
+person gate,agc=1                      12 calls | 41 of 45 answered, said again 0 | nobody asked 0, begun too early 5 | words of 100: room +61, lost 13 | calls finished 5
+tv     gate,agc=1                      18 calls | 67 of 70 answered, said again 7 | nobody asked 2, begun too early 4 | words of 100: room +80, lost 43 | calls finished 9
+== the code of the run before, same evening, TV only
+tv     gate,agc=1                      18 calls | 56 of 63 answered, said again 11 | nobody asked 5, begun too early 2 | words of 100: room +115, lost 33 | calls finished 5

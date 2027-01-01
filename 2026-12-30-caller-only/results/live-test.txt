@@ -1,0 +1,9 @@
+in  gate off live   59 free: silent 89% late 78% stopped 19% | 60 interruptions: kept 13% | 53 calls, same outcome 116 of 119
+in  gate off replay 59 free: silent 91% late 81% stopped 15% | 60 interruptions: kept 15% | 53 calls, same outcome 116 of 119
+in  gate on  live   59 free: silent 7% late 19% stopped 7% | 60 interruptions: kept 57% | 53 calls, same outcome 110 of 119
+in  gate on  replay 59 free: silent 8% late 17% stopped 8% | 60 interruptions: kept 53% | 53 calls, same outcome 110 of 119
+out gate off live   59 free: silent 94% late 78% stopped 20% | 60 interruptions: kept 5% | 53 calls, same outcome 117 of 119
+out gate off replay 59 free: silent 95% late 81% stopped 17% | 60 interruptions: kept 5% | 53 calls, same outcome 117 of 119
+out gate on  live   59 free: silent 16% late 22% stopped 27% | 60 interruptions: kept 62% | 53 calls, same outcome 103 of 119
+out gate on  replay 59 free: silent 15% late 20% stopped 24% | 60 interruptions: kept 65% | 53 calls, same outcome 103 of 119
+same outcome in all 446 of 476 (94%)

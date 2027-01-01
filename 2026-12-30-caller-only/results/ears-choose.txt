@@ -1,0 +1,7 @@
+Real sessions with a real streaming recogniser (Kroko) in place of one that writes nothing. choose split, first 12 TV calls, calls made. EXTRA=... python evals/whole.py ... choose tv 0 12 out on|off
+LiveKit as it comes  (ears=1)          15 free: silent 96% late 80% stopped 20%; 9 interruptions: kept 11%
+gate, hush           (ears=1)          15 free: silent 44% late 20% stopped 80%; 9 interruptions: kept 44%
+gate, hush, min_words 3 (ears=1,minw=3) 15 free: silent 47% late 13% stopped 80%; 9 interruptions: kept 33%
+gate, hush strict    (ears=1,much=99)    live   15 free sentences: silent 51% late 20% stopped 87%; 9 interruptions: kept 44%
+same calls, recogniser that writes nothing: gate, replay: silent 14% stopped 13% kept 67%
+gate, hush, words finished while the agent speaks or waits are dropped (ears=1,late=1)  live   15 free sentences: silent 39% late 20% stopped 40%; 9 interruptions: kept 56%

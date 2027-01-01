@@ -1,0 +1,20 @@
+Callers of the split 'tune': used once to set the loudness rule (replay), never for the rules on words. LiveKit Agents 1.9.7, final code, run once, nothing changed after.
+tv     LiveKit as it comes         18 calls, 1 of 18 answered = 6% (0 to 19), 0.06 a call, 0 calls finished | first sound after 1.59 s, answer over after 36.4 s | begun too early 0, nobody asked 0 | words: room +250%, lost 25%
+tv     With the add-on             18 calls, 60 of 65 answered = 92% (86 to 98), 3.33 a call, 8 calls finished | first sound after 2.31 s, answer over after 5.6 s | begun too early 7, nobody asked 2 | words: room +98%, lost 29%
+person LiveKit as it comes         12 calls, 42 of 44 answered = 96% (88 to 100), 3.5 a call, 7 calls finished | first sound after 2.16 s, answer over after 5.7 s | begun too early 0, nobody asked 0 | words: room +61%, lost 11%
+person With the add-on             12 calls, 44 of 45 answered = 98% (91 to 100), 3.67 a call, 7 calls finished | first sound after 2.14 s, answer over after 5.6 s | begun too early 0, nobody asked 3 | words: room +48%, lost 11%
+noise  LiveKit as it comes         12 calls, 34 of 38 answered = 90% (75 to 98), 2.83 a call, 5 calls finished | first sound after 2.13 s, answer over after 5.5 s | begun too early 0, nobody asked 0 | words: room +88%, lost 20%
+noise  With the add-on             12 calls, 46 of 46 answered = 100% (100 to 100), 3.83 a call, 9 calls finished | first sound after 1.88 s, answer over after 5.2 s | begun too early 1, nobody asked 0 | words: room +28%, lost 21%
+noise  gate,agc=1                      12 calls | 46 of 46 answered, said again 2 | nobody asked 0, begun too early 1 | words of 100: room +28, lost 21 | calls finished 9
+noise  off,agc=1                       12 calls | 34 of 38 answered, said again 9 | nobody asked 0, begun too early 0 | words of 100: room +88, lost 20 | calls finished 5
+person gate,agc=1                      12 calls | 44 of 45 answered, said again 2 | nobody asked 3, begun too early 0 | words of 100: room +48, lost 11 | calls finished 7
+person off,agc=1                       12 calls | 42 of 44 answered, said again 3 | nobody asked 0, begun too early 0 | words of 100: room +61, lost 11 | calls finished 7
+tv     gate,agc=1                      18 calls | 60 of 65 answered, said again 11 | nobody asked 2, begun too early 7 | words of 100: room +98, lost 29 | calls finished 8
+tv     off,agc=1                       18 calls | 1 of 18 answered, said again 28 | nobody asked 0, begun too early 0 | words of 100: room +250, lost 25 | calls finished 0
+== the caller's own lines thrown away (ignored.py)
+143ac52cace341f6-tv answered later | thrown away: I'd like to run | said: Hi, my name is Elizabeth Johnson. I would like to reset my password
+31f7d3d1e99c4891-tv answered later | thrown away: my account | said: from my savings account to my checking
+3545843114114bae-tv answered later | thrown away: I would like to transfer money to | said: Hi, my name is Mary Williams. I would like to transfer money between my accounts
+3545843114114bae-tv answered later | thrown away: my account | said: from my checking account to my savings account
+211ed7b0c4534f16-tv answered later | thrown away: I needed. Thanks a million. | said: Nope, that's all I needed. Thanks a million
+42 calls, 5 of the caller's own lines thrown away in 4 calls, 0 things never answered

@@ -1,0 +1,5 @@
+choose out outbound | free: sentences in which the room's words were written down, of those the caller left alone; caller: interruptions in which any word was heard; %
+kroko    tv      n 31/33 raw free 100 caller  97 | m4 free  68 caller  70
+kroko    person  n 32/32 raw free  34 caller 100 | m4 free  25 caller  97
+kroko    noise   n 30/34 raw free  17 caller  91 | m4 free  10 caller  82
+kroko    clean   n 33/31 raw free   0 caller  97 | m4 free   0 caller  97

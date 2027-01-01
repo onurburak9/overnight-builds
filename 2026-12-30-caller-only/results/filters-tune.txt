@@ -1,0 +1,22 @@
+agc-mix        clean   sentences   60 stopped for nothing   0.0%  interruptions 49 kept 100.0% (short 100% of 1) delay 0.5449999999999982  by level 
+agc-mix        tv      sentences   59 stopped for nothing  93.2%  interruptions 50 kept  24.0% (short 25% of 4) delay 0.507499999999999  by level [83, 94, 89, 100, 100]
+agc-mix        person  sentences   60 stopped for nothing  31.7%  interruptions 49 kept  81.6% (short 100% of 1) delay 0.5374999999999961  by level [31, 33, 40, 18, 38]
+agc-mix        noise   sentences   56 stopped for nothing  12.5%  interruptions 53 kept  84.9% (short 100% of 2) delay 0.5760000000000005  by level [18, 12, 25, 0, 12]
+gtcrn-mix      tv      sentences   59 stopped for nothing  93.2%  interruptions 50 kept  24.0% (short 25% of 4) delay 0.5095000000000001  by level [83, 94, 89, 100, 100]
+gtcrn-mix      person  sentences   60 stopped for nothing  33.3%  interruptions 49 kept  85.7% (short 100% of 1) delay 0.5374999999999961  by level [31, 39, 40, 18, 38]
+gtcrn-mix      noise   sentences   56 stopped for nothing  19.6%  interruptions 53 kept  84.9% (short 50% of 2) delay 0.5670000000000002  by level [9, 25, 33, 18, 12]
+off-clean      clean   sentences   60 stopped for nothing   0.0%  interruptions 49 kept 100.0% (short 100% of 1) delay 0.5449999999999982  by level 
+off-clean      tv      sentences   59 stopped for nothing   0.0%  interruptions 50 kept 100.0% (short 100% of 4) delay 0.5425000000000009  by level [0, 0, 0, 0, 0]
+off-clean      person  sentences   60 stopped for nothing   0.0%  interruptions 49 kept 100.0% (short 100% of 1) delay 0.5460000000000003  by level [0, 0, 0, 0, 0]
+off-clean      noise   sentences   56 stopped for nothing   0.0%  interruptions 53 kept 100.0% (short 100% of 2) delay 0.5440000000000005  by level [0, 0, 0, 0, 0]
+off-mix        clean   sentences   60 stopped for nothing   0.0%  interruptions 49 kept 100.0% (short 100% of 1) delay 0.5449999999999982  by level 
+off-mix        tv      sentences   59 stopped for nothing  93.2%  interruptions 50 kept  24.0% (short 25% of 4) delay 0.4990000000000001  by level [83, 94, 89, 100, 100]
+off-mix        person  sentences   60 stopped for nothing  28.3%  interruptions 49 kept  85.7% (short 100% of 1) delay 0.5454999999999992  by level [31, 33, 40, 18, 12]
+off-mix        noise   sentences   56 stopped for nothing  14.3%  interruptions 53 kept  90.6% (short 100% of 2) delay 0.5799999999999992  by level [18, 12, 25, 6, 12]
+rnnoise-mix    tv      sentences   58 stopped for nothing  81.0%  interruptions 49 kept  24.5% (short 0% of 4) delay 0.5355000000000003  by level [82, 88, 89, 100, 40]
+rnnoise-mix    person  sentences   57 stopped for nothing  12.3%  interruptions 46 kept  89.1% (short 100% of 1) delay 0.5720000000000001  by level [8, 19, 30, 0, 0]
+rnnoise-mix    noise   sentences   53 stopped for nothing  17.0%  interruptions 50 kept  84.0% (short 100% of 2) delay 0.5810000000000006  by level [18, 25, 27, 13, 0]
+webrtc-mix     clean   sentences   60 stopped for nothing   0.0%  interruptions 49 kept 100.0% (short 100% of 1) delay 0.548  by level 
+webrtc-mix     tv      sentences   59 stopped for nothing  93.2%  interruptions 50 kept  24.0% (short 25% of 4) delay 0.4990000000000001  by level [83, 94, 89, 100, 100]
+webrtc-mix     person  sentences   60 stopped for nothing  30.0%  interruptions 49 kept  85.7% (short 100% of 1) delay 0.5479999999999974  by level [31, 39, 40, 18, 12]
+webrtc-mix     noise   sentences   56 stopped for nothing  14.3%  interruptions 53 kept  84.9% (short 100% of 2) delay 0.580000000000001  by level [18, 12, 33, 0, 12]

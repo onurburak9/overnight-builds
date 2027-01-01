@@ -1,0 +1,31 @@
+36 scenes
+parakeet clean               off       words  261  errors   3.1  lost  0.0 changed  2.3 added  0.8
+parakeet clean               webrtc    words  261  errors   3.4  lost  0.4 changed  2.7 added  0.4
+parakeet clean               gtcrn     words  261  errors   3.1  lost  0.4 changed  1.9 added  0.8
+parakeet noise               off       words  261  errors  21.5  lost  8.0 changed 11.9 added  1.5
+parakeet noise               webrtc    words  261  errors  21.5  lost  6.1 changed 11.1 added  4.2
+parakeet noise               gtcrn     words  261  errors  28.7  lost  8.0 changed 18.8 added  1.9
+parakeet person              off       words  261  errors  12.3  lost  9.2 changed  1.9 added  1.1
+parakeet person              webrtc    words  261  errors  11.1  lost  3.1 changed  7.3 added  0.8
+parakeet person              gtcrn     words  261  errors  11.5  lost  3.4 changed  6.9 added  1.1
+parakeet tv     (0, 6)       off       words  123  errors  32.5  lost  8.1 changed 20.3 added  4.1
+parakeet tv     (0, 6)       webrtc    words  123  errors  39.0  lost 10.6 changed 22.0 added  6.5
+parakeet tv     (0, 6)       gtcrn     words  123  errors  48.8  lost 18.7 changed 22.0 added  8.1
+parakeet tv     (12, 18, 24) off       words  138  errors   6.5  lost  2.2 changed  2.2 added  2.2
+parakeet tv     (12, 18, 24) webrtc    words  138  errors  10.1  lost  4.3 changed  4.3 added  1.4
+parakeet tv     (12, 18, 24) gtcrn     words  138  errors  17.4  lost  5.1 changed  7.2 added  5.1
+kroko    clean               off       words  261  errors  15.7  lost  9.6 changed  5.7 added  0.4
+kroko    clean               webrtc    words  261  errors  15.7  lost  9.6 changed  5.7 added  0.4
+kroko    clean               gtcrn     words  261  errors  16.5  lost 10.0 changed  6.1 added  0.4
+kroko    noise               off       words  261  errors  25.7  lost 11.9 changed 12.3 added  1.5
+kroko    noise               webrtc    words  261  errors  25.7  lost 12.6 changed 11.5 added  1.5
+kroko    noise               gtcrn     words  261  errors  37.5  lost 21.5 changed 14.9 added  1.1
+kroko    person              off       words  261  errors  21.1  lost 11.5 changed  8.4 added  1.1
+kroko    person              webrtc    words  261  errors  21.8  lost 11.5 changed  9.6 added  0.8
+kroko    person              gtcrn     words  261  errors  21.8  lost 11.9 changed  8.8 added  1.1
+kroko    tv     (0, 6)       off       words  123  errors  43.1  lost 22.8 changed 14.6 added  5.7
+kroko    tv     (0, 6)       webrtc    words  123  errors  44.7  lost 26.8 changed 13.8 added  4.1
+kroko    tv     (0, 6)       gtcrn     words  123  errors  52.0  lost 26.8 changed 17.9 added  7.3
+kroko    tv     (12, 18, 24) off       words  138  errors  18.8  lost  8.7 changed  9.4 added  0.7
+kroko    tv     (12, 18, 24) webrtc    words  138  errors  19.6  lost  9.4 changed  9.4 added  0.7
+kroko    tv     (12, 18, 24) gtcrn     words  138  errors  26.1  lost 10.9 changed 13.0 added  2.2
