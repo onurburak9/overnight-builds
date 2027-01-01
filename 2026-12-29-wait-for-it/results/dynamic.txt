@@ -1,0 +1,5 @@
+LiveKit detector, fixed 0.3/2.5                cut   7.7  wasted  14.5  delay mean 0.53 p50 0.41 p90 0.41 >1.5s  5.9%
+LiveKit detector, dynamic 0.3/2.5              cut   7.4  wasted  13.8  delay mean 0.57 p50 0.41 p90 0.69 >1.5s  6.0%
+LiveKit detector, fixed 0.44/2.5 (same mean)   cut   7.4  wasted  13.5  delay mean 0.57 p50 0.44 p90 0.44 >1.5s  6.0%
+dynamic minus fixed at the same mean wait 0.02 [-0.09  0.14]
+learned wait: median 0.34, 90% 0.58

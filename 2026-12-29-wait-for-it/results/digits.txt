@@ -1,0 +1,27 @@
+506 whole numbers; 241 have the same digit twice in a row somewhere
+the dataset's recogniser   every digit right: 77% with a pair, 81% without (difference 4 [-4, 12])
+   with a pair: one of a pair 5%, short 15%, long 2%, wrong digit 1%
+   without:     one of a pair 0%, short 14%, long 3%, wrong digit 1%
+kroko                      every digit right: 61% with a pair, 87% without (difference 26 [19, 34])
+   with a pair: one of a pair 28%, short 8%, long 3%, wrong digit 0%
+   without:     one of a pair 1%, short 8%, long 2%, wrong digit 3%
+nemotron                   every digit right: 53% with a pair, 78% without (difference 26 [16, 35])
+   with a pair: one of a pair 26%, short 17%, long 3%, wrong digit 1%
+   without:     one of a pair 1%, short 14%, long 6%, wrong digit 0%
+parakeet-grow              every digit right: 87% with a pair, 91% without (difference 3 [-2, 9])
+   with a pair: one of a pair 5%, short 5%, long 2%, wrong digit 1%
+   without:     one of a pair 0%, short 6%, long 2%, wrong digit 2%
+parakeet                   every digit right: 68% with a pair, 71% without (difference 4 [-4, 11])
+   with a pair: one of a pair 4%, short 25%, long 3%, wrong digit 0%
+   without:     one of a pair 1%, short 24%, long 3%, wrong digit 2%
+the dataset's recogniser   exactly one digit short: 46 answers, 9 of them lost one of a pair
+kroko                      exactly one digit short: 80 answers, 61 of them lost one of a pair
+nemotron                   exactly one digit short: 77 answers, 60 of them lost one of a pair
+parakeet-grow              exactly one digit short: 24 answers, 11 of them lost one of a pair
+parakeet                   exactly one digit short: 57 answers, 11 of them lost one of a pair
+two recognisers on the same answer:
+   kroko + nemotron: write the same digits 56% of the time, then right 93.3%; the same and a whole number 52%, then right 98.1% (5 wrong)
+   kroko + parakeet-grow: write the same digits 70% of the time, then right 97.2%; the same and a whole number 66%, then right 99.1% (3 wrong)
+   kroko + parakeet: write the same digits 58% of the time, then right 96.2%; the same and a whole number 55%, then right 98.6% (4 wrong)
+   nemotron + parakeet-grow: write the same digits 65% of the time, then right 95.5%; the same and a whole number 64%, then right 96.3% (12 wrong)
+   nemotron + parakeet: write the same digits 52% of the time, then right 95.8%; the same and a whole number 50%, then right 97.2% (7 wrong)

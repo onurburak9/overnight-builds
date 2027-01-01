@@ -1,0 +1,14 @@
+648 answers; 24 of them hold no digit at all
+LiveKit defaults                   jumped in: addresses  46%, phone numbers  13%, minus defaults +0 [+0, +0]; wait 0.77 s, over 2.4 s 13%; answers without a digit wait 0.75 s, jumped in 4%
+Patience, 2.5 / 4 s                jumped in: addresses  15%, phone numbers   2%, minus defaults -26 [-30, -20]; wait 1.20 s, over 2.4 s 30%; answers without a digit wait 0.75 s, jumped in 4%
+WholeAnswer, hold 3, keep 0.5      jumped in: addresses  19%, phone numbers   3%, minus defaults -22 [-27, -17]; wait 1.20 s, over 2.4 s 29%; answers without a digit wait 0.75 s, jumped in 4%
+WholeAnswer, hold 3, keep 0.8      jumped in: addresses  17%, phone numbers   3%, minus defaults -24 [-28, -18]; wait 1.22 s, over 2.4 s 30%; answers without a digit wait 1.01 s, jumped in 4%
+WholeAnswer, hold 3, keep 1.2      jumped in: addresses  16%, phone numbers   3%, minus defaults -25 [-29, -19]; wait 1.24 s, over 2.4 s 30%; answers without a digit wait 1.36 s, jumped in 4%
+WholeAnswer, hold 3, keep 1.6      jumped in: addresses  16%, phone numbers   3%, minus defaults -25 [-29, -19]; wait 1.26 s, over 2.4 s 30%; answers without a digit wait 1.71 s, jumped in 4%
+WholeAnswer, hold 2.5, keep 0.8    jumped in: addresses  20%, phone numbers   5%, minus defaults -21 [-25, -15]; wait 1.12 s, over 2.4 s 30%; answers without a digit wait 1.01 s, jumped in 4%
+WholeAnswer, hold 3.5, keep 0.8    jumped in: addresses  13%, phone numbers   3%, minus defaults -27 [-31, -21]; wait 1.33 s, over 2.4 s 30%; answers without a digit wait 1.01 s, jumped in 4%
+WholeAnswer, hold 4, keep 0.8      jumped in: addresses  12%, phone numbers   3%, minus defaults -28 [-32, -22]; wait 1.44 s, over 2.4 s 30%; answers without a digit wait 1.01 s, jumped in 4%
+WholeAnswer, hold 2.5, keep 1.2    jumped in: addresses  20%, phone numbers   5%, minus defaults -22 [-26, -15]; wait 1.13 s, over 2.4 s 30%; answers without a digit wait 1.36 s, jumped in 4%
+WholeAnswer, hold 3.5, keep 1.2    jumped in: addresses  12%, phone numbers   3%, minus defaults -27 [-32, -22]; wait 1.35 s, over 2.4 s 30%; answers without a digit wait 1.36 s, jumped in 4%
+WholeAnswer, hold 4, keep 1.2      jumped in: addresses  11%, phone numbers   2%, minus defaults -29 [-33, -23]; wait 1.46 s, over 2.4 s 30%; answers without a digit wait 1.36 s, jumped in 4%
+audio sent to the recogniser for one answer: 9.9 s in pieces, 39.0 s whole at each pause (3.9 times); longest 32 and 293 s

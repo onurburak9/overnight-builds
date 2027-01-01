@@ -1,0 +1,10 @@
+VAD inference is slower than realtime
+VAD inference is slower than realtime
+VAD inference is slower than realtime
+VAD inference is slower than realtime
+24 turns, 36 probabilities compared (8 without a match): median gap 0.0203, 95% 0.1584, max 0.1782; same side of the threshold 36/36
+decisions: 32 matched, live minus offline median 9 ms, 95% 180 ms; turns with a different number of decisions 0
+
+real	0m59.080s
+user	0m32.651s
+sys	0m1.145s

@@ -1,0 +1,15 @@
+defaults: live, jumped in 15 of 24, wait after the last word mean 0.82 s, median 0.50; replay 13 of 24, 0.92 s, 0.50; same verdict on 22 of 24; no reply 0
+   differs 15fc3e787b204722:2 {'cut': True, 'delay': 0.46887566757202137, 'n': 5, 'at': [29.67, 31.93, 33.21, 38.96, 39.31]} None 2 [(26.37, 29.15), (30.34, 31.42), (31.84, 32.7), (33.28, 33.86), (34.21, 35.42), (37.02, 38.5)]
+   differs 94fafe0f64b4492d:1 {'cut': True, 'delay': 0.44038174057006785, 'n': 5, 'at': [27.07, 27.38, 29.7, 32.63, 33.0]} None 2 [(23.62, 25.22), (25.63, 26.56), (27.33, 27.71), (28.32, 29.28), (29.89, 31.04), (31.3, 32.19)]
+patience: live, jumped in 2 of 24, wait after the last word mean 1.95 s, median 2.51; replay 1 of 24, 1.94 s, 2.50; same verdict on 23 of 24; no reply 0
+   differs 4224f8bb133445e8:2 {'cut': True, 'delay': 2.515754564285274, 'n': 4, 'at': [37.13, 41.13, 45.32, 51.28]} None 3 [(27.78, 29.02), (29.54, 31.07), (31.39, 32.22), (33.15, 33.6), (33.95, 34.59), (37.09, 38.62), (41.76, 42.82), (45.54, 48.77)]
+patience, question read from the agent line: live, jumped in 2 of 24, wait after the last word mean 1.95 s, median 2.50; replay 1 of 24, 1.94 s, 2.50; same verdict on 23 of 24; no reply 0
+   differs 4224f8bb133445e8:2 {'cut': True, 'delay': 2.515592439651485, 'n': 4, 'at': [37.13, 41.13, 45.32, 51.28]} None 3 [(27.78, 29.02), (29.54, 31.07), (31.39, 32.22), (33.15, 33.6), (33.95, 34.59), (37.09, 38.62), (41.76, 42.82), (45.54, 48.77)]
+
+With what a real recogniser wrote (Parakeet, cut at each pause; live.py --words):
+defaults: live, jumped in 16 of 24, wait after the last word mean 0.80 s, median 0.47; replay 13 of 24, 0.92 s, 0.50; same verdict on 21 of 24; no reply 0
+   differs a35cc473b91f4de0:1 {'cut': True, 'delay': 0.4288783779144296, 'n': 5, 'at': [28.62, 31.8, 38.86, 44.81, 45.19]} None 2 [(21.41, 23.81), (24.32, 25.02), (25.28, 26.11), (27.55, 28.22), (28.58, 29.28), (32.03, 33.86), (35.46, 36.35), (38.88, 39.58), (40.16, 40.8), (41.31, 41.89), (42.75, 43.36), (43.84, 44.38)]
+   differs 15fc3e787b204722:2 {'cut': True, 'delay': 0.4482960910797118, 'n': 5, 'at': [29.67, 31.93, 33.21, 38.94, 39.31]} None 2 [(26.37, 29.15), (30.34, 31.42), (31.84, 32.7), (33.28, 33.86), (34.21, 35.42), (37.02, 38.5)]
+   differs 94fafe0f64b4492d:1 {'cut': True, 'delay': 0.4231457462310786, 'n': 5, 'at': [27.01, 27.38, 29.7, 32.62, 33.0]} None 2 [(23.62, 25.22), (25.63, 26.56), (27.33, 27.71), (28.32, 29.28), (29.89, 31.04), (31.3, 32.19)]
+patience: live, jumped in 2 of 24, wait after the last word mean 1.93 s, median 2.50; replay 1 of 24, 1.92 s, 2.50; same verdict on 23 of 24; no reply 0
+   differs 4224f8bb133445e8:2 {'cut': True, 'delay': 0.5121766166686967, 'n': 4, 'at': [37.13, 41.12, 45.32, 49.28]} None 3 [(27.78, 29.02), (29.54, 31.07), (31.39, 32.22), (33.15, 33.6), (33.95, 34.59), (37.09, 38.62), (41.76, 42.82), (45.54, 48.77)]

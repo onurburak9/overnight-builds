@@ -1,0 +1,8 @@
+648 answers, 476 of them to an address question; first sound 0.7 s after the decision
+LiveKit defaults           jumped in: addresses  46%, phone numbers  13%   wait 0.77 s, half under 0.50, 13% over 2.4 s   
+typed by a person          jumped in: addresses  15%, phone numbers   2%   wait 1.13 s, half under 0.50, 28% over 2.4 s   minus defaults -26 [-31, -20] per 100; whole number seen in 100% of the 506 that were given whole
+the dataset's recogniser   jumped in: addresses  15%, phone numbers   2%   wait 1.37 s, half under 0.50, 38% over 2.4 s   minus defaults -26 [-30, -20] per 100; whole number seen in 82% of the 506 that were given whole
+kroko                      jumped in: addresses  16%, phone numbers   3%   wait 1.62 s, half under 1.28, 40% over 2.4 s   minus defaults -25 [-30, -19] per 100; whole number seen in 80% of the 506 that were given whole
+nemotron                   jumped in: addresses  17%, phone numbers   5%   wait 1.50 s, half under 0.82, 41% over 2.4 s   minus defaults -23 [-28, -18] per 100; whole number seen in 73% of the 506 that were given whole
+parakeet-grow              jumped in: addresses  15%, phone numbers   2%   wait 1.20 s, half under 0.50, 30% over 2.4 s   minus defaults -26 [-30, -20] per 100; whole number seen in 93% of the 506 that were given whole
+parakeet                   jumped in: addresses  15%, phone numbers   2%   wait 1.54 s, half under 0.50, 46% over 2.4 s   minus defaults -26 [-30, -20] per 100; whole number seen in 73% of the 506 that were given whole
