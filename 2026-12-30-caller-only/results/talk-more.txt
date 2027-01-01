@@ -1,0 +1,15 @@
+cut=1|clean|gate {'calls': 12, 'done': 25, 'turns': 27, 'extra': 0, 'over': 23, 'stopped': 22, 'after': 22, 'finished': 0}
+cut=1|clean|off {'calls': 12, 'done': 27, 'turns': 28, 'extra': 0, 'over': 25, 'stopped': 23, 'after': 24, 'finished': 0}
+cut=1|tv|gate {'calls': 12, 'done': 24, 'turns': 26, 'extra': 2, 'over': 24, 'stopped': 17, 'after': 21, 'finished': 0}
+cut=1|tv|own {'calls': 12, 'done': 5, 'turns': 14, 'extra': 6, 'over': 13, 'stopped': 13, 'after': 5, 'finished': 0}
+level=0|tv|gate {'calls': 12, 'done': 36, 'turns': 39, 'extra': 4, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 2}
+level=0|tv|own {'calls': 12, 'done': 4, 'turns': 15, 'extra': 1, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 0}
+level=12|tv|gate {'calls': 12, 'done': 38, 'turns': 40, 'extra': 5, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 4}
+level=12|tv|own {'calls': 12, 'done': 5, 'turns': 16, 'extra': 1, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 0}
+level=24|tv|gate {'calls': 12, 'done': 45, 'turns': 47, 'extra': 1, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 6}
+level=24|tv|own {'calls': 12, 'done': 10, 'turns': 21, 'extra': 1, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 0}
+level=6|tv|gate {'calls': 12, 'done': 40, 'turns': 42, 'extra': 4, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 4}
+level=6|tv|own {'calls': 12, 'done': 5, 'turns': 16, 'extra': 1, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 0}
+since=15|tv|gate {'calls': 12, 'done': 23, 'turns': 31, 'extra': 1, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 1, 'before': [12, 14], 'since': [11, 17]}
+since=15|tv|off {'calls': 12, 'done': 4, 'turns': 16, 'extra': 0, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 0, 'before': [4, 12], 'since': [0, 4]}
+since=15|tv|own {'calls': 12, 'done': 14, 'turns': 25, 'extra': 1, 'over': 0, 'stopped': 0, 'after': 0, 'finished': 0, 'before': [10, 12], 'since': [4, 13]}

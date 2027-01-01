@@ -1,0 +1,14 @@
+Without LiveKit's automatic gain (it is on by default; the page shows results/talk-test-gain.txt). Scored earlier the same night.
+tv     LiveKit as it comes         18 calls, 1 of 19 answered = 5% (0 to 15), 0.06 a call, 0 calls finished | first sound after 1.33 s, answer over after 22.3 s | begun too early 3, nobody asked 0 | words: room +289%, lost 23%
+tv     LiveKit's own settings      18 calls, 11 of 27 answered = 41% (23 to 58), 0.61 a call, 0 calls finished | first sound after 2.34 s, answer over after 9.2 s | begun too early 1, nobody asked 1 | words: room +565%, lost 16%
+tv     With the add-on             18 calls, 69 of 74 answered = 93% (89 to 97), 3.83 a call, 9 calls finished | first sound after 1.76 s, answer over after 5.4 s | begun too early 8, nobody asked 8 | words: room +107%, lost 31%
+tv     With the add-on, turn=True  18 calls, 72 of 74 answered = 97% (93 to 100), 4.0 a call, 10 calls finished | first sound after 1.72 s, answer over after 5.2 s | begun too early 9, nobody asked 4 | words: room +46%, lost 43%
+person LiveKit as it comes         12 calls, 32 of 37 answered = 86% (77 to 97), 2.67 a call, 2 calls finished | first sound after 1.92 s, answer over after 8.2 s | begun too early 4, nobody asked 0 | words: room +78%, lost 9%
+person With the add-on             12 calls, 41 of 44 answered = 93% (86 to 100), 3.42 a call, 5 calls finished | first sound after 2.0 s, answer over after 6.0 s | begun too early 5, nobody asked 3 | words: room +78%, lost 9%
+noise  LiveKit as it comes         12 calls, 42 of 44 answered = 96% (86 to 100), 3.5 a call, 7 calls finished | first sound after 1.85 s, answer over after 5.5 s | begun too early 5, nobody asked 0 | words: room +22%, lost 22%
+noise  With the add-on             12 calls, 42 of 45 answered = 93% (85 to 100), 3.5 a call, 7 calls finished | first sound after 1.97 s, answer over after 5.3 s | begun too early 4, nobody asked 0 | words: room +18%, lost 21%
+clean  LiveKit as it comes         12 calls, 45 of 46 answered = 98% (91 to 100), 3.75 a call, 8 calls finished | first sound after 1.94 s, answer over after 5.4 s | begun too early 4, nobody asked 0 | words: room +10%, lost 8%
+clean  With the add-on             12 calls, 45 of 46 answered = 98% (91 to 100), 3.75 a call, 8 calls finished | first sound after 1.89 s, answer over after 5.4 s | begun too early 3, nobody asked 0 | words: room +11%, lost 9%
+
+The same 18 TV calls again after five bugs an outside reviewer found in the add-on were fixed (nothing tuned):
+tv     With the add-on             18 calls, 69 of 72 answered = 96% (91 to 99), 3.83 a call, 10 calls finished | first sound after 1.98 s, answer over after 5.6 s | begun too early 11, nobody asked 12 | words: room +110%, lost 31%

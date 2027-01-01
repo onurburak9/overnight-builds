@@ -1,0 +1,25 @@
+choose | sil: share of its speaking time the agent is silent; late: starts over 1 s late; stop: stopped for nothing; kept: real interruptions it stops for (all in %)
+off                       in   clean sil   1 late   0 stop   0 kept  81 | tv sil  88 late  75 stop  24 kept  11 | person sil  17 late  15 stop  20 kept  64 | noise sil  22 late  18 stop   6 kept  57
+off                       out  clean sil   1 late   0 stop   0 kept  93 | tv sil  94 late  75 stop  25 kept   3 | person sil  18 late  15 stop  20 kept  74 | noise sil  23 late  18 stop   6 kept  62
+off,on=0.95               in   clean sil   1 late   0 stop   0 kept  71 | tv sil  77 late  62 stop  30 kept  21 | person sil  11 late  11 stop   9 kept  64 | noise sil  16 late  11 stop   3 kept  44
+off,on=0.95               out  clean sil   1 late   0 stop   0 kept  85 | tv sil  83 late  62 stop  32 kept  12 | person sil  11 late  11 stop   9 kept  76 | noise sil  16 late  11 stop   3 kept  47
+off,dur=1.2               in   clean sil   1 late   0 stop   0 kept  42 | tv sil  78 late  67 stop  25 kept  21 | person sil  11 late  11 stop   8 kept  36 | noise sil  20 late  15 stop   4 kept  28
+off,dur=1.2               out  clean sil   1 late   0 stop   0 kept  46 | tv sil  82 late  67 stop  30 kept  20 | person sil  11 late  11 stop   8 kept  42 | noise sil  20 late  15 stop   4 kept  29
+off,back=1.0              in   clean sil   1 late   0 stop   0 kept  81 | tv sil  80 late  75 stop  40 kept  17 | person sil  14 late  15 stop  20 kept  65 | noise sil  20 late  18 stop   8 kept  57
+off,back=1.0              out  clean sil   1 late   0 stop   0 kept  93 | tv sil  88 late  75 stop  47 kept  11 | person sil  15 late  15 stop  20 kept  75 | noise sil  20 late  18 stop   8 kept  62
+off,on=0.95,back=0.5,greet=2in   clean sil   1 late   0 stop   0 kept  47 | tv sil  33 late  29 stop  47 kept  22 | person sil   5 late   5 stop   7 kept  41 | noise sil   7 late   5 stop   7 kept  23
+off,on=0.95,back=0.5,greet=2out  clean sil   1 late   0 stop   0 kept  47 | tv sil  33 late  29 stop  47 kept  22 | person sil   5 late   5 stop   7 kept  41 | noise sil   7 late   5 stop   7 kept  23
+                          in   clean sil   1 late   0 stop   0 kept  72 | tv sil  31 late  33 stop   2 kept  36 | person sil   9 late   9 stop   9 kept  63 | noise sil   6 late   8 stop   0 kept  38
+                          out  clean sil   1 late   0 stop   0 kept  87 | tv sil  33 late  33 stop   5 kept  32 | person sil   9 late   9 stop  10 kept  75 | noise sil   6 late   8 stop   0 kept  42
+greet=1                   in   clean sil   1 late   0 stop   0 kept  72 | tv sil   2 late   0 stop   3 kept  42 | person sil   8 late   7 stop   9 kept  63 | noise sil   1 late   0 stop   0 kept  39
+greet=1                   out  clean sil   1 late   0 stop   0 kept  87 | tv sil  10 late   1 stop  13 kept  51 | person sil   8 late   7 stop  10 kept  77 | noise sil   1 late   0 stop   0 kept  44
+greet=1,back=1.0          in   clean sil   1 late   0 stop   0 kept  72 | tv sil   1 late   0 stop   3 kept  42 | person sil   6 late   7 stop   9 kept  63 | noise sil   1 late   0 stop   0 kept  39
+greet=1,back=1.0          out  clean sil   1 late   0 stop   0 kept  87 | tv sil   8 late   1 stop  14 kept  51 | person sil   7 late   8 stop  10 kept  77 | noise sil   1 late   0 stop   0 kept  44
+up=6,greet=1,back=1.0     in   clean sil   1 late   0 stop   0 kept  75 | tv sil   5 late   2 stop  12 kept  59 | person sil   6 late   7 stop   9 kept  66 | noise sil   1 late   0 stop   1 kept  48
+up=6,greet=1,back=1.0     out  clean sil   1 late   0 stop   0 kept  89 | tv sil  14 late   2 stop  25 kept  68 | person sil   7 late   8 stop  10 kept  82 | noise sil   1 late   0 stop   1 kept  53
+up=7,greet=1,back=1.0     in   clean sil   1 late   0 stop   0 kept  74 | tv sil   4 late   2 stop  10 kept  56 | person sil   6 late   7 stop   9 kept  66 | noise sil   1 late   0 stop   0 kept  44
+up=7,greet=1,back=1.0     out  clean sil   1 late   0 stop   0 kept  88 | tv sil  11 late   2 stop  22 kept  62 | person sil   7 late   8 stop  10 kept  82 | noise sil   1 late   0 stop   0 kept  49
+up=12,greet=1,back=1.0    in   clean sil   1 late   0 stop   0 kept  71 | tv sil   1 late   0 stop   1 kept  33 | person sil   5 late   7 stop   9 kept  59 | noise sil   1 late   0 stop   0 kept  29
+up=12,greet=1,back=1.0    out  clean sil   1 late   0 stop   0 kept  85 | tv sil   3 late   0 stop   7 kept  39 | person sil   5 late   7 stop   8 kept  74 | noise sil   1 late   0 stop   0 kept  34
+q=90,greet=1,back=1.0     in   clean sil   1 late   0 stop   0 kept  61 | tv sil   1 late   0 stop   0 kept  25 | person sil   3 late   5 stop   4 kept  44 | noise sil   1 late   0 stop   0 kept  23
+q=90,greet=1,back=1.0     out  clean sil   1 late   0 stop   0 kept  67 | tv sil   1 late   0 stop   2 kept  28 | person sil   3 late   5 stop   4 kept  49 | noise sil   1 late   0 stop   0 kept  27

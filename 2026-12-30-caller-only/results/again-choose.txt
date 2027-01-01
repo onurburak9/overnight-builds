@@ -1,0 +1,15 @@
+== default
+clean  gate,agc=1                      12 calls | 47 of 48 answered, said again 0 | nobody asked 9, begun too early 3 | words of 100: room +7, lost 6 | calls finished 5
+person gate,agc=1                      12 calls | 42 of 42 answered, said again 2 | nobody asked 12, begun too early 4 | words of 100: room +70, lost 11 | calls finished 5
+tv     gate,agc=1                      12 calls | 35 of 38 answered, said again 8 | nobody asked 8, begun too early 6 | words of 100: room +119, lost 38 | calls finished 3
+tv     gate,agc=1,turn=1               12 calls | 38 of 43 answered, said again 6 | nobody asked 5, begun too early 7 | words of 100: room +50, lost 49 | calls finished 3
+tv     gate,agc=1,turn=2               12 calls | 40 of 44 answered, said again 3 | nobody asked 5, begun too early 5 | words of 100: room +87, lost 35 | calls finished 2
+tv     gate,agc=1,turn=2,after=.6      12 calls | 45 of 48 answered, said again 4 | nobody asked 1, begun too early 4 | words of 100: room +73, lost 42 | calls finished 3
+== turn=2 with the late-words rule in rooms that don't talk only
+clean  gate,agc=1,turn=2               12 calls | 49 of 51 answered, said again 0 | nobody asked 0, begun too early 3 | words of 100: room +8, lost 8 | calls finished 7
+person gate,agc=1,turn=2               12 calls | 43 of 45 answered, said again 2 | nobody asked 0, begun too early 3 | words of 100: room +62, lost 12 | calls finished 5
+tv     gate,agc=1,turn=2               12 calls | 40 of 42 answered, said again 5 | nobody asked 11, begun too early 7 | words of 100: room +90, lost 48 | calls finished 3
+== turn=2, rule in every room
+tv     gate,agc=1,turn=2               12 calls | 40 of 44 answered, said again 3 | nobody asked 2, begun too early 2 | words of 100: room +91, lost 40 | calls finished 3
+== the rule alone
+tv     gate,agc=1                      12 calls | 38 of 43 answered, said again 2 | nobody asked 0, begun too early 5 | words of 100: room +113, lost 34 | calls finished 2
