@@ -1,0 +1,282 @@
+{
+ "sum": {
+  "rounds": 20,
+  "median": 185,
+  "within300": 12,
+  "within500": 15,
+  "calibration": {
+   "100": [
+    2,
+    3
+   ],
+   "300": [
+    8,
+    14
+   ]
+  },
+  "randomOpenGround": 1317,
+  "bestNamedSummit": 1589
+ },
+ "rows": [
+  {
+   "at": [
+    850,
+    1550
+   ],
+   "id": "01",
+   "key": "ansel-1",
+   "mode": "cold",
+   "miss": 1017,
+   "sure": 300,
+   "ok": false,
+   "why": "East foot of the 10,582 cliff: rock peaks close to the west and north, woods falling away east."
+  },
+  {
+   "at": [
+    -180,
+    -130
+   ],
+   "id": "02",
+   "key": "ohlone-3",
+   "mode": "cold",
+   "miss": 3107,
+   "sure": 800,
+   "ok": false,
+   "why": "Shallow draw with bare hills northeast and wooded shady slope south; weak match."
+  },
+  {
+   "at": [
+    560,
+    -1000
+   ],
+   "id": "03",
+   "key": "diablo-3",
+   "mode": "cold",
+   "miss": 204,
+   "sure": 800,
+   "ok": true,
+   "why": "Clearing southeast of Mount Diablo, summit up to the northwest, plain open to the east."
+  },
+  {
+   "at": [
+    -870,
+    190
+   ],
+   "id": "04",
+   "key": "reyes-1",
+   "mode": "cold",
+   "miss": 2077,
+   "sure": 300,
+   "ok": false,
+   "why": "Small meadow between wooded hill 624 to the northeast and bare-sided hill 417 to the south."
+  },
+  {
+   "at": [
+    1890,
+    -400
+   ],
+   "id": "05",
+   "key": "ohlone-2",
+   "mode": "cold",
+   "miss": 28,
+   "sure": 300,
+   "ok": true,
+   "why": "Lake below to the south-southwest, wooded 3,731 ridge beyond, bare 3,652 knob to the west."
+  },
+  {
+   "at": [
+    -2080,
+    1200
+   ],
+   "id": "06",
+   "key": "pinnacles-3",
+   "mode": "cold",
+   "miss": 336,
+   "sure": 300,
+   "ok": false,
+   "why": "West side valley slope looking east at the High Peaks with the two cliffs to the northeast."
+  },
+  {
+   "at": [
+    -1480,
+    -30
+   ],
+   "id": "07",
+   "key": "reyes-2",
+   "mode": "cold",
+   "miss": 123,
+   "sure": 300,
+   "ok": true,
+   "why": "Bare valley head with sea gap southwest, wooded hill south, bare 355 west and 447 north-northwest."
+  },
+  {
+   "at": [
+    1350,
+    520
+   ],
+   "id": "08",
+   "key": "pinnacles-4",
+   "mode": "cold",
+   "miss": 1662,
+   "sure": 300,
+   "ok": false,
+   "why": "Sunny south-facing side of the lower canyon, facing wooded north-facing spurs."
+  },
+  {
+   "at": [
+    2240,
+    550
+   ],
+   "id": "09",
+   "key": "desolation-3",
+   "mode": "cold",
+   "miss": 69,
+   "sure": 300,
+   "ok": true,
+   "why": "Small pond just southwest with Keiths Dome, 8,279 and 8,658 lined up behind."
+  },
+  {
+   "at": [
+    -2130,
+    -2250
+   ],
+   "id": "10",
+   "key": "desolation-4",
+   "mode": "cold",
+   "miss": 96,
+   "sure": 300,
+   "ok": true,
+   "why": "Bowl under 9,633: wall to the west, spur to the north, Lake of the Woods far to the east."
+  },
+  {
+   "at": [
+    405,
+    1190
+   ],
+   "id": "11",
+   "key": "tuolumne-7",
+   "mode": "found",
+   "miss": 80,
+   "sure": 100,
+   "ok": true,
+   "why": "Fairview Dome and Unicorn Peak lie opposite each other and their heights fit about 9,400 ft"
+  },
+  {
+   "at": [
+    -1160,
+    150
+   ],
+   "id": "12",
+   "key": "coe-8",
+   "mode": "found",
+   "miss": 25,
+   "sure": 300,
+   "ok": true,
+   "why": "Small knob uphill east, dark 3,022 ft hill 15 degrees up to the west, lit clearings north"
+  },
+  {
+   "at": [
+    -2080,
+    960
+   ],
+   "id": "13",
+   "key": "reyes-8",
+   "mode": "found",
+   "miss": 308,
+   "sure": 300,
+   "ok": false,
+   "why": "Flat open valley strip beside creek woods, bald slope close to the northwest"
+  },
+  {
+   "at": [
+    1760,
+    830
+   ],
+   "id": "14",
+   "key": "diablo-8",
+   "mode": "found",
+   "miss": 397,
+   "sure": 300,
+   "ok": false,
+   "why": "Clearing southeast of North Peak with wooded Mount Diablo dark to the west-southwest"
+  },
+  {
+   "at": [
+    -510,
+    1065
+   ],
+   "id": "15",
+   "key": "lassen-10",
+   "mode": "found",
+   "miss": 136,
+   "sure": 100,
+   "ok": false,
+   "why": "Lassen crag steeply west, Reading Peak southeast, tree patch just uphill"
+  },
+  {
+   "at": [
+    -330,
+    -430
+   ],
+   "id": "16",
+   "key": "emigrant-5",
+   "mode": "found",
+   "miss": 44,
+   "sure": 100,
+   "ok": true,
+   "why": "Bearings to 10,019, 9,572, Tryon Peak and the 8,966 shoulder cross on the open ridge"
+  },
+  {
+   "at": [
+    -450,
+    -1610
+   ],
+   "id": "17",
+   "key": "lassen-7",
+   "mode": "found",
+   "miss": 23,
+   "sure": 300,
+   "ok": true,
+   "why": "Bearings and heights of Lassen, Bumpass and Reading Peak cross northeast of the creek"
+  },
+  {
+   "at": [
+    -1170,
+    1640
+   ],
+   "id": "18",
+   "key": "ohlone-6",
+   "mode": "cloud",
+   "miss": 739,
+   "sure": 800,
+   "ok": true,
+   "why": "Open gully among south spurs with woods below; several gullies fit"
+  },
+  {
+   "at": [
+    1010,
+    -140
+   ],
+   "id": "19",
+   "key": "tuolumne-9",
+   "mode": "cloud",
+   "miss": 165,
+   "sure": 300,
+   "ok": true,
+   "why": "Slope rising south-southwest, woods below northeast, Unicorn ridge faint to the east"
+  },
+  {
+   "at": [
+    90,
+    -280
+   ],
+   "id": "20",
+   "key": "diablo-9",
+   "mode": "cloud",
+   "miss": 185,
+   "sure": 300,
+   "ok": true,
+   "why": "Bare steep gully on the south side of Mount Diablo with a high spur on the right"
+  }
+ ]
+}

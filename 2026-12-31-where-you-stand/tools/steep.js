@@ -1,0 +1,6 @@
+// Would anyone walk this way? The steepest 50 m or so on the quickest way of each round and each walk leg. Usage: node steep.js
+const {load}=require('./load.js'),L=require('../land.js'),C=require('../clues.js'),fs=require('fs'),d=__dirname+'/../',B=JSON.parse(fs.readFileSync(d+'rounds.json')),W=JSON.parse(fs.readFileSync(d+'walks.json')).walks;
+const steep=(A,from,to)=>{const w=C.path(A,C.walk(A,from.x,from.y),to.x,to.y);let m=0,far=0;for(let i=1;i<w.length;i++){const q=Math.hypot(w[i][0]-w[i-1][0],w[i][1]-w[i-1][1]);if(q<25)continue;const g=Math.abs(L.height(A,w[i][0],w[i][1])-L.height(A,w[i-1][0],w[i-1][1]))/q;m=Math.max(m,g);if(g>.55)far+=q}return[Math.round(Math.atan(m)*57.3),Math.round(far)]};
+const out=[];for(const a of B.areas){const A=load(a.id);for(const r of B.rounds)if(r.area===a.id&&r.from)out.push([r.key,...steep(A,r.from,r)]);for(const w of W)if(w.area===a.id)w.stops.forEach((s,i)=>out.push([w.key+'.'+(i+1),...steep(A,i?w.stops[i-1]:w.start,s)]))}
+console.log(out.length,'ways;',out.filter(o=>o[2]>100).length,'with over 100 m steeper than 29 degrees:');console.log(out.filter(o=>o[2]>100).sort((a,b)=>b[2]-a[2]).map(o=>`${o[0]} ${o[1]}deg ${o[2]}m`).join('; '));
+console.log("steepest:",out.sort((a,b)=>b[1]-a[1]).slice(0,10).map(o=>`${o[0]} ${o[1]}deg ${o[2]}m`).join("; "),"| trinity-5:",out.find(o=>o[0]==="trinity-5").join(" "));

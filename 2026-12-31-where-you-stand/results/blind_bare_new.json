@@ -1,0 +1,283 @@
+{
+ "sum": {
+  "rounds": 29,
+  "median": 120,
+  "within300": 21,
+  "within500": 23,
+  "calibration": {
+   "100": [
+    9,
+    11
+   ],
+   "300": [
+    11,
+    16
+   ]
+  },
+  "randomOpenGround": 1065,
+  "bestNamedSummit": 1730
+ },
+ "rows": [
+  {
+   "id": "01",
+   "key": "ansel-1",
+   "mode": "cold",
+   "miss": 828,
+   "sure": 300,
+   "ok": false,
+   "why": "Gorge below Ruby Lake: cliffs of 10,086 on one side, steep spur on the other, wooded valley running east-southeast."
+  },
+  {
+   "id": "02",
+   "key": "ansel-2",
+   "mode": "cold",
+   "miss": 257,
+   "sure": 300,
+   "ok": true,
+   "why": "High bowl under Banner Peak: lake far below to the northeast, low saddle southwest, rampart to the west, one tree patch on the far ridge."
+  },
+  {
+   "id": "03",
+   "key": "ansel-3",
+   "mode": "cold",
+   "miss": 503,
+   "sure": 300,
+   "ok": false,
+   "why": "Foot of the steep west wall with a slice of Thousand Island Lake east-northeast and Banner Peak south-southeast."
+  },
+  {
+   "id": "04",
+   "key": "ansel-4",
+   "mode": "cold",
+   "miss": 39,
+   "sure": 100,
+   "ok": true,
+   "why": "East side of hill 10,154, just west of a small tree patch, looking up the length of Garnet Lake."
+  },
+  {
+   "id": "05",
+   "key": "ansel-5",
+   "mode": "found",
+   "miss": 182,
+   "sure": 300,
+   "ok": true,
+   "why": "Open slope west of Thousand Island Lake; tarn to the east, Banner Peak due south, tree patch on the ridge due west."
+  },
+  {
+   "id": "06",
+   "key": "ansel-6",
+   "mode": "cloud",
+   "miss": 26,
+   "sure": 100,
+   "ok": true,
+   "why": "Bench west of the small lake at -1480, 2120, with hill 10,495 to the south and a white knob to the northeast."
+  },
+  {
+   "id": "07",
+   "key": "ansel-7",
+   "mode": "found",
+   "miss": 30,
+   "sure": 100,
+   "ok": true,
+   "why": "Clearing between four tree patches above the southeast shore, with 10,566 to the east-southeast and Banner Peak southwest."
+  },
+  {
+   "id": "08",
+   "key": "ansel-8",
+   "mode": "found",
+   "miss": 31,
+   "sure": 100,
+   "ok": true,
+   "why": "North shore just below the tree patch, with spits and islands in front and 10,566 due south."
+  },
+  {
+   "id": "09",
+   "key": "ansel-9",
+   "mode": "cloud",
+   "miss": 130,
+   "sure": 300,
+   "ok": true,
+   "why": "Flat west of the lake inlet, with two tree patches about 30 degrees apart on the hill to the southwest."
+  },
+  {
+   "id": "10",
+   "key": "ansel-10",
+   "mode": "found",
+   "miss": 16,
+   "sure": 300,
+   "ok": true,
+   "why": "Spur south of Garnet Lake, forest to the east and south, 10,566 to the northwest and Banner Peak west-southwest."
+  },
+  {
+   "id": "11",
+   "key": "coe-1",
+   "mode": "cold",
+   "miss": 1874,
+   "sure": 300,
+   "ok": false,
+   "why": "On the open spur south of the 3,022 ft ridge: grass rises north-northwest, a wooded west-facing gully side lies to the east, and the ground falls to dark wooded ridges in the south."
+  },
+  {
+   "id": "12",
+   "key": "coe-3",
+   "mode": "cold",
+   "miss": 791,
+   "sure": 800,
+   "ok": true,
+   "why": "A shaded open slope rising west, with a wooded north-facing gully side to the southwest and sunny grass hills across the valley to the east."
+  },
+  {
+   "id": "13",
+   "key": "coe-10",
+   "mode": "found",
+   "miss": 903,
+   "sure": 300,
+   "ok": false,
+   "why": "Across the creek from the start, on the grassy spurs south of the 2,572 ft hill, which shows as the big sunny hill, with the dark wooded valley behind."
+  },
+  {
+   "id": "14",
+   "key": "diablo-6",
+   "mode": "cloud",
+   "miss": 354,
+   "sure": 800,
+   "ok": true,
+   "why": "Shading suggests a steep open slope facing southeast, which fits the gullied south side of Mount Diablo about 75 minutes north of the pond."
+  },
+  {
+   "id": "15",
+   "key": "emigrant-4",
+   "mode": "cold",
+   "miss": 255,
+   "sure": 300,
+   "ok": true,
+   "why": "On the steep bare north side of the 9,572 ft hill, with the 10,019 ft peak as the dark point to the west-northwest and trees on the saddle between."
+  },
+  {
+   "id": "16",
+   "key": "lassen-4",
+   "mode": "cold",
+   "miss": 42,
+   "sure": 100,
+   "ok": true,
+   "why": "Bearings to Lassen Peak, the wooded 8,311 ft hill, Reading Peak and Bumpass Mountain all meet within about a degree here."
+  },
+  {
+   "id": "17",
+   "key": "lassen-10",
+   "mode": "found",
+   "miss": 91,
+   "sure": 300,
+   "ok": true,
+   "why": "On the steep north side of Reading Peak, with Cliff Lake and a smaller lake nearly due east and Lassen Peak to the west-northwest."
+  },
+  {
+   "id": "18",
+   "key": "pinnacles-7",
+   "mode": "found",
+   "miss": 120,
+   "sure": 300,
+   "ok": true,
+   "why": "On the sunny slope north of the creek, where Hawkins Peak, the 2,639 ft top, the 2,334 ft hill and the 2,319 ft hill line up within about a degree."
+  },
+  {
+   "id": "19",
+   "key": "trinity-1",
+   "mode": "cold",
+   "miss": 26,
+   "sure": 100,
+   "ok": true,
+   "why": "Bench between Mirror Lake (WNW) and Sapphire Lake (ENE below), with Caesar, 7,976 and 8,118 fitting by bearing and height."
+  },
+  {
+   "id": "20",
+   "key": "trinity-2",
+   "mode": "cold",
+   "miss": 33,
+   "sure": 100,
+   "ok": true,
+   "why": "Knoll by Grizzly Lake's north shore: both lake ends plus Caesar and Thompson fit."
+  },
+  {
+   "id": "21",
+   "key": "trinity-3",
+   "mode": "cold",
+   "miss": 7,
+   "sure": 100,
+   "ok": true,
+   "why": "Shelf between 8,185 and Caesar; both, Thompson and the 7,623/7,865/8,118 skyline fit."
+  },
+  {
+   "id": "22",
+   "key": "trinity-4",
+   "mode": "cold",
+   "miss": 74,
+   "sure": 300,
+   "ok": true,
+   "why": "West-facing open slope above Little Lake's outlet stream, 8,213 to the NE and 8,743/Wedding Cake far across to the west."
+  },
+  {
+   "id": "23",
+   "key": "trinity-5",
+   "mode": "found",
+   "miss": 123,
+   "sure": 300,
+   "ok": true,
+   "why": "North-facing slope under the Thompson-Caesar saddle, looking down the Grizzly Lake valley, level with 8,185."
+  },
+  {
+   "id": "24",
+   "key": "trinity-6",
+   "mode": "cloud",
+   "miss": 180,
+   "sure": 300,
+   "ok": true,
+   "why": "Steep south-to-southwest nose with forest directly above and a tree patch across the stream to the west."
+  },
+  {
+   "id": "25",
+   "key": "trinity-7",
+   "mode": "found",
+   "miss": 379,
+   "sure": 100,
+   "ok": false,
+   "why": "Northeast slope below 8,025 at about 6,800 ft; Caesar, 8,185, 8,025 fit and the 6,750 ridge lies east."
+  },
+  {
+   "id": "26",
+   "key": "trinity-8",
+   "mode": "found",
+   "miss": 18,
+   "sure": 100,
+   "ok": true,
+   "why": "North side of the Caesar-8,118 ridge at about 7,880 ft; Caesar, 8,118 and the eastern summits fit."
+  },
+  {
+   "id": "27",
+   "key": "trinity-9",
+   "mode": "cloud",
+   "miss": 97,
+   "sure": 300,
+   "ok": true,
+   "why": "Head of the south-running stream valley: cliff to the NNE, steep dark wall west, trees on the sunny side to the ESE."
+  },
+  {
+   "id": "28",
+   "key": "trinity-10",
+   "mode": "found",
+   "miss": 112,
+   "sure": 100,
+   "ok": false,
+   "why": "Just below 7,865 on its north side; 7,623, Caesar and 8,185 fit by bearing and height."
+  },
+  {
+   "id": "29",
+   "key": "ventana-2",
+   "mode": "cold",
+   "miss": 540,
+   "sure": 300,
+   "ok": false,
+   "why": "North of the 4,441 and 4,437 ft tops, with the 3,800 ft spur as the sharp near peak and the main ridge to the east."
+  }
+ ]
+}

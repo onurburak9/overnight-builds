@@ -1,0 +1,11 @@
+// A round and a walk with the keyboard alone. Usage: node keys.js [url]
+let p;try{p=require('puppeteer')}catch{p=require('/home/user/wys/node_modules/puppeteer')}
+const url=process.argv[2]||'http://localhost:8123/';let bad=0,n=0;const ok=(c,t)=>{n++;if(!c){bad++;console.log('FAIL',t)}},wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await p.launch({args:['--no-sandbox']}),g=await b.newPage();await g.setViewport({width:1280,height:800});await g.goto(url);await g.waitForSelector('#check');await g.waitForFunction(()=>__wys.R.A);
+ const to=async id=>{for(let i=0;i<40;i++){if(await g.evaluate(id=>document.activeElement.id===id,id))return true;await g.keyboard.press('Tab')}console.log('not reached',id,await g.evaluate(()=>document.activeElement.id));return false};
+ ok(await to('pano'),'view is reached by Tab');const h=await g.evaluate(()=>__wys.pano.head);await g.keyboard.press('ArrowRight');ok(await g.evaluate(h=>Math.abs(Land.turn(__wys.pano.head,h)-10)<.01,h),'arrow turns the view');
+ ok(await to('map'),'map is reached by Tab');await g.keyboard.press('ArrowLeft');await g.keyboard.press('ArrowUp');await g.keyboard.press('Enter');await wait(100);ok(await g.evaluate(()=>__wys.map.pins[0]&&__wys.map.pins[0].x<-100&&__wys.map.pins[0].y>100),'arrows move the cross before zooming');await g.keyboard.press('+');await g.keyboard.press('ArrowLeft');await g.keyboard.press('Enter');await wait(100);ok(await g.evaluate(()=>__wys.map.pins.length===1),'Enter puts the pin at the cross');
+ ok(await to('sure300'),'circle');await g.keyboard.press('Enter');ok(await to('check'),'check');await g.keyboard.press('Enter');await wait(400);ok(await g.evaluate(()=>['second','told'].includes(__wys.R.stage)),'answer given');
+ ok(await g.evaluate(()=>document.activeElement!==document.body),'focus is not lost after checking');
+ await g.evaluate(()=>location.hash='walk');await g.waitForSelector('#walkon');await wait(500);await g.evaluate(()=>document.activeElement.blur());ok(await to('map'),'walk map');await g.keyboard.press('Enter');ok(await to('walkon'),'walk on');await g.keyboard.press('Enter');await wait(300);ok(await g.evaluate(()=>__wys.T.leg===1&&document.activeElement.tagName==='H2'),'focus goes to the next stop');
+ await b.close();console.log(`${n-bad} of ${n} passed`);process.exit(bad?1:0)})();

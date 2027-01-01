@@ -1,0 +1,27 @@
+// Walks of four stops from a named start. Usage: node build_walks.js <area> [seed]  -> results/walks-<area>.json, or results/seeds/walks-<area>-<seed>.json
+// Stops after a fixed number of tries, so the same seed always gives the same walks.
+// Each stop has to be findable by the blunt reader of build_rounds.js from the stop before. Also measured: how far off you end
+// by minutes and direction alone, and by minutes and direction with a look at the slope and skyline at every stop,
+// or only at the last one.
+const fs=require('fs'),{load}=require('./load.js'),L=require('../land.js'),C=require('../clues.js');
+const id=process.argv[2],SEED=+(process.argv[3]||0),WANT=2,A=load(id),all=C.survey(A),B=JSON.parse(fs.readFileSync(`${__dirname}/../results/rounds-${id}.json`));let seed=[...id].reduce((a,c)=>a*33+c.charCodeAt(0)|0,5+SEED*7919)>>>0;
+const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
+function guess(f,zone){const w=Array.from({length:9},gauss),sh=gauss()*5,da=gauss()*12,ds=gauss()*3,up=Array.from({length:36},(_,k)=>{const p=k/4,i=p|0,t=p-i,q=L.mod(k-sh/10,36),a=q|0,u=q-a;return f.up[a]*(1-u)+f.up[(a+1)%36]*u+1.9*(w[i]*(1-t)+w[(i+1)%9]*t)});let best=1e9,at=-1;
+  for(const i of zone){const g=all[i];let e=0;for(let k=0;k<36;k++){const d=Math.min(9,Math.abs(g.up[k]-up[k]));e+=d*d}e/=162;const sd=(g.deg-f.deg-ds)/4,sl=Math.min(g.deg,f.deg)<4?0:L.turn(g.down,f.down+da)/22;e+=(Math.min(9,sd*sd)+Math.min(9,sl*sl))/4;if(e<best){best=e;at=i}}return at}
+const times=new Map,T=(x,y)=>{const k=C.cellOf(x,y);if(!times.has(k))times.set(k,C.walk(A,x,y));if(times.size>400)times.delete(times.keys().next().value);return times.get(k)};
+const mid=z=>{let x=0,y=0;for(const i of z){x+=C.cx(i);y+=C.cy(i)}return{x:x/z.length,y:y/z.length}},clamp=p=>({x:Math.max(-2500,Math.min(2500,p.x)),y:Math.max(-2500,Math.min(2500,p.y))});
+const fine=(x,y)=>Math.max(Math.abs(x),Math.abs(y))<2250&&!L.coverAt(A,x,y)&&L.slope(A,x,y,20).deg<24;
+const starts=new Map;for(const r of B.rounds)if(r.from)starts.set(r.from.name,r.from);const DOT={Summit:1,Lake:1,Gap:1,Flat:1,Reservoir:1};for(const n of A.names)if(DOT[n[1]]&&Math.max(Math.abs(n[2]),Math.abs(n[3]))<2100&&n[0].length<26&&L.slope(A,n[2],n[3],40).deg<20&&!(L.coverAt(A,n[2],n[3])&2))starts.set(n[0],{name:n[0],kind:n[1],x:n[2],y:n[3]});for(const t of B.tops.slice(0,6))starts.set('the '+t.ft.toLocaleString('en-US')+' ft hilltop',{name:'the '+t.ft.toLocaleString('en-US')+' ft hilltop',kind:'Top',x:t.x,y:t.y});
+const S=[...starts.values()],got=[];
+const TRIES=+(process.env.TRIES||800);let tried=0;
+for(let n=0;n<TRIES&&got.length<30;n++){tried++;const s=S[n%S.length],stops=[],legs=[];let p=s,h=rnd()*360,ok=1;
+  for(let k=0;k<4&&ok;k++){let q=null,l;for(let m=0;m<25&&!q;m++){const b=(h+gauss()*38)*Math.PI/180,d=650+rnd()*750,c={x:Math.round(p.x+Math.sin(b)*d),y:Math.round(p.y+Math.cos(b)*d)};if(!fine(c.x,c.y)||[s,...stops].some(o=>Math.hypot(o.x-c.x,o.y-c.y)<550))continue;const t=T(p.x,p.y)[C.cellOf(c.x,c.y)];if(!(t>9&&t<45)||t>d/60*1.9)continue;l=C.leg(A,p,c,T(p.x,p.y));
+      const z=C.zone(p,T(p.x,p.y),l.mins,l.b);if(!z.includes(C.cellOf(c.x,c.y)))continue;const f=C.look(A,c.x,c.y);if(C.strike(all,C.clues(A,f,c),z).steps.length<2)continue;let hit=0;for(let j=0;j<12;j++){const g=guess(f,z);if(Math.hypot(C.cx(g)-c.x,C.cy(g)-c.y)<=300)hit++}if(hit<9)continue;q=c}
+    if(!q){ok=0;break}stops.push(q);legs.push(l);h=L.bearing(p.x,p.y,q.x,q.y);p=q}
+  if(!ok)continue;got.push({s,stops,legs,met:legs.reduce((a,l)=>a+Math.min(2,l.met.filter(m=>m.what!=='dry').length),0),far:Math.hypot(p.x-s.x,p.y-s.y)})}
+// no looking: always stand in the middle of where the minutes and direction allow. Looking: take the best match there.
+function run(w,look){let p=w.s;const miss=[];for(let k=0;k<4;k++){const l=w.legs[k],q=w.stops[k];let z=C.zone(p,T(p.x,p.y),l.mins,l.b);if(!z.length)z=[C.cellOf(...Object.values(clamp({x:p.x+Math.sin(l.b*Math.PI/180)*l.mins*50,y:p.y+Math.cos(l.b*Math.PI/180)*l.mins*50})))];p=(look===true||look==='end'&&k===3)?(g=>({x:C.cx(g),y:C.cy(g)}))(guess(C.look(A,q.x,q.y),z)):mid(z);miss.push(Math.hypot(p.x-q.x,p.y-q.y))}return miss}
+const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],blind=got.map(w=>w.blind=run(w,false).map(Math.round)),late=got.flatMap(w=>Array.from({length:5},()=>run(w,'end'))),seen=got.flatMap(w=>Array.from({length:5},()=>run(w,true)));
+const pick=[];for(const w of got.slice().sort((a,b)=>b.met-a.met||b.far-a.far)){if(pick.length>=WANT)break;if(pick.some(p=>p.s.name===w.s.name||p.stops.filter(a=>w.stops.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<500)).length>1))continue;pick.push(w)}
+const out={id,walks:pick.map(w=>({start:w.s,stops:w.stops,blind:w.blind})),test:{walks:got.length,tried,blind:[0,1,2,3].map(k=>Math.round(med(blind.map(m=>m[k])))),look:[0,1,2,3].map(k=>Math.round(med(seen.map(m=>m[k])))),lost:[blind.filter(m=>m[3]>500).length/blind.length,seen.filter(m=>m[3]>500).length/seen.length].map(v=>+v.toFixed(3))},all:{blind,late:late.map(m=>m.map(Math.round)),look:seen.map(m=>m.map(Math.round))}};
+fs.writeFileSync(SEED?`${__dirname}/../results/seeds/walks-${id}-${SEED}.json`:`${__dirname}/../results/walks-${id}.json`,JSON.stringify(out));console.log(id,JSON.stringify(out.test),pick.map(w=>w.s.name+' '+w.legs.map(l=>l.mins+'min '+L.dir8(l.b)+' +'+Math.round(l.up/.3048)+' -'+Math.round(l.down/.3048)+' '+l.met.map(m=>m.what[0]+Math.round(m.t))).join(', ')).join(' || '));

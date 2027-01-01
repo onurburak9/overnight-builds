@@ -1,0 +1,202 @@
+{
+ "sum": {
+  "rounds": 20,
+  "median": 70,
+  "within300": 14,
+  "within500": 15,
+  "calibration": {
+   "100": [
+    9,
+    11
+   ],
+   "300": [
+    3,
+    7
+   ]
+  },
+  "randomOpenGround": 1317,
+  "bestNamedSummit": 1805
+ },
+ "rows": [
+  {
+   "id": "01",
+   "key": "coe-1",
+   "mode": "cold",
+   "miss": 2686,
+   "sure": 100,
+   "ok": false,
+   "why": "Open spur in the bare bowl below the 2,400 ft ridge: bare rise north, wooded shoulder east, wooded valley and bare-topped ridge south."
+  },
+  {
+   "id": "02",
+   "key": "reyes-2",
+   "mode": "cold",
+   "miss": 65,
+   "sure": 800,
+   "ok": true,
+   "why": "Open strip between hill 299 and the wooded 400 ft hill, level open field and bare-sided hills northwest; weak match, hill by 447 also considered."
+  },
+  {
+   "id": "03",
+   "key": "reyes-1",
+   "mode": "cold",
+   "miss": 70,
+   "sure": 100,
+   "ok": true,
+   "why": "Three bright hilltops near 447 to the north, wooded 534 ridge south, hill 355 west, strip of sea through the southwest gap."
+  },
+  {
+   "id": "04",
+   "key": "desolation-3",
+   "mode": "cold",
+   "miss": 36,
+   "sure": 100,
+   "ok": true,
+   "why": "Small pond at 2155,390 just southwest, with Keiths Dome, 8279, 8658 and Cracked Crag in matching order behind."
+  },
+  {
+   "id": "05",
+   "key": "desolation-1",
+   "mode": "cold",
+   "miss": 47,
+   "sure": 100,
+   "ok": true,
+   "why": "Pass between Lake Aloha (south-southwest) and Heather Lake (east), 8,250 southeast, Jacks Peak spur northwest."
+  },
+  {
+   "id": "06",
+   "key": "emigrant-1",
+   "mode": "cold",
+   "miss": 240,
+   "sure": 800,
+   "ok": true,
+   "why": "Steep dark north-facing slope under 10,019, its ridge to the east and far ranges northwest; placement on the slope is uncertain."
+  },
+  {
+   "id": "07",
+   "key": "tuolumne-4",
+   "mode": "cold",
+   "miss": 94,
+   "sure": 100,
+   "ok": true,
+   "why": "Bowl south of Echo Peaks: twin Echo summits, the pinnacle and 11,145 bearings meet here, long crest to the east, woods south."
+  },
+  {
+   "id": "08",
+   "key": "diablo-3",
+   "mode": "cold",
+   "miss": 22,
+   "sure": 100,
+   "ok": true,
+   "why": "Clearing on Diablo's north-west side: Eagle Peak due north, 2,637 and North Peak northeast, wooded 3,100 ft shoulder southeast."
+  },
+  {
+   "id": "09",
+   "key": "ventana-2",
+   "mode": "cold",
+   "miss": 5,
+   "sure": 100,
+   "ok": true,
+   "why": "Open ridge north of 4,437: that peak southeast, wooded face then 4,621 south, sea west, bright main ridge east."
+  },
+  {
+   "id": "10",
+   "key": "pinnacles-2",
+   "mode": "cold",
+   "miss": 2031,
+   "sure": 300,
+   "ok": false,
+   "why": "Wooded saddle west of 2,392: steep dark 2,720 to the west, 2,319 with its cliff edge north-northeast, 2,639 north-northwest."
+  },
+  {
+   "id": "11",
+   "key": "desolation-7",
+   "mode": "found",
+   "miss": 302,
+   "sure": 100,
+   "ok": false,
+   "why": "Cracked Crag, peak 9,633 and hill 9,634 cross-bear here on the steep south slope above Lake Aloha."
+  },
+  {
+   "id": "12",
+   "key": "ventana-10",
+   "mode": "found",
+   "miss": 26,
+   "sure": 300,
+   "ok": true,
+   "why": "Steep open SW-facing patch with trees above and right, valley opening west-northwest, high ridge to the southeast."
+  },
+  {
+   "id": "13",
+   "key": "ventana-8",
+   "mode": "found",
+   "miss": 26,
+   "sure": 100,
+   "ok": true,
+   "why": "On the spur by the 3,600 ft knob south of wooded hilltop 3,948, with the sea to the southwest."
+  },
+  {
+   "id": "14",
+   "key": "pinnacles-7",
+   "mode": "found",
+   "miss": 265,
+   "sure": 300,
+   "ok": true,
+   "why": "Bright SW-facing slope above a flat valley floor, facing a dark half-wooded nose across it."
+  },
+  {
+   "id": "15",
+   "key": "tuolumne-7",
+   "mode": "found",
+   "miss": 38,
+   "sure": 100,
+   "ok": true,
+   "why": "West edge of the clearing; bearings to Cathedral Peak, Medlicott Dome, 9,952 and Fairview Dome agree."
+  },
+  {
+   "id": "16",
+   "key": "ohlone-5",
+   "mode": "found",
+   "miss": 9,
+   "sure": 100,
+   "ok": true,
+   "why": "Open slope under the wooded 3,200 ft hill, with the dark wooded knob across the gully to the southeast."
+  },
+  {
+   "id": "17",
+   "key": "reyes-7",
+   "mode": "found",
+   "miss": 1141,
+   "sure": 300,
+   "ok": false,
+   "why": "West slope of the 534 ft hill, knob and gully to the west with sea beyond, two bright tops uphill."
+  },
+  {
+   "id": "18",
+   "key": "ohlone-9",
+   "mode": "cloud",
+   "miss": 692,
+   "sure": 300,
+   "ok": false,
+   "why": "Side of a narrow bare spur, ridge-edge trees to the north and an isolated tree clump to the southwest."
+  },
+  {
+   "id": "19",
+   "key": "coe-9",
+   "mode": "cloud",
+   "miss": 52,
+   "sure": 300,
+   "ok": true,
+   "why": "Gully head in the open patch below the ridge, woods on both sides, ground falling south."
+  },
+  {
+   "id": "20",
+   "key": "ventana-9",
+   "mode": "cloud",
+   "miss": 622,
+   "sure": 300,
+   "ok": false,
+   "why": "Slope below the wooded 4,280 ft crest with the 4,446 ft crag to the southwest."
+  }
+ ]
+}
