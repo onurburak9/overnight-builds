@@ -1,0 +1,7 @@
+// The quickest-way table against a plain relaxation that runs until nothing changes, steep ground included. Usage: node walk_time.js
+const {load}=require('../tools/load.js'),L=require('../land.js'),C=require('../clues.js');let n=0,bad=0;
+for(const id of['tuolumne','coe']){const A=load(id),W=JSON.parse(require('fs').readFileSync(__dirname+'/../walks.json')).walks.find(w=>w.area===id),t=C.walk(A,W.start.x,W.start.y),M=C.M,N=M*M,H=Float64Array.from({length:N},(_,i)=>L.height(A,C.cx(i),C.cy(i))),wet=Uint8Array.from({length:N},(_,i)=>L.coverAt(A,C.cx(i),C.cy(i))&2),T=new Float64Array(N).fill(Infinity);T[C.cellOf(W.start.x,W.start.y)]=0;
+ const nb=[];for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)if((a||b)&&(Math.max(Math.abs(a),Math.abs(b))<2||Math.abs(a)+Math.abs(b)===3))nb.push([a,b]);
+ for(let more=1;more;){more=0;for(let i=0;i<N;i++){if(T[i]===Infinity)continue;const X=i%M,Y=i/M|0;for(const[a,b]of nb){const u=X+a,v=Y+b;if(u<0||v<0||u>=M||v>=M)continue;const j=v*M+u;if(wet[j])continue;const d=C.STEP*Math.hypot(a,b),g=(H[j]-H[i])/d;if(Math.abs(g)>.8)continue;const st=[0,.25,.5,.75,1].map(t=>L.slope(A,C.cx(i)*(1-t)+C.cx(j)*t,C.cy(i)*(1-t)+C.cy(j)*t,12).deg);if(st[4]>35||(T[i]>0&&st.some(v=>v>35)))continue;const w=T[i]+d/L.walkSpeed(g)*(st.some(v=>v>28)?2:1);if(w<T[j]-1e-9){T[j]=w;more=1}}}}
+ for(let i=0;i<N;i++){n++;if(!(t[i]===T[i]||Math.abs(t[i]-T[i])<.01))bad++}}
+console.log(`${n-bad} of ${n} walking times agree`);process.exit(bad?1:0);

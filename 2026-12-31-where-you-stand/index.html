@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Where you stand</title>
+<meta name="claude:search" content="A map reading practice game on real California terrain. Look around a hand-drawn view of the land, cross out parts of a contour map and drop a pin where you think you are, then see which clues gave the place away. Topographic map trainer, GeoGuessr for contour maps, orienteering and wilderness navigation practice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>Where you stand</h1>
+<nav aria-label="Parts"><a href="#practice" id="t-practice">Practise</a><a href="#walk" id="t-walk">Walk</a><a href="#warmup" id="t-warmup">Warm up</a><a href="#stand" id="t-stand">Explore</a><a href="#notes" id="t-notes">Notes</a></nav></header>
+<main id="play">
+  <section id="view" aria-label="What you see"><p id="say" class="sr" aria-live="polite"></p><canvas id="pano" role="application" tabindex="0" aria-label="The view around you. Drag, or use the left and right arrow keys, to turn."></canvas>
+    <canvas id="pano2" hidden aria-label="What you would see from your pin"></canvas>
+    <p id="tag1" class="tag" hidden>What you see</p><p id="tag2" class="tag" hidden>What you would see from your pin</p>
+    <div class="tools"><button id="untwin" hidden>Close comparison</button><button id="compass" aria-pressed="false">Compass</button><button id="closer" aria-pressed="false">Look closer</button><button id="onland" aria-pressed="false" hidden>Contours on the land</button></div>
+    <p id="differs"></p><p id="wait">Drawing the land…</p></section>
+  <section id="sheet" aria-label="The map"><canvas id="map" role="application" tabindex="0" aria-label="Contour map. Tap to place your pin, or move the cross with the arrow keys and press Enter. Plus and minus zoom."></canvas>
+    <div class="tools" id="maptools"><button id="pinmode" aria-pressed="true">Pin</button><button id="cross" aria-pressed="false">Cross out</button><button id="turnmap" aria-pressed="false" >Turn map</button></div>
+    <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+    <p id="scale"></p></section>
+  <aside id="side" aria-live="polite"></aside>
+</main>
+<main id="warm" hidden></main>
+<main id="notes" hidden></main>
+<script src="land.js"></script><script src="paint.js"></script><script src="clues.js"></script><script src="trails.js"></script><script src="drill.js"></script><script src="warm.js"></script><script src="notes.js"></script><script src="app.js"></script>
+</body></html>

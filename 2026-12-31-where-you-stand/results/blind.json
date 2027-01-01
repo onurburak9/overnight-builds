@@ -1,0 +1,202 @@
+{
+ "sum": {
+  "rounds": 20,
+  "median": 52,
+  "within300": 16,
+  "within500": 18,
+  "calibration": {
+   "100": [
+    9,
+    13
+   ],
+   "300": [
+    5,
+    7
+   ]
+  },
+  "randomOpenGround": 1317,
+  "bestNamedSummit": 1822
+ },
+ "rows": [
+  {
+   "id": "01",
+   "key": "coe-1",
+   "mode": "cold",
+   "miss": 424,
+   "sure": 300,
+   "ok": false,
+   "why": "South-pointing open spur below 2,570: open ridge just west, wooded draw to the south-west, wooded side to the south-east."
+  },
+  {
+   "id": "02",
+   "key": "lassen-2",
+   "mode": "cold",
+   "miss": 31,
+   "sure": 300,
+   "ok": true,
+   "why": "At the south foot of Reading Peak, with Lassen at 303-305 and Bumpass Mountain at 261 on the skyline."
+  },
+  {
+   "id": "03",
+   "key": "coe-2",
+   "mode": "cold",
+   "miss": 990,
+   "sure": 100,
+   "ok": false,
+   "why": "Small clearing above the river, big wooded hill to the south-west, side valley leaving at about 157."
+  },
+  {
+   "id": "04",
+   "key": "lassen-4",
+   "mode": "cold",
+   "miss": 39,
+   "sure": 100,
+   "ok": true,
+   "why": "South-west shore of Shadow Lake: Reading Peak at 150, hill 8,311 at 201, 7,883 to the north."
+  },
+  {
+   "id": "05",
+   "key": "tuolumne-3",
+   "mode": "cold",
+   "miss": 22,
+   "sure": 100,
+   "ok": true,
+   "why": "Open strip just east of the small lake north of Cathedral Peak, steep ridge to the east, peak to the south."
+  },
+  {
+   "id": "06",
+   "key": "ventana-3",
+   "mode": "cold",
+   "miss": 13,
+   "sure": 100,
+   "ok": true,
+   "why": "Spur north of 4,437 (bearing 150) and 4,621 (bearing 194); both heights and bearings fit about 3,880 ft."
+  },
+  {
+   "id": "07",
+   "key": "ohlone-4",
+   "mode": "cold",
+   "miss": 52,
+   "sure": 300,
+   "ok": true,
+   "why": "Steep open slope facing a wooded hillside across a narrow valley that runs down to the south-west."
+  },
+  {
+   "id": "08",
+   "key": "ventana-4",
+   "mode": "cold",
+   "miss": 2611,
+   "sure": 100,
+   "ok": false,
+   "why": "On the small steep knob in the bowl: 4,621 at 304 and 4,832 at 66 both fit about 3,720 ft."
+  },
+  {
+   "id": "09",
+   "key": "emigrant-1",
+   "mode": "cold",
+   "miss": 183,
+   "sure": 100,
+   "ok": false,
+   "why": "Just north-west of summit 8,966; the 9,572 cliff-edged plateau spans bearings 11 to 26."
+  },
+  {
+   "id": "10",
+   "key": "reyes-1",
+   "mode": "cold",
+   "miss": 72,
+   "sure": 300,
+   "ok": true,
+   "why": "Foot of an open south slope, wooded hill across the valley, sea just visible at 240, hill 447 at 322."
+  },
+  {
+   "id": "11",
+   "key": "lassen-7",
+   "mode": "found",
+   "miss": 52,
+   "sure": 100,
+   "ok": true,
+   "why": "Bearings to Lassen Peak, Reading Peak and the 8,311 hill cross here, on a small clearing with woods to the west."
+  },
+  {
+   "id": "12",
+   "key": "tuolumne-5",
+   "mode": "found",
+   "miss": 21,
+   "sure": 100,
+   "ok": true,
+   "why": "Cathedral Peak at 13 deg, Echo Peaks steeply above to the east, upper lake at 305, on the west slope just north of the wood edge."
+  },
+  {
+   "id": "13",
+   "key": "ventana-5",
+   "mode": "found",
+   "miss": 38,
+   "sure": 100,
+   "ok": true,
+   "why": "4,832 top, 4,621 and 4,437 line up, on the narrow north-south crest beside a small wood."
+  },
+  {
+   "id": "14",
+   "key": "coe-7",
+   "mode": "found",
+   "miss": 171,
+   "sure": 300,
+   "ok": true,
+   "why": "Steep open south-east slope, small gully to the south-west, wooded 2,572 hill opposite."
+  },
+  {
+   "id": "15",
+   "key": "ventana-8",
+   "mode": "found",
+   "miss": 27,
+   "sure": 100,
+   "ok": true,
+   "why": "Double Cone at 16 deg, 4,446, 4,236 and 4,621 cross here on a steep west-facing clearing with wood just north."
+  },
+  {
+   "id": "16",
+   "key": "ohlone-7",
+   "mode": "found",
+   "miss": 486,
+   "sure": 300,
+   "ok": false,
+   "why": "Open slope above the wooded creek, gully and trees just east, high forested hill across to the south."
+  },
+  {
+   "id": "17",
+   "key": "emigrant-8",
+   "mode": "found",
+   "miss": 24,
+   "sure": 100,
+   "ok": true,
+   "why": "South-east foot of the 8,750 hill (top at 315 deg), on the wood edge."
+  },
+  {
+   "id": "18",
+   "key": "ventana-9",
+   "mode": "cloud",
+   "miss": 36,
+   "sure": 100,
+   "ok": true,
+   "why": "Steep bowl draining south-south-west, woods close to the east, south-east and down the stream."
+  },
+  {
+   "id": "19",
+   "key": "ohlone-9",
+   "mode": "cloud",
+   "miss": 127,
+   "sure": 300,
+   "ok": true,
+   "why": "Open gentle south slope with shallow gullies, small wood about 200 m south-east."
+  },
+  {
+   "id": "20",
+   "key": "reyes-9",
+   "mode": "cloud",
+   "miss": 149,
+   "sure": 100,
+   "ok": false,
+   "why": "Flat open strip in the valley, forest edge and hill east, half-wooded hill west."
+  }
+ ]
+}
